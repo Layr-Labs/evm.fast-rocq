@@ -5,7 +5,7 @@ From Stdlib Require Import NArith.
 From InitE.InitE Require Import NatE SubmissionModel Challenge.
 From InitE.Baseline Require Import Artifacts Submission BitmapImageFacts.
 From SubmissionLiterals Require Import Values.
-Require Candidate.ProofBatch0154.
+Require Candidate.ProofBatch0158.
 Open Scope N_scope.
 Definition submission : Submission :=
  Build_Submission Artifacts.code claimedScore (anchorPc baselineSubmission)
@@ -29,4 +29,4 @@ Proof. apply same_rom_sound; vm_cast_no_check (eq_refl true). Qed.
 Definition certificate : Certificate
  (Build_Submission submittedCode claimedScore (anchorPc submission)
   (names submission) (first submission) (extra submission)) claimedScore.
-Proof. rewrite submitted_code_binding; exact Candidate.ProofBatch0154.IRPhaseSixth.phase_literal_certificate. Qed.
+Proof. rewrite submitted_code_binding; exact Candidate.ProofBatch0158.IRPhaseSeventh.phase_literal_certificate. Qed.

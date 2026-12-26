@@ -1,27 +1,5553 @@
-From Candidate Require Import ProofBatch0073 ProofBatch0069 ProofBatch0068 ProofBatch0055 ProofBatch0053 ProofBatch0046 ProofBatch0033 ProofBatch0001 ProofBatch0039 ProofBatch0000 ProofBatch0003 ProofBatch0012 ProofBatch0013 ProofBatch0011 ProofBatch0051 ProofBatch0067 ProofBatch0040 ProofBatch0044 ProofBatch0002 ProofBatch0006 ProofBatch0023 ProofBatch0028 ProofBatch0074 ProofBatch0075 ProofBatch0059 ProofBatch0021 ProofBatch0018 ProofBatch0038 ProofBatch0066 ProofBatch0054 ProofBatch0024 ProofBatch0050 ProofBatch0029 ProofBatch0037 ProofBatch0072 ProofBatch0060 ProofBatch0022 ProofBatch0026 ProofBatch0049 ProofBatch0076 ProofBatch0035 ProofBatch0052 ProofBatch0064 ProofBatch0020 ProofBatch0041 ProofBatch0058 ProofBatch0116 ProofBatch0094 ProofBatch0095 ProofBatch0070 ProofBatch0032 ProofBatch0045 ProofBatch0014 ProofBatch0047 ProofBatch0036 ProofBatch0056 ProofBatch0078 ProofBatch0004 ProofBatch0042 ProofBatch0010 ProofBatch0048 ProofBatch0005 ProofBatch0057 ProofBatch0090 ProofBatch0061 ProofBatch0009 ProofBatch0087 ProofBatch0080 ProofBatch0086 ProofBatch0007 ProofBatch0025 ProofBatch0063 ProofBatch0084 ProofBatch0008 ProofBatch0027 ProofBatch0030 ProofBatch0031 ProofBatch0034 ProofBatch0043 ProofBatch0105 ProofBatch0065 ProofBatch0077 ProofBatch0081 ProofBatch0089 ProofBatch0083 ProofBatch0082 ProofBatch0088 ProofBatch0062 ProofBatch0017 ProofBatch0019 ProofBatch0091 ProofBatch0071 ProofBatch0079 ProofBatch0085 ProofBatch0092 ProofBatch0115 ProofBatch0101.
+From Candidate Require Import ProofBatch0036 ProofBatch0076 ProofBatch0087 ProofBatch0042 ProofBatch0054 ProofBatch0043 ProofBatch0024 ProofBatch0064 ProofBatch0027 ProofBatch0018 ProofBatch0056 ProofBatch0034 ProofBatch0077 ProofBatch0073 ProofBatch0055 ProofBatch0029 ProofBatch0057 ProofBatch0053 ProofBatch0075 ProofBatch0070 ProofBatch0046 ProofBatch0013 ProofBatch0009 ProofBatch0004 ProofBatch0014 ProofBatch0015 ProofBatch0005 ProofBatch0047 ProofBatch0000 ProofBatch0023 ProofBatch0022 ProofBatch0026 ProofBatch0001 ProofBatch0016 ProofBatch0069 ProofBatch0086 ProofBatch0012 ProofBatch0049 ProofBatch0038 ProofBatch0033 ProofBatch0006 ProofBatch0037 ProofBatch0035 ProofBatch0039 ProofBatch0050 ProofBatch0040 ProofBatch0052 ProofBatch0021 ProofBatch0051 ProofBatch0044 ProofBatch0080 ProofBatch0071 ProofBatch0041 ProofBatch0074 ProofBatch0063 ProofBatch0058 ProofBatch0072 ProofBatch0007 ProofBatch0030 ProofBatch0059 ProofBatch0019 ProofBatch0003 ProofBatch0011 ProofBatch0045 ProofBatch0010 ProofBatch0068 ProofBatch0025 ProofBatch0048 ProofBatch0031 ProofBatch0061 ProofBatch0028 ProofBatch0008 ProofBatch0032 ProofBatch0066 ProofBatch0065 ProofBatch0060 ProofBatch0020 ProofBatch0067 ProofBatch0078 ProofBatch0079 ProofBatch0088 ProofBatch0084 ProofBatch0062 ProofBatch0089 ProofBatch0081 ProofBatch0101 ProofBatch0116 ProofBatch0082 ProofBatch0083 ProofBatch0085 ProofBatch0091 ProofBatch0090 ProofBatch0017 ProofBatch0092 ProofBatch0095.
 From Galette Require Base Classical.
 From Galette.HOL.src.n_bit Require words alignment.
 From Galette.HOL.src.finite_maps Require finite_map alist.
-From Galette.cakeml.pancake.semantics Require panSem panProps pan_commonProps.
-From Galette.cakeml.basis.pure Require mlstring.
 From Galette.HOL.src.string Require string.
-From Galette.HOL.src.n_bit.words Require lemmas.
-From InitE.Guest Require Ast GasLimit HostMemory.
-From InitE.InitE Require SourceSemantics Parameters SubmissionModel NatE Challenge Observations SourceAllocation.
+From Galette.cakeml.basis.pure Require mlstring.
 From Galette.cakeml.pancake Require panLang.
+From Galette.cakeml.pancake.semantics Require panSem panProps pan_commonProps.
+From InitE.Guest Require Ast GasLimit HostMemory.
+From InitE.InitE Require SourceSemantics Parameters Challenge NatE Observations SubmissionModel SourceAllocation.
+From Galette.HOL.src.n_bit.words Require lemmas.
 From Galette.HOL.src.list.src.list Require extra.
-From Stdlib Require List Relations ZArith.
 From Galette.cakeml.compiler.encoders.asm Require asm.
-From Galette.HOL.src.coretypes Require option.
-From Galette.cakeml.compiler.backend.proofs Require stack_removeProof.
 From Galette.HOL.src.list.src Require list rich_list.
+From Galette.HOL.src.coretypes Require option.
+From Stdlib Require ZArith Relations List.
 From Galette.cakeml.semantics.ffi Require ffi.
 From InitE.Baseline Require Submission.
 From Galette.cakeml.pancake.proofs Require pan_globalsProof.
 From Stdlib.Logic Require Classical_Prop FunctionalExtensionality PropExtensionality.
 From InitE Require Parameters.
+From Galette.cakeml.compiler.backend.proofs Require stack_removeProof.
 
 Module Qz2d00.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz483 Qz18d6 Qz1e3d Qz791 Qzde1 Qz85b Qz793 Qz30f Qz12dc Qz37d Qz255 Qz1e39 Qz1e3c Qzed2 Qz4f8 Qz36b Qz45f Qz196e Qz18ce Qz1773 Qz18cb Qze16 Qzd81 Qz176e Qz18bb Qz18c0 Qzf20 Qz1e32 Qz1e34 Qz18d5 Qzd80 Qzd77 Qz1839 Qz15af Qz819 Qz9f5 Qz9f4 Qze9e Qzdfe Qz1a0 Qz12c Qz96 Qz9b Qze92 Qzed1 Qz3bb Qze91 Qzda3 Qz312 Qz1d1 Qz3ba Qz1e3 Qza0 Qza1 Qza14 Qz1d0 Qz1dd Qz15 Qz1e Qzf Qzd Qz2ef Qz2c4 Qz34c Qzb Qz26 Qz7ca Qze0d Qz209 Qz1e33 ProtectedGlobal Qz258.
+Import Qz18dd Qz18de Qz1e42 Qzde7.
+Import Qz1e3b.
+Import Qz1e41 Qz1e44 Qz987 Qz18dc Qz18ea Qz1847 Qz45e Qz1518 Qz9cc Qz1e45 Qza01 Qz18fd Qzd9f Qz1e46 Qzeb4 Qz1e47 Qz18e1 Qz876 Qz1e2 Qz79a Qz79d Qz79c Qz7a2 Qz7a3.
+Import Qz1e48 Qz1e50 Qz1e5b Qz1dbd Qz1e51 Qz1e53 Qz1e4e Qzec5 Qz864 Qz489 Qz1e4b Qz1e4a Qz1e49 Qz1e4d Qz1e54 Qz7a1 Qz18df Qzd7d.
+Import Qz136 Qz1de3 Qz1dab Qz1dc4 Qz1dc1 Qz85c Qz847 Qz186a Qze8f Qz487 Qz190.
+Import Qz1e5c Qz1e60 Qz1dac Qz1de4.
+Import Qz85e Qz256 Qz257.
+Import Qz1e5f.
+Import Qz84b Qz84d.
+Import alignment.
+Import Qzd78 Qz847 Qza01.
+Import Qza14.
+Import Qza2a.
+Import Qz7ca Qzb48 Qz96 Qzb49 Qzb33.
+Import words.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz257 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qzb Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
+Import Parameters.
+Import Qz9af Qz9b0 Qz9b1 Qz34e Qz7ad Qz9c8 Qzc7 Qz1e2 Qz11 Qza1 Qzc4 Qz1e.
+Import Qz1e3 Qz50f Qz342 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz15 Qz1db Qz1a0 Qz9b Qz30f Qz306.
+Import SourceSemantics.
+Import Qz2ef Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz96 Qz459 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Import Qz9d9.
+Import lemmas.
+Import Qz45f Qzb Qzb0 Qzc4 Qz9fb Qz9fa.
+Import Qza02 Qz9f9 Qz342 Qz9b0 Qz9f7 Qz34e Qz637 Qza15 Qz3b0 Qz9bd Qz459 Qz2ef Qz1e2 Qz1d4 Qza1.
+Import Qza1e Qza1f Qza20 Qza17.
+Import Qzb2d Qzb2e.
+Import Qzb4a Qzb2f.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7 Qza29 Qz45e.
+Import Qzbe6 Qzbe9.
+Import Qz30c Qzc82 Qzc8b.
+Import Qzc8d Qzcb7 Qzcb8 Qzcad Qz2c1.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5 Qzc7.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qz50f Qzc81 Qzaf Qz257.
+Import Qzce5 Qz208 Qza16.
+Import Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d.
+Import Qzd5f Qzd5d Qzd5b Qzd60.
+Import Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qza0.
+Import Qza01 Qzc44.
+Import Qzd73 Qza12 Qzd02 Qzcef Qzd74 Qzd69 Qzd6c.
+Import Qzc42 Qz89e Qzd75 Qz5bd.
+Import Qzd76.
+Import Qzd7c Qzc45.
+
+Import Qzd8c.
+Import Qzd81 Qza0f Qzd8d.
+Import Qzdfe.
+Import Qzdff Qz1bd Qzd7d Qz12c Qz96.
+Import Qz1ae9 Qze6a Qze32 Qz1607 Qzf1f.
+Import Qzea5 Qzd80.
+Import Qza0c Qz80c Qza11 Qz80b.
+Import Qzd79 Qzd78 Qzd7a Qz9a8.
+Import Qzd7b Qzd7f Qzd8a Qz84b.
+Import Qzd97.
+Import Qzdfb Qz465 Qz30f Qz30a Qz309 Qz1ee Qzc8c Qz9f8 Qz9cc Qzd2d.
+Import Qzdfc.
+Import Qze79 Qze0f Qzd0f.
+Import Qzea7 Qze11 Qzd22 Qzd2e Qzeb8 Qz876 Qz79a Qz819.
+Import Qzf11 Qz136 Qz769.
+Import panSem.
+Import Qz1dac Qz17de Qzd75 Qza12 Qzc42 Qza0c Qz819 Qz186a Qzb Qz2c1 Qz9b Qz1a0 Qz1dab Qz12c Qz1e Qz1d0 Qz1791 Qze32 Qz847 Qz483 Qze93 Qz87b Qz248 Qzf Qzd.
+Import extra.
+Import Qzf Qzd Qz9b Qz1e Qza1 Qza0 Qz1d0 Qz1791 Qz17dd Qzf12 Qza12 Qz1265 Qz2c1 Qzfc9 Qz12c Qzb Qz17d9.
+Import Qz1607 Qze6a.
+Import Qzd78.
+Import Qza0f.
+Import Qz769 Qze2a Qze32 Qze29 Qzc45 Qzd80 Qzd81 Qz1a0 Qz96 Qz518.
+Import Qzf10 Qze6d Qze6c Qze73 Qzdff Qz819.
+Import Qzf11 Qz136.
+Import Qz1ae8 Qzf0f Qzf1f Qzf33 Qzf57.
+Import Qz1e08 Qz17de Qz1ae9.
+Import asm.
+Import Qz1257 Qz165e Qz5d7 Qz463 Qz248 Qz633 Qzc8c Qz432 Qz168e Qz348 Qz255.
+Import list.
+Import alist.
+Import Base.
+Import Qzd Qzf Qzb Qz2da Qz258 Qz256 Qzfa Qz9f4 Qzd9e Qz3c6 Qz1037 Qz136.
+Import Qz96 Qz12c Qzd9f Qzda2 Qz275 Qz2c4 Qz200 Qz206 Qz1d0 Qza0 Qze04 Qzd80.
+Import Qzd8c Qzdfe Qz1e Qz257 ProtectedGlobal Qz1a0 Qz9b Qz1e3 Qze74 Qzee7 Qz2e8 Qz2d0.
+Import Qz361 Qz6f Qzeb Qzc4 Qz1e8 Qz4d6 Qz483 Qzee8 Qz4d0 Qz4c7.
+Import Qzee9 Qzeeb Qze14 Qz1e2 Qz489 Qz30f Qze0d Qze13 Qz2ef Qz160 Qz133 Qz1dd.
+Import Qzeec Qzeed Qz487 Qza1 Qzef3 Qzef4 Qzef0 Qzef2 Qz505 Qzf0a Qzf09 PlacedSites.
+Import Qzfe0 Qzfe1 Qzfe2 Qz4d4 Qzf36 Qz788 Qzb4 Qz190 Qz36b Qzfec RunInvCont Qzfe3.
+Import Qz959 Qzfe5 SiteEm Qzfd7 Qzfd6 Qzfbb Qzfc1 Qzfaa Qzfc9.
+Import Qzfd5 Qzfb3 Qzfe8 Qzfed Qzfee Qzfea Qz469 Qz468 Qz46c Qzefe Qz957 Qzfef.
+Import Qz958 HandlerFam3 Qzff0 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz956 CoreSites3.
+Import Qz1026 Qz1e4 Qzd5 Qz1ff Qz1027 Qzaf Qzb0 Qz2e9 Qz1028 Qz953 Qz509 Qz1029.
+Import Qzfcf Qzfce Qz15e Qzfbd Qz1e6 Qzfb1 Qz135 Qzfb0 Qz102a Qz1032 Qz1033 Qz1034.
+Import Qz1036 Qz426 Qz424 Qz422 Qz11 Qzfd8 Qz1031 Qz99 Qz2c1 Qz1038 Qz8ee Qz1252.
+Import Qz1253 Qz1254 Qz1255 Qz1256 Qz1053 Qz7b0 Qz14c9 Qz5d4 Qz5d5 Qz306 Qz15 Qz5d6.
+Import Qz30a Qz5d8 Qz168a Qz1684 Qz1685 Qz1688 Qze8a Qz350 Qz1022 Qz168b Qz852.
+Import Qz98a Qz862 Qz987 Qz988 Qz640 Qz163 Qzff3 Qz2be Qz9f1 Qzff4.
+Import Qzd23 Qzff6 Qzff7 Qz98c Qz85d Qz197 Qz9f3 Qzd24 Qz7b5 Qz45e.
+Import Qz342 Qz26 Qz30c Qz310 Qz9af Qz993 Qz459 Qz46a Qz858 Qz377 Qz428 Qz7f3.
+Import Qz7f2 Qz7b2 Qz7a8 Qz34b Qz5ec Qz7b3 Qz7cf Qz345 Qz9f8 Qzd28 Qz7b4.
+Import Qzff9 Qz7ca Qz5d1 Qz795 Qz7d9 Qz7ce Qz9c8 Qz7d0 Qz339 Qz7ad.
+Import Qz7d1 Qz7f7 Qz3d4 Qz34e Qz341 Qzd81 Qz7d6 Qz969 Qz850 Qz7ae Qz7d2 Qz7f0.
+Import Qz1009 Qz1008 Qz100a Qz1de Qzc7 Qz5cb Qz647 Qzd25 Qzaff Qzff5.
+Import Qz1007 Qzffa Qz1d6 Qz128 Qzd9 Qz166 Qz171 Qz1d7 Qz98 Qz8e Qz18e Qz3eb.
+Import Qz1d8 Qz2d4 Qz4f8 Qz789 Qz2e6 Qz37d Qz954 Qz9c5 Qzef5 Qz955 Qzefb.
+Import Qzefc Qz869 Qz466 Qz259 Qzeff Qzf00 Qzf03 Qzf04 Qz2d2 Qzfb8 Qzda6 Qz25d.
+Import Qz327 Qzfb9 Qzfe9 Qz100b Qz1011 Qz1012 LowCells Qz1013 Qz1014 Qz1017 Qz1018 Qzddd.
+Import Qz769 Qz1019 Qz101a Qz101b Qz4b2 Qz101c Qz1020 Qz45f Qz4b6.
+Import Qz4b5 Qz168c Qz168d Qz101d Qz101f Qzd9b Qz4b1 Qz101e Qz1689 Qz1687 Qz9ab.
+Import Qzcef Qzd78 Qzd7f Qzd79 Qzd77 Qza01 Qz1518 Qz822 Qzc41 Qz157f Qza14 Qza27.
+Import Qz157e Qz1150 Qz9cc Qz1537 Qz1509 Qz14eb Qzd02 Qz9b0 Qz84f Qzd04 Qz1493 Qzd6b.
+Import Qz157d Qz156d Qzafe Qz1487 Qz157c Qz1564 Qz1559 Qz155b Qz14ff Qz14fd Qz14d4 Qz1532.
+Import Qz1508 Qzdf8 Qz9a8 Qzdfa Qzd0f Qz1485 Qz155a Qze78 Qzd7b Qz819 Qzd97 Qz89e.
+Import Qz84d Qz848 Qzc45 Qzebc Qzf46 Qz1576 Qza12 Qz1bd Qz80b Qz15b1 Qza2a Qzb48.
+Import Qzb49 Qzb33 Qz1d1 Qz7b1 Qz9b1 Qz50f Qz9c9 Qz9d4 Qz9dd Qz351 Qz1db Qz462.
+Import Qz9e1 Qz847 Qz849 Qz9ca Qz9d8 Qz81f Qz9d9 Qz9fb Qz9fa Qza02 Qz9f9.
+Import Qz9f7 Qz637 Qza15 Qz3b0 Qz9bd Qz1d4 Qza16 Qza1e Qza1f Qza20 Qza29 Qza17.
+Import Qzb2d Qzb2e Qzb4a Qzb2f Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4.
+Import Qz6a7 Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7 Qzcb8 Qzcad Qzc81 Qzcb9 Qzcbf.
+Import Qzcbd Qzcc0 Qz7a5 Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qzce5.
+Import Qz208 Qzce8 Qzce7 Qzceb Qzcf0 Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f.
+Import Qzd5d Qzd5b Qzd60 Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qzc44 Qzd73 Qzd74 Qzd69.
+Import Qzd6c Qzc42 Qzd75 Qz5bd Qza0c Qz80c Qza11 Qzd7a Qzd8a Qz84b Qzdfb Qz465.
+Import Qz309 Qz1ee Qzd22 Qzd2e Qzd2d Qzdfc Qzeba Qz8a6 Qzebb Qzb1 Qz15b2 Qz1580.
+Import Qz15b3 Qze76.
+Import Qz169f.
+Import panProps.
+Import finite_map alist.
+Import Qz100d Qz1692 Qz1695 Qz1694 Qz16a0 Qz16a1.
+Import Qz16a2 Qz1696 Qz1258 Qz16a4 Qz16a7 Qz16a5 Qz16a8.
+Import Qzcac Qz16ab Qz1697 Qz1698 Qz1699 Qz169a.
+Import Qzf02 Qz1690 Qz168f Qz1691 Qz4ae Qz169b Qzc1 Qzed Qzecf Qz7cd Qz1693.
+Import Qz381 Qzff Qz9a Qz382 Qz383 Qz8a Qz100 Qz159 Qzf2 Qz384 Qz385.
+Import Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qzf6 Qz343 Qz250 Qz137.
+Import Qz3de Qz3ab Qz3b2 Qz9d Qzb2 Qzc Qz3df Qz9c Qz3e0 Qz3e1.
+Import Qz22 Qz76 Qz2c0 Qz3e3 Qz3d6 Qz32d Qz112 Qz3e4 Qzf0 Qz3e5 Qz3e7.
+Import Qz3e6 Qz3e8 Qz3e9 Qz3ea Qz3ec Qz3ed Qz3ee Qz3ef Qz3f0 Qz3aa Qz3f1 Qz3f4.
+Import Qzcb Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz332 Qz32c Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f Qz45d Qz45c Qz45a Qz307 Qz308 Qz336 Qz317 Qz313.
+Import Qz25e Qz46b Qz46f Qz464 Qz207 Qz7cc Qz7aa Qz773 Qz747 Qz470.
+Import Qzf06 Qz491 Qz37f Qz100c Qze07 Qz100f Qz1010 Qz169c Qz169d Qz9e8 Qz1021 Qz169e.
+Import Qz476 Qz312 Qz33e Qz33f Qz340 Qz2e4 Qz1d5 Qz34d Qz34f Qz352 Qz353.
+Import Qzd7 Qz355 Qz4b0 Qz2e2 Qz1d9 Qzc0 Qz3c4 Qz3d0 Qz3cf Qz4b7 Qz4b8 Qz9cf.
+Import Qz9d3 Qz9d5 Qz9d1 Qz9cb Qz9d6 Qz5e2 Qz305 Qz7f8 Qz311 Qzd9c Qzde4.
+Import Qz16ac Qz16b2.
+Import Qz16a6 Qzb45 Qzb42 Qz16a9 Qz16aa Qz16af Qz16b1 Qz16b0 Qze Qz16ae Qz1259.
+Import Qz7a6 Qz20e Qz12 Qz3d7 Qz429.
+Import Qz16b4 Qz16b3.
+Import Parameters SourceSemantics.
+Import option.
+Import Qz13bb Qz125a Qz125b Qz125c Qzcc9 Qzcc7 Qz2ed Qzcca Qzcc5 Qzcc6 Qz1e0 Qz1df.
+Import Qz209 Qz3da Qz90 Qz8f Qzcc2 Qza2 Qz17 Qzcc8 Qza Qz77 Qzfb Qzf7.
+Import Qz2ee Qz4c4 Qzcc3 Qzcc4 Qz78 Qz79.
+Import Qz130d Qza35 Qza36 Qz9e1 Qz7a5 Qz1259 Qz9af Qz7a6 Qz16b3 Qz16b5.
+Import Qz8a5 Qz19b Qz7d8 Qz7da Qz7db Qz7ee Qz7ef Qz7e9 Qz5be Qz19f.
+Import Qz1c0 Qz1b6 Qz7f1 Qz51e Qz5da Qz5bf Qz55b Qz7f4 Qz7f5 Qz5c9 Qz7f6 Qz525.
+Import Qz5c7 Qz7fc Qz7fb Qz7fd Qz802 Qz803 Qz81b Qz818 Qz81c.
+Import Qz19a Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz81e Qz83a Qz838 Qz82c Qz834 Qz83b Qz5ca Qz823 Qz83c Qz820 Qz846.
+Import Qz845 Qz84a Qz84c Qz9de Qz9df Qz9e0 Qz9c7 Qz9e2 Qza34.
+Import Qz16b6 Qz16b8 Qzcbd.
+Import Qzcbc Qzcff Qzcfe Qz16b7.
+Import Qz16c3 Qz16c2.
+Import Qz16c1 Qz30b Qz30d Qz30e Qz95 Qz16bf LinRel Qz16be Qz16b9 Qz16ba Qz16bb LinDom.
+Import Qz3b1 Qz123 Qz16c0.
+Import Qz16c4 Qz16c8 Qz16db Qz16da Qz16af.
+Import ZArith.
+Import Qz1264 Qz13ba Qz16c5 Qz16c6 Qz16c7 Qz16cc Qz16cb Qz16d0 Qz16d2 Qz1265 Qz16ca Qz16ce.
+Import Qz95a Qz502 Qz7a0 Qz98b Qz16d6 Qz16d5 RmdEffect ShaEffect.
+Import Qz16dc.
+Import Qz16f0 Qzce0 Qz16b3 Qz16b6 Qz16b8 Qzcbd Qz1697.
+Import Qz427 Qz16dd Qz16e0 Qzbfc Qzcba Qz16e2 Qz5ef Qz16e4 Qz102e Qz16e5 Qzff8.
+Import Qz10d5 Qz16e6 Qz16e7 Qz16ea Qzccc Qzce1 Qz16eb Qz16ec Qzcdf Qz16ed Qz16ee.
+Import Qz16ef Qzccb Qz13c1 Qz13be Qz13bf Qz13c0 Qz13bd Qzcd3 Qz16f1.
+Import Qz16f2 Qz16f3 Qz16f4 Qz16f5 Qz16f6 Qz16f7 Qz16f8 Qz16fa Qz16fb Qz16fc.
+Import Qz125a Qz1257 Qz1255 Qz1034 Qz953 Qz1029 Qz1038 Qz1011.
+Import Qz1c0 Qz1be Qza0d Qz19c Qz1bb Qz1b6 Qz1a0 Qz1bd Qz1b9 Qz1ae Qz195 Qz19a Qz12c.
+Import Qz7b2 Qz7a8 Qz258 Qz248 Qz256 Qz957.
+Import Classical.
+
+Import Qz1d0 Qz30f Qzb Qzdeb Qz9b Qzb0 Qz11 Qzfe Qz1b8 Qz1d6 Qz169d Qz102a Qz16f2 Qz1038 Qz953 Qz95.
+
+Import Qz428 Qz429 Qz424 Qz422 Qz45e.
+Import Qz1e8 Qz1e6 Qz1032 Qz1031 Qzc4 Qz1e4 Qz505.
+Import Qz1706 Qz1705 Qz84d.
+Import Qz171b Qz1716 Qz170c Qzf1f Qz769 Qz136 Qz956 Qz248 Qz348 Qz1709 Qzf Qze13 Qz84f.
+Import Qz171c Qz1724 Qzf32 Qz1725 Qz1726 Qz170a Qzc7 Qzf11 Qzf95 Qzf26 Qzd5 Qz1701 Qzf2b.
+Import Qz1727 Qz170f Qz170e Qz170d Qz16fb Qz125c Qz1700 Qz96 Qzd77 Qze02.
+Import Qz1728 Qz160a Qz1609 Qz1029 Qz8a Qz163d Qz5cd Qz1633 Qz1631 Qz1638 Qz1607 Qz2ef Qz1636.
+Import Qz1707 Qza0.
+Import Qzd80 Qzd7d Qzd79 Qzd78.
+Import Qzf20 Qzf0f Qze32.
+Import Qz172b.
+Import Qz15ea Qz822 Qz846.
+Import Qzdf4 Qz1612 Qz1613 Qz161c Qzd6e Qz9af Qz257 Qz15cf Qz161b Qz15da Qz1e Qz2c1 Qz15f2.
+Import Qz172e.
+Import Qzf8d Qzf8f Qz123c Qzf8b.
+Import Qz1730 Qz162f.
+Import Qz1732.
+Import Qzc45 Qz1bd Qze6a Qze6d.
+Import Qz1734.
+Import Qz172f Qz1615 Qz162e Qze35.
+
+
+Import Qz1738 Qz1736 Qzd7b.
+
+Import Qz173a Qz1733 Qz1634.
+Import Qz162c Qz163a.
+Import Qz173e Qz173f.
+Import Qz1731 Qz1735 Qz817.
+Import Qz1741 Qzdee Qz1666.
+Import Qz1742 Qz1744 Qz142d Qzdec Qza1.
+Import Qz1737 Qze03 Qze2a Qze00 Qz3c6.
+Import Qz1745 Qz1740 Qz173c Qz173b Qz15fd.
+Import Qz849 Qz848 Qz81f Qz89e Qz84a.
+Import Qz1747 Qz172d Qz172a.
+Import Qz1746 Qz1657 Qz1639 Qz1650 Qz1748 Qz169b Qz1708 Qz1729.
+Import Qz1739 Qz172c Qzd81.
+Import Qz174a Qz1794 Qz1793 Qz819 Qza12 Qz1a0 Qz1210 Qzdff Qz162b Qz1629 Qz170b Qz281 Qzd6c.
+Import ffi.
+Import Qz2e9 Qz2c0 Qzd9 Qz17f3 Qz17fe Qz150d Qz197 Qz81f Qz248 Qz17f5 Qz1800 Qz17ff Qz1810 Qz180c Qz45e Qz953 Qz128 Qz5d6 Qz5d4 Qz5d5 Qz30c Qz5cd Qz428 Qz1d1 Qzb0 Qz12a5 Qz7b4 Qz8a Qz5ce Qz157b Qz22 Qzb1 Qz847 Qz818 Qz1db Qzc0 Qz7d2 Qz1e2 Qz1755 Qz5cc Qz1867 Qz1869 Qz1d9 Qz12ce.
+Import Qz186a Qzc7 Qz81e Qz19f Qz1450 Qz1ae9.
+Import Qz1e61 Qz1795 Qz1e62 Qz1e63 Qz1210 Qze6a.
+Import Qz17de Qze66.
+Import Qzd77.
+Import Qz144a Qzc42 Qz96 Qzd79 Qzd78 Qz89e Qzc45 Qz84b Qzd7b Qz848 Qz84d Qzd8b Qzd7f Qz957 Qz9a7.
+Import Qz1532 Qz1508 Qz1457 Qz13fc.
+Import Qz15dc Qz15dd Qz1564.
+
+Import Qz18c5 Qz1773 Qz1900 Qz1770.
+Import Qz1509 Qz18ff Qz176d Qz18cb Qz18cc Qz1e64 Qz176e.
+Import Qz1e65 Qz1e66 Qz1e67.
+Import Qz15d4 Qzd7a Qz14fe Qz14fd Qz1507 Qz14d4 Qz1505 Qz152a Qz14eb Qz1445 Qz143e Qz15d5 Qz257 Qz1dd Qz2ef.
+Import Qz15d6 Qz15d9.
+Import Qz15d7 Qz143c.
+Import Qz1938.
+Import Qza12 Qzd8d Qza0c Qz1502 Qza11 Qzdff Qz80c Qz819 Qz1a0 Qz1d0 Qz12c Qz9b Qz1bd Qz1e3 Qza0 Qz1e Qz15 Qzf Qzd Qzb Qz3c6.
+Import Qz1615 Qze35 Qzf12 Qz1605 Qz1731 Qz81a Qz81b Qz5bd Qza0f Qzf8b.
+Import Qz18b4.
+Import Qz1939.
+
+Import Qz15da Qzf20 Qzd81 Qzd80 Qz156a Qz15d1 Qz145a Qzd7d.
+Import Qz15e4 Qz15e9 Qz80b Qz81c.
+Import Qz18c3 Qz1569.
+Import Qz1e68 Qz193a Qze32 Qz817 Qze2a.
+Import Qz1e69 Qz1e6a.
+Import Qz19cf Qz19cd Qz1565.
+Import Qz1e6b Qz1e6c Qz17dd Qzf0f.
+Import Qz18ce Qz1e76.
+Import pan_commonProps.
+Import Qz150d Qzd5b.
+Import Qzd7f Qzd77 Qz1508 Qz1532 Qz150a Qz1459 Qzd74 Qzd79 Qz1448 Qz1457 Qzcef.
+Import Qz1568.
+Import Qze00 Qze01 Qze03 Qz14aa.
+Import Qz14fe Qz1566.
+Import Qzd71 Qzd6c Qzdee Qzf2c Qzdf4.
+
+Import Qz1565.
+Import Qz156a Qz176d.
+Import Qzd8d.
+
+
+
+
+Import Qz1569.
+Import Qz1a17 Qz1a16 Qz1683 Qz19f9 Qz19a Qz19e7.
+Import Qz1a18 Qz1770 Qz1564 Qz1507 Qz1509 Qzd78 Qz197e.
+Import Qz849.
+
+
+Import Qz1dec Qz1dea Qz1e5e Qz1daa Qz1e01 Qz1deb Qz1de9 Qz1de3 Qz1c Qz1a79 Qz7f2 Qz9a2.
+Import Qz1a25.
+Import Qz1a23.
+
+
+Import Qzd8c.
+Import Qz1e77 Qz1e61 Qz1e6b Qz19cd.
+Import Qz1e7c Qz1ef5 Qze9e.
+Import Qzf1f Qz769.
+Import Qzf43 Qzd9f Qz793 Qz859 Qz3ba Qz791 Qz489 Qz864 Qz4f8 Qz2e6 Qzc0 Qz190.
+Import Qz18d6 Qz18d7 Qz18ce Qz1773 Qz18d5 Qz15af Qz79a Qz79c Qz799 Qz18d9 Qz12dc Qz95a Qz17d4 Qz13fc Qz3bb Qz7a2 Qz7a3.
+Import Qz7a1 Qz18da.
+Import Qz18db Qz18de Qz18e0.
+Import Qz18d2 Qzd7d.
+Import Qz137.
+Import Qz1d1 Qz1cad.
+Import Qz3ce ProtectedGlobal Qz348 Qz24e Qz754 Qzdaa.
+Import Qz258 Qz1030.
+Import Qz18e1.
+Import Qz99 Qz1c6 Qzb4 Qz129.
+Import Qz970 Qza2d Qz13b Qz8a.
+Import Qz10c1.
+Import Qz13f1.
+Import Qz13f2 Qz3c6 Qz10c4.
+Import Qz13f3 Qz1002.
+Import Qz142f Qz10c5 Qz7d6.
+Import Qz1430 Qzc4.
+Import Qz1000.
+Import Qz7da Qz19d.
+Import Qz1432 Qz7ce.
+Import Qz1433 Qz1437.
+
+Import Qz1438 Qz82b.
+Import Qz1439.
+Import Qz143d Qz1436 Qz1431.
+Import Qz143e Qz143b.
+Import Qz83a Qz143f Qz1444.
+Import Qz1445.
+Import Qz1447 Qz14d3.
+
+Import Qz14d5 Qz14b3.
+Import Qz14d6 Qz14c5 Qz14d7.
+Import Qz14d8 Qz14da Qz14d9 Qz14e1.
+Import Qz14e6 Qz14e9 Qz14ed Qz14f4 Qz143c Qz13fa.
+Import Qz14f5 Qz14ca Qz14cf Qz143a Qz14ce.
+Import Qz14f9 Qz14e7.
+Import Qz14fa Qz14fb Qz1b8.
+Import Qz14fc Qz14d4 Qz14eb Qz1446.
+Import Qz197f Qz19cf Qz18cb Qz18e3.
+Import Qz14fd Qz1e5d Qz145a.
+Import Qz1ef7 Qz1e78 Qz14ff.
+Import Qze0e Qza01 Qzd5.
+Import Qzd80 Qz84d Qz84b Qzc45 Qzd81 Qzd7b.
+Import Qz1210 Qzdff Qzf20.
+Import Qzf0f Qza0f.
+Import Qz1e62 Qz176f Qz192c Qz1ae9 Qz1ef6.
+Import Qz9a8 Qz525.
+Import Qz7f3 Qz5be Qz51e Qz5c7 Qz7e9 Qz7e7.
+Import Qz987 Qz988 Qz9c Qz5c2 Qz5c6 Qz55b.
+Import Qz822 Qz2c1 Qz3cf Qz1a1 Qz5c0.
+Import Qz989.
+Import Qz353 Qz9cb Qz9cc Qz9cd Qz350 Qz89e.
+Import Qz9d8.
+Import Qz9d9 Qz9a9 Qz818 Qz817.
+Import Qza02.
+Import Qza04 Qza05 Qza03 Qz80b Qz80c.
+Import Qza06.
+Import Qza08 Qza0a.
+Import Qza0b Qz83c.
+Import Qz1b6 Qz19f Qz81b Qz1c0 Qz1bd.
+
+Import Qza11.
+Import Qza07 Qz848 Qz81f.
+
+Import Qz1efa Qz1ef9 Qz1e5f.
+Import Qz1dc0 Qz1da9 Qz1dc1 Qz1dc2 Qz1da8 Qz85c Qz847 Qz1dc3 Qz1dc4 Qz1dab Qz505 Qz1700 Qz180c Qz45f.
+Import Qz1dc5 Qz1dc8 Qz1dac Qz1dc7.
+Import Qz1dc9 Qz1dde Qz186a Qzc42 Qza12 Qz819 Qz81e Qza0c.
+Import Qz1de0 Qz1de1 Qz1de2 Qz1de4 Qz1de5 Qza2 Qz78f Qza0 Qze0d.
+Import Qz1de6 Qz85b Qz79d Qz85e Qz257 Qz37d Qz5bd Qz2da Qz79b.
+Import Qz1de7 Qz17de Qze32 Qz1791 Qzd75.
+Import Qz1de8 Qz1e02 Qz1e03 Qz1e04 Qz1e0a.
+Import Qz1e29 Qz1e22 Qz1e23 Qz1e25 Qz5d8.
+Import Qz1e27.
+Import Qzc7 Qz1ee Qz3d4 Qz2e9 Qz11 Qz509 Qz181b.
+Import Qz110d Qz351 Qz16e9.
+Import Qz1821 Qz1818 Qz16e0 Qz34e Qz310 Qz342 Qzcc5 Qz1d4.
+Import Qz16eb Qz8d0 Qz16df.
+Import Qz1824 Qz16dd.
+Import Qz1826 Qz1827 Qz1031.
+Import Qz1828 Qz1829.
+Import Qz1822 Qz1823.
+Import Qz1e2a Qz1e2b Qz182a Qz16ee Qz16e7 Qz1825 Qz7a5 Qz7a6 Qz7b2 Qz16de Qz427 Qzefb Qz1265 Qz192f Qz4a1 Qz49f.
+Import Qz1192 Qzf Qzd Qz1d0 Qz1dd Qz30f Qz1e3 Qz9b Qz255 Qz2ef Qz16fb Qz1c9f Qz79f Qz1029 Qz1697 Qz1e2 Qz1ca8 Qz1ca5 Qz1ca9 Qz1a0 Qz96 Qz125c Qzb Qz12c.
+Import Qz1c9c Qz1c9b Qzfc9 Qz102a Qz3de Qz16c8 Qz1e Qz169d Qz136 Qz16f8 Qz16a3 Qz1cac Qz1c95 Qz8e Qz9d Qz306 Qz13ba Qz1038 Qzb0.
+Import Qz7d2 Qz953 Qz5d4 Qz7b4 Qz5d5 Qz5d6 Qz432 Qz1283 Qz248 Qz459 Qz1cae.
+Import Qz45c Qz5ef Qz15 Qz462 Qz45e Qz26 Qz45d Qz428 Qz5d7 Qz633.
+Import Qz785 Qz1248 Qz1974 Qza1 Qz483 Qz487 Qz1e1e Qz1e1f Qz1e0b Qz1e0c Qz954 Qz256.
+Import Qz1e2d Qz1e2c Qz1e20 Qz1e21.
+
+Import Qz1e16 Qzefb Qz1e1a Qz1e1d Qz1e19 Qz3d8 Qz1e12 Qz1e14 Qz1caa Qz1c92 Qz1c91 Qz1ca7.
+Import Qz1791 Qzfc9 Qze32 Qz87b.
+Import Qzf12 Qz7f5 Qz17d9 Qzd8d Qza0f.
+Import Qz1a0e Qzd7b Qz1bd Qz163e Qze93.
+Import Qz1248.
+
+Import Qz2be Qz9af Qz7d2.
+Import Qz1e27 Qz1dc0 Qz1dc1 Qz1e5f Qz1e7b Qz1dac Qz1e03 Qz1e81 Qze0e Qzd6c Qzd6e Qza01 Qzd02 Qz5d5 Qze13 Qzd77.
+Import Qz1e82.
+Import Qzcbc Qz9fb Qz9f7.
+
+Import Qz14 Qz20 Qz7b Qz7c Qz11 Qz13 Qze Qz1f.
+Import Qzee Qz77 Qz25 Qz71 Qz73 Qz8d Qz84 Qzed.
+Import Qz122 Qzf6 Qz127 Qz117 Qz116 Qzeb Qzfc.
+Import Qza8.
+
+Import Qz129.
+Import Qz12a.
+
+
+Import Qzd7 Qz135.
+Import Qz78 Qz79.
+Import Qz1e6b Qz1e62 Qz1e7c Qz1ef5 Qze9e.
+Import Qz1ae9.
+Import Qz1efb.
+Import Qz1033 Qz1283 Qz953 Qz102a Qz1029 Qz1038.
+Import Qz1de3 Qz10e2 Qz1dff Qz1974.
+Import Qz1e00 Qz4a3 Qz2fc Qz16f2.
+Import Qz7ad Qz1dc7 Qz1e06 Qz310 Qz342 Qz174f Qz1e05.
+Import Qz1265.
+Import Qz1efc Qz1e07 Qz17de Qz1a25 Qz1a23.
+Import Qzd81 Qzd80 Qz89e Qz848 Qzd79 Qzd78 Qzd7d.
+Import Qz1eff Qzcbd Qza02 Qz9fa Qz7a5 Qz9b0 Qz1dcb.
+Import Qz1f01 Qz1efe Qz1e1e Qz1de8 Qz1b7c Qz125c Qz1ef6 Qzf1f Qz769 Qz19cd.
+Import Qz1dab Qz847 Qza12 Qzd75 Qza0c Qz5bd.
+Import Qzd7a.
+Import Qz1efa Qzdff.
+Import Qz186a Qz13fc Qz180c Qz1b8 Qz1d1.
+Import Qz754 Qz5cd Qz343 Qzbf.
+Import Qz137.
+Import Qz16e8 Qzdaa.
+Import Qz2c1 Qz2e9 Qz1d9 Qz80b.
+Import Qz251b Qz1cad Qz1cae.
+Import Qz1e77 Qz1e6a.
+Import Qz1efd Qz2c9a.
+Import Qz2c9b Qz1de9 Qz176f.
+Import Qz2dd Qz2da Qz2d6.
+Import Qz2e6 Qz165 Qz164 Qzc4 Qz203 Qzfa Qz6f Qz8a.
+Import Qz356 Qz2e5 Qz206 Qz275 Qz2e4.
+Import Qz2d3 Qz190.
+Import Qzb4 Qz352 Qz358.
+Import Qz359.
+Import Qz207 Qz2e7 Qz35a Qz35b Qz2db Qz2dc.
+Import Qz202 Qz35d Qz360 Qz35c.
+Import Qz361 Qz362 Qz363 Qz357.
+Import Qz36a Qz36b Qz366 Qz2c6 Qz2d0.
+Import Qz36c Qz376 Qz374 Qz2e8 Qz200.
+Import Qz378 Qz37a.
+Import Qz2c4 Qz312 Qzc7 Qz33e.
+
+Import Qz256.
+Import Qz33f Qz781 Qz479.
+Import Qz34e Qz341 Qz4af.
+Import Qz78a.
+Import Qz48a Qzc0 Qz78d Qz78f Qz790 Qz78e Qz78b Qz9c Qz791 Qz3ba Qz4f8.
+Import Qz12b Qz793 Qz794 Qz795 Qz459 Qz8e Qz509.
+Import Qz789 Qz796.
+Import Qz79a Qz79b Qz799.
+Import Qz1df.
+Import Qz79c Qz7a1.
+Import Qz7a2 Qz7a3.
+Import Qz7a4 Qz84f Qz850 Qz852 Qz377 Qz7a6 Qz45f.
+Import Qz853.
+Import Qz858.
+Import Qz85a Qz85b.
+Import Qz85e Qz85f Qz860 Qz85c.
+Import Qz863.
+Import Qz865 Qz988 Qz989 Qz994 Qz1db Qz209 Qz990 Qz993 Qz998 Qz876 Qz991.
+Import Qzd21 Qzec7 Qzec6 Qzec5 Qzec8.
+Import Qz250 Qzafe Qz822 Qza27.
+Import Qz18e1 Qzaf Qz2ca Qz4db Qz867 Qz4a1 Qz49f Qz49e Qzb0 Qz1e Qz785 Qzf20 Qz18d5 Qz15af Qz819 Qz18ce Qz1773 Qz18cb Qzc42 Qzc45 Qz96 Qz255 Qz2ef Qz26 Qz864.
+Import Qz79d Qz18eb Qz505 Qz18d7 Qze0d Qz18fb Qz969 Qz17d4 Qz1e2.
+Import Qz9cc Qz487 Qz987 Qz18dc.
+Import Qz18fc.
+Import Qz787 Qz37b Qz782 Qz786 Qz489 Qz483 Qz1d0 Qz1dd Qz30f Qz257 Qz37d Qz3c6 Qz375 Qz959.
+Import Qzf Qzb Qz9a.
+Import Qza1 Qza2 Qzd.
+Import Qza0.
+Import ProtectedGlobal.
+Import Qz22 Qz18e Qz136 Qz99 Qz9d Qz12c.
+Import Qz2c9c Qz18fd Qz1f00 Qz95a Qz258.
+Import Qz30a Qz1857 Qz306 Qz5d7 Qz633 Qz5d8 Qz5d6 Qz432 Qz5d4.
+Import Qz30c Qz15 Qz79e Qz463 Qz464 Qz1ee Qz309 Qz248 Qz12dc Qza14 Qz1e3 Qz9b Qz1a0.
+Import Qz1f02 Qz1e01.
+Import Ast GasLimit.
+Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
+Import Submission.
+Import Qz11c Qz11d Qz139 Qz37a Qz8e2 Qz10f1 Qz1057 Qz77f Qz94f Qz71c Qz0 Qz751 Qz746 Qz73f.
+Import Qz13b3 Qz1308 Qz130b Qz12f2 Qzcf0.
+Import Qz1bae.
+
+Import Qz1bba.
+Import Qz15 Qzd Qzf Qz2d0 Qz12c Qz9f5 Qz9f4 Qz9f6 Qzd9f Qz312 Qz2c4 Qz1d0 Qz1dd Qz1e3 Qz9e8 Qz207 Qz2df Qz6f Qzeb Qz70 Qz4f8 Qz36b Qzda1 Qz964 Qza0 Qz2c1 Qzc7 Qz1e2 Qzb.
+Import Qzf15 Qz200 Qzef2 Qzeeb Qz136 Qz96 Qz2ef Qz482 Qz206 Qz47f Qz8a Qzf16 Qza1 Qzfa Qzeec.
+Import Qzf4d Qzf4f Qzf33 Qzf38 Qzf4b Qzf56 Qzf54 Qzf40 Qzf0e Qzd81.
+Import Qzf57.
+Import Qz310 Qz342 Qz33f Qz7ad Qzf58.
+Import Qzf59.
+Import Qz30f Qz248 Qz351 Qz350 Qzf5a Qz33d Qz33e Qzf5b Qz50f.
+Import Qzf5c Qzf5d Qzf11 Qze73.
+Import Qz47d Qz202 Qz203.
+Import Qzf63 Qzf60 Qz7f8 Qz7f7 Qz7b2 Qzf61 Qz257 Qz37d.
+Import Qz13b7 Qz4a9 Qz477 Qz209 Qze0d.
+Import Qzf62 Qz87a Qz87e Qz46a Qz7ca.
+
+
+Import Qz1bc5.
+Import Qz1bc8 Qz1bc9 Qz26 Qz45f Qzcbd Qz1e.
+Import Qz1bca Qz1bcb Qz1719.
+Import Qz1bcc Qz1bd0.
+Import Qz1bd1 Qz1bd2 Qz1bd3 Qz1bd5 Qzfaa Qzfb4 Qzfc5 Qz1bd4 Qzaf Qz2ce Qz769.
+Import Qz1bd6 Qz1bd9.
+Import HostMemory.
+Import Qz1bda Qz1bdb.
+Import Qz1930 Qzf3a Qz1bdd Qz1bde Qz1bd8 Qz11c0 Qz11be.
+Import Qz1bdf Qz1031 Qz160 Qz133 Qz1be0 Qz1be3 Qz1915 Qz36b Qz190 Qzda6 Qz12b Qz48f Qz166 Qz165 Qz1416 Qz486 Qzfda Qz1427 Qzfac Qzfc2.
+Import Qz1be5 Qz1029 Qz795 Qz1be7.
+Import Qz1bec Qz1beb Qz1be9 Qz7cd Qz207 Qz2df Qzf59 Qzfe5 Qz959 Qz1026.
+Import Qz1bed Qz487 Qzef0 Qz256 Qz7f7 Qz10e5.
+Import Qz344.
+Import Qz7b Qzbf Qzb1 Qzd9 Qz171 Qz2c1 Qz1d1.
+Import Qz420 Qz7c Qz343 Qz10.
+Import Qz421 Qz13b Qz1df Qz2c0.
+Import Qz422 Qz2bb Qz2bd Qz2bc Qz258 Qzd4.
+
+Import Qz425.
+Import Qz426 Qz427 Qz3da Qz3d7 Qz3d8 Qzd7.
+
+Import Qz648 Qz428 Qz647 Qz424.
+Import Qz1bee Qz4cb Qz3d4 Qz506 Qzfd5 Qz16c3 Qz102a Qz1be8 Qz11.
+
+
+Import ProtectedGlobal Qzfc9.
+
+
+Import Qzed Qz3f6 Qz4d4.
+Import Qzeec Qz11ad Qz1c24 Qz1bff Qz1bd7 Qz1c2c Qz1418 Qz13e3 Qzfaa Qz1bd3 Qzeeb Qz1c25 Qz489 Qz4c5 Qz1c1d Qzaf.
+Import Qz1e2 Qz505 Qz34d Qz1d6 Qza27.
+Import Qzd13 Qza07.
+Import Qzd1f Qzd19.
+Import Qze82 Qzb1b.
+Import Qze83.
+Import Qzdfc Qze84.
+Import Qze85.
+Import Qzfc5 Qz37c Qz5eb.
+Import Qz1175.
+Import Qz1176.
+Import Qz49d Qz95.
+Import Qz4a0.
+Import Qz16b7.
+Import Qz192f Qz49f Qz49e Qz483.
+Import Qz18e2 Qz176e.
+Import Qz1e6c.
+Import Qz1efb Qz19cf.
+
+Import Qz1901 Qz1e3f Qz18d5 Qz15af Qz18cb.
+Import Qz6f Qzeb Qz19e Qz1ae Qzfc Qz175 Qz191.
+Import Qz99 Qzc7 Qzc4 Qz19d Qz199 Qzb4 Qz22 Qzfe.
+Import Qz19c Qzd6 Qz1b5 Qz1b9.
+Import Qz1ba.
+Import Qz1bb Qz1b7.
+
+Import Qz1bc.
+Import Qz1be Qz1bf.
+
+Import Qz510.
+Import Qz511 Qz1ad Qz1b8 Qz192.
+Import Qz519 Qz517 Qz1ac Qz1a1 Qz51d Qz51c Qz1ab.
+Import Qz524 Qz1aa.
+Import Qz52c Qz515.
+Import Qza10 Qza0e.
+Import Qza13 Qze03 Qze19.
+Import Qzd90 Qz53c Qz55d Qze1a Qze1b Qze1c Qze1e Qz53d Qz318.
+Import Qze25 Qze2c Qze1f.
+Import Qze2d.
+Import Qze2e Qze2f.
+Import Qze33.
+Import Qze35 Qze52 Qze4e Qze51 Qz80c.
+Import Qze59 Qze5d Qze34.
+Import Qz9a2 Qze5e.
+Import Qze61.
+Import Qze65 Qze62.
+Import Qz2c9e Qz2c9d Qz1e40 Qz1e7c Qz1569 Qz18c3 Qz1457 Qz19cd Qz1a23.
+Import Qz1dac Qz1e5f Qz186a.
+Import Qzf20.
+Import Qz8a Qzb0 Qza1 Qza2 Qz8e Qz2e9 Qz9c Qz19b Qz3cf Qz7b2 Qzc0 Qz197 Qz9d.
+Import Qz209 Qz7d2 Qz7d8 Qz7b0 Qz7d6 Qz7ad.
+Import Qz7da Qz7d9 Qz7b1.
+Import Qz7db Qz7ee Qz7ef Qz7e9 Qz5bd Qz1c0 Qz1b6.
+Import Qz7f0 Qz7f2 Qz7f1.
+Import Qz7f3 Qz51e Qz5da Qz432.
+Import Qz5bf Qz5be Qz55b.
+Import Qz7f4 Qz7f5 Qz382.
+Import Qz5c9.
+Import Qz7f6 Qz5c7.
+Import Qz7fc Qz7fb.
+Import Qz7fd Qz802.
+Import Qz803 Qz81b Qz818.
+Import Qz81c Qz19a.
+Import Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz592 Qza0f Qza0d.
+Import Qzdb5 Qzdb0 Qze24 Qze2a Qze29 Qzd8d Qzdbe Qz76f.
+Import Qze69 Qze01 Qze00.
+Import Qz2c9f Qz1e62 Qzf1f Qz769 Qz1ae9 Qz1c13 Qz18d2 Qz136.
+
+Import Qz174d Qz155b Qz1559 Qz14d4 Qz1564 Qz1508 Qze78 Qz1e3 Qzc42 Qzd79 Qzd75 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz2ef Qz3c6.
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
+Import Qz183a Qz1839 Qz150a.
+Import Qz1813 Qze0e Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzd5 Qzafb Qz1578.
+Import Qz9a8 Qz9a9 Qz80b.
+Import Qz1888 Qz188a Qz1889.
+Import Qz1899 Qz1898 Qz1897 Qzd7a Qz145a Qz849.
+Import Qz81e Qz9a4 Qz839.
+Import Qz817 Qz81a.
+Import Qz9a5.
+
+Import Qz83c Qz525 Qz81f.
+
+
+Import Qz9a7 Qz822.
+Import Qz1e78 Qz1ef6 Qz14ff Qz1ef8.
+Import Qz1ef9 Qz1ef7.
+Import Qz1f01.
+Import Qz1efa.
+Import Qzf2c Qzf88 Qze02 Qz19f.
+Import Qze66.
+
+Import Qza0c Qzf95 Qze32.
+Import Qz1169 Qz116a.
+Import Qz116b.
+Import Qze6d Qzf0f Qzf12 Qzf8b Qzf96 Qzf8d Qze6a Qzc45.
+Import Qz116e.
+Import Qz116f.
+Import Qz119a.
+Import Qzd80 Qz84d Qz84b Qzd78 Qzdff Qza12 Qz848 Qzd7b Qz89e.
+Import Qz309 Qz45f Qz45e Qz26 Qz1ee Qz30c Qz1198 Qz465 Qz1e Qz7ca Qz30f Qzc8c Qz1187 Qzd81 Qz1197 Qz1a0 Qzd8a Qzdfb Qzd22 Qz9b Qzd2e.
+Import Qz819.
+Import Qzd01 Qz9cc Qzd Qz257 Qz342 Qz9af Qzd2d Qz9b0 Qz9f8 Qz957 Qz1dd Qz1d0 Qz8a5 Qzf Qz15 Qzcac Qzaff.
+Import Qz1885.
+Import Ast HostMemory.
+Import Qz1876 Qz118c Qzc41 Qz1197.
+Import Qz4cf Qz4d4.
+Import Qz12b Qz190 Qz352 Qz960 Qz4ff.
+Import Qz423 Qz1ba.
+Import Qz972 Qz277 Qz27c Qza8 Qz278.
+Import Qz982 Qz27b Qza2 Qz4fe Qz2ce Qz36b Qz1db Qz209 Qz34d Qze07.
+Import Qze08.
+Import Qze09 Qzdac Qzdab Qzda6 Qz2d2 Qz4ae Qz2d0 Qze06 Qz377.
+Import Qze0a Qze05.
+Import Qz4f7 Qze0c Qzddc Qzdd4.
+Import Qzf0c Qzecf Qzf0e Qze0d Qzf64 Qzf65 Qzf33 Qzddd Qzf67.
+Import Qzf74 Qzf38 Qzf73 Qzf77 Qz2d4.
+Import Qzf78 Qzda3.
+Import Qzf76 Qzf75 Qzf57.
+Import Qzf7b.
+
+Import Qzf7f Qz986 Qz490.
+Import Qzf7d Qzf69 Qz279 Qzf7a.
+Import Qzf80 Qz2da Qzf81 Qzf83.
+Import Qze33 Qze5d Qzf88 Qze6a Qzd7d Qz4f8 Qzd9f.
+Import Qzf8c Qzf0f Qze5e Qza0f.
+Import Qze35 Qzf8e.
+Import Qze6d Qzf8f Qzf8d Qzf27 Qzf26 Qzf28 Qz55b Qz80c.
+Import Qzf95.
+
+
+
+
+Import Qz9a8 Qz9cc Qz1abb Qzd0f.
+Import Qz9a9.
+Import Qze02 Qzd7b.
+Import Qze0f.
+Import Qze10.
+Import Qzf22 Qz769.
+
+Import Qzf12.
+Import Qzea6 Qzea7 Qzdfd Qze13 Qzd0e Qzcf7 Qzd02 Qze7b Qze0e.
+
+Import Qzebd Qze11 Qzebe Qzecb Qz79a.
+Import Qzecd Qz876 Qzf11 Qzf1f Qz1172 Qz1173 Qzf14 Qz1163 Qzf2e Qz1174 Qzf2b.
+Import Qza01 Qz1171.
+Import Qzea8.
+
+Import Qz1183.
+Import Qz11a0 Qz119f Qz11a4.
+Import Qz11a6 Qz11a7 Qz1177.
+Import Qz11a8 Qz1175 Qz11aa.
+Import Qze29.
+Import Qzf20 Qzd8d Qz196f Qz196e Qzc45 Qzd80 Qz89e Qza12 Qza0c Qz1607.
+Import Qz1178 Qz117a Qz1179 Qz117e Qze32.
+Import Qz1186 Qz1185 Qz1169 Qz11ab Qz1180 Qz117f Qz1a68 Qz1abc Qz1abd.
+Import Qzf96.
+
+Import Qz81e Qz81f Qz83a Qz838 Qz82c Qz834.
+Import Qz83b Qz822 Qz823 Qz83c.
+Import Qz847.
+Import Qz848.
+Import Qz849 Qz845 Qz846.
+Import Qz84a Qz84b Qz84c Qz7f5.
+Import Qz84d Qz820.
+Import Qz9de Qz9df.
+Import Qz9e0 Qz24e Qz2e3 Qz9c7 Qz311.
+Import Qz9e2 Qz9fa Qz9af Qz4b6.
+Import Qz9fb Qzc2c Qz7a5.
+Import Qzcfd Qz9d1 Qz5d1 Qz9d5.
+Import Qzcfe.
+Import Qzcff Qz8a5 Qz9f8 Qzd00 Qzaff.
+
+
+Import Qzd01 Qz1187.
+Import Qz11b6 Qz1ac3 Qz1ac4 Qz1ac2 Qz1ac1 Qz1abe Qz1abf Qz1ac0 Qzdff Qzdfe Qz1184 Qz1182.
+
+Import Qz1199 Qzd81 Qz116e Qz116d Qz116b Qzf2c.
+Import Qz116f Qz1170 Qz119b Qz119e.
+Import Qz1ac5 Qz1aba Qz1ac6 Qzf8b.
+Import Qz13d0.
+Import Qz640 Qz5cb Qz3d4.
+Import Qz969 Qz508 Qz1d5 Qz2c1.
+Import Qza03 Qzcf3 Qzcf4 Qzc81.
+Import Qzb1b.
+Import Qzec9 Qz489.
+
+Import Qz1ac8 Qz1ac7 Qzeca Qza27 Qzafe Qz1886 Qz95b.
+
+Import Qz3ba Qz2c4.
+Import Qz98c Qz11b2 Qz11b1.
+
+Import Qz381 Qzff Qz9a Qz2e9 Qz382 Qzed.
+
+Import Qz383 Qz100 Qz159.
+Import Qz384 Qz385 Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f.
+Import Qz343 Qz250.
+Import Qz137 Qz3de.
+
+Import Qzb1 Qz3ab Qz3b2 Qzb2 Qzc.
+Import Qz3df.
+Import Qz3e0 Qz3e1.
+Import Qz163 Qz11 Qzf2 Qz76 Qz2c0 Qz3d6 Qza1 Qz32d.
+
+Import Qz112 Qz3e4 Qzf0 Qz3e3.
+Import Qz3e5 Qz3e7 Qz3e6 Qz3e8 Qz3e9.
+Import Qz3ea.
+Import Qz3eb Qz3ec Qz3ed.
+Import Qz3ee.
+Import Qz3ef Qz3f0 Qz3aa Qz258.
+Import Qz3f1 Qz3f4 Qzcb.
+Import Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz1d1 Qz332 Qz32c Qzaf.
+Import Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f.
+Import Qz459 Qz45c Qz45a Qz15 Qz26 Qz45f.
+
+
+Import Qz465 Qz464 Qz5ec Qz348.
+Import Qz255 Qz1dd Qz256 ProtectedGlobal.
+Import Qz257 Qz309.
+Import Qz30a Qz30b Qz30c Qz30d Qz30e.
+Import Qz30f Qz306 Qz307 Qz308 Qz248.
+Import Qz1e3 Qz5ce Qz5ed Qz5da Qz5d8 Qz5cf Qz5cc.
+Import Qz5ef Qz45e Qz45d Qz462.
+Import Qz5f0 Qz1e2 Qz428 Qz5d7 Qz5d6.
+Import Qz633 Qz9e1.
+Import Qza17 Qz3b0 Qz1df.
+Import Qz5d5 Qz5d4 Qz463 Qza1f.
+Import Qz128 Qzd9 Qzb0 Qz25 Qz191 Qz8e.
+Import Qz1f Qz171.
+Import Qz193 Qz13a Qz129.
+Import Qz194 Qz8b.
+
+
+Import Qz1a7.
+Import Qz196 Qzf6 Qz70 Qz6f Qzeb Qzbf.
+Import Qz1a8 Qz1d0 Qz1a9.
+
+Import Qz18e.
+Import Qz572 Qz571 Qz52e.
+Import Qz1a0 Qz5c8 Qz9b Qz1ae Qz1b9 Qz19d Qzd5 Qz9c Qz9d Qzc4 Qzb Qzc7 Qz136 Qz1b8 Qzfe Qz1bd Qz819 Qz12c Qzb4 Qz96 Qz199 Qz99 Qz8a Qzf Qzd Qz318 Qz1700 Qz1ad8 Qz198 Qz195.
+Import Qz1b5 Qz19c Qz7e2 Qz1bb Qz22 Qz99e.
+Import Qz7e3 Qz512 Qz5a4 Qz514 Qz16fe Qz16fd Qz1ac9 Qz16ff Qz1b7 Qz1bc Qz1ad0 Qz515 Qz197 Qz564 Qz1b6 Qz1e Qz19a Qz59c Qz594 Qz1c3 Qz1b0 Qz1b3 Qz54d Qza0 Qz1ad9 Qz534 Qz192 Qz1ad Qz1ad7.
+Import Qz1adc Qz1adb Qz5ca Qz432 Qz1aca Qz19f Qz1acd Qz1ada Qz53d Qz7fc Qz7fe Qz2ef Qz1ad3 Qz1acb Qz1ad2.
+Import SourceAllocation.
+Import Qz1b02.
+Import Qz1b06.
+Import Qz1adc.
+
+
+
+
+Import Qzd9e Qzda2.
+Import Qze04.
+
+
+Import Qz160.
+Import Qzee7.
+
+
+Import Qzf34 Qzf37.
+
+Import Qz13d7 Qz13d8.
+Import Qz13df.
+Import Qz363.
+
+
+Import Qz4fb Qz4f9.
+Import Qz4ce Qz4cd.
+
+
+Import Qzfcb Qz13dd.
+Import Qz13de Qzee8 Qzf35 Qzeee Qz4d0 Qzf36.
+
+
+
+
+
+
+
+
+
+Import Qzf17 Qz504 Qz500 Qz6f3 Qzf18.
+
+
+
+Import Qz6eb Qz6ec Qz6f5.
+Import Qz13e9 Qz13ea.
+
+
+Import Qz1ba8.
+
+Import Qz1c30.
+
+Import Qz1c3c Qz1c33 Qz186a Qz1c3b Qz1c32 Qz1b42 Qzfc9 Qz1265.
+
+Import Qz1c40.
+Import Qz1c4b Qz1c50 Qz1c52 Qz1c4c.
+
+Import Qz1c51 Qz49b Qz35f Qz1c4f Qz1ba9.
+
+
+Import Qzfe5 Qz1ff Qz157f Qzfaa.
+Import Qz1c53.
+Import Qz1c56.
+
+Import Qz120c.
+Import Qz1c57 Qze8f Qz1c58.
+
+Import Qz1b2d Qz1b2a.
+
+Import Qzf1a Qzf15.
+Import Qzf1d Qzf55.
+Import Qz122e.
+Import Qz13d9.
+Import Qz13da Qz13dc.
+Import Qz13e4.
+
+Import Qz13ff Qz1400.
+Import Qz1401 Qz140f Qz1416 Qzf40.
+Import Qz1b2f Qz1403 Qz1417.
+
+
+Import Qz1c59.
+
+
+Import Qz1c5c Qz1156.
+
+Import Qz191f Qze74.
+Import Qz1c47 Qz1c5f.
+Import Qz1c65 Qz1ba5.
+Import Qz1c66.
+Import Qz1c4a.
+
+
+Import Qz1cbc.
+Import Qz480 Qz9f4.
+
+
+Import Qz1c6c Qz274 Qz122d Qz1b0f.
+Import Qz1c6e Qz121e.
+
+Import Qz1bf2 Qz1bf1.
+
+Import Qz1c02.
+
+Import Qz1bc8.
+Import Qz1c71 Qz1c70.
+Import Qz1c17 Qz1c73.
+Import Qz1c85.
+Import Qz1bd9.
+Import Qz1c2c.
+
+Import Qz1c8c.
+Import Qz1cb3 Qz1cb2 Qz1cb1.
+Import Qz1c3e Qz1c3d Qz1c31 Qz1c2e.
+Import Qzf6b.
+Import Qzf6e.
+Import Qzf6f.
+
+
+Import Qz13d4.
+Import Qz1b80.
+
+Import Qz37c Qzefe Qz1192 Qz957.
+Import Qz1b82.
+Import Qz1b81.
+
+
+Import Qz760 Qz981.
+Import Qz1b7e Qz4c6 Qz965.
+
+Import Qzf70 Qzef5.
+
+Import Qzf68.
+Import Qz9c5.
+
+
+
+Import Qz980.
+Import Qz1c68.
+
+Import Qz1adb Qz1b6.
+
+Import Qz1cb6 Qz1c5a Qz1c67 Qz1cb7.
+Import Qz1cb9 Qz16d1 Qzee1.
+
+
+
+
+Import Qz959.
+Import Qz102a Qz8e0 Qz1cbf Qz3bd.
+
+
+Import Qz1c54 Qz4a0 Qz27a Qz1252 Qzdaa.
+Import Qz1cbe.
+Import Qz1cba Qz1c55.
+
+
+Import Qz305.
+
+Import Qz314.
+Import Qz315.
+Import Qz316.
+Import Qz336 Qz337 Qz338.
+Import Qz339 Qz313.
+Import Qz33b Qz82.
+Import Qz37e.
+Import Qz37f.
+Import Qz380 Qz471.
+Import Qz33d.
+
+Import Qz473 Qz475.
+Import Qz478 Qz477.
+Import Qz37a.
+Import Qz47d.
+Import Qz481 Qz47c.
+
+
+Import Qz1de Qz476.
+Import Qz484 Qz479.
+Import Qz485.
+
+
+Import Qz488.
+Import Qz48c.
+Import Qz48d.
+Import Qz48e Qz48f.
+Import Qz492.
+Import Qz2dc.
+Import Qz12a.
+Import Qz496.
+Import Qz498 Qz499 Qz2d9 Qz2d7 Qz472.
+Import Qz49a.
+Import Qz49c.
+Import Qz4a5.
+Import Qz4a6 Qz4a7 Qz359 Qz35e Qz1d2 Qz358 Qz36a Qz2dd.
+
+Import Qz4a8.
+Import Qz1cc3.
+Import Qz1cc5 Qz1cc9.
+
+Import Qz1c2f.
+Import Qz11b3.
+
+Import Qzf46 Qzf48.
+
+Import Qz1bf7 Qz4cb Qz1e5 Qz1bfa Qz1bf9.
+Import Qz13e6 Qz1bfe.
+
+
+Import Qz1c03 Qz1915.
+
+Import Qz1c04.
+Import Qzeef.
+Import Qz1bf4 Qz1bf5 Qz4d6.
+Import Qz6e2 Qz164 Qz275.
+Import Qz1bf8 Qzf1c.
+
+Import Qz754.
+Import Qz438 Qz1bf6 Qz1e8.
+Import Qz1bee Qzf47 Qz1c0f Qz1bf0 Qz1bff.
+Import Qz1c11 Qz1c12 Qz1c0e Qz1c0b Qz1c0d Qz1414 Qzf0d.
+Import Qz1c21 Qz1c22.
+Import Qz16 Qzfab Qz15d Qz15e Qz35c.
+Import Qz13e2.
+
+Import Qz1419 Qzfda Qz1427 Qzfd9.
+Import Qz1c1a Qz1c1b.
+Import Qz1c1c Qz12ca.
+Import Qz1bd7 Qz1bcb Qz1bdc Qz1bd8.
+Import Qz1bdd Qz506 Qzeed Qzef2 Qzef4.
+Import Qz1bdf Qz1e4.
+Import Qz1c25 Qz1c23 Qz13b Qz1b8 Qz1c26 Qz1be7 Qz1be5.
+Import Qz1bd3 Qz1c24 Qz1c1d Qz95 Qz1bea.
+
+Import Qz192c.
+Import Qz1bc6 Qz1c19 Qz1c18.
+Import Qz1c27 Qz502 Qz1c28 Qz1c29 Qz1c2a Qz1c2b.
+
+Import Qz1c06 Qz1928.
+
+
+
+Import Qz2d1 Qz2bb.
+
+
+Import Qz97c.
+
+Import Qz1b08.
+Import Qz2cb Qz978 Qz979.
+Import Qz2cc Qz1b09 Qzda5 Qz97b Qz977.
+
+
+Import Qz787 Qz951 Qz78a.
+Import Qz967.
+Import Qz1ad3 Qz1ad2 Qz1ad4 Qz2cd Qz2c6.
+Import Qz1b0b.
+Import Qz1b0a Qz1b0c Qz1b01.
+Import Qz1b0e Qz1b16 Qz1af1 Qz10c4.
+Import Qz1b13 Qz1af5 Qz1af3.
+Import Qzed Qz383.
+Import Qz1b1b Qz1b07 Qz1acd Qz1700.
+Import Qz970 Qz1b1c.
+Import Qz14dd.
+Import Qz1af2 Qz1b1e.
+
+Import Qz1b19.
+Import Qz1569 Qz1210.
+Import Qz1b2c Qz1212 Qz1add Qz1b03.
+Import Qz18f.
+Import Qz1b0d Qz1b14.
+
+Import Qz1a68 Qz196e.
+
+
+Import Qzf02 Qz143a.
+Import Qz1b32 Qz361 Qz374 Qzda0.
+Import Qz17aa Qzdfe.
+Import Qz1b47 Qz1b46.
+Import Qz1b25.
+Import Qz15d0.
+Import Qz524.
+Import Qz51f Qz5c1 Qz5c0.
+Import Qz53d Qz19a Qz1ac9 Qz16fe.
+Import Qz1aca Qz16fd Qz579.
+Import Qz1ccf Qz1ccc Qz1acb.
+Import Qz7f5 Qz382.
+Import Qz1cca Qz1ccb.
+Import Qz4c7 Qz4cc Qz4c9.
+Import Qzf19.
+Import Qzf41 Qzf42 Qzf44 Qz799 Qz798.
+Import Qzf45 Qz1411.
+Import Qz13e0 Qz13e1 Qz1418 Qz13e7 Qzf43.
+Import Qz1bcf Qz1bb6 Qz1bef Qz16b6 Qz98d.
+
+Import Qz1c6f Qz1bfc.
+Import Qz1bb9 Qz1c07 Qz1b2b Qz1bf3 Qz362 Qz121f Qz486.
+Import Qz1c00 Qz1719 Qzf20 Qz13b8 Qz1bfd.
+Import Qz16b7 Qz130d Qzd44.
+Import Qz1412 Qz13fe Qz1410 Qze14 Qzeeb Qzeec Qz13fd Qz192e Qzef3.
+Import Qz1931.
+Import Qz1c10 Qz1b2e Qz1b1f Qz1b26 Qz1b1d Qz1b21.
+Import Qz19ce Qz18d2 Qz1c13 Qz1a35.
+Import Qz1cef.
+Import Qz1c78.
+
+Import Qz793.
+Import Qz9ea Qz9d6 Qzec1 Qzda4 Qz859 Qz87a Qz87e.
+Import Qz868 Qz34c.
+Import Qzc1 Qz97d Qz97a Qz13c3 Qz13c4 Qz13c5 Qz2e6.
+
+
+Import Qzede Qz95c Qz37d Qz33e.
+Import Qz13d3 Qz6de.
+Import Qz1230 Qz197c Qz1b33 Qz122f Qz13c8 Qz13d6 Qz3bb Qz340 Qzef0 Qzec0.
+Import Qzda1 Qzee5 Qz378 Qz4af.
+Import Qz1b3b Qz786 Qz487.
+Import Qz13c7 Qz1b3c Qz1b34 Qz1cf1 Qz1ba6 Qz1b20 Qz1b17 Qz1c60 Qz1b29 Qz1b1a Qz5dd Qz1b41 Qz13c6.
+Import Qz1b4a Qz375 Qz1b31.
+Import Qz1b27 Qz1b30 Qz13e3 Qz782.
+Import Qz111c Qz13e8 Qz1b7d.
+Import Qz1cb4 Qz1ba7 Qz1c5b.
+Import Qzd08.
+Import Qze11 Qzea5 Qza14 Qza2a Qzb48 Qzb49 Qzb33.
+Import Qz7b3 Qz7ce.
+Import Qz7b1 Qz9b1.
+Import Qz9c8 Qz50f.
+Import Qz9c9 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351.
+Import Qz462 Qz9e1 Qz849 Qz7f3.
+Import Qz988 Qz9ca Qz81f Qz9d9 Qz9fb Qz9fa.
+Import Qza02 Qz637 Qza15 Qz3b0 Qz9bd Qz1d4 Qza16 Qza1e Qza1f Qza20.
+Import Qza29 Qza17 Qzb2d Qzb4a Qzb2f Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67.
+Import Qzba5 Qzba4 Qz6a7 Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7.
+Import Qzcb8 Qzcad Qzc81 Qzcb9 Qzcbf Qzcbd Qzcc0 Qzce3 Qzce4 Qzcaf.
+Import Qzc9b Qzc98 Qz50a Qzce5 Qz208 Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f Qzd5d Qzd5b Qzd60 Qzd71 Qzd72.
+Import Qzcf9 Qzcfb Qzcfa Qzc44 Qzd73 Qzd02 Qzcef Qzd74.
+Import Qzd69 Qzd6c Qzc42 Qzd75 Qz5bd Qza0c Qz80c Qza11 Qz80b Qzd79.
+Import Qzd78 Qzd7a Qzd7f Qzd8a Qz84b Qzd97 Qzdfb Qz309.
+Import Qzdfc Qze79 Qze0f Qzd0f Qzea6 Qzea7.
+Import Qzdfd Qze13 Qzea8 Qzd0e Qzcf7 Qze7b Qzd8c Qzebd Qzebe.
+Import Qzecb Qzecd Qzf11 Qz1172 Qz1173 Qzf14 Qz1163 Qzf2e.
+Import Qz1174 Qzf2b Qzdff Qz1171 Qz116d.
+Import Qz1182 Qz1184 Qz11a0 Qz119f Qz11a4 Qz11a6 Qz11a7.
+Import Qz4cf Qz4d4 Qz12b Qz190 Qz352 Qz960 Qz4ff Qz423.
+Import Qz1ba Qz22 Qz972 Qz277 Qz27c.
+Import Qz982 Qze06 Qz27b Qz4fe Qz2ce Qz250 Qz34d Qz311 Qze07.
+Import Qze08 Qze09 Qzdac Qzdab Qz769 Qzda6 Qz191 Qz2d2 Qz4ae Qz2d0.
+Import Qze0a Qze05 Qz4f7 Qze0c Qzddc Qzdd4 Qz258 Qzf0c.
+Import Qzecf Qze0d Qzf64 Qzf65 Qzddd Qzf67 Qza0f Qzf74.
+Import Qzf73 Qzf77 Qz2d4 Qzf78 Qzda3 Qzf76 Qzf75 Qzf7b.
+Import Qzf7d Qzf7a Qzf7f Qz986.
+
+Import Qzfa6 Qzfa7.
+Import Qz918 Qz11bd Qz11c9 Qz11ce Qz11d3.
+
+
+Import Qz11d5 Qz11b9.
+
+Import Qzf81.
+Import Qzf86 Qz985 Qzf83 Qzf82 Qz2da.
+Import Qzf80 Qzf87.
+Import Qzf9b.
+
+Import Qzfa2 Qzf9d.
+Import Qzee9 Qzfa4 Qz197.
+Import Qzfa5 Qzfa3.
+Import Qzf9c Qzf9e Qzfa8.
+Import Qz11d7.
+Import Qz10bb Qz11e7 Qz11d6.
+
+Import Qz1cf6 Qz11e8.
+
+
+Import Qz203 Qz200 Qz206.
+Import Qzf56 Qz70 Qz207 Qz1cf7 Qzf57.
+Import Qz1d5f.
+Import Qz1cbb Qz1d60.
+Import Qz1d61 Qz1d64 Qz963 Qzf85 Qz490.
+Import Qz1d65 Qz1d66 Qz1d5d Qzf69.
+Import Qz1d67 Qz1d6b.
+Import Qz1d6e Qzfa9 Qz11d4 Qz1d54.
+Import Qz1d73.
+Import Qz1ae9 Qz1d74 Qzf1f Qz357.
+Import Qz1b7f Qz1d75.
+Import Qz1d76.
+
+Import Qz1d77.
+Import Qz1d78 Qz482 Qz2df Qz47f.
+Import Qz1d84.
+
+Import Qz1ced Qz1cee Qz1cf0.
+Import Qz99 Qz135 Qz128 Qzd9 Qz171 Qzfa.
+Import Qz1d7.
+Import Qz98 Qz8e Qz18e.
+Import Qz1d8 Qz9d Qz9c Qz129 Qz13a Qza8 Qz1d9 Qz136.
+Import Qz1da Qz133 Qz162.
+Import MessageFields Qz9a Qz8a.
+Import Qz25b Qz1c6.
+Import Qz25c Qz25d.
+
+
+Import Qz1ee.
+Import Qz25e Qz25f.
+Import Qz2e8.
+Import Qze6d Qz116f Qz116e Qzc45 Qza0 Qzf0f Qz847 Qzd81 Qzd7b Qz89e Qze32.
+Import Qz1cce Qz1ac0 Qz1ccd Qz2e9 Qzc41.
+Import Qzf39 Qzf0e.
+Import Qz166 Qz165 Qz4c5.
+
+Import Qz1930 Qz1219 Qz202 Qz1cea Qz36b.
+Import Qzb4.
+Import Qz120d.
+Import Qz278 Qz253 Qz24b Qz252 Qz251 Qz24e Qz6f Qzeb Qzec Qz116 Qzfc Qz127 Qz144.
+Import Qz279 Qz209.
+
+Import Qz1cc0 Qz1cc1 Qz1cc2 Qz1cc4 Qz1cc6 Qz1cc7 Qz1c2d.
+Import Qz1cd0 Qz1cec Qz120e Qz1ceb Qz1cb5 Qz1cc8 Qz95b.
+Import Qzf58 Qz11c0 Qz11be Qzef1.
+Import Qz11c1 Qz11c3.
+Import Qz11c5.
+Import Qz11c6.
+Import Qz1ae5 Qzf3a Qzf38 Qz9e8 Qzf4d Qzf4b Qzf33.
+Import Qz1ae6 Qz121d Qz121b Qz11e9 Qz121c Qzf4f Qzf54.
+Import Qz1ae7.
+Import Qz13eb Qz11f0.
+Import Qze66 Qzf8b Qz1abe Qz1d85.
+Import Qze33 Qze5d Qzf88 Qze6a Qzd80 Qz848 Qz19f Qza12 Qz819 Qzd7d Qz4f8 Qzd9f.
+Import Qz822 Qz2c1 Qza27 Qz1e6 Qz1bd Qzc4.
+Import Qzf89 Qzf24.
+Import Qzf98 Qzf99 Qzf8a.
+Import Qzf9a Qzfc5 Qz11ad.
+Import Qz1183 Qz1186 Qzf2c.
+Import Qza01 Qz11a8 Qz11ca Qz116c Qz116b Qz1170 Qz11d0.
+Import Qz11d2 Qze02.
+Import Qz1c4.
+Import Qzf96 Qz11d1.
+Import Qz1d86.
+Import Qz1169 Qz1176.
+Import Qza07.
+Import Qz1e62 Qz2ca0 Qz1d8e Qz116a Qze0e.
+Import Qz2ca1 Qz2ca2 Qz9a8.
+Import Qz1177.
+Import Qz7a5 Qz1de8 Qz1e02 Qz1e03 Qz1e04 Qz1e0a.
+Import Qz1e79 Qz18fb Qz969 Qz192f Qzefb.
+Import Qz1e7a.
+Import Qz46a Qzd5.
+Import Qzff7 Qz10ba Qzffe ProtectedGlobal Qz7b5.
+Import Qz1e28 Qz1e27 Qze93 Qz87b Qzc7 Qz7f7.
+Import Qz1e0c Qz1e2d Qz1dc2 Qz1dc1 Qz1cae Qz1029 Qz85c Qz1dc7.
+
+
+Import Qzd24 Qzff5 Qz428 Qz7d6.
+Import Qzff6 Qz10bd Qzfff Qz45d Qz34b.
+Import Qzc93 Qz10dc Qz10be Qz10bf Qz1107.
+
+
+Import Qz1f00 Qz18e1.
+Import Qzcff Qzcfe Qz9d3 Qz9d1 Qz5d1 Qz9d4 Qzcac.
+Import Qz8a5.
+Import Qzd2d Qz1f02 Qzd01.
+Import Qz1f03.
+Import Qz7a0.
+
+Import Qz648 Qz647 Qz422 Qz424 Qz11 Qz49e Qz49f.
+
+
+Import Qz876 Qz4b2 Qzd29 Qz79a Qz96.
+Import Qz852 Qz312 Qz79d Qz867 Qz4a1.
+
+Import Qz310 Qz348 Qz5ec Qz9b0 Qz7b0.
+Import Qz1dad Qz10d1 Qzd28 Qzd25 Qz377 Qz7f8 Qz10d0 Qz10c0 Qz1db Qzffb.
+Import Qz98c Qzff4 Qz2e3.
+
+
+Import Qz1e2e.
+Import Qz468 Qz872 Qz788 Qz259 Qz3ba Qz469 Qz46c.
+Import Qz873 Qz869 Qz870 Qz9f5.
+Import Qz1dbd Qz18fd.
+Import Qz1dbe Qz862.
+Import Qzd23 Qz349 Qz5d6 Qz5d4.
+
+Import Qz7d2 Qz7b4 Qz7cd.
+Import Qz78f Qza2 Qz505 Qz785 Qz489 Qza1 Qz256 Qz795.
+Import Qz7a6 Qz7a7 Qz466 Qz84d Qz1d6.
+Import Qz84e.
+Import Qz857 Qz79c.
+Import Qz12c Qz5d5 Qz84f Qz2c4 Qzd21 Qzb12 Qz9f7 Qz9af Qzaff Qz858 Qz7a4 Qz850 Qz350.
+
+Import Qz9d8 Qz9cd.
+Import Qzeba Qz1314 Qz130e Qzc46 Qz9c3 Qzc8c Qz30c Qz432 Qz9f9 Qz459 Qz2ef Qz45e Qz8a6 Qzc76 Qzebc.
+Import Qz863.
+Import Qz7ad Qzb2e Qz1d1 Qzd2a.
+Import Qzb0 Qz342 Qz5ef Qz341 Qz248 Qz30e Qz79e Qz306 Qz465 Qz381 Qz255 Qz30a.
+Import Qzd Qz34e Qzb Qz463 Qz464.
+Import Qz18e7.
+Import Qz98a Qz9cc Qz257 Qz990 Qz85d Qz45f Qz26 Qz3c6 Qz1e Qz864 Qz9f8 Qz7ca Qz13ce Qz1dd Qz7d9 Qz30f Qz1d0 Qz1e3 Qzf Qz1a0 Qz483 Qz15 Qz1e2 Qzd22 Qzd2c Qz13cf Qz9b Qzd2e.
+Import Qz1e2f Qz13d0 Qz991 Qz998 Qz993 Qzaf.
+Import Qz1e30.
+
+Import Qz136.
+Import Qz2ca3 Qz993.
+Import Qz1e31 Qz1f04.
+Import Qz18fe Qz1901 Qz1903 Qz18c3 Qz81c Qzd80 Qzd7d Qzd77 Qzd24 Qzc45 Qz848 Qz84d Qz89e Qz96 Qz819 Qz1bd.
+Import Qz18df Qz18dc Qz7f2 Qz310 Qz850.
+Import Qz202 Qz375 Qz983 Qz1ba.
+Import Qzf43.
+Import Qze0d.
+
+Import Qz2ca1 Qz1904 Qz988 Qz987.
+Import Qz18ea Qz9cc Qz785 Qz489 Qz505 Qza2 Qza0 Qz487 Qz483 Qz78f Qz1e Qz15 Qz1dd Qz2ef Qzdfe Qz1a0 Qz18bb Qzf20 Qz13fc Qzb Qzf Qzd Qzb0 Qz18fd Qz18fb Qz969 Qz18e1 Qz95a Qz258 ProtectedGlobal Qz49f Qz12dc.
+Import Qz2ca5 Qz2ca4.
+Import Qz2ca6 Qz18eb.
+Import Qz18d7.
+Import Qz1e83.
+Import Qz25f.
+Import Qzefd Qz9b Qz327 Qzc4 Qz459 Qz98 Qz99 Qz25d Qz248 Qz98b Qz954.
+Import Qz1d0 Qz1e3 Qz30f Qz957 Qz257 Qz12c Qz8e Qz256 Qz1e2 Qz2e9 Qz255.
+Import Qz2ca7 Qz2ca8 Qz1e01 Qz1c2d Qzfc9.
+Import Qza1 Qz8a Qz22 Qz2fc Qz186a Qza14 Qz1265.
+Import Classical_Prop FunctionalExtensionality PropExtensionality.
+
+Import Qz2ca9 Qz2cac Qz49f Qz1efb Qz1db5 Qz2ca7 Qz1e2 Qz1265.
+Import Qz1de3.
+Import Qz1dac Qz1dab Qz847.
+Import Qz1e5f.
+Import Qz1e60 Qz1e62 Qz2c91 Qz1dc4 Qz1daa Qzd77.
+
+
+Import Qz988 Qz987 Qz5c6 Qz5be Qz5bd Qz55b Qz5c0 Qz1c0 Qz5c2 Qz5b4 Qz248 Qz87b Qz795 Qz202 Qza1 Qz255 Qz483.
+Import Qz2cad Qz2ca1 Qzf8b Qz989 Qz1ae9 Qz2c9f.
+Import Qz85c Qz12ca Qz192f Qze9a.
+
+Import Qz18ce Qz1773 Qz18cb.
+Import Qz2c94 Qz1efa Qz176f.
+Import Qz1974 Qz1029.
+Import Qz1de4 Qz1e01.
+Import Qz2c93 Qz1e00.
+Import Qz34e.
+Import Qz2cae Qz1de5 Qz1de2 Qz18d7 Qza14.
+
+Import Qz251b.
+Import Qz1a86 Qz4a9 Qz477 Qz13db Qze0d Qz209.
+Import Qz2da Qz4a6 Qz256 ProtectedGlobal Qz258 Qzc4.
+Import Qz1a84 Qz822 Qzf11 Qz1163 Qz13b Qzd5 Qzf60 Qz1bd Qz9d.
+Import Qz11 Qz424 Qz422 Qz648 Qz428 Qz647 Qz426 Qz3c6 Qz17c2 Qza12 Qza0c Qzdff Qze32 Qze6a Qz769.
+Import Qz101.
+Import Qz13fc.
+Import Qz251c Qz1ea8 Qz186a.
+Import Qz15 Qzd Qzf Qz1d0 Qz1dd Qz1e3 Qz1e Qz136 Qzf63 Qz1ea0 Qz1ea1 Qz953 Qzb1 Qzc7 Qz754 Qz7f8.
+Import Qz1a88.
+Import Qz1ea2 Qz1ea4 Qz1ea5 Qzdfe Qza0 Qz12c Qz314 Qzb Qz2ef Qz9b Qz1a0 Qz96 Qz1ea3.
+Import Parameters.
+
+Import Qzdfc Qzdfd.
+Import Qz2caf Qz1ea6.
+Import Qz7d9.
+Import Qz2ca6 Qz2ca5.
+Import Qz176e Qz18b8 Qz18bb Qz18bc.
+Import Qz18c8 Qz18c6 Qz18c5 Qz1906 Qz1901 Qz18c0 Qz1907 Qz1908 Qz1909 Qz18c4 Qz81c.
+Import Qz190a Qz7f8 Qz190b Qzd85 Qzdfe.
+Import Qz1e92.
+Import Qz1939 Qz1659.
+Import Qz1a7c Qz2c9d.
+Import Qz14bb Qz145a Qz13fc Qz1457.
+Import Qz1532 Qz155a.
+Import Qz18e2 Qz1773 Qzf20 Qzd80 Qzd81 Qzd77 Qzd7d Qz155b Qz1559 Qz1770.
+Import Qzdff Qzd7b Qz1530 Qz13fb Qz176a Qz2ef.
+Import Qz1210 Qz1569 Qz18cb Qz176f.
+Import Qz18cd Qz18cc Qzd8d.
+Import Qz18e3 Qz1e3e Qz18c3 Qzf12.
+Import Qz2c9f Qz2cb0 Qz1e3f Qzf8b.
+Import Qz2ca1.
+Import Qz2ca0.
+Import Qzd98.
+Import Qz2cb1 Qz2cad.
+Import Qz1e Qz1bd Qz19f Qz829 Qz1dd Qz163 Qz827 Qz197.
+Import Qz15 Qz1e3 Qz5f2 Qz5cd Qz489 Qz8e Qzc7.
+Import Qzd99 Qz822 Qz171 Qzdea Qz1d1 Qz351.
+Import Qz820 Qzd6c Qz9d.
+Import Qz95 Qzdeb.
+Import Qzdec Qz8a.
+Import Qzc41 Qz19d Qz13b Qzdf1 Qz1a0 Qzfe Qz1b8 Qzded.
+
+Import Qzdee Qzdf2 Qz1d6.
+Import Qzdf3 Qz9c9.
+Import Qz190f Qz18d2.
+Import Qz1a7b Qze6a Qze32 Qz1605.
+Import Qzdf4 Qz1e91.
+Import Qz2cb2 Qz1e8d.
+Import Qzd Qzf Qzb Qzfa Qz9f4 Qzd9e Qz136 Qz96 Qz12c Qzd9f Qzda2 Qz275 Qz2c4 Qz200 Qz206 Qz1d0 Qza0.
+Import Qzfe0 Qz4d4 Qz4d6 Qzef4 Qze04 Qz2da Qz258 Qzef2 Qzeed Qzf36 Qz788 Qzfec RunInvCont Qzfe5 Qzfc1 Qzfaa Qzfb3.
+Import SiteEm Qzfed Qzfea Qz469 Qz468 Qz46c Qzefe Qz248 Qz957 Qzfef PlacedSites Qzf0a Qz958 HandlerFam3 Qzf09 Qzff0 Qz257 Qzfe1 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz1ff Qzfe2 Qzfe3 Qz959 Qz483 Qz9b Qzaf Qzb0 Qz2e9 Qz953 Qz509 Qz1029 Qzfcf Qzfce Qz15e Qzfbd Qzc4 Qz1e6 Qz1e8 Qz160 Qz505 Qzfd6 Qzfd7 Qzfc9 Qzfd5 Qz1e2 Qza1 Qzfb1 Qz135 Qz133 Qzfb0 Qzfbb Qz190 Qz36b Qz956 Qzb4 Qz102a Qz1032 Qz1033 Qz1034 Qz1036 Qz426 Qz424 Qz422 Qz11 Qz3c6 Qz1037 Qzfd8 Qz1031 Qz1e4 Qzd5 Qz1027 Qz1028 Qzfee Qzfe8 CoreSites3 Qz99 Qz2c1 Qz1026 Qz256.
+Import Qz1904.
+Import Qz785.
+Import Qz78f.
+Import Qz2ca4 Qz18eb Qz18d7 Qza14.
+Import list rich_list.
+Import Qz1264 Qz1257 Qz1d6 Qz98b Qz7a0 Qz502.
+Import Qz2ca5 Qz2ca6 Qz2ca4.
+Import Qz2ca8.
+
+Import Qz1265.
+Import Qz1e79 Qz1dad Qz18fb Qz969 Qze93 Qz4a1 Qz192f Qz483 Qzefb Qz30a Qz432.
+Import Qz1ca2 Qz1e8a Qz1e8e Qz795 Qz87b.
+Import Qz1ea7 Qz1ea1 Qz1ea8.
+Import Qz509.
+Import Qz30f.
+Import Qz79b.
+Import Qz85c Qz859 Qz858 Qz3f8.
+Import Qz1c95 Qz16c3.
+Import Qz248 Qz45e Qz15.
+Import Qz459 Qz45d Qz428 Qz45f Qza Qz5ef Qz45c.
+Import Qz469 Qz7cd Qz7ca Qzaf Qz7ad Qz5d5 Qz464.
+Import Qz1eaa Qz1ca0 Qz1ea9.
+Import Qz2c1 Qzd Qzb Qz96 Qz1d1 Qzc58 Qz1e Qzb0 Qz2ef Qza8 Qza0 Qz1dd Qz1d0 Qz822 Qz1e3 Qz1a0 Qz1e2 Qzc7 Qz255 Qz9b.
+Import Qzf.
+Import Qz1194.
+Import Qz258 Qz2e9 Qz8e.
+Import Qz2cb5 Qzdfe.
+Import Qz1e8f Qz2cb4.
+
+Import Qz2cb6 Qz2cb7 Qz2cb3 Qz1de4 Qz2cae Qz1038.
+Import Qz2c93 Qz1e00 Qz125c.
+Import Qz2cb8 Qz2cb9 Qz2caa Qz2cab Qz2cac.
+Import Qz2cba Qz1e5f.
+Import Qz18c4.
+Import Qz2cbe Qz2cbf Qz2ce8 Qz2cc3 Qz2cc7 Qz2cd1 Qz2cd2 Qz2ce9 Qz2cc9 Qz2cea Qz2cff.
+Open Scope N_scope.
+
+(* selection_site_joint with the authority key reserved through the accepted chain; no segment-separation premise. *)
+Theorem selection_site_joint_rd input ctxt s0 k(head depth after edel:state 64 HostMemory.HostMemory)(child:word 64)
+(written second bs pl rows n bo arr tx log buf ws dir:word 64)(floor:N)(packet endp msg fence first:word 64)(owns:word 64->N->Prop)
+(bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR:word 64)st(bsF wsF nib jl initial:word 64)(lower:N):
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached Qz15.entry_call start authorizations_loop head ->
+reached Qz15.entry_call start initialized_attempt_tail st ->reached initialized_attempt_tail st authorizations_loop head ->
+reached Qz15.entry_call start depth_prepare depth ->memory_globals depth=memory_globals after ->opened_child_layout after child ->
+reached depth_prepare depth authorizations_loop head ->
+panSem.code edel=guest_table ->reached deleg_body edel authorizations_loop head ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+w2n wsF+640<=w2n bsF ->w2n nib+64<=w2n bsF ->w2n sponge_frontier<=w2n bsF ->w2n bsF<=w2n heap_limit ->
+(forall p u,reached initialized_attempt_tail st p u ->
+FLOOKUP(globals u)(strlit "bs")=Some(ValWord bsF) /\FLOOKUP(globals u)workspace_key=Some(ValWord wsF) /\FLOOKUP(globals u)nibble_key=Some(ValWord nib)) ->
+(forall q u,reached authorizations_loop head q u ->active_child u child) ->
+(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first)packet endp b len ->owns b len) ->
+frame_record child ->owns bs 80 ->owns tx 72 ->owns fence(w2n first-w2n fence) ->owns(n2w 88)(w2n bs+80-88) ->
+w2n bs<=w2n arr+128 ->w2n arr+128<=floor ->w2n bs<=w2n written ->w2n written<=w2n second ->
+owns(block_key_address bs)64 ->w2n bs+80<=w2n(block_key_address bs) ->w2n(block_key_address bs)+64<=w2n tx ->
+w2n(block_key_address bs)+64<=w2n arr+128 ->w2n(block_key_address bs)+64<=w2n written ->
+owns jl journal_bytes ->w2n bs+80<=w2n jl ->w2n jl+journal_bytes<=w2n tx ->w2n jl+journal_bytes<=w2n arr+128 ->w2n jl+journal_bytes<=w2n written ->
+(forall hs,lreach authorizations_loop head valid_authority_body hs ->forall p u,reached valid_authority_body hs p u ->creation_journal_names u jl) ->
+has_word head(strlit "written")written ->has_word head(strlit "set_for")second ->written<>second ->w2n fence<=w2n written ->
+heap_ptr_at head initial ->w2n initial<=w2n heap_limit ->
+let watch:=fun a:word 64=>a=(child+n2w 112)%w \/a=(child+n2w 168)%w \/a=(child+n2w 176)%w \/a=(msg+n2w 152)%w \/a=(msg+n2w 160)%w in
+(forall c,watch c ->w2n c+8<=w2n written \/w2n heap_limit<=w2n c) ->
+let J:=fun u:state 64 HostMemory.HostMemory=>(authorization_layout written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns u(fun _ _=>False) /\
+(registered_scan_tables u bs pl rows n bo arr tx log buf ws dir floor packet(w2n endp-w2n packet)msg fence first owns /\index_message_separation u msg) /\
+authorization_tables u written second /\forall a,watch a ->memory u a=memory head a) /\
+prep_links u bsR plR rowsR nR boR arrR txR logR(BuilderKeyBuffer bufR)msg fenceR firstR child /\storage_before u tx fence /\tx_rows_ready u tx in
+forall s o t,lreach authorizations_loop head selection_site s ->evaluate(selection_site,s)=(o,t) ->launch_flow o ->lower<=clock t ->J s ->J t.
+Proof.
+intros D start Rhead Visit RtH AtD Eqd Lay RDH Cdel RdelH U P RoomW RoomN Sp BsH Keys ActAll Sub Fr BsO TxO Own Pre BsA ArrF BsW Ord OwnKb KLo KHi KeyArr KW
+OwnLog JLo JHi JArr JWl JNames W S Dist FWs Init InitCap watch Outside J s o t Lex Run Flow Cut Js.
+assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
+pose proof(lreach_reached _ _ _ _ Lex)as Rsite.
+pose proof(path_mapped _ _ _ _ M(reached_trans _ _ _ _ _ _ Rhead Rsite))as Ms.
+destruct selection_shapes as(_ & _ & _ & _ & Shape & _).
+assert(Rtest:reached authorizations_loop head selection_test s).
+{ pose proof Rsite as R1;rewrite Shape in R1;exact(reached_child _ _ _ _ _ _ R1(Qz1d0.seq_left_run _ _ _)). }
+pose proof(reached_trans _ _ _ _ _ _ Rhead Rtest)as Rsel.
+pose proof(reached_trans _ _ _ _ _ _ RtH Rtest)as Rtl.
+pose proof(reached_trans _ _ _ _ _ _ RDH Rtest)as RD.
+assert(EvAll:forall q u,reached selection_test s q u ->FLOOKUP(globals u)(strlit "ev")=Some(ValWord child))
+by(intros q u Rq;exact(ActAll q u(reached_trans _ _ _ _ _ _ Rtest Rq))).
+assert(SameJ:forall x y,mapped x ->memory_globals y=memory_globals x ->memaddrs y=memaddrs x ->be y=be x ->J x ->J y).
+{ intros x y Mx Eq Dm Bm Jx.
+assert(Eo:(fun(b:word 64)(len:N)=>owns b len \/False)=owns).
+{ apply functional_extensionality_dep;intro b;apply functional_extensionality_dep;intro len;apply propositional_extensionality;tauto. }
+assert(Rx:runtime_tables_owning x bs tx msg fence first(fun b len=>owns b len \/(fun(_:word 64)(_:N)=>False)b len)).
+{ cbv beta;rewrite Eo;exact(proj1(proj1(proj1(proj2(proj1 Jx))))). }
+exact(proj1(@joint_same_data_rd _(fun _ _=>False)head x y child written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns(fun _ _=>False)
+bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR Mx Pre Ord Eq Dm Bm(conj Jx Rx))). }
+assert(Flow0:forall o0 m,evaluate(selection_test,s)=(o0,m) ->launch_flow o0 ->lower<=clock m ->J m).
+{ intros o0 m Sel Fl Lo.
+exact(selection_flow_joint_rd input ctxt s0 k head s m depth after child written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR st bsF wsF nib lower
+D Rsel Visit Rtl AtD Eqd Lay RD U P RoomW RoomN Sp BsH Keys EvAll Sub Fr BsO TxO Own Pre BsA ArrF BsW Ord OwnKb KLo KHi KeyArr KW o0 Sel Fl Lo Js). }
+refine(selection_site_step s t o J lower Ms SameJ _ _ _ Run Flow Cut Js).
+- intros r m Sel Fl Lo _;exact(Flow0 _ m Sel Fl Lo).
+- intros m Sel Lo _;exact(Flow0 None m Sel Logic.I Lo).
+- intros m key r last Sel K Nz _ RunB FlB CutB.
+pose proof(evaluate_clock _ _ _ _ RunB)as Cm;change(clock last<=clock m)in Cm.
+pose proof(path_mapped _ _ _ _ M Rhead)as Mh.
+pose proof(selection_site_zero head s(proj1 Mh)Lex)as Zero.
+pose proof Js as((LayS & RestS) & PLs).
+pose proof(selection_seed_ex written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns s m key Ms LayS Zero Sel K Nz)as LayK.
+pose proof(conj(conj LayK RestS)PLs)as JsK.
+destruct(selection_exit_key_rd input ctxt s0 k head s m depth after child written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR st bsF wsF nib key lower
+D Rsel Visit Rtl AtD Eqd Lay RD U P RoomW RoomN Sp BsH Keys EvAll Sub Fr BsO TxO Own Pre BsA ArrF BsW Ord OwnKb KLo KHi KeyArr KW
+Zero Sel ltac:(lia)K Nz JsK)as(Jm & KRm & Fit & Words).
+assert(BsEq:bsF=bs).
+{ pose proof Js as((_ & (Sc & _) & _ & _) & _);pose proof(proj1 Sc)as(h1 & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Gbs & _).
+pose proof(proj1(Keys _ _ Rtl))as Kb0;rewrite Gbs in Kb0;injection Kb0 as E0;exact(eq_sym E0). }
+subst bsF.
+assert(Guard:eval m valid_authority_guard=Some(ValWord(n2w 1))).
+{ rewrite(authority_guard_value m key K);destruct(bool_decide(key=n2w 0))eqn:Is;[apply bool_decide_spec in Is;contradiction|reflexivity]. }
+pose proof Lex as P0;rewrite Shape in P0.
+pose proof(lrs _ _ _ _ _ _ P0(l_seqr _ _ _ _ Sel))as Tail.
+pose proof(lrs _ _ _ _ _ _ Tail(l_seql _ _ _))as IfAt.
+assert(LexB:lreach authorizations_loop head valid_authority_body m)by exact(lrs _ _ _ _ _ _ IfAt(l_branch _ _ _ _ _ Guard)).
+pose proof(lreach_reached _ _ _ _ LexB)as RB.
+assert(QK:forall x,query_words key 20 x ->exists b len,(fun b0 len0=>b0=key /\len0=24)b len /\contained_word b len x)
+by(intros x W0;exists key,24;split;[split;reflexivity|exact(Words x W0)]).
+destruct(valid_body_joint_rd input ctxt s0 k head m edel head depth after last child written second bs pl rows n bo arr tx log buf ws dir floor packet endp msg fence first owns(fun b len=>b=key /\len=24)bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR st bs nib key jl initial lower r
+D AtD Eqd Lay(reached_trans _ _ _ _ _ _ RDH RB)(reached_trans _ _ _ _ _ _ RtH RB)Visit Cdel(reached_trans _ _ _ _ _ _ RdelH RB)U P RoomN Sp
+(fun p0 u0 R=>conj(proj1(Keys p0 u0 R))(proj2(proj2(Keys p0 u0 R))))BsH K Fit QK Sub Fr Own Pre BsA ArrF BsW Ord Sp
+(fun p0 u0 R=>proj1(Keys p0 u0 R))OwnKb KLo KHi KeyArr KW OwnLog JLo JHi JArr JWl(JNames m LexB)
+(fun p0 u0 R=>ActAll p0 u0(reached_trans _ _ _ _ _ _ RB R))Rhead W S Dist FWs LexB Init InitCap Outside RunB FlB CutB(conj Jm KRm))as(((LayL & RestL) & PLl) & _).
+exact(conj(conj(authorization_layout_forget _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ last _ LayL)RestL)PLl).
+Qed.
+End Qz2d00.
+
+Module Qz2d01.
+Import Qz12c.
+Import Base Classical.
+Import panLang.
+Import panSem panProps.
+Import ffi.
+Import Ast.
+Import finite_map.
+Import string.
+Import mlstring.
+Import words.
+Import SourceSemantics Parameters.
+Import Qzede Qz95c Qz2df Qz377 Qz45f Qz33e Qz2c4 Qz207 Qz206.
+Import Qz13d3 Qz111c Qz70 Qzf58 Qz6de.
+Import Qz13e8 Qz1230 Qz197c Qz1b33 Qz122f Qzf0e Qz7cd Qzaf Qz13c8 Qz869 Qz13d6 Qz5dd Qz3bb Qz340 Qzef0 Qz36b Qzec0 Qz34e Qz9d.
+Import Qz1b34 Qz6f Qzeb Qzda1 Qzee5 Qz378 Qza1 Qzda3 Qzc7 Qz4af.
+Import Qz786 Qz785 Qz487 Qz505 Qza2 Qz30c Qz489 Qz1930.
+Import Qz1f77.
+Import Qzb.
+Import Qz1c64 Qz2d4 Qzf02 Qz9c Qz96 Qz483 Qz2d0 Qzd9f Qz1029 Qz95b Qz1e3 Qz97d Qz955 Qz18e.
+Import Qz1c65 Qz1b97 Qz16d1 Qz78f Qz257 Qz37d Qz255 Qz125c.
+Import Qz1b3b Qz341 Qz1e2 Qz1c63 Qz1ee3.
+Import Qz362.
+Import Qzf68.
+Import Qz12c Qzd Qz2e6 Qz136 Qzc4 Qz1ba0 Qz7ca Qz375 Qz1c62 Qz1ee8 Qz1dd Qz1d0 Qza0 Qz312 Qz37b Qzf Qz15 Qz13c7 Qz95e Qz787 Qz1ee9.
+Import Qz1eea Qz1b40 Qz1b3f Qz782 Qz791 Qz3ba Qz4f8 Qz13c3 Qz13c4 Qz876 Qz1b41 Qze6e Qz79a Qz1e Qz26 Qz2ef Qz30f Qz13cc.
+Import Qzda0 Qzee1 Qz1cb9.
+Import Qz1b4a Qz788.
+Import Base.
+Import SourceSemantics.
+Import Qz1ac0 Qzd Qz1ed1 Qzb Qz45e Qz26 Qz1ed4 Qz1ed6 Qz1eda Qzd6c Qz1e Qz95b Qze13 Qz959 Qz2ef Qz7ca Qz95a Qz1191 Qz1dd Qz30f Qz1d0 Qz489 Qz1e3 Qzf Qz1197 Qz15 Qza01 Qz84f Qz1e2 Qz1ede.
+Import Qz1abb Qz1ee2 Qz12c Qz136 Qz36b Qzd9f Qz375 Qz1ee3 Qz1b4a Qz202 Qz12dc Qz788 Qz1ee4 Qz9cc Qza1.
+Import Parameters.
+Import extra.
+Import Qz12ca Qz118d Qze0d.
+Import Qz1ee8 Qz1b41 Qz13cc.
+Import Qz1ca6 Qz1eeb Qz861 Qz860 Qz85f Qz12dc Qz255 Qz85c Qz85b Qz85e Qz85a Qzb4 Qz45f.
+
+Import Qz1eec.
+Import Qz2008 Qz95e Qz95d.
+Import Qz95a Qz1c61 Qz1b4d Qz1b49 Qz16db Qz2e6 Qz787 Qz16ca Qz959 Qzfe8 Qz957 Qz248 Qz13c7 Qz1b4c Qz7ca Qz87a Qz312 Qz37b Qz788 Qz782.
+Import Qza0 Qz95b.
+Import Qz13c3 Qz1029.
+Import Qz1b83 Qz1c63 Qz1c5e Qz786 Qz13c4 Qz96 Qz1b4a Qzd9f Qz1e.
+Import Qz1b3b Qz362 Qz2d0 Qz953 Qz9c Qza14 Qz6f.
+Import Qz785 Qz489 Qza1 Qz375 Qz4bc Qz15 Qz1d0 Qz1dd Qzf Qzd Qz30f Qz1e3 Qz483 Qz487 Qz78f Qz1b97 Qz1ba0 Qz136 Qz257 Qz37d.
+Import Qzc4 Qzee1 Qz12c Qz1cb8.
+Import Qz200a Qz2011.
+Import Qz16d1.
+Import list.
+Import Qz1b85 Qz78f Qz13ba Qz13c0 Qz16c5 Qz1b86 Qz1b87 Qz1b88 Qz1b89 Qz1b8b Qz1b90 Qz1b96 Qz16db Qz16ca Qz16af Qz1257 Qz125c Qzfe8 SiteEm.
+Import Qz1b97 Qz200a Qz200b Qz200c Qz200d Qz200e Qz200f.
+Import Qz1ba0.
+Import Qz1c62 Qz1c64 Qz2012 Qz2010 Qz1b4a Qz1eec Qz13c7 Qz13c4.
+Import Qz1b34.
+Import Qz37c Qz1b83 Qz11ad Qzede Qz11bf.
+
+Import Qz9f5 Qz9f6 Qz312 Qz9e8 Qz964 Qz2c1 Qzc7.
+
+Import Qz482 Qz47f Qz8a Qzf16.
+Import Qzf4d Qzf4f Qzf33 Qzf38 Qzf4b Qzf54 Qzf40 Qzd81.
+Import Qzf57.
+Import Qz11c0 Qz11be Qzef1.
+Import Qz11c1 Qz11c3.
+Import Qz11c5.
+Import Qz11c6.
+
+Import Qz1b3d Qz95b Qz111c.
+Import Qz1c81 Qz1c82.
+Import Qz1c85.
+Import Qzd Qzf Qzb Qz2da Qz258 Qz256 Qzfa Qz9f4 Qzd9e Qz3c6 Qz136 Qzd9f Qzda2 Qz2c4 Qz206 Qz1d0 Qza0.
+Import Qze04 Qzd80 Qzd8c Qzdfe Qz1e Qz257 ProtectedGlobal Qz255 Qz1a0 Qz9b Qz1e3.
+Import Qze74 Qz361.
+Import Qzc4 Qz1e8 Qz4d6 Qzee8 Qz4d0 Qz4c7 Qz12c Qz96.
+Import Qzee9 Qzeeb Qze14 Qz1e2 Qz489 Qz30f Qze0d Qze13 Qz483 Qz2ef Qz160 Qz133.
+Import Qzeec Qzeed Qz2e8 Qz2d0 Qz200 Qzee7 Qzeb Qz6f Qz487 Qza1.
+Import Qzef3 Qzef4 Qzef0 Qzef2.
+Import Qzf0d.
+Import Qzf1a Qzf15.
+Import Qzf1d Qzf56 Qzf55.
+Import Qz122e Qz9c Qz362 Qz37d Qzda1 Qzf0e Qz965 Qz4f8 Qz36b.
+Import Qz122f Qz13d9 Qz274 Qz203 Qzb4.
+Import Qz13da Qz13dc Qz13d3.
+Import Qz13e2 Qz13e1 Qz13e3 Qz13e0 Qz352 Qz13b8 Qzee5 Qz2e6 Qz13e4 Qz13e6.
+Import Qz13e7 Qz13e8 Qz13eb Qz13d6 Qzf58 Qz15 Qz1dd Qz45f Qz70 Qz26 Qz2df Qzaf.
+Import Qz13ff Qz1400.
+Import Qz981 Qz983 Qz1b7e Qz476 Qz6de Qz207 Qz782 Qz1b7f Qz13cc Qz1239 Qz7cd Qz36a Qz275 Qz6f7 Qz6e7 Qz6df Qz777 Qz774 Qz369 Qz202 Qz35c Qz2dc Qz87e Qz87a Qz6e8.
+Import Qz1c74 Qz357 Qz4c6 Qz1b7d Qz363.
+Import Qz1c75 Qz1c76 Qz1c01 Qz377 Qz1c77 Qz1c79 Qz1c7a Qz1bf8 Qz1c7b Qz1c7e.
+Import Qz1c72 Qz1bf2 Qz1414 Qz1418.
+Import Qz1c80 Qz1c0f Qzfc5.
+Import Qzf59 Qz30c.
+Import Qz1fe8 Qz1923 Qz2013 Qz1ff0 Qz1c84.
+Import Qz191c.
+Import Qz2014.
+Import Qz2015 Qz1ffb Qz1ffc Qz1f62 Qz2016.
+Import Qz1b41 Qz7ca Qz1b3c Qz1c83 Qz1c73.
+Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
+Import Ast GasLimit.
+Import Submission.
+Import Qz1fe7 Qz1fe0 Qz13d4 Qz13d3 Qz87a Qz111c Qz777 Qz1eec Qz1ee8 Qz1eeb Qz1ff1 Qz1ff2 Qz782 Qz1ff3 Qz783 Qz13e8 Qz1b7f Qz1fef Qz139 Qz11c Qz11d Qz0 Qz1308 Qz130b Qz12f2 Qzcf0 Qz87e.
+Import Qz2017.
+Import Qz2008 Qz2018 Qz2007.
+
+Import Qz1ca6 Qz9f5 Qz1b40 Qz1b3d Qz861 Qz12dc Qz1b41 Qz15 Qz1e Qzd Qzf Qz1d0 Qz96 Qz45f Qz26 Qzb Qz12c Qz1e3 Qza0 Qz375 Qz791 Qz79a Qz85a Qz85e Qz85d Qz85c Qz858 Qz1ca5 Qz1ca1 Qz7a3 Qz79c Qz7a2 Qz30f Qz7a4 Qz789 Qz1b3c Qz1c84 Qz13cc Qz1c85 Qz7ca Qz3ba Qz255 Qz1dd Qz85b Qz85f Qz860 Qz257 Qz37d Qz1c83 Qz1c73.
+Import Qzd9f Qza1 Qz1fe9 Qz1923 Qz1925 Qzc4 Qz206 Qz203 Qz275 Qz200 Qz274 Qz1418 Qz13e7 Qz13e3 Qz2c4 Qz6f Qzeb Qz136 Qz2e6 Qzaf Qzfa.
+Import Qz1feb Qz1fea Qz1f62.
+
+Import Relations.
+Import Qzfce Qz1c1a Qzf58 Qz1fea Qz7ca Qz87a Qz30c Qz13d6 Qzf59 Qz207 Qz206 Qzb Qzd9f Qz96 Qz769 Qz2dc Qz275 Qz352 Qz1e3 Qz2ef Qz1ff0 Qz12c Qz70 Qz2df Qz377 Qz1feb Qz368 Qz2e5 Qz2c4.
+Import Qz2015.
+Import Qz1b7d Qz1b7e Qz782 Qz111c Qz13d4 Qz980 Qz981 Qz36a.
+Import panSem.
+Import Qz760 Qz769 Qz981 Qz980 Qz13b8 Qzaf Qz869 Qz788 Qzef0 Qz122f Qz136 Qz96 Qz12c Qz352 Qz9c Qza0.
+Import Qz13e4 Qzf0e.
+Import lemmas.
+Import Qzd Qzf Qzb Qz14 Qz20 Qz1e Qz7b Qz7c Qz22 Qz11 Qz13 Qze Qz1f.
+Import asm.
+Import Qzee Qz77 Qz25 Qz71 Qz73 Qz8d Qz84 Qzed.
+Import Qz122 Qzf6 Qz127 Qz117 Qz116 Qz6f Qzeb Qzfc.
+Import Qz99 Qzb0 Qza8 Qzc4 Qz9c.
+Import Qz9d Qzb4.
+Import Qz129.
+Import Qz12a.
+
+Import Qz12b.
+Import Qz12c Qz96 Qz9a Qzaf Qzd7 Qz135 Qz8e Qzbf.
+Import alignment.
+
+
+Import Qz18f Qz37d.
+Import Qz472 Qz477 Qz313 Qz255 Qz1de.
+Import Qz33d.
+
+Import Qz497 Qz121d Qzef0 Qz120c Qz11e9 Qzd9f Qze74.
+Import Qz121e Qz1219 Qzf0d Qz1218 Qz121f Qzf4f Qz47c Qz2dc Qz206 Qz274.
+Import Qz2d9 Qz47d Qzeeb Qz171 Qze14 Qzeec Qz487 Qz8a Qz197 Qz120e Qz488.
+Import Qz1207.
+Import Qz973 Qz4a2 Qz4a4 Qz49c Qz1221 Qz314.
+Import Qz4a6 Qz256 Qz2d7 Qz1222.
+Import Qz1ae2 Qz122c Qz1ade Qz1adf Qz1227 Qz1223 Qz1ae1 Qz1ae0 Qz1720 Qz499 Qz49e.
+Import Qz11ad Qz1ae4.
+Import Qz1ae7 Qz1aeb Qz1aec Qzee9 Qz171d.
+
+Import Qz49a.
+Import Qz11be Qz7ca.
+Import Qz6f Qzeb Qzd Qzf Qz4cf Qz4d4 Qzc4 Qz11.
+Import Qzb Qz1e Qz12c Qz12b Qz190 Qz136 Qz352 Qz960 Qz4ff.
+Import Qz423 Qz1ba Qz9d Qz9c Qzb4 Qz22 Qz8e.
+Import Qz972 Qz277 Qz27c Qz99 Qzc7 Qza8 Qz278.
+Import Qz982 Qz27b Qz2e3 Qza2 Qz4fe Qz2ce Qz36b Qz1db Qz209 Qzb0 Qz250 Qz34d Qz311 Qze07 Qz1e2.
+Import Qze08.
+Import Qze09 Qzdac Qzdab Qz1dd Qz2ef Qz1e3 Qzaf Qz769 Qzda6 Qz191 Qz26 Qz96 Qz2d2 Qz4ae Qz2d0 Qze06 Qz15 Qz377 Qz1d0.
+Import Qze0a Qze05.
+Import Qz4f7 Qze0c Qzddc Qzdd4 Qz1a0 Qz4f8.
+Import Qz258 Qz18e Qzf0c Qzecf Qzf0e Qzdff Qze0d Qzf14 Qzf64 Qzf65 Qzf33 Qzf11 Qzf1f Qzddd Qzf67 Qz257 ProtectedGlobal Qza12 Qza0c Qza0f Qze32.
+Import Qzf74 Qzf38 Qzf73 Qzf77 Qz2d4.
+Import Qzf78 Qzda3.
+Import Qzf76 Qzf75 Qzf57.
+Import Qzf7b.
+Import Qza0 Qza1.
+Import Qzf7f Qz986 Qz490.
+Import Qzf7d Qzf69 Qz279 Qz1d1 Qz24e Qzf7a.
+Import Qzf80 Qz2da Qzf81 Qzf83 Qz30f Qz489.
+Import Qzf85 Qzf9d.
+Import Qzf9e Qzfa9.
+Import Qzfac Qzfaa.
+Import Qzfae.
+
+Import Qzfb4.
+Import Qz1b7e Qzfc5.
+Import Qz1f71 Qz1c84 Qzf58.
+Import Qz1418.
+Import Qz1b7f Qz1b7d Qz13e2.
+Import finite_map alist.
+Import Qzf Qzd Qz1d0 Qz1dd Qzb.
+Import Qz305.
+Import Qz8e.
+Import Qz306.
+Import Qz314 Qz1ee.
+Import Qz315 Qz309.
+Import Qz316 Qz15.
+Import Qz336 Qz337 Qz338.
+Import Qz339 Qz30f Qz313.
+Import Qz33b Qz1d6 Qz82 Qz8a Qz12c.
+Import Qz128 Qz136 Qz37e Qz1e2.
+Import Qz37f Qz2d4 Qza1 Qz377.
+Import Qz1e Qz380 Qz471 Qz2d0.
+Import Qz33d.
+Import Qz18f Qz18e Qz256 Qz255 Qz1de.
+Import Qz473 Qz475.
+Import Qz476 Qz478 Qz477 Qz472.
+Import Qz33e Qz459 Qz1e3 Qz207 Qz206 Qz37a.
+Import Qz479 Qz2ef.
+Import Challenge SourceSemantics NatE SubmissionModel Observations.
+Import Qz0 Qz15 Qzaf Qz233 Qz246 Qz268 Qz26c Qz26a.
+Import Qz26e Qz26d Qz208 Qz26f Qz270 Qz262 Qz264.
+Import Qz271 Qz272 Qz299 Qz29a.
+Import Qz29b Qz2a0.
+Import Qz2b4 Qz2b3 Qz2b5 Qz2b0 Qz2ab.
+Import Qz2b6 Qz2b7.
+Import Qz2ad Qz2ac Qz144 Qz29d Qz1e2.
+Import Qz116 Qz2c5 Qz1fc Qz285 Qz298.
+Import Qz207 Qz206 Qz2d3 Qz2d6 Qz12c Qzfc Qz70 Qzbf.
+Import Qz2db.
+Import Qz2dc Qz352.
+Import Qz2e4 Qz35b Qz368 Qz364.
+Import Qz36a Qz119 Qz145 Qz18d Qz104.
+Import Qz781 Qz479 Qz379.
+Import Qz782 Qz13e7.
+Import Qz1c83.
+Import Qz1f72.
+Import Qz30f Qz1dd Qz30a Qz468 Qz466 Qz871 Qz795 Qz3ba Qz259 ProtectedGlobal Qz30d Qz788 Qz46c Qz46f Qz37c Qz248.
+Import Qz256 Qz1e3 Qz30c Qz872 Qz463 Qz469 Qz957 Qzefd.
+Import Qz9b Qzb0 Qzf Qzb.
+Import Qz381 Qzff Qz99 Qz9a Qz2e9 Qz382 Qzed Qz1e.
+Import Qzd.
+Import Qz383 Qz8a Qz100 Qz159 Qzf2.
+Import Qz384 Qz385 Qz1d0 Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qz6f Qzf6.
+Import Qz343 Qzc7 Qz250.
+Import Qz128 Qz137 Qz3de.
+Import alist.
+Import panProps.
+Import Qz3ab Qz3b2 Qzb2 Qzc.
+Import Qz3df.
+Import Qz3e0 Qz3e1.
+Import Qzf2 Qz76 Qz3d6 Qz32d.
+
+Import Qz112 Qz3e4 Qzf0 Qz3e3.
+Import Qz3e5 Qz3e7 Qz3e6 Qz3e8 Qz3e9.
+Import Qz3ea.
+Import Qz3ec Qz3ed.
+Import Qz3ee.
+Import Qz3ef Qz3f0 Qz3aa.
+Import Qz3f1 Qz3f4 Qzcb.
+Import Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz332 Qz32c.
+Import Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f.
+Import Qz45d Qz45c Qz45a.
+Import Qz307 Qz308.
+
+Import Qz336 Qz317 Qz313 Qz25e.
+Import Qz46b Qz46f Qz464.
+Import Qz207.
+Import Qz7cc Qz7aa.
+Import Qz773 Qz747 Qz470.
+
+
+
+Import Qz129 Qz13a Qza8 Qz1d9.
+Import Qz1da Qz162.
+Import MessageFields Qz9a.
+Import Qz25b Qz1c6.
+Import Qz25c.
+
+
+Import Qz25f.
+
+
+Import Qz10f9.
+Import Qz1149.
+Import Qz10fa.
+Import Qz3ba.
+Import Qz1159 Qz33f.
+Import Qzd4 Qz8a Qz9c Qz9d.
+Import Qz1e5 Qz1e9 Qz1fe Qz1e7.
+Import Qz1ae Qz1c4 Qzec.
+Import Qzfc3 Qz1237.
+Import Qz201.
+Import Qz202.
+Import Qz203 Qz205.
+Import Qz479.
+
+
+
+Import Qz1f72 Qz2019 Qz47f.
+Import Qz11c1.
+Import Qz1b7f Qz1bf1.
+Import Qz1c70 Qz1c04 Qz1bfd Qz1c00 Qz1c02.
+Import Qz1c17 Qz1c0f Qzfc5.
+Import Qz1c1d.
+Import Qz1c1a Qzfc2.
+Import Qz1401 Qz140f Qz4a1 Qz49e Qz1416.
+Import Qz201a Qz1bf2 Qz1c72 Qz1c84 Qz1c83.
+
+Import Qz201b Qz482 Qz1c01.
+Import Qz1910 Qz1911.
+Import Qz1412 Qz1914.
+Import Qzef1 Qz1410 Qz1915 Qz1918 Qz1919.
+
+Import Qz1928 Qz1ba7 Qz17aa.
+Import Qz1c05 Qz1ba8 Qz1b30 Qz13e7 Qz1b20 Qz1b1f Qz13b8 Qz1b27 Qz13eb Qz13e3 Qz1b21.
+Import Qzf15.
+Import Qzf17 Qz504 Qz500 Qz6f3 Qz502 Qzf18 Qz506.
+Import Qz6eb Qz6ec Qz6f5.
+Import Qzf1b Qzf1c.
+Import Qz1c06 Qzf1d Qzf40 Qz1418.
+Import Qz1c82 Qz1c73 Qz7cd Qz13d6.
+Import Qz201d Qz201e Qz1414.
+Import BBJump Qz2020 Qz1417.
+Import BBSwap Qz2022.
+Import Qz2023 Qz2024 Qz1fea Qz1925.
+Import Qz2025 Qz2026.
+Import Qz2027 BBPc.
+Import Qz2028 Qz2029 Qz1bd9.
+Import Qz202a Qz202b Qz202c Qz202d Qz1cb1 Qz1429 Qz1c85 Qz1c22 Qz1c2b.
+Import BBCopy Qz2084.
+Import Qz12f2 Qz7f8 Qz13c1.
+
+Import Qze15 Qz17cf Qz785.
+Import Qz1974.
+Import Qz174a Qz17ce Qz17d1 Qz17d2 Qz1936 Qz13fd Qz281.
+Import Qz1973 Qz1983 Qz1982 Qz1793 Qz191 Qzd93 Qzdd1 Qz1976 Qz1984 Qz1985.
+Import Qz1c41 Qz125c.
+Import Qz1c44 Qz1c42 Qz1c43 Qz16f3.
+
+
+
+Import Qz47e Qz47d Qzf54 Qzf4f Qz47c Qz280 Qz22 Qz474 Qz47b Qz2de Qzf55.
+Import Qz178c Qzf56.
+Import Qz311 Qz33d Qz480 Qz143.
+Import Qz18bb Qz18c0 Qzf20.
+Import Qz1980 Qz203b Qz1972 Qz12dc Qz1929 Qz1971 Qz196f Qz196e Qz197c.
+Import Qz197b Qz1b51 Qz2045 Qz2046 Qz1977 Qz1720 Qz95a.
+Import Qz1b52 Qz1b56.
+Import Qz1975 Qz13e2 Qz17d0 Qz1248.
+Import Qz16c9 Qz13e1.
+
+Import Qz2048 Qz1ebb Qz2047 Qz1970 Qz337 Qz1c45.
+
+
+Import Qz1eb9 Qz1ebc Qz1c9c Qz1c9b Qz18f Qz477 Qz49c Qz4a4 Qz2d7 Qz4a2 Qz1223 Qz12a Qzf0e Qz314 Qz2c0 Qz11ad.
+Import Qz101 Qza2 Qzed.
+Import Qz1eba Qz2038 Qz1c6b.
+Import Qz1257 Qz165e Qz5d7 Qz463 Qz248 Qz633 Qzc8c Qz432 Qz168e Qz348 Qz255.
+Import Qzd Qzf Qzb Qz2da Qz258 Qz256 Qzfa Qz9f4 Qzd9e Qz3c6 Qz1037 Qz136.
+Import Qz96 Qz12c Qzd9f Qzda2 Qz275 Qz2c4 Qz200 Qz206 Qz1d0 Qza0 Qze04 Qzd80.
+Import Qzd8c Qzdfe Qz1e Qz257 ProtectedGlobal Qz1a0 Qz9b Qz1e3 Qze74 Qzee7 Qz2e8 Qz2d0.
+Import Qz361 Qz6f Qzeb Qzc4 Qz1e8 Qz4d6 Qz483 Qzee8 Qz4d0 Qz4c7.
+Import Qzee9 Qzeeb Qze14 Qz1e2 Qz489 Qz30f Qze0d Qze13 Qz2ef Qz160 Qz133 Qz1dd.
+Import Qzeec Qzeed Qz487 Qza1 Qzef3 Qzef4 Qzef0 Qzef2 Qz505 Qzf0a Qzf09 PlacedSites.
+Import Qzfe0 Qzfe1 Qzfe2 Qz4d4 Qzf36 Qz788 Qzb4 Qz190 Qz36b Qzfec RunInvCont Qzfe3.
+Import Qz959 Qzfe5 SiteEm Qzfd7 Qzfd6 Qzfbb Qzfc1 Qzfaa Qzfc9.
+Import Qzfd5 Qzfb3 Qzfe8 Qzfed Qzfee Qzfea Qz469 Qz468 Qz46c Qzefe Qz957 Qzfef.
+Import Qz958 HandlerFam3 Qzff0 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz956 CoreSites3.
+Import Qz1026 Qz1e4 Qzd5 Qz1ff Qz1027 Qzaf Qzb0 Qz2e9 Qz1028 Qz953 Qz509 Qz1029.
+Import Qzfcf Qzfce Qz15e Qzfbd Qz1e6 Qzfb1 Qz135 Qzfb0 Qz102a Qz1032 Qz1033 Qz1034.
+Import Qz1036 Qz426 Qz424 Qz422 Qz11 Qzfd8 Qz1031 Qz99 Qz2c1 Qz1038 Qz8ee Qz1252.
+Import Qz1253 Qz1254 Qz1255 Qz1256 Qz1053 Qz7b0 Qz14c9 Qz5d4 Qz5d5 Qz306 Qz15 Qz5d6.
+Import Qz30a Qz5d8 Qz168a Qz1684 Qz1685 Qz1688 Qze8a Qz350 Qz1022 Qz168b Qz852.
+Import Qz98a Qz862 Qz987 Qz988 Qz640 Qz163 Qzff3 Qz2be Qz9f1 Qzff4.
+Import Qzd23 Qzff6 Qzff7 Qz98c Qz85d Qz197 Qz9f3 Qzd24 Qz7b5 Qz45e.
+Import Qz342 Qz26 Qz30c Qz310 Qz9af Qz993 Qz459 Qz46a Qz858 Qz377 Qz428 Qz7f3.
+Import Qz7f2 Qz7b2 Qz7a8 Qz34b Qz5ec Qz7b3 Qz7cf Qz345 Qz9f8 Qzd28 Qz7b4.
+Import Qzff9 Qz7ca Qz5d1 Qz795 Qz7d9 Qz7ce Qz9c8 Qz7d0 Qz339 Qz7ad.
+Import Qz7d1 Qz7f7 Qz3d4 Qz34e Qz341 Qzd81 Qz7d6 Qz969 Qz850 Qz7ae Qz7d2 Qz7f0.
+Import Qz1009 Qz1008 Qz100a Qz1de Qzc7 Qz5cb Qz647 Qzd25 Qzaff Qzff5.
+Import Qz1007 Qzffa Qz1d6 Qz128 Qzd9 Qz166 Qz171 Qz1d7 Qz98 Qz8e Qz18e Qz3eb.
+Import Qz1d8 Qz2d4 Qz4f8 Qz789 Qz2e6 Qz37d Qz954 Qz9c5 Qzef5 Qz955 Qzefb.
+Import Qzefc Qz869 Qz466 Qz259 Qzeff Qzf00 Qzf03 Qzf04 Qz2d2 Qzfb8 Qzda6 Qz25d.
+Import Qz327 Qzfb9 Qzfe9 Qz100b Qz1011 Qz1012 LowCells Qz1013 Qz1014 Qz1017 Qz1018 Qzddd.
+Import Qz769 Qz1019 Qz101a Qz101b Qz4b2 Qz101c Qz1020 Qz45f Qz4b6.
+Import Qz4b5 Qz168c Qz168d Qz101d Qz101f Qzd9b Qz4b1 Qz101e Qz1689 Qz1687 Qz9ab.
+Import Qzcef Qzd78 Qzd7f Qzd79 Qzd77 Qza01 Qz1518 Qz822 Qzc41 Qz157f Qza14 Qza27.
+Import Qz157e Qz1150 Qz9cc Qz1537 Qz1509 Qz14eb Qzd02 Qz9b0 Qz84f Qzd04 Qz1493 Qzd6b.
+Import Qz157d Qz156d Qzafe Qz1487 Qz157c Qz1564 Qz1559 Qz155b Qz14ff Qz14fd Qz14d4 Qz1532.
+Import Qz1508 Qzdf8 Qz9a8 Qzdfa Qzd0f Qz1485 Qz155a Qze78 Qzd7b Qz819 Qzd97 Qz89e.
+Import Qz84d Qz848 Qzc45 Qzebc Qzf46 Qz1576 Qza12 Qz1bd Qz80b Qz15b1 Qza2a Qzb48.
+Import Qzb49 Qzb33 Qz1d1 Qz7b1 Qz9b1 Qz50f Qz9c9 Qz9d4 Qz9dd Qz351 Qz1db Qz462.
+Import Qz9e1 Qz847 Qz849 Qz9ca Qz9d8 Qz81f Qz9d9 Qz9fb Qz9fa Qza02 Qz9f9.
+Import Qz9f7 Qz637 Qza15 Qz3b0 Qz9bd Qz1d4 Qza16 Qza1e Qza1f Qza20 Qza29 Qza17.
+Import Qzb2d Qzb2e Qzb4a Qzb2f Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4.
+Import Qz6a7 Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7 Qzcb8 Qzcad Qzc81 Qzcb9 Qzcbf.
+Import Qzcbd Qzcc0 Qz7a5 Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qzce5.
+Import Qz208 Qzce8 Qzce7 Qzceb Qzcf0 Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f.
+Import Qzd5d Qzd5b Qzd60 Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qzc44 Qzd73 Qzd74 Qzd69.
+Import Qzd6c Qzc42 Qzd75 Qz5bd Qza0c Qz80c Qza11 Qzd7a Qzd8a Qz84b Qzdfb Qz465.
+Import Qz309 Qz1ee Qzd22 Qzd2e Qzd2d Qzdfc Qzeba Qz8a6 Qzebb Qzb1 Qz15b2 Qz1580.
+Import Qz15b3 Qze76.
+Import Qz169f.
+Import words alignment.
+Import Qz100d Qz1692 Qz1695 Qz1694 Qz16a0 Qz16a1.
+Import Qz16a2 Qz1696 Qz1258 Qz16a4 Qz16a7 Qz16a5 Qz16a8.
+Import Qzcac Qz16ab Qz1697 Qz1698 Qz1699 Qz169a.
+Import Qzf02 Qz1690 Qz168f Qz1691 Qz4ae Qz169b Qzc1 Qzed Qzecf Qz7cd Qz1693.
+Import Qz381 Qzff Qz9a Qz382 Qz383 Qz8a Qz100 Qz159 Qzf2 Qz384 Qz385.
+Import Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qzf6 Qz343 Qz250 Qz137.
+Import Qz3de Qz3ab Qz3b2 Qz9d Qzb2 Qzc Qz3df Qz9c Qz3e0 Qz3e1.
+Import Qz22 Qz76 Qz2c0 Qz3e3 Qz3d6 Qz32d Qz112 Qz3e4 Qzf0 Qz3e5 Qz3e7.
+Import Qz3e6 Qz3e8 Qz3e9 Qz3ea Qz3ec Qz3ed Qz3ee Qz3ef Qz3f0 Qz3aa Qz3f1 Qz3f4.
+Import Qzcb Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz332 Qz32c Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f Qz45d Qz45c Qz45a Qz307 Qz308 Qz336 Qz317 Qz313.
+Import Qz25e Qz46b Qz46f Qz464 Qz207 Qz7cc Qz7aa Qz773 Qz747 Qz470.
+Import Qzf06 Qz491 Qz37f Qz100c Qze07 Qz100f Qz1010 Qz169c Qz169d Qz9e8 Qz1021 Qz169e.
+Import Qz476 Qz312 Qz33e Qz33f Qz340 Qz2e4 Qz1d5 Qz34d Qz34f Qz352 Qz353.
+Import Qzd7 Qz355 Qz4b0 Qz2e2 Qz1d9 Qzc0 Qz3c4 Qz3d0 Qz3cf Qz4b7 Qz4b8 Qz9cf.
+Import Qz9d3 Qz9d5 Qz9d1 Qz9cb Qz9d6 Qz5e2 Qz305 Qz7f8 Qz311 Qzd9c Qzde4.
+Import Qz16ac Qz16b2.
+Import Qz16a6 Qzb45 Qzb42 Qz16a9 Qz16aa Qz16af Qz16b1 Qz16b0 Qze Qz16ae Qz1259.
+Import Qz7a6 Qz20e Qz12 Qz3d7 Qz429.
+Import Qz16b4 Qz16b3.
+Import Parameters SourceSemantics.
+Import option.
+Import Qz13bb Qz125a Qz125b Qz125c Qzcc9 Qzcc7 Qz2ed Qzcca Qzcc5 Qzcc6 Qz1e0 Qz1df.
+Import Qz209 Qz3da Qz90 Qz8f Qzcc2 Qza2 Qz17 Qzcc8 Qza Qz77 Qzfb Qzf7.
+Import Qz2ee Qz4c4 Qzcc3 Qzcc4 Qz78 Qz79.
+Import Qz130d Qza35 Qza36 Qz9e1 Qz7a5 Qz1259 Qz9af Qz7a6 Qz16b3 Qz16b5.
+Import Qz8a5 Qz19b Qz7d8 Qz7da Qz7db Qz7ee Qz7ef Qz7e9 Qz5be Qz19f.
+Import Qz1c0 Qz1b6 Qz7f1 Qz51e Qz5da Qz5bf Qz55b Qz7f4 Qz7f5 Qz5c9 Qz7f6 Qz525.
+Import Qz5c7 Qz7fc Qz7fb Qz7fd Qz802 Qz803 Qz81b Qz818 Qz81c.
+Import Qz19a Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz81e Qz83a Qz838 Qz82c Qz834 Qz83b Qz5ca Qz823 Qz83c Qz820 Qz846.
+Import Qz845 Qz84a Qz84c Qz9de Qz9df Qz9e0 Qz9c7 Qz9e2 Qza34.
+Import Qz16b6 Qz16b8 Qzcbd.
+Import Qzcbc Qzcff Qzcfe Qz16b7.
+Import Qz16c3 Qz16c2.
+Import Qz16c1 Qz30b Qz30d Qz30e Qz95 Qz16bf LinRel Qz16be Qz16b9 Qz16ba Qz16bb LinDom.
+Import Qz3b1 Qz123 Qz16c0.
+Import Qz16c4 Qz16c8 Qz16db Qz16da Qz16af.
+Import ZArith.
+Import Qz1264 Qz13ba Qz16c5 Qz16c6 Qz16c7 Qz16cc Qz16cb Qz16d0 Qz16d2 Qz1265 Qz16ca Qz16ce.
+Import Qz95a Qz502 Qz7a0 Qz98b Qz16d6 Qz16d5 RmdEffect ShaEffect.
+Import Qz16dc.
+Import Qz16f0 Qzce0 Qz16b3 Qz16b6 Qz16b8 Qzcbd Qz1697.
+Import Qz427 Qz16dd Qz16e0 Qzbfc Qzcba Qz16e2 Qz5ef Qz16e4 Qz102e Qz16e5 Qzff8.
+Import Qz10d5 Qz16e6 Qz16e7 Qz16ea Qzccc Qzce1 Qz16eb Qz16ec Qzcdf Qz16ed Qz16ee.
+Import Qz16ef Qzccb Qz13c1 Qz13be Qz13bf Qz13c0 Qz13bd Qzcd3 Qz16f1.
+Import Qz16f2 Qz16f3 Qz16f4 Qz16f5 Qz16f6 Qz16f7 Qz16f8 Qz16fa Qz16fb Qz16fc.
+Import Qz125a Qz1257 Qz1255 Qz1034 Qz953 Qz1029 Qz1038 Qz1011.
+Import Qz1c0 Qz1be Qza0d Qz19c Qz1bb Qz1b6 Qz1a0 Qz1bd Qz1b9 Qz1ae Qz195 Qz19a Qz12c.
+Import Qz7b2 Qz7a8 Qz258 Qz248 Qz256 Qz957.
+Import Classical.
+
+Import Qzdeb Qz169d.
+
+Import Qz428 Qz429.
+Import Qz170b.
+Import Qz1706 Qz1705 Qz84d.
+Import Qz171b Qz1716 Qz170c Qzf1f Qz348 Qz1709 Qze13 Qz84f Qzd6c.
+Import Qz171c Qz1724 Qzf32 Qz1725 Qz1726 Qz170a Qzf95 Qzf26 Qz1701 Qzf2b.
+Import Qz1727 Qz170f Qz170e Qz170d Qz16fb Qzd77 Qze02.
+Import Qz1728 Qz160a Qz1609 Qz163d Qz5cd Qz1633 Qz1631 Qz1638 Qz1607 Qz1636 Qz162b.
+Import Qz1707.
+Import Qzd80 Qzd7d Qzd79 Qzd78 Qzdff.
+Import Qzf20 Qzf0f.
+Import Qz172b.
+Import Qz15ea Qz822 Qz846 Qzd81.
+Import Qzdf4 Qz1612 Qz1613 Qz161c Qzd6e Qz9af Qz15cf Qz161b Qz15da Qz15f2.
+Import Qz172e.
+Import Qzf8d Qzf8f Qz123c Qzf8b.
+Import Qz1730 Qz162f.
+Import Qz1732.
+Import Qzc45 Qze6a Qze6d.
+Import Qz1734.
+Import Qz172f Qz1615 Qz162e Qze35.
+
+
+Import Qz1738 Qz1736 Qzd7b.
+Import Qz1739.
+Import Qz173a Qz1733 Qz1634.
+Import Qz162c Qz1629 Qz163a.
+Import Qz173e Qz173f.
+Import Qz1731 Qz1735 Qz817.
+Import Qz1741 Qzdee Qz1666.
+Import Qz1742 Qz1744 Qz142d Qzdec.
+Import Qz1737 Qze03 Qze2a.
+Import Qz1745 Qz1740 Qz173c Qz173b Qz15fd.
+Import Qz849 Qz848 Qz81f Qz89e Qz84a.
+Import Qz1747 Qz172c Qz172d Qz172a Qz1210.
+Import Qz1746 Qz1657 Qz1639 Qz1650 Qz1748 Qz169b Qz1729 Qz281.
+Import Qz174a Qz17ce Qz17cd Qz174c Qz17d1.
+Import Qze14 Qze15.
+Import Qzdfe.
+Import Qzee9 Qz4d0.
+Import Qz1025.
+Import Qzee8 Qz17d2.
+
+
+
+Import Qz1c6.
+Import Qzec Qz1205 Qz972 Qzf9.
+Import Qz1208 Qz1e7 Qz1225 Qz1c4.
+Import Qz71e.
+
+Import Qz1c98.
+Import Qz1226 Qz1c9d Qz204b Qz192f.
+Import SiteEm Qzfed Qzfea Qz469 Qzfef PlacedSites Qzf0a HandlerFam3 Qzf09 Qzff0 Qzfe1 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz1ff Qzfe2 Qzfe3 Qz959 Qz509 Qzfcf Qzfce Qz15e Qzfbd Qz1e6 Qz1e8 Qz160 Qz505 Qzfd6 Qzfd7 Qzfc9 Qzfd5 Qzfb1 Qz135 Qz133 Qzfb0 Qzfbb Qz956 Qz1032 Qz1033 Qz1034 Qz1036 Qz426 Qz424 Qz422 Qz1037 Qzfd8 Qz1031 Qz1e4 Qz1027 Qz1028 Qzfee Qzfe8 CoreSites3 Qz2c1 Qz1026 Qz8ee Qz1252 Qz1253 Qz1254 Qz953 Qz958 Qz1255 Qz1257 Qz1264 Qz1258 Qz1259 Qz13ba.
+Import Qz16c5 Qz16c6 Qz125a Qz16b9 Qz16ba Qz16bb LinDom LinRel Qz16be Qz3d4 Qzcc5 Qz16c7.
+Import Qz204a Qz16c8.
+Import Qz1973 Qz2034.
+
+
+Import Qz204e Qz204f Qz2050 Qz2051.
+Import Qz2039 Qz2052 Qz2053 Qz1c45.
+Import Qz2054 Qz2055 Qz49b.
+Import Qz2e9 Qz2056 Qz2058 Qz1afd.
+Import Qz2059 Qz2049.
+Import Qz310 Qz342.
+Import Qzf59.
+Import Qzf5a.
+Import Qzf5d Qze73.
+
+Import Qz7f8 Qz7f7 Qz7b2.
+
+Import Qz46a.
+
+
+
+Import Qz205a Qz13db Qze0d Qz1a84.
+Import Qz1ea1 Qz1ea2 Qz1ea4 Qz1ee6 Qz1e56 Qz205b.
+Import Qz205e.
+Import Qz205f Qz2061 Qz2038.
+Import Qz13b6 Qzf5b Qz13b7.
+Import Qz364 Qz775.
+
+
+Import Qzf4e.
+Import Qzb1 Qz47f Qz274 Qz482 Qz499.
+
+Import Qz481 Qz280 Qz47e.
+Import Qz49d Qz95.
+Import Qz49e.
+Import Qz49f Qz4a1 Qz4a9.
+Import Qz975.
+Import Qz2062 Qz1a86 Qz976 Qz20.
+Import Qz125c Qz1708 Qz2063 Qz960 Qz16f2 Qz11.
+Import Qz2065.
+Import Qza14.
+
+Import Qz468 Qz46c Qzefe Qz957 Qz45e Qz6de.
+Import Qz785 Qz10b3 Qz487 Qz12dc.
+Import Qz13b4 Qz955 Qz47c.
+Import Qz13b9 Qzf5f Qzf5e Qz13c1.
+Import Qz47b Qz47a.
+Import Qzf63.
+
+
+Import Qz4fb Qz4f9 Qz4c7.
+Import Qz4d4 Qz4ce Qz4c9 Qzeee Qzeef Qz4cf Qz4cd Qz4cc.
+Import Qz78 Qz79.
+
+Import Qz1eb9 Qz1c6b Qz1eba Qz1ebb Qz1029 Qz1c9c Qz102a Qz1c9b Qz1038 Qz18f Qz477 Qz2d9 Qz49c Qz4a4 Qz2d7 Qz4a2 Qz1223 Qz12a Qzeec Qz314 Qz2c0 Qz11ad.
+Import Qzf11 Qz1720 Qz197a Qzf60 Qz1ae1 Qz496 Qze32 Qza12 Qze00.
+Import Qz143a Qzf46.
+Import Qz122d Qzfc5.
+Import Qz1192 Qz309 Qz463 Qz248 Qz45c Qz464 Qz462 Qz459.
+Import Qz1ebd Qz1ebc Qz2035 Qz2085.
+Import Qz2069 Qz2086.
+Import Qz87e.
+Import Qz7ca Qz95f Qz777 Qz111c Qz87a Qz1e3 Qzf58 Qzf5c Qzf61 Qz47d Qzf62 Qzf54 Qzf4f Qz350 Qz50f Qz7ad Qz339 Qz351 Qz30c Qz473 Qzd9f Qz380.
+Import Qz878 Qz25e Qz13c2 Qz13d2 Qz7d9 Qz13c8 Qzede Qz95c Qz33b Qz950 Qz13c7 Qzda1.
+Import Qz1c6d Qz1b7f.
+Import Qzef0.
+Import Qz2d1 Qz2ce Qz2bb Qz25c.
+Import Qz2d2.
+
+Import Qz97c Qz869.
+
+Import Qz1b08.
+Import Qz2cb Qz978 Qz979.
+Import Qz2cc Qz1b09 Qzda5 Qzed Qz97b Qz977.
+
+
+Import Qz2dd Qz2da Qz2d6.
+Import Qz165 Qz164 Qz203 Qzfa.
+Import Qz356 Qz2e5 Qz206 Qz275 Qz2e4.
+Import Qz2d3 Qz190.
+Import Qz358.
+Import Qz359.
+Import Qz2e7 Qz35a Qz35b Qz2db Qz2dc.
+Import Qz258 ProtectedGlobal Qz202 Qz35d Qz360 Qz35c.
+Import Qz361 Qz362.
+Import Qz36a Qz366.
+Import Qz36c Qz376 Qz374 Qz375 Qz2e8 Qz200 Qza1.
+Import Qz378 Qz37a.
+Import Qz2c4 Qz312 Qz33e Qz209 Qz1dd Qz15.
+Import Qz26.
+Import Qz257 Qz37d Qz256 Qz255 Qz489 Qz30f Qz483.
+Import Qz782 Qz786 Qz37b Qz33f Qz781 Qz479.
+Import Qz787 Qz951 Qz78a.
+Import Qz12b Qz4f8 Qz2d0 Qz377 Qz967.
+Import Qz1ad4 Qz2cd Qz2c6.
+Import Qz1b0b Qzaf.
+Import Qz1b0a Qz1b0c Qz1b0d Qz1add Qz1b01 Qz769.
+Import Qz1b0e Qz1b16 Qz1af5 Qz97d Qz97a Qz1b14 Qz1af3 Qz1af1 Qz3c6 Qz10c4.
+Import Qz1b17 Qz1b19 Qz1b1a.
+
+Import Qzf33 Qzf34 Qzf37.
+Import Qzf76 Qzf38.
+Import Qz122e Qz13d7 Qz13d8.
+Import Qz13de Qz13df Qz13dd Qz13d4 Qz13dc.
+Import Qz13e0 Qz363 Qz357 Qz4c6 Qz2e6.
+Import Qz965 Qz207.
+Import Qz1b1f Qz13e7 Qz13e1.
+Import Qz204c Qz788 Qz981 Qz980.
+Import Qz33c Qz1d6 Qz1e2.
+Import Qz33d.
+Import Qz474.
+Import Qz2068 Qz204d Qz2064 Qz475 Qz13d6 Qz2df Qzda6.
+Import Qz13d3 Qz36b.
+Import Qz1f71 Qz1b80 Qz1c6e Qz1b7e Qz13e2 Qz352 Qz476 Qz13b8 Qz122f Qzf0e Qz13e3.
+Import Qz2087 Qz2028 Qz45f Qz2047.
+Import Qz2088.
+Import Qz128 Qzd9 Qzb0 Qz25 Qz191 Qz8e.
+Import Qz1f Qz171.
+Import Qz193 Qz13a Qz129.
+Import Qz194 Qz8b.
+
+
+Import Qz1a7.
+Import Qz196 Qzf6 Qz70 Qz6f Qzeb Qzbf.
+Import Qz1a8 Qz1d0 Qz1a9.
+
+Import Qz18e.
+Import Qz572 Qz571 Qz52e.
+Import Qz1a0 Qz5c8 Qz9b Qz1ae Qz1b9 Qz19d Qzd5 Qz9c Qz9d Qzc4 Qzb Qzc7 Qz136 Qz1b8 Qzfe Qz1bd Qz819 Qz12c Qzb4 Qz96 Qz199 Qz99 Qz8a Qzf Qzd Qz318 Qz1700 Qz1ad8 Qz198 Qz195.
+Import Qz1b5 Qz19c Qz7e2 Qz1bb Qz22 Qz99e.
+Import Qz7e3 Qz512 Qz5a4 Qz514 Qz16fe Qz16fd Qz1ac9 Qz16ff Qz1b7 Qz1bc Qz1ad0 Qz515 Qz197 Qz564 Qz1b6 Qz1e Qz19a Qz59c Qz594 Qz1c3 Qz1b0 Qz1b3 Qz54d Qza0 Qz1ad9 Qz534 Qz192 Qz1ad Qz1ad7.
+Import Qz1adc Qz1adb Qz5ca Qz432 Qz1aca Qz19f Qz1acd Qz1ada Qz53d Qz7fc Qz7fe Qz2ef Qz1ad3 Qz1acb Qz1ad2.
+Import SourceAllocation.
+Import Qz1b02.
+Import Qz1b06.
+Import Qz1b07 Qz1adc Qz1b25.
+Import Qz7f5.
+
+
+
+Import Qz4cd.
+Import Qz13fd Qzeed.
+
+Import Qzf76.
+Import Qzfcb Qz13dd Qz13d4.
+Import Qz13de Qzee8 Qzeef Qzf35 Qzeee Qz4d4 Qz4d0 Qzf36.
+Import Qz1e8 Qz4d6.
+
+
+Import Qz19ce.
+Import Qz1210.
+Import Qz1ba8.
+
+Import Qz1c30.
+Import Qzc1.
+Import Qz1c3c Qz1c33 Qz13fe Qz2e9 Qz186a Qz1c3b Qz1c32 Qz1b42 Qzfc9 Qz1265 Qz1c1d Qz95.
+Import Qz4c5 Qz1c24.
+Import Qz1c40 Qz17aa.
+Import Qz1c4b Qz1c50.
+
+Import Qze14 Qz1c4f Qz277 Qz1ba9.
+
+
+Import Qz1c2f Qzfe5 Qz1ff Qz157f Qz1bd3 Qzeeb Qz1e4 Qz192f Qzfaa.
+Import Qz1c53.
+Import Qz1c56.
+
+
+Import Qz1c57 Qze8f Qz1c58.
+
+Import Qz1bff.
+Import Qz1d7f.
+Import Qz1bf0 Qz1414 Qzf45.
+
+Import Qzf39.
+Import Qz11bf Qzef1.
+Import Qz11c0.
+Import Qz480 Qz9f4.
+Import Qz2089.
+Import Qz208a Qz208b Qz202a Qz2088.
+Import Qz1bd7.
+Import Qz959.
+Import Qz102a Qz8e0 Qz1cbf Qz3bd.
+
+Import Qz4cc Qz129 Qz135 Qz4c9 Qz9d.
+Import Qzf33 Qzf19.
+Import Qz120e Qz120c.
+Import Qz1c4c Qz49b Qz35f Qz4f8 Qz876.
+Import Qz1c5c Qz1156.
+Import Qzf73 Qzf38.
+Import Qz11e9 Qz191f Qze74.
+Import Qz1c47 Qz1c5f Qzddd.
+Import Qzf6b.
+Import Qzf69 Qzf6e.
+Import Qzf6f.
+Import Qz1b14 Qz1b0d Qz196e.
+
+Import Qz1b33 Qz1b80 Qz473.
+
+Import Qz1b34 Qz1b3c Qz788 Qzefe Qz468 Qz46c Qz1192 Qz312.
+Import Qz1b82.
+Import Qz1b81 Qz471 Qz2d4.
+
+Import Qz1b3b.
+Import Qzf0c Qz4ae Qz2d2 Qzecf Qz4c6 Qz3c6 Qzb4 Qz2d0 Qz965 Qzef3 Qzda6.
+
+Import Qzda3 Qzf70 Qzef5 Qzd9 Qz1d8 Qz99.
+
+Import Qzf68.
+Import Qz9c5.
+
+Import Qz27b Qz27c Qz37f Qz380 Qz37e MessageFields.
+
+
+Import Qz1c60 Qz1c65 Qz13c4 Qzf02 Qz1b17 Qz1ba5 Qz13c3.
+Import Qz1c66 Qz1b4a Qz375 Qz1ba6 Qz143a.
+Import Qzf7d Qz982 Qz2ce.
+Import Qzd9f.
+
+Import Qz1acd Qz1b03 Qz1acb Qz1add Qz1adb Qz16fe.
+Import Qz1b2b Qz1b2d Qz1401 Qz13ff Qz1b2a Qz1b1d Qzef0 Qz4c7.
+Import Qz1b2e Qz1b2f Qz1403 Qz1417 Qz2e8 Qz361 Qzee5 Qz362.
+Import Qz13e9 Qz13d9 Qz122e Qz122f.
+Import Qz13e0 Qz13d3 Qz769.
+
+Import Qz1b26.
+Import Qz1b31 Qz13eb.
+Import Qz1c59 Qz1b20 Qz1b27 Qz1b1a Qz1b21 Qz1b29.
+Import Qz13b8.
+Import Qz1c67 Qz1cb7.
+Import Qz1cb9 Qz16d1 Qzee1 Qz197c.
+
+
+
+
+Import Qz1c54 Qz4a1 Qz49e Qz49f Qz4a0 Qz27a Qz1252 Qzdaa.
+Import Qz1c52 Qz1f40 Qz1c51 Qz972 Qz22.
+Import Qz13e1 Qzf58.
+Import Qz1ba7 Qz1c4a.
+Import Qz1cb6 Qz1cb4 Qz95b Qz1c5b.
+
+Import Qz1cbc Qz1cbb Qz1930.
+Import Qz986 Qz489 Qz980.
+Import Qz2df.
+Import Qz1c6c Qz18e Qz274 Qz1ae7 Qzf1f Qz122d Qz1b0f.
+Import Qz1b7f Qz1c6e Qz121e Qz13e3 Qz1b1f.
+Import Qz1c06 Qz13e2 Qz1b7d Qz1b30 Qz1418.
+Import Qz1c07 Qz1bf2 Qz1bf1.
+Import Qz1b7e Qz1c5a Qz13e7 Qz1c68.
+Import Qz1c10 Qz1c04 Qz1c02 Qz207.
+Import Qz1c6f Qz1bb9 Qz1c00 Qzf20 Qz1a68 Qz1bfd.
+Import Qz1c18 Qz1bc8.
+Import Qz1c71 Qz1c70.
+Import Qz1c19 Qz1c17 Qz1c73 Qz7cd.
+Import Qz1c23 Qz1c22 Qz1c85.
+Import Qz1c25 Qz1bd9.
+Import Qz1c2c.
+Import Qz1c2b.
+Import Qz1c8c.
+Import Qz1cb3 Qz1cb2 Qz1cb1.
+Import Qz1c3e Qz1c3d Qz1c31 Qz1c2e Qz1029.
+Import Qz1cbe.
+
+Import Qz47d.
+Import Qz203 Qz481 Qz482 Qz47f Qz47c Qz8a.
+
+Import Qz483.
+Import Qz256 Qz1de Qz255 Qz476.
+Import Qz484 Qz479 Qz206 Qzfa Qz200.
+Import Qz485 Qz486.
+
+Import Qz487.
+Import Qz488.
+Import Qz48c.
+Import Qz48d.
+Import Qz48e Qz48f.
+Import Qz490 Qz492.
+Import Qz352 Qz2dc.
+Import Qz35c Qz2da Qz12a Qz190 Qz357 Qz2e6 Qz36b Qz136.
+Import Qz496 Qz12b.
+Import Qz498 Qz499 Qz2d9 Qz2d7 Qz472.
+Import Qz49a.
+Import Qz49c.
+Import Qz4a5 Qz37d Qz378.
+Import Qz258 Qz4a6 Qz4a7 Qz359 Qz35e Qz1d2 Qz358 Qz36a Qz2dd.
+
+
+Import Qz1cba Qz1cb5 Qz1c55 Qz171 Qz377 Qze0d.
+Import Qz4a8.
+Import Qz11ad Qzf0e.
+Import Qz278 Qz253 Qz24b Qz252 Qz251 Qz6f Qzeb Qzec Qz116 Qzfc Qz127 Qz144.
+Import Qz279 Qz209.
+
+Import Qz1cc0 Qz1c2d.
+Import Qz826.
+
+Import Qz1f42 Qz1f41 Qz11be Qz1f43 Qz1cc1.
+Import Qz1cc3 Qz1cc2 Qz1cc4.
+Import Qz1cc5 Qz1cc8 Qz1cc9 Qz1cc7 Qz1cc6.
+Import Qz1cca.
+Import Qz1f44 Qz1ccb.
+Import Qz9a8 Qz525.
+Import Qz5be Qz51e Qz5c7 Qz7e9 Qz7e7.
+Import Qz1b6 Qz987 Qz9c Qz5c2 Qz5c6 Qz1c0 Qz55b.
+Import Qz822 Qz3cf Qz1a1 Qz5c0.
+Import Qz9a9 Qz81b Qz80b Qz989.
+Import Qz353 Qz9cb Qz9cd Qz350.
+Import Qz818.
+Import Qz197 Qzd12 Qzafd Qz505 Qz1b8 Qzafb Qz34d Qz1d6 Qza27.
+Import Qzd13 Qza07 Qzd5.
+Import Qzd1f Qzd19.
+Import Qze82 Qzb1b.
+Import Qze83.
+Import Qzdfc Qze0e Qze84.
+Import Qze85.
+Import Qzfc5 Qz37c Qz5eb.
+Import Qzf2c Qzf88 Qze02 Qz19f.
+Import Qze66.
+
+Import Qzf95 Qze32.
+Import Qz1169 Qz116a.
+Import Qz116b.
+Import Qze6d Qzf0f Qzf12 Qzf8b Qzf96 Qzf8d Qze6a.
+Import Qz116e.
+Import Qz116f.
+Import Qz119a.
+Import Qzd77.
+Import Qzd80 Qzdff.
+Import Qz309 Qz1ee Qz1198 Qz465 Qz1187 Qz1197 Qzd8a Qzdfb Qzd22 Qzd2e.
+
+Import Qzd01 Qz9cc Qzd2d Qz9f8 Qz957 Qz8a5 Qzcac Qzaff.
+Import Qz1885.
+Import Qz84b.
+Import Qzd78.
+Import Qza2a.
+Import Qz7ca Qzb48 Qzb49 Qzb33.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
+Import Qz9af Qz9b1 Qz7ad Qz9c8 Qz11 Qz1e.
+Import Qz1e3 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz1db Qz1a0 Qz9b Qz30f Qz306.
+Import Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Import Qz9d9.
+Import Qz45f Qz12c Qzb Qzb0 Qzc4 Qz96 Qz9fb Qz9fa.
+Import Qza02 Qz9f9 Qz342 Qz9b0 Qz9f7 Qz34e Qz637 Qza15 Qz3b0 Qz9bd Qz459 Qz2ef Qz1e2 Qz1d4 Qza1.
+Import Qza1e Qza1f Qza20 Qza17.
+Import Qzb2d Qzb2e.
+Import Qzb4a Qzb2f.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7 Qza29 Qz45e.
+Import Qzbe6 Qzbe9.
+Import Qz30c Qzc82 Qzc8b Qzc8c.
+Import Qzc8d Qzcb7 Qzcb8 Qzcad Qz2c1.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5 Qzc7.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qz50f Qzc81 Qzaf Qz257.
+Import Qzce5 Qz208 Qza16.
+Import Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d.
+Import Qzd5f Qzd5d Qzd5b Qzd60.
+Import Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qza0.
+Import Qza01 Qzc44.
+Import Qzd73 Qza12 Qzd02 Qzcef Qzd74 Qzd69 Qzd6c.
+Import Qzc42 Qz89e Qzd75 Qz5bd Qza0c.
+Import Qzd76 Qzd79 Qzd7b.
+Import Qzd7c Qzd7d Qzc45 Qzd7f.
+Import Qzd8c.
+Import Qz819 Qzd81 Qza0f Qzd8d.
+Import Qzdfe.
+Import Ast HostMemory.
+Import Qz1876 Qz118c Qzc41 Qz1197.
+Import Qzf80 Qz2da Qzf81 Qzf83.
+Import Qze33 Qze5d Qzf88 Qze6a Qzd7d Qz4f8.
+Import Qzf8c Qzf0f Qze5e Qza0f.
+Import Qze35 Qzf8e.
+Import Qze6d Qzf8f Qzf8d Qzf27 Qzf26 Qzf28.
+Import Qzf95.
+
+
+
+
+Import Qz1abb.
+Import Qz9a9.
+Import Qz80c Qza11.
+Import Qzd79 Qzd78 Qzd7a Qz9a8.
+Import Qzd7f Qzd8a.
+Import Qzd97.
+Import Qze02 Qzd7b.
+
+Import Qze10.
+Import Qzf22.
+
+Import Qzf12.
+Import Qzea5.
+Import Qzdfb Qz1ee Qz9cc Qzd2d.
+Import Qzdfc.
+Import Qze79 Qze0f Qzd0f.
+Import Qzea6 Qzdfd Qze13 Qzd0e Qzcf7 Qzd02 Qze7b Qze0e.
+
+Import Qzebd Qzebe Qzecb.
+Import Qzecd Qzf11 Qzf1f Qz1172 Qz1173 Qzf14 Qz1163 Qzf2e Qz1174 Qzf2b.
+Import Qza01 Qz1171.
+Import Qzea8.
+
+Import Qz1183.
+Import Qz11a0 Qz119f Qz11a4.
+Import Qz11a6 Qz11a7 Qz1177.
+Import Qz11a8 Qz1175 Qz11aa.
+Import Qze29.
+Import Qzd8d Qz196f Qz196e Qzc45 Qzd80 Qz89e Qz1700 Qza12 Qza0c Qz1607.
+Import Qz1178 Qz117a Qz1179 Qz117e Qze32.
+Import Qz1186 Qz1185 Qz1169 Qz11ab Qz1180 Qz117f Qz1a68 Qz1abc Qz1abd.
+Import Qzf96.
+
+Import Qza2 Qz8e Qz3c6 Qz19b Qz3cf Qz7b2 Qzc0.
+Import Qz209 Qz7d2 Qz7d8 Qz7b0 Qz7d6 Qz7ca Qz7ad.
+Import Qz7da Qz7d9 Qz7b1.
+Import Qz7db Qz7ee Qz7ef Qz7e9 Qz5bd Qz19f Qz1c0 Qz1b6.
+Import Qz7f0 Qz7f2 Qz7f1.
+Import Qz7f3 Qz51e.
+Import Qz5bf Qz5be Qz55b.
+Import Qz7f4.
+Import Qz5c9.
+Import Qz7f6 Qz525 Qz5c7.
+Import Qz7fc Qz7fb.
+Import Qz7fd Qz802.
+Import Qz803 Qz81b Qz818.
+Import Qz81c Qz19a Qz80b.
+Import Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz81e Qz81f Qz83a Qz838 Qz82c Qz834.
+Import Qz83b Qz822 Qz5ca Qz823 Qz83c.
+Import Qz847 Qz1bd.
+Import Qz848.
+Import Qz849 Qz845 Qz846.
+Import Qz84a Qz84b Qz84c Qz7f5.
+Import Qz84d Qz820.
+Import Qz9de Qz9df.
+Import Qz9e0 Qz24e Qz2e3 Qz9c7 Qz311.
+Import Qz9e2 Qz9fa Qz9af Qz4b6.
+Import Qz9fb Qzc2c.
+Import Qzcfd Qz9d1 Qz5d1 Qz9d5.
+Import Qzcfe.
+Import Qzcff Qz8a5 Qz9f8 Qzd00 Qzaff.
+
+
+Import Qzd01 Qz1187.
+Import Qz11b6 Qz1ac3 Qz1ac4 Qz1ac2 Qz1ac1 Qz1abe Qz1abf Qz1ac0 Qzdff Qz1184 Qz1182.
+
+Import Qzea7 Qze11 Qzd22 Qzd2e Qzeb8 Qz876 Qz79a Qz819.
+Import Qz1199 Qzd81 Qz116e Qz116d Qz116b Qzf2c.
+Import Qz116f Qz1170 Qz119b Qz119e.
+Import Qz1ac5 Qz1aba Qz1ac6 Qzf8b.
+Import Qz13d0.
+Import Qz197 Qz640 Qz5cb Qz3d4.
+Import Qz969 Qz508 Qz1d5 Qzb1 Qz2c1.
+Import Qza03 Qzcf3 Qzcf4 Qzc81.
+Import Qzb1b.
+Import Qz15 Qzec9.
+Import Qz1d1 Qza0.
+Import Qz1ac8 Qz1ac7 Qzeca Qza27 Qzafe Qz1886 Qz95b.
+
+Import Qz258 Qz3ba Qz2c4 Qza1 Qz6f Qzeb.
+Import Qzed Qz98c Qz11b2 Qz382 Qz11b1.
+Import Qz465 Qz464 Qz5ec Qz348.
+Import Qz255.
+Import Qz309.
+Import Qz30a Qz30b Qz30c Qz30d Qz30e.
+Import Qz30f Qz306 Qz307 Qz308 Qz248.
+Import Qz1a0 Qz5ce Qz5ed Qz5da Qz5d8 Qz5cf Qz5cc.
+Import Qz5ef Qz45e Qz45d Qz462.
+Import Qz5f0 Qz1e2 Qz432 Qz428 Qz5d7 Qz5d6.
+Import Qz633 Qz9e1.
+Import Qza17 Qz3b0 Qz1df.
+Import Qz5d5 Qz5d4 Qz463 Qza1f.
+Import Qz1ba8 Qz1b2e Qz1b30 Qz1ba9.
+Import Qz17aa Qz1ba7 Qz1b1f Qz1b0d Qzf20 Qzdfe.
+Import Qz9b Qz2e9 Qz186a Qz1c2d.
+Import Qz102a Qz1c2c.
+Import Qz1c24 Qzfaa Qz1bd3 Qz1c25 Qz1e3 Qz95.
+
+Import Qz257 Qz13e9 Qz13d9 Qz13ea Qzf1a Qzf1d Qz274.
+Import Qz1cca Qz1ccb Qz1cc8.
+Import Qz1c2f Qz13eb Qz1b27 Qz1cb5.
+Import Qz3bb Qz11b3 Qzc8c Qz1ccc.
+
+Import Qzf46 Qzf48.
+Import Qz130d Qz1bef Qz45f Qz26 Qz7a5 Qz7a6 Qz16b6.
+Import Qz1bf7 Qz505 Qz4cb Qz22 Qz27c Qz1e5 Qz1bfa Qz1bf9.
+Import Qz13e6 Qzeeb Qze14 Qz1bfe.
+Import Qz1c00 Qz1c03 Qz1915 Qz486.
+Import Qz489.
+Import Qz1c04 Qz1bf3.
+Import Qzeef Qz4d4 Qz256 ProtectedGlobal.
+Import Qz1bf4 Qz1bf5 Qz4d6 Qz4a1.
+Import Qzc4 Qz166 Qz6e2 Qz164 Qz206 Qz203 Qz275 Qzd9.
+Import Qz1bf8 Qzb0 Qz4c5 Qzf1c Qz165.
+Import Qz8a.
+Import Qz754.
+Import Qz438 Qz1bf6 Qz1e8.
+Import Qz1bee Qzf47 Qz1c0f Qz1bf0 Qz1bff Qz785.
+Import Qz1c10 Qz1c11 Qz1c12 Qz1c0e Qz1c0b Qz1c0d Qz1b2b Qz1c07 Qz13e0 Qz13fe Qz13fd Qz1412 Qz1414 Qzf0d.
+Import Qz1c19 Qz1c1d Qz1c21 Qz1c22 Qz1bd7.
+Import Qzf Qzd Qzb Qz16 Qzfab Qz96 Qz12c Qz136 Qz1e Qz15d Qz15e Qzfc5 Qzef0 Qz769 Qz35c Qzaf Qzf0e Qz2d0 Qz99 Qzb4 Qz1e6 Qz9c Qzd9f.
+Import Qz1418 Qz13e7 Qz13e2 Qz13e1 Qz13d3 Qz13e3 Qz122f Qz2e6.
+Import Qz11ad Qzd5 Qz352.
+Import Qz1419 Qzfda Qz1427 Qzfd9 Qz1d0 Qz1dd Qz2ef Qzda6 Qz9d Qz36b Qz12b Qz190.
+Import Qz1c1a Qz1c1b.
+Import Qz1c1c Qz192f Qz12ca.
+Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
+Import Qz11c Qz11d Qz139 Qz37a Qz8e2 Qz10f1 Qz1057 Qz77f Qz94f Qz71c Qz0 Qz751 Qz746 Qz73f.
+Import Qz13b3 Qz1308 Qz130b Qz12f2.
+Import Qz1bae.
+
+
+
+
+Import Qz1bc8.
+
+Import Qz1bd0.
+Import Qz1bd2 Qz1bd5 Qzfaa Qzfb4 Qz1bd4.
+Import Qz1bd6 Qz1bd9.
+Import Qz1bda Qz1bdb.
+Import Qz1bcb Qz1bdc.
+Import Qz506 Qzeed Qzef2 Qzef4.
+Import Qz1e4.
+Import Qz1bdd Qz1bde Qz1bd8 Qz1bd7 Qz11c0 Qz11be.
+Import Qz1bdf Qz1031 Qz160 Qz133 Qz1be0 Qz1be3 Qz1915 Qz48f Qz1416 Qzfda Qz1427 Qzfac Qzfc2.
+Import Qz102a.
+Import Qz1c23 Qz1c26 Qz1be7 Qz1be5.
+Import Qz1bd3 Qz1c24 Qz1c1d Qz95 Qz1bea.
+
+Import Qza07.
+Import Qz192c.
+Import Qz1bc6 Qz1c19 Qz1c18.
+Import Qz1c25.
+Import Qz1c27 Qz502 Qz1c28 Qz1c29 Qz1c2a Qz1c2b.
+
+Import Qz1c06 Qz1928.
+
+
+Import Qz1b13 Qz1af5 Qz1af3.
+Import Qz383.
+Import Qz1b1b Qz1b07 Qz1acd Qz1700.
+Import Qz129.
+Import Qz970 Qz1b1c.
+Import Qz14dd.
+Import Qz1af2 Qz1c6 Qz1b1e Qz1b19.
+
+Import Qzdee Qzdf4.
+
+
+
+Import Qz1b2c Qz1212 Qz1add Qz1b03.
+Import Qz18f.
+Import Qz1b0d Qz1b14.
+
+Import Qz1a68.
+
+
+Import Qzf02 Qz143a.
+Import Qz1b32 Qz1b3b Qzda0.
+Import Qz17aa.
+Import Qz1b47 Qz1b46.
+Import Qz1b25.
+Import Qz15d0.
+Import Qz1ae Qz175.
+Import Qz19b Qz19d Qz199 Qzfe.
+Import Qz19c Qz1b5 Qz1b9.
+
+Import Qz1bb Qz1b7.
+Import Qz195.
+Import Qz1bc.
+Import Qz1be Qz1bf.
+
+Import Qz510.
+Import Qz511 Qz1ad.
+
+Import Qz51f Qz5c1.
+Import Qz19a Qz1ac9 Qz16fe.
+Import Qz1aca Qz16fd Qz579.
+Import Qz1ccf Qz1acb.
+Import Qz519 Qz517 Qz1ac Qz51d Qz51c Qz1ab.
+Import Qz524 Qz1aa.
+Import Qz198 Qz52c Qz515.
+Import Qza10 Qza0e.
+Import Qza13 Qze03 Qz592 Qze19.
+Import Qzd90 Qz53c Qz55d Qz531 Qze1a Qze1b Qze1c Qza0d Qze1e Qz53d Qz318 Qze24 Qz537.
+Import Qze25 Qze2c Qze1f.
+Import Qze2d.
+Import Qze2e Qze2f.
+
+Import Qze52 Qze4e Qze51.
+Import Qze59 Qze34.
+Import Qz9a2.
+Import Qze61.
+Import Qze65 Qze62.
+Import Qz7f5 Qz382.
+Import Qz1cca Qz1ccb.
+Import Qzf41 Qzf42 Qzf44 Qz798.
+Import Qzf45 Qz1411.
+Import Qz13e0 Qz13e7 Qz13d3.
+Import Qz1bcf Qz1bb6 Qz1bef Qz16b6 Qz98d.
+
+Import Qz1c6f Qz1bfc.
+Import Qz1c07 Qz1b2b Qz1bf3 Qz121f Qz486.
+Import Qz1c00 Qz13b8 Qz1bfd.
+Import Qz16b7 Qz130d Qz8a6 Qzd44.
+Import Qz1412 Qz13fe Qz1410 Qzeec Qz13fd Qz192e Qzef3 Qz192f.
+Import Qz1931.
+Import Qz1c10 Qz1b2e Qz1b1f Qz1b26 Qz1b1d Qz1b21.
+Import Qz19ce Qz1c13 Qz1a35.
+Import Qz1cef.
+Import Qz1c78.
+
+
+
+
+Import Qz9ea Qzda4 Qz7cd.
+
+Import Qz97d Qz97a Qz13c3 Qz13c4 Qz13c5.
+
+Import Qz1cf1 Qz1ba6 Qz1b20 Qz1b17 Qz1c60 Qz1b29 Qz1b1a.
+Import Qz1b4a Qz1b31.
+Import Qz1b27 Qz1b30 Qz13e3.
+Import Qz111c Qz13e8 Qz1b7d.
+Import Qz1cb4 Qz1ba7 Qz1c5b.
+Import Qzd08.
+Import Qza2a Qzb48 Qzb49 Qzb33.
+
+
+
+
+
+Import Qz9d8 Qz9d9.
+
+Import Qzb2d Qzb2e Qzb4a Qzb2f.
+Import Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7.
+Import Qzcb8 Qzcad Qzc81.
+Import Qzce8 Qzce7 Qz2be Qzceb.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f Qzd5d Qzd5b Qzd60 Qzd71 Qzd72.
+Import Qzd73 Qzcef Qzd74.
+Import Qzd69.
+Import Qzd8a Qzd97.
+Import Qze79 Qze0f Qzd0f.
+
+Import Qz1173 Qz1163.
+Import Qz1174 Qz1171 Qz1177 Qz116d.
+Import Qz1182 Qz1184 Qz11a0 Qz119f Qz11a4 Qz11a6 Qz11a7.
+Import Qz4cf Qz4ff Qz423.
+Import Qz1ba Qz972 Qz277 Qza8.
+Import Qz278 Qz982 Qz27b Qz4fe Qz2ce Qze07.
+Import Qze08 Qze09 Qzdac Qzdab.
+Import Qze0a Qze05 Qz4f7 Qze0c Qzddc Qzdd4.
+Import Qzf65 Qzf67 Qzf74.
+Import Qzf73 Qzf77 Qzf78 Qzf76 Qzf75.
+Import Qzf7d Qzf7f.
+
+Import Qzfa6 Qzfa7.
+Import Qz11bd Qz11c9 Qz11c6 Qz11ce Qz11d3.
+
+
+Import Qz11d5 Qz11b9.
+
+
+Import Qzf86 Qz985.
+Import Qzf87.
+
+
+Import Qzfa2.
+Import Qzfa4.
+Import Qzfa5 Qzfa3.
+Import Qzfa8.
+Import Qz11d7.
+Import Qz10bb Qz11e7 Qz11d6.
+
+Import Qz1cf6 Qz11e8.
+
+Import Qz13d0.
+
+Import Qzf56 Qz1cf7.
+Import Qz1d5f.
+Import Qz1cbb Qz1d60.
+Import Qz1d61 Qz1d64.
+Import Qz1d65 Qz1d66 Qz1d5d Qzf69.
+Import Qz1d67 Qz1d6b.
+Import Qz1d6e Qz11d4 Qz1d54.
+Import Qz1d73.
+Import Qz1d74 Qz357.
+Import Qz1b7f Qz1d75.
+Import Qz1d76 Qz11c1.
+
+Import Qz1d77.
+Import Qz1d78 Qz482 Qz2df Qz47f.
+Import Qz1d84.
+
+Import Qz1ced Qz1cee Qz1cf0.
+
+Import Qz25f.
+
+Import Qz116f Qz116e.
+Import Qz1cce Qz1ac0 Qz1ccd.
+Import Qz166 Qz4c5.
+
+Import Qz1219 Qz1cea.
+
+Import Qz120d.
+Import Qz1cec Qz120e Qz1ceb Qz1cb5 Qz1cc8.
+Import Qzf4d Qzf4b.
+Import Qz1ae6 Qz121d Qz121b Qz11e9 Qz121c Qzf4f Qzf54.
+Import Qz1ae7.
+Import Qz13eb Qz11f0.
+Import Qz1abe.
+Import Qzf88.
+
+Import Qzf89 Qzf24.
+Import Qzf98 Qzf99 Qzf8a.
+Import Qzf9a.
+Import Qz1183 Qz1186.
+Import Qz11a8 Qz11ca Qz116c Qz116b Qz1170 Qz11d0.
+Import Qz11d2.
+Import Qz1c4.
+Import Qzf96 Qz11d1.
+Import Qz1ccc Qz1418 Qz11ad Qzfc5 Qz13e2 Qz13e1.
+
+
+Import Qz192 Qze01 Qze00.
+Import Qze5e Qze33 Qze5d.
+Import Qzf13.
+Import Qz165a Qz1650 Qz15fd Qz1659.
+Import Qz1639 Qz1657 Qz163d Qz160b.
+Import Qz163a Qz17c6 Qz1651 Qz1635.
+
+
+
+
+Import Qz951 Qz952.
+Import Qz95a.
+Import Qz7d9.
+Import Qz1f44 Qz1d86 Qz1725 Qz1f45 Qz1cd0 Qz1a87 Qz157f.
+Import Qz30d Qz467 Qz259.
+Import Qz469.
+
+Import Qz46b Qz7aa Qz7ac Qz7a9 Qz7c6 Qz7c9 Qz337 Qz7c8 Qz7c5.
+Import Qzed Qzc1 Qz12 Qze.
+Import Qz14 Qz45b Qz13 Qz1f1.
+Import Qz468.
+
+Import Qzec3.
+Import Qz488.
+
+Import Qzec4.
+Import Qzf80.
+Import ReachReturning Qzf9c.
+
+
+Import Qzf30.
+Import Qz208d Qz1f46 Qz1d85.
+Import Qzf9b.
+Import Qzee9.
+Import Qzf82 Qze15 Qze14.
+
+Import Qzdaa.
+Import Qz1ff Qze06 Qzf34 Qz963.
+
+Import Qzf84.
+Import Qzd6 Qz2d9.
+Import Qz2d6.
+Import ReachKey Qzfa9 Qzf9e Qzf9d Qzf83 Qz2da.
+Import Qz5ef Qz85d Qz30e Qz79e Qz381.
+Import Qz463 Qz464.
+Import Qz98a Qz1f2 Qzd2.
+Import Qz98b Qz79f.
+Import Qz98c Qz990 Qz994 Qz7fa.
+
+Import Qz995.
+Import Qz4d4 Qz4a4.
+Import Qz960 Qz1e8.
+Import Qz961 Qz250 Qz490.
+Import Qz962.
+Import Qz986 Qz279.
+
+
+Import Qz19e Qzfc.
+Import Qz2091 Qzf7e Qz1e5 Qzf85.
+
+
+Import Qze29 Qz518.
+Import Qzf10 Qze6c Qze73.
+
+
+Import Qz2093 Qz2092 Qz2090 Qz208f Qz1930 Qz1f40 Qzf81.
+Import Qzf58 Qz70 Qzf64 Qzf3a Qzeeb Qzf63.
+
+Import Qz1bb0 Qz1bb3 Qz1bb4 Qz1bb2 Qz47d Qzf62 Qz33d.
+
+Import Qz1bb9 Qz1719.
+Import Qz1bc0 Qz1bc3 Qz171a Qz1bc4.
+
+
+
+Import Qz209c Qz209a Qz2099 Qz2098 BBCall Qz2095 Qz2094 Qz209d Qz1bb5 Qz1bd1 Qz1bcc Qz1bca Qz1bc5 Qz1bba Qz1bc9 Qz1bb1 Qz95c.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Import Qz2c88.
+
+
+
+
+Import Qz7b3 Qz7ce Qz34b Qz7b1.
+Import Qz9b0 Qz9b1 Qz9c8 Qz11.
+Import Qz9d4 Qz9dd Qz4b5.
+Import Qz462 Qz9e1 Qz849 Qz7f3 Qz988.
+Import Qz9fb.
+Import Qza02 Qz9f9 Qz9f7 Qz637 Qza15 Qz3b0 Qz9bd.
+Import Qza16 Qza1e Qza1f Qza20 Qza29 Qza17.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz50a.
+Import Qzce5 Qz208.
+Import Qzc44.
+
+
+
+Import Qze77 Qze7a.
+
+
+Import Qze9f.
+
+
+
+
+Import Qzec Qz27c.
+
+Import Qz1579 Qz1585 Qzc41 Qz1567.
+Import Qz1583.
+Import Qz1777 Qz1779 Qz1789.
+Import Qz178a.
+Import Qz178b.
+Import Qzd9e Qz12e4.
+Import Qzc46 Qz125c Qzee5.
+
+
+
+
+
+Import Qze7c Qze76 Qze7d.
+Import Qze86 Qze8a Qz7b0 Qz7b5.
+
+Import Qzed0 Qzea3.
+
+
+
+
+
+
+Import Qz112f Qzaff Qz5d1.
+Import Qze98 Qzeaa Qz918 Qze9d.
+
+Import Qzf2c Qzf2d Qzf2e.
+
+
+
+Import Qzebc.
+Import Qzeae.
+Import Qz1164 Qz1162 Qzf14 Qzeb0.
+Import Qz1165 Qz1166 Qz1167 Qz1168.
+Import Qzed4 Qzed3.
+Import Qzed6 Qzed8.
+Import Qz115a.
+Import Qz1150.
+Import Qze12.
+
+
+Import Qzdfb Qz465 Qz30a Qzd22 Qzd2e Qz9f8 Qzd2d.
+
+Import Qz5be Qz51e Qz5c7 Qz7e9 Qz7e7.
+Import Qz1b6 Qz5c6 Qz55b.
+Import Qz3cf Qz1a1.
+Import Qz989.
+Import Qz9cd.
+Import Qzafd.
+Import Qze84.
+
+Import Qze11.
+Import Qzea5.
+Import Qzeb8.
+
+Import Qzebe Qzecb.
+Import Qzecc.
+
+Import Qze02 Qz9a9.
+
+Import Qzea7 Qze13 Qzea8 Qze0e.
+Import Qzeaf Qzeb1 Qzeb3 Qzeb5 Qze96.
+Import Qz339 Qz9ec Qz7d6 Qz25e Qz87a Qz950 Qz7da Qz7b2 Qz9f0.
+Import Qz9f1 Qz7f1 Qz9f2.
+Import Qz9e8 Qz9f3 Qz345 Qz349 Qz7f7.
+Import Qzd9a Qz9f6.
+Import Qzd24.
+Import Qzde2 Qzde3 Qzda1 Qz206.
+Import Qz9e7.
+Import Qzb17 Qz9ad.
+Import Qzde5.
+Import Qzde6 Qz10f Qz112.
+
+Import Qz99.
+Import Qza27.
+Import Qz105.
+Import Qz13b Qz1b8.
+Import Qze97 Qz1e6.
+Import Qz525 Qz5c2 Qz5c0.
+Import Qze99.
+Import Qzeab.
+Import Qzead.
+Import Qz165 Qz164 Qz203 Qz200 Qz275 Qzfa Qz6f.
+Import Qz356 Qz2dc.
+Import Qz18e Qz2d3.
+Import Qz207 Qz2e7 Qz35a Qz35b Qz2db.
+Import Qz35d Qz360 Qz35c.
+Import Qz361 Qz362 Qz363.
+Import Qz366.
+Import Qz36c Qz374.
+Import Qz37b.
+
+Import Qz782 Qz786 Qz781 Qz479.
+Import Qz4af.
+Import Qz78a.
+
+
+
+
+Import Qz1df.
+
+
+
+
+Import Qz858.
+
+Import Qz85f Qz860.
+
+
+
+
+
+
+Import Qzeb2.
+
+
+
+Import Qz1c0.
+Import Qz5d8 Qz633 Qzc8c Qz432.
+Import Qz17db.
+Import Qz17df.
+Import Qzea4 Qze8c Qzdea Qze94.
+Import Qzf2b.
+
+
+
+Import Qz114f Qzea6 Qzea9 Qzeb6 Qzebd Qz1172 Qzecd Qz11ee Qzed9 Qzeda Qz115b Qzed5 Qzeb7 Qz115e Qz17dc Qz17e0 Qzece Qz115c Qz115f Qzedb.
+Import Qz17e1.
+Import Qz2c8a Qz2c89.
+
+
+
+Import Qz13c7 Qz87e.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Import Qz17e3 Qz17da.
+
+
+
+Import Qz50f.
+
+Import Qz9ca.
+
+
+
+Import Qzcf0.
+
+Import Qzd02.
+
+
+
+Import Qze75 Qz9aa Qz9d5 Qz9d3 Qzd1a Qz822.
+Import Qzafb Qzd0e.
+Import Qzdfc Qze7b.
+Import Qze7e Qze80 Qze81 Qze85.
+Import Qze89.
+Import Qzea2.
+
+
+Import Qzd7c.
+
+
+
+
+Import Qz9e9.
+
+Import Qzd04.
+Import Qz17e8.
+
+Import Qz9ab.
+
+Import Qzcf7.
+Import Qzd76.
+
+
+
+
+
+Import Qzd14.
+
+
+Import Qzd7e Qz1459.
+Import Qz17ec Qz17ed.
+
+
+Import Qz9af.
+
+Import Qz9fa.
+Import Qzcf9 Qzcfb Qzcfa.
+Import Qz9cb.
+
+Import Qz17eb Qz17ea.
+
+
+Import Qz310 Qz33e.
+Import Qz33f.
+Import Qz341 Qz342 Qz1d5.
+Import Qz34d Qz1d4.
+Import Qz34f.
+Import Qz306 Qz307.
+Import Qz308 Qz309.
+Import Qz17f0 Qz17f1 Qz2c86.
+
+Import Qz209f Qz209e.
+Import Qzddd Qz2e4.
+Import Qz17e9 Qzd9b Qzde0.
+Import Qz9d6 Qz2005 Qzd8c.
+Import Qz1e3a Qz18bf Qz156e.
+
+
+Import Qz1ffd.
+
+Import Qz2000.
+Import Qz2003 Qz2008 Qz2c8d Qz1dc9 Qz1ebe Qz1b3f.
+Import Qz5e2 Qz2002 Qz1fff.
+Import Qzea0.
+Import Qzf66 Qz18d2 Qz191.
+
+Import Qz2007 Qzf57.
+Import Qz2c8e.
+
+
+Import Qz2c90.
+Import Qz2c8f.
+Import Qz859 Qz2e6.
+Import Qz13c6 Qzef8 Qz4c7.
+Import Qz1b3d Qz1b3e Qz1b40 Qz11fa Qz1b41 Qze6e Qz85a Qz853 Qzef7.
+Import Qz48a Qz78d Qz790 Qz78b Qz9c.
+Import Qz12b Qz795.
+Import Qz789 Qz796.
+Import Qz79b.
+
+Import Qz7a4 Qz84f Qz850 Qz852 Qz377 Qz7a6.
+Import Qz863.
+Import Qzda2 Qz999.
+Import Qze95 Qzb12.
+Import Qz861 Qz866 Qz867 Qz868 Qz865.
+Import Qz870 Qz869 Qz875.
+Import Qz4db.
+Import Qz2ca Qz1ee.
+Import Qzebf Qzddf.
+Import Qz324 Qz9eb Qzec0 Qzd29 Qzec1 Qz2e3.
+Import Qzdfd Qz5dd.
+Import Qzedd Qz86f Qz340.
+Import Qzf0c Qzda6 Qz4ae Qzecf.
+Import Qz122f.
+Import Qz197c Qz115d Qz873 Qz872 Qz788 Qz466 Qz46c.
+Import Qz1b3c Qz1b34 Qz1feb Qz2018 Qz1230 Qz1b33 Qzeb.
+
+Import Qzf11 Qz19b8 Qz1ae8 Qzf31 Qzf32 Qzf0e Qz27d Qzef0 Qz17e2 Qz1762.
+Import Qzf33.
+Import Qz2d2 Qz2c6.
+Import Qz2d4 Qz373.
+Import Qz375 Qz202 Qz378 Qz36a.
+Import Qz4b9 Qz4bc Qz285 Qz2e8.
+Import Qz4bb.
+Import Qzee3 Qzb04 Qzee2 Qzee1.
+Import Qzee4 Qzf79 Qzf7a Qz376.
+Import Qz2c87 Qzf7b Qzf38 Qz1ae5.
+Import Qz256 Qz78e.
+
+
+
+Import Qz18d6 Qz1e3d Qz791 Qzde1 Qz85b Qz793 Qz37d Qz255 Qz1e39 Qz1e3c Qzed2 Qz4f8 Qz36b Qz45f Qz196e Qze16 Qz18bb Qz18c0 Qz1e32 Qz1e34 Qz18d5 Qz1839 Qz9f5 Qz9f4 Qze9e Qzdfe Qze92 Qzed1 Qz3bb Qze91 Qzda3 Qz312 Qz3ba Qz2c4 Qz34c Qz26 Qz7ca Qz1e33.
+Import Qz18de Qz1e42.
+Import Qz1e3b.
+Import Qz1e41 Qz1e44 Qz18ea Qz1847 Qz1518 Qz9cc Qz1e45 Qza01 Qz18fd Qz1e46 Qzeb4 Qz1e47 Qz18e1 Qz876 Qz79d Qz79c Qz7a2 Qz7a3.
+Import Qz1e48 Qz1e50 Qz1e5b Qz1dbd Qz1e51 Qz1e53 Qz1e4e Qzec5 Qz864 Qz1e4b Qz1e4a Qz1e49 Qz1e4d Qz1e54 Qz7a1 Qz18df.
+
+Import Qzf43 Qz489 Qz785.
+Import Qz18d7 Qz78f Qza2 Qz12dc.
+
+
+Import Qz144a Qzd79 Qzd78 Qz89e Qz84b Qz848 Qz84d Qzd8b Qzd7f Qz9a7.
+Import Qz1532 Qz1508 Qz1457.
+
+Import Qz15db Qz15de Qz15d3 Qz15df Qz1454 Qz15af.
+Import Qz844 Qz15d2 Qz846.
+Import Qz1da7 Qz15e2.
+Import Qz1da9 Qz49f Qz4a1 Qze8f.
+Import Qz85c.
+Import Qz1dc1 Qz1da8 Qz49e.
+Import Qz1dc2.
+Import Qz209 Qz505.
+Import Qz1dc6.
+Import Qz1dc7 Qza14.
+Import Qz1de3 Qz1f78 Qz95b Qz1790.
+
+Import Qz350 Qz351.
+Import Qz352 Qzb4 Qz353 Qzaf Qzd7 Qz355 Qz4b0 Qz2e2.
+Import Qz4b1 Qz4b6 Qz137 Qz311.
+Import Qzde4 Qz957 Qz1008.
+Import Qz1019 Qzefa Qz2d0.
+Import Qz30f Qzc4 Qz959 Qz487 Qz9c9.
+Import Qz987 Qz18dc Qzd12 Qzd13 Qz9a8 Qz34e Qz7ad Qz9ee Qze83 ProtectedGlobal Qz258.
+Import Qz459 Qz1d6 Qz348 Qz190 Qz18dd Qz79a Qzde9 Qzde8 Qz9cf Qzcfe Qz794 Qz799 Qz8e Qz509 Qz9d Qz787 Qzde7 Qzd9f.
+Import Qz101c Qz2006 Qz2c8b Qz101b Qzd9c Qzd9d Qz33b Qz4b2 Qzdde.
+Import Qz1e5c.
+Import Qz85e.
+Import Qz1e87 Qz1deb Qz1dec Qz1cae Qz1e5d Qz197e.
+Import Qz1de4 Qz1de5 Qze0d.
+Import Qz1974 Qz1029.
+Import Qz1e60 Qz2c91 Qz1de2 Qzd5 Qz1dc4 Qz1daa Qzd77.
+Import Qz2c92 Qz2c94 Qz1e5e Qz1e5f.
+Import Qz1dac Qzd75 Qz1dab Qz483 Qze93 Qz87b.
+Import Qza1 Qz1791 Qz1265 Qz2c1 Qzfc9 Qz17d9.
+Import Qze6d.
+Import Qz1e08.
+Import Qz1739 Qz172c.
+Import Qz174a Qz1794 Qz1793 Qz162b Qz1629 Qz170b Qz281 Qzd6c.
+Import Qzd7b.
+Import Qz1607 Qzf1f Qz769 Qz136.
+Import Qzc42 Qz2e9 Qz2c0 Qzd9 Qz17f3 Qz17fe Qz150d Qz197 Qz81f Qz248 Qz17f5 Qz1800 Qz17ff Qz1810 Qz180c Qz45e Qz96 Qz953 Qz128 Qz5d6 Qz5d4 Qz5d5 Qz30c Qz5cd Qz428 Qz1d1 Qzb0 Qz12a5 Qzc45 Qz7b4 Qz8a Qz5ce Qz157b Qz22 Qzb1 Qz847 Qz818 Qz1db Qzc0 Qz7d2 Qz1e2 Qz1755 Qz5cc Qz1867 Qz1869 Qz1d9 Qz12ce.
+Import Qz186a Qzc7 Qz81e Qz19f Qz1450 Qz1ae9.
+Import Qz1e61 Qz1795 Qz1e62 Qz1e63 Qz1210 Qze6a.
+Import Qz17de Qze66 Qz13fc.
+Import Qz15dc Qz15da Qzf20 Qzd80 Qz156a Qz15d1 Qzd7d Qz15dd Qz1564.
+
+Import Qz18c5 Qz1773 Qz1900 Qz1770.
+Import Qz1509 Qz18ff Qz176d Qz18cb Qz18cc Qz1e64 Qz176e.
+Import Qz1e65 Qz1e66 Qz1e67.
+Import Qz15d4 Qzd7a Qz14fe Qz14fd Qz1507 Qz14d4 Qz1505 Qz152a Qz14eb Qz1445 Qz143e Qz15d5 Qz257 Qz1dd Qz2ef.
+Import Qz15d6 Qz15d9.
+Import Qz15d7 Qz143c.
+Import Qz1938.
+Import Qza12 Qzd81 Qzd8d Qza0c Qz1502 Qza11 Qz145a Qzdff Qz80c Qz819 Qz1a0 Qz1d0 Qz12c Qz9b Qz1bd Qz1e3 Qza0 Qz1e Qz15 Qzf Qzd Qzb Qz3c6.
+Import Qz1615 Qze35 Qzf12 Qz1605 Qz1731 Qz81a Qz81b Qz5bd Qza0f Qzf8b.
+Import Qz18b4.
+Import Qz1939.
+
+Import Qz15e4 Qz15e9 Qz80b Qz81c.
+Import Qz18c3 Qz1569.
+Import Qz1e68 Qz193a Qze32 Qz817 Qze2a.
+Import Qz1e69 Qz1e6a.
+Import Qz19cf Qz19cd Qz1565.
+Import Qz1e6b Qz1e6c Qz17dd Qzf0f.
+Import Qz18ce Qz1e76.
+Import pan_commonProps.
+Import Qza01 Qz150d Qzd71 Qzd5b.
+Import Qzd7f Qzd77 Qz1508 Qz1532 Qz150a Qz1459 Qzd74 Qzd79 Qz1448 Qz1457 Qzcef.
+Import Qz1568.
+Import Qze00 Qze01 Qze03 Qz14aa.
+Import Qz14fe Qzd6c Qzdee Qz1566.
+Import Qz1565.
+Import Qz156a Qz176d.
+Import Qzd8d.
+
+
+
+
+Import Qz1569.
+Import Qz1a17 Qz1a16 Qz1683 Qz19f9 Qz19a Qz19e7.
+Import Qz1a18 Qz1770 Qz1564 Qz1507 Qz1509 Qzd78 Qz197e.
+Import Qz849.
+
+
+Import Qz1dec Qz1dea Qz1e5e Qz1daa Qz1deb Qz1de9 Qz1de3 Qz989 Qz5c2 Qz5c0 Qz1c Qz1a79 Qz7f2 Qz9a2.
+Import Qz1a25.
+Import Qzf0f Qz1a23.
+
+
+Import Qza0f Qzd8c.
+Import Qz1e61 Qz19cd.
+
+Import Qz1e6b Qz1e7c Qz1ef5 Qze9e.
+Import Qzf11.
+Import Qz1e77.
+Import Qz1efc.
+Import Qz1efd Qz1efb Qz1f78 Qz1790.
+Import Qz2c93 Qz2c96 Qz1f02 Qz174f Qz1e01 Qz2c94.
+
+Import Qz2c99 Qz2c98 Qz2c97.
+
+
+Import Qzf1f Qz769.
+Import Qz18d6 Qz18d7 Qz18ce Qz1773 Qz18d5 Qz15af Qz79a Qz79c Qz799 Qz18d9 Qz12dc Qz95a Qz17d4 Qz13fc Qz3bb Qz7a2 Qz7a3.
+Import Qz7a1 Qz18da.
+Import Qz18db Qz18de Qz18e0.
+Import Qz18d2 Qzd7d.
+Import Qz137.
+Import Qz1d1 Qz1cad.
+Import Qz3ce ProtectedGlobal Qz348 Qz24e Qz754 Qzdaa.
+Import Qz258 Qz1030.
+Import Qz18e1.
+Import Qz970 Qza2d Qzd5 Qz13b Qz8a.
+Import Qz10c1 Qz2c1.
+Import Qz13f1.
+Import Qz13f2 Qz3c6 Qz10c4.
+Import Qz13f3 Qz1002.
+Import Qz142f Qz10c5 Qz7d6.
+Import Qz1430 Qz9c Qzc4.
+Import Qz1000 Qz822.
+Import Qz7da Qz19d.
+Import Qz1432 Qz7ce.
+Import Qz1433 Qz1437.
+
+Import Qz1438 Qz82b.
+Import Qz1439.
+Import Qz143d Qz1436 Qz1431.
+Import Qz143e Qz143b.
+Import Qz83a Qz143f Qz1444.
+Import Qz1445.
+Import Qz1447 Qz14d3.
+
+Import Qz14d5 Qz14b3.
+Import Qz14d6 Qz14c5 Qz14d7.
+Import Qz14d8 Qz14da Qz14d9 Qz14e1.
+Import Qz14e6 Qz14e9 Qz14ed Qz14f4 Qz143c Qz13fa.
+Import Qz14f5 Qz14ca Qz14cf Qz143a Qz14ce.
+Import Qz14f9 Qz14e7.
+Import Qz14fa Qz14fb Qz1b8.
+Import Qz14fc Qz14d4 Qz14eb Qz1446.
+Import Qz197f Qz19cf Qz18cb Qz18e3.
+Import Qz14fd Qz1e5d Qz145a.
+Import Qz1ef7 Qz1e78 Qz14ff.
+Import Qzd80 Qz84d Qz84b Qzc45 Qzd81 Qzd7b Qz89e.
+Import Qz1210 Qzdff Qzf20.
+Import Qz1e62 Qz176f Qz192c Qz1ae9 Qz1ef6.
+Import Qz9d9 Qz9a9 Qz818 Qz817.
+Import Qza02.
+Import Qza04 Qza05 Qza03 Qz80b Qz80c.
+Import Qza06.
+Import Qza08 Qza0a.
+Import Qza0b Qz83c.
+Import Qz1b6 Qz19f Qz81b Qz1c0 Qz1bd.
+
+Import Qza11.
+Import Qza07 Qz848 Qz81f.
+
+Import Qz1efa Qz1ef9 Qz1e5f.
+Import Qz1dc0 Qz1da9 Qz1dc1 Qz1dc2 Qz1da8 Qz85c Qz847 Qz1dc3 Qz1dc4 Qz1dab Qz505 Qz1700 Qz180c Qz45f.
+Import Qz1dc5 Qz1dc8 Qz1dac Qz1dc7.
+Import Qz1dc9 Qz1dde Qz186a Qzc42 Qza12 Qz819 Qz81e Qza0c.
+Import Qz1de0 Qz1de1 Qz1de2 Qz1de4 Qz1de5 Qza2 Qz78f Qza0 Qze0d.
+Import Qz1de6 Qz85b Qz79d Qz85e Qz257 Qz37d Qz5bd Qz2da Qz79b.
+Import Qz1de7 Qz17de Qze32 Qz1791 Qzd75.
+Import Qz1de8 Qz1e02 Qz1e03 Qz1e04 Qz1e0a.
+Import Qz1e29 Qz1e22 Qz1e23 Qz1e25 Qz5d8.
+Import Qz1e27.
+Import Qzc7 Qz1ee Qz3d4 Qz2e9 Qz11 Qz509 Qz181b.
+Import Qz110d Qz351 Qz16e9.
+Import Qz1821 Qz1818 Qz16e0 Qz34e Qz310 Qz342 Qzcc5 Qz1d4.
+Import Qz16eb Qz8d0 Qz16df.
+Import Qz1824 Qz16dd.
+Import Qz1826 Qz1827 Qz1031.
+Import Qz1828 Qz1829.
+Import Qz1822 Qz1823.
+Import Qz1e2a Qz1e2b Qz182a Qz16ee Qz16e7 Qz1825 Qz7a5 Qz7a6 Qz7b2 Qz16de Qz427 Qzefb Qz1265 Qz192f Qz4a1 Qz49f.
+Import Qz1192 Qzf Qzd Qz1d0 Qz1dd Qz30f Qz1e3 Qz9b Qz255 Qz2ef Qz16fb Qz1c9f Qz79f Qz1029 Qz1697 Qz1e2 Qz1ca8 Qz1ca5 Qz1ca9 Qz1a0 Qz96 Qz125c Qzb Qz12c.
+Import Qz1c9c Qz1c9b Qzfc9 Qz102a Qz3de Qz16c8 Qz1e Qz169d Qz136 Qz16f8 Qz16a3 Qz1cac Qz1c95 Qz8e Qz9d Qz306 Qz13ba Qz1038 Qzb0.
+Import Qz7d2 Qz953 Qz5d4 Qz7b4 Qz5d5 Qz5d6 Qz432 Qz1283 Qz248 Qz459 Qz1cae.
+Import Qz45c Qz5ef Qz15 Qz462 Qz45e Qz26 Qz45d Qz428 Qz5d7 Qz633.
+Import Qz785 Qz1248 Qz1974 Qza1 Qz483 Qz487 Qz1e1e Qz1e1f Qz1e0b Qz1e0c Qz954 Qz256.
+Import Qz1e2d Qz1e2c Qz1e20 Qz1e21.
+
+Import Qz1e16 Qzefb Qz1e1a Qz1e1d Qz1e19 Qz3d8 Qz1e12 Qz1e14 Qz1caa Qz1c92 Qz1c91 Qz1ca7.
+Import Qz1791 Qzfc9 Qze32 Qz87b.
+Import Qzf12 Qz7f5 Qz17d9 Qzd8d Qza0f.
+Import Qz1a0e Qzd7b Qz1bd Qz163e Qze93.
+Import Qz459 Qz1248.
+
+Import Qz2be Qz9af Qz84f Qz7d2.
+Import Qz1e27 Qz1dc0 Qz1dc1 Qz1e5f Qz1e7c Qz1e7b Qz1dac Qz1e03 Qz85c Qz1e81 Qze0e Qzd6c Qzd6e Qz45f Qza01 Qzd02 Qz5d5 Qze13 Qzd77.
+Import Qz1e82.
+Import Qzcbc Qz7a6 Qz9fb Qz9f7 Qz34e.
+Import Qz200.
+Import Qz1033 Qz1283 Qz953 Qz102a Qz1029 Qz1038.
+Import Qz1de3 Qz10e2 Qz1dff Qz1974.
+Import Qz1e00 Qz8a Qz4a3 Qz2fc Qz16f2.
+Import Qz7ad Qz1dc7 Qz1e06 Qz310 Qz342 Qz174f Qz1e05.
+Import Qz1265.
+Import Qz1efc Qz1e07 Qz17de Qz1a25 Qz1a23.
+Import Qzd81 Qzd80 Qz89e Qz848 Qzd79 Qzd78 Qzd7d.
+Import Qz1eff Qzcbd Qza02 Qz9fa Qz7a5 Qz9b0 Qz1dcb.
+Import Qz1f01 Qz1efe Qz1e1e Qz1de8 Qz1b7c Qz125c Qz1ef6 Qzf1f Qz769 Qz19cd.
+Import Qz1dab Qz847 Qza12 Qzd75 Qza0c Qz5bd.
+Import Qzd7a.
+Import Qz1efa Qzdff.
+Import Qz7a1 Qz186a Qz13fc Qz180c Qz1b8 Qz1d1.
+Import Qz754 Qz5cd Qz343 Qzbf.
+Import Qz137.
+Import Qz8e Qz16e8 Qzdaa.
+Import Qz2c1 Qz2e9 Qz1d9 Qz80b.
+Import Qz251b Qz1cad Qz1cae.
+Import Qz1e77 Qz1e6a.
+Import Qz1efd Qz2c9a.
+Import Qz2c9b Qz1de9 Qz176f.
+Import Qz865 Qz988 Qz989 Qz994 Qz1db Qz209 Qz990 Qz993 Qz998 Qz876 Qz991.
+Import Qzd21 Qzec7 Qzec6 Qzec5 Qzec8.
+Import Qz250 Qzafe Qz822 Qza27.
+Import Qz18e1 Qzaf Qz2ca Qz4db Qz867 Qz4a1 Qz49f Qz49e Qzb0 Qz1e Qz785 Qzf20 Qz18d5 Qz15af Qz819 Qz18ce Qz1773 Qz18cb Qzc42 Qzc45 Qz96 Qz255 Qz2ef Qz26 Qz864.
+Import Qz79d Qz18eb Qz505 Qza0 Qz18d7 Qze0d Qz18fb Qz969 Qz17d4 Qz1e2.
+Import Qz9cc Qz487 Qz987 Qz18dc.
+Import Qz18fc.
+Import Qz787 Qz37b Qz782 Qz786 Qz489 Qz483 Qz1d0 Qz1dd Qz30f Qz257 Qz37d Qz3c6 Qz375 Qz959.
+Import Qzf Qzb Qz9a.
+Import Qza1 Qza2 Qzd.
+Import ProtectedGlobal.
+Import Qz22 Qz18e Qz136 Qz99 Qz9d Qz12c.
+Import Qz2c9c Qz18fd Qz1f00 Qz95a Qz258.
+Import Qz30a Qz1857 Qz306 Qz5d7 Qz633 Qz5d8 Qz5d6 Qz432 Qz5d4.
+Import Qz30c Qz15 Qz79e Qz463 Qz464 Qz1ee Qz309 Qz248 Qz12dc Qza14 Qz1e3 Qz9b Qz1a0.
+Import Qz1f02 Qz1e01.
+Import HostMemory.
+Import Qz1bec Qz1beb Qz1be9 Qz207 Qz2df Qzf59 Qzfe5 Qz959 Qz1026.
+Import Qz1bed Qz487 Qzef0 Qz10e5.
+Import Qz344.
+Import Qz7b Qz22 Qz8e Qz9c Qzd6 Qzbf Qz8a Qzb1 Qz99 Qzd9 Qz171 Qz2c1.
+Import Qz420 Qz7c Qz343 Qz10.
+Import Qz421 Qz13b Qz1df Qz2c0.
+Import Qz2bb Qz2bd Qz2bc Qz258 Qzd4 Qzc4 Qz9d.
+
+Import Qz425.
+Import Qz426 Qz427 Qz3da Qz3d7 Qz3d8 Qzd7 Qz1b8.
+
+
+Import Qz1bee Qz4cb Qz3d4 Qz1ee Qz2e9 Qz506 Qzfd5 Qz16c3 Qz102a Qz1be8.
+
+
+Import Qzfc9.
+
+Import Qzed Qz3f6 Qz4d4.
+Import Qzeec Qz11ad Qz1c24 Qz1bff Qz1bd7 Qz1c2c Qz1418 Qz13e3 Qzfaa Qzfc5 Qz1bd3 Qzeeb Qz1c25 Qz4c5 Qz1c1d Qz95.
+Import Qzf2c Qz1175.
+Import Qz116b.
+Import Qz4a0.
+Import Qz16b7.
+
+Import Qz18e2 Qz176e.
+Import Qz1e6c.
+Import Qz1efb Qz19cf.
+
+Import Qz1901 Qz1e3f Qz18d5 Qz15af Qz18cb.
+Import Qz2c9e Qz2c9d Qz1e40 Qzf12 Qz1e7c Qz1569 Qz18c3 Qz1457 Qz19cd Qz1a23.
+Import Qz1dac Qz1e5f Qz186a.
+Import Qzf20.
+Import Qz592 Qza0f Qza0d.
+Import Qzdb5 Qzdb0 Qze24 Qzd81 Qze2a Qze32 Qze29 Qzd8d Qzdbe Qz76f.
+Import Qze69 Qze01 Qze00 Qzdff.
+Import Qz2c9f Qze6a Qzf1f Qz769 Qz1ae9 Qz1c13 Qz18d2 Qz136.
+
+Import Qz174d Qz155b Qz1559 Qz14d4 Qz1564 Qz1508 Qze78 Qzc42 Qzc45 Qzd7b Qz84b Qzd78 Qz848 Qzd79 Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz1bd Qza0.
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
+Import Qz183a Qz1839 Qz150a Qza0c.
+Import Qz1813 Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzafb Qz1578.
+Import Qz9a9 Qz80b.
+Import Qz1888 Qz188a Qz1889 Qz19f.
+Import Qz1899 Qz1898 Qz1897 Qzd7a Qzf8b Qz145a Qz849 Qz89e.
+Import Qz81e Qz9a4 Qz839.
+Import Qz817 Qz81a.
+Import Qz9a5.
+
+Import Qz83c Qz525 Qz81f.
+
+
+Import Qz9a7 Qz822.
+Import Qz1e78 Qz1ef6 Qz14ff Qz1ef8 Qzf0f.
+Import Qz1ef9 Qz1ef7.
+Import Qz1f01.
+Import Qz1efa.
+Import Qz1d86.
+Import Qz1169 Qz1176.
+Import Qza07.
+Import Qz1e62 Qz2ca0 Qz1d8e Qz116a Qze0e.
+Import Qz2ca1 Qz2ca2 Qz9a8.
+Import Qz1177.
+Import Qz7a5 Qz1de8 Qz1e02 Qz1e03 Qz1e04 Qz1e0a.
+Import Qz1e79 Qz18fb Qz969 Qz192f Qzefb Qz30a.
+Import Qz1e7a.
+Import Qz46a Qzd5.
+Import Qzff7 Qz10ba Qzffe ProtectedGlobal Qz7b5.
+Import Qz1e28 Qz1e27 Qze93 Qz87b Qzc7 Qz7f7.
+Import Qz1e0c Qz1e2d Qz1dc2 Qz1dc1 Qz1cae Qz1029 Qz85c Qz1dc7.
+
+
+Import Qzd24 Qzff5 Qz428 Qz7d6.
+Import Qzff6 Qz10bd Qzfff Qz45d Qz34b.
+Import Qzc93 Qz10dc Qz10be Qz10bf Qz1107.
+
+
+Import Qz1f00 Qz18e1.
+Import Qzcff Qzcfe Qz9d3 Qz9d1 Qz5d1 Qz9d4 Qzcac.
+Import Qz8a5.
+Import Qzd2d Qz1f02 Qzd01.
+Import Qz1f03.
+Import Qz79e Qz7a0.
+Import Qz5ef.
+Import Qz648 Qz647 Qz422 Qz424 Qz11 Qz49e Qz49f.
+
+
+Import Qz876 Qz4b2 Qzd29 Qz79a Qz96.
+Import Qz852 Qz312 Qz79d Qz867 Qz4a1.
+
+Import Qz34e Qz342 Qz310 Qz348 Qz5ec Qzb0 Qzb Qz9b0 Qz7b0.
+Import Qz1dad Qz10d1 Qzd28 Qzd25 Qz377 Qz7f8 Qz10d0 Qz10c0 Qz1db Qzffb.
+Import Qz98c Qzff4 Qz2e3.
+
+
+Import Qz1e2e.
+Import Qz468 Qz872 Qz788 Qz259 Qz3ba Qz463 Qz469 Qz46c.
+Import Qz873 Qz869 Qz870 Qz9f5.
+Import Qz1dbd Qz18fd.
+Import Qz1dbe Qz862.
+Import Qzd23 Qz349 Qz5d6 Qz5d4.
+
+Import Qz7d2 Qz7b4 Qz7cd.
+Import Qz78f Qza2 Qz505 Qz255 Qz785 Qz489 Qza1 Qz256 Qz795.
+Import Qz7a6 Qz7a7 Qz466 Qz84d Qz341 Qz1d6.
+Import Qz84e.
+Import Qz857 Qz79c.
+Import Qz12c Qz5d5 Qz84f Qz2c4 Qzd21 Qzb12 Qz9f7 Qz9af Qzaff Qz858 Qz7a4 Qz850 Qz350.
+Import Qz9d8 Qz9cd.
+Import Qzeba Qz1314 Qz130e Qzc46 Qz9c3 Qzc8c Qz30c Qz432 Qz9f9 Qzd Qz459 Qz2ef Qz45e Qz8a6 Qzc76 Qzebc.
+Import Qz863.
+Import Qz7ad Qzb2e Qz1d1 Qzd2a Qz248.
+Import Qz18e7.
+Import Qz98a Qz9cc Qz257 Qz990 Qz85d Qz45f Qz26 Qz3c6 Qz1e Qz864 Qz9f8 Qz7ca Qz13ce Qz1dd Qz7d9 Qz30f Qz1d0 Qz1e3 Qzf Qz1a0 Qz483 Qz15 Qz1e2 Qzd22 Qzd2c Qz13cf Qz9b Qzd2e.
+Import Qz1e2f Qz13d0 Qz991 Qz998 Qz993 Qzaf.
+Import Qz1e30.
+
+Import Qz136.
+Import Qz2ca3 Qz993.
+Import Qz1e31 Qz1f04.
+Import Qz18fe Qz1901 Qz1903 Qz18c3 Qz81c Qzd80 Qzd7d Qzd77 Qzd24 Qzc45 Qz848 Qz84d Qz89e Qz96 Qz819 Qz1bd.
+Import Qz18df Qz18dc Qz7f2 Qz310 Qz850.
+Import Qz202 Qz375 Qz983 Qz1ba.
+
+Import Qz2ca1 Qz1904 Qz988 Qz987.
+Import Qz18ea Qz9cc Qz785 Qz489 Qz505 Qza2 Qza0 Qz487 Qz483 Qz78f Qz1e Qz15 Qz1dd Qz2ef Qzdfe Qz1a0 Qz18bb Qzf20 Qz13fc Qzb Qzf Qzd Qzb0 Qz18fd Qz18fb Qz969 Qz18e1 Qz95a Qz258 ProtectedGlobal Qz49f Qz12dc.
+Import Qz2ca5 Qz2ca4.
+Import Qz2ca6 Qz18eb.
+Import Qz18d7.
+Import Qz1e83.
+Import Qzefd Qz9b Qz327 Qzc4 Qz459 Qz98 Qz99 Qz25d Qz248 Qz98b Qz954.
+Import Qz1d0 Qz1e3 Qz30f Qz957 Qz257 Qz12c Qz8e Qz256 Qz1e2 Qz2e9 Qz255.
+Import Qz2ca7 Qz2ca8 Qz1e01 Qz1c2d Qzfc9.
+Import Qza1 Qz8a Qz22 Qz2fc Qz186a Qza14 Qz1265.
+Import Classical_Prop FunctionalExtensionality PropExtensionality.
+
+Import Qz2ca9 Qz2cac Qz49f Qz1efb Qz1db5 Qz2ca7 Qz1e2 Qz1265.
+
+
+Import Qz988 Qz987 Qz5c6 Qz5be Qz5bd Qz55b Qz5c0 Qz1c0 Qz5c2 Qz5b4 Qz248 Qz87b Qz795 Qz202 Qza1 Qz255 Qz483.
+Import Qz2cad Qz2ca1 Qzf8b Qz989 Qz1ae9 Qz2c9f.
+Import Qz85c Qz12ca Qz192f Qze9a.
+Import Qz1029.
+Import Qz18ce Qz1773 Qz18cb.
+Import Qz2c94 Qz1efa Qz176f.
+Import Qz1de4 Qz1e01.
+Import Qz2c93 Qz1e00.
+Import Qz34e.
+Import Qz2cae Qz1de5 Qz1de2 Qz18d7 Qza14.
+
+Import Qz251b.
+Import Qz1a86 Qz4a9 Qz477 Qz13db Qze0d Qz209.
+Import Qz2da Qz4a6 Qz256 ProtectedGlobal Qz258 Qzc4.
+Import Qz1a84 Qz822 Qzf11 Qz1163 Qz13b Qzd5 Qzf60 Qz1bd Qz9d.
+Import Qz11 Qz424 Qz422 Qz648 Qz428 Qz647 Qz426 Qz3c6 Qz17c2 Qza12 Qza0c Qzdff Qze32 Qze6a Qz769.
+Import Qz101.
+Import Qz13fc.
+Import Qz251c Qz1ea8 Qz186a.
+Import Qz15 Qzd Qzf Qz1d0 Qz1dd Qz1e3 Qz1e Qz136 Qzf63 Qz1ea0 Qz1ea1 Qz953 Qzb1 Qzc7 Qz754 Qz7f8.
+Import Qz1a88.
+Import Qz1ea2 Qz1ea4 Qz1ea5 Qzdfe Qza0 Qz12c Qz314 Qzb Qz2ef Qz9b Qz1a0 Qz96 Qz1ea3.
+Import Parameters.
+
+Import Qzdfc Qzdfd.
+Import Qz2caf Qz1ea6.
+Import Qz7d9.
+Import Qz2ca6 Qz2ca5.
+Import Qz176e Qz18b8 Qz18bb Qz18bc.
+Import Qz18c8 Qz18c6 Qz18c5 Qz1906 Qz1901 Qz18c0 Qz1907 Qz1908 Qz1909 Qz18c4 Qz81c.
+Import Qz190a Qz7f8 Qz190b Qzd85 Qzdfe.
+Import Qz1e92.
+Import Qz1939 Qz1659.
+Import Qz1a7c Qz2c9d.
+Import Qz14bb Qz145a Qz13fc Qz1457.
+Import Qz1532 Qz155a.
+Import Qz18e2 Qz1773 Qzf20 Qzd80 Qzd81 Qzd77 Qzd7d Qz155b Qz1559 Qz1770.
+Import Qzdff Qzd7b Qz1530 Qz13fb Qz176a Qz2ef.
+Import Qz1210 Qz1569 Qz18cb Qz176f.
+Import Qz18cd Qz18cc Qzd8d.
+Import Qz18e3 Qz1e3e Qz18c3 Qzf12.
+Import Qz2c9f Qz2cb0 Qz1e3f Qzf8b.
+Import Qz2ca1.
+Import Qz2ca0.
+Import Qzd98.
+Import Qz2cb1 Qz2cad.
+Import Qz1e Qz1bd Qz19f Qz829 Qz1dd Qz163 Qzd Qzf Qz827 Qz197 Qzb Qz12c.
+Import Qz1d0 Qz15 Qz1e3 Qz5f2 Qz5cd Qz489 Qza0 Qz8e Qzc7.
+Import Qzd99 Qz822 Qz171 Qzdea Qz1d1 Qz351.
+Import Qz820 Qzd6c Qz96 Qz9d.
+Import Qz95 Qzdeb.
+Import Qzdec Qz8a.
+Import Qzc41 Qz19d Qz13b Qzdf1 Qz1a0 Qzfe Qz1b8 Qzded.
+
+Import Qzdee Qzdf2 Qz1d6.
+Import Qzdf3 Qz9c9.
+Import Qz190f Qz18d2.
+Import Qz1a7b Qze6a Qze32 Qz1605.
+Import Qzdf4 Qz1e91.
+Import Qz2cb2 Qz1e8d.
+Import SiteEm Qzfed Qzfea Qz469 Qz468 Qz46c Qzefe Qz248 Qz957 Qzfef PlacedSites Qzf0a Qz958 HandlerFam3 Qzf09 Qzff0 Qz257 Qzfe1 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz1ff Qzfe2 Qzfe3 Qz959 Qz483 Qz9b Qzaf Qzb0 Qz2e9 Qz953 Qz509 Qz1029 Qzfcf Qzfce Qz15e Qzfbd Qzc4 Qz1e6 Qz1e8 Qz160 Qz505 Qzfd6 Qzfd7 Qzfc9 Qzfd5 Qz1e2 Qza1 Qzfb1 Qz135 Qz133 Qzfb0 Qzfbb Qz190 Qz36b Qz956 Qzb4 Qz102a Qz1032 Qz1033 Qz1034 Qz1036 Qz426 Qz424 Qz422 Qz11 Qz3c6 Qz1037 Qzfd8 Qz1031 Qz1e4 Qzd5 Qz1027 Qz1028 Qzfee Qzfe8 CoreSites3 Qz99 Qz2c1 Qz1026 Qz256.
+Import Qz1904.
+Import Qz785.
+Import Qz78f.
+Import Qz2ca4 Qz18eb Qz18d7 Qza14.
+Import list rich_list.
+Import Qz1264 Qz1257 Qz1d6 Qz98b Qz7a0 Qz502.
+Import Qz2ca5 Qz2ca6 Qz2ca4.
+Import Qz2ca8.
+
+Import Qz1265.
+Import Qz1e79 Qz1dad Qz18fb Qz969 Qze93 Qz4a1 Qz192f Qz483 Qzefb Qz30a Qz432.
+Import Qz1ca2 Qz1e8a Qz1e8e Qz795 Qz87b.
+Import Qz1ea7 Qz1ea1 Qz1ea8.
+Import Qz30f.
+Import Qz79b.
+Import Qz85c Qz859 Qz858 Qz3f8.
+Import Qz1c95 Qz16c3.
+Import Qz248 Qz45e Qz15.
+Import Qz459 Qz45d Qz428 Qz45f Qza Qz5ef Qz45c.
+Import Qz469 Qz7cd Qz7ca Qzaf Qz7ad Qz5d5 Qz464.
+Import Qz1eaa Qz1ca0 Qz1ea9.
+Import Qz2c1 Qzd Qzb Qz96 Qz1d1 Qzc58 Qz1e Qzb0 Qz2ef Qza8 Qza0 Qz1dd Qz1d0 Qz822 Qz1e3 Qz1a0 Qz1e2 Qzc7 Qz255 Qz9b.
+Import Qzf.
+Import Qz1194.
+Import Qz258 Qz2e9 Qz8e.
+Import Qz2cb5 Qzdfe.
+Import Qz1e8f Qz2cb4.
+
+Import Qz2cb6 Qz2cb7 Qz2cb3 Qz1de4 Qz2cae Qz1038.
+Import Qz2c93 Qz1e00 Qz125c.
+Import Qz2cb8 Qz2cb9 Qz2caa Qz2cab Qz2cac.
+Import FunctionalExtensionality PropExtensionality.
+Import Qz2caa.
+
+Import Qz2001 Qz86a Qz3ba Qz17e3 Qz18d5.
+Import Qz377 Qz2e4 Qz5dd Qz9ea Qz9d6 Qz7ca Qzaf Qz25e Qz9eb Qz9f4 Qz34c Qz373 Qz4ae Qz2d0 Qz34d Qz86f Qz2c4 Qz1d6 Qz34f Qz375.
+Import Qz136 Qz2d2.
+Import Qzff9 Qzd1b.
+Import Qzeba Qz8a6.
+Import Qz2002 Qz9f5 Qzd2d.
+Import Qzcfc Qzcf9 Qzcf0 Qzce7.
+Import Qzcfa Qzcfb.
+Import Qza0b Qzd04.
+Import Qzd39.
+Import Qzd6a Qzd70.
+Import Qzc4.
+Import Qzd5 Qz3d9 Qz3dd Qza2c Qz3d4 Qz3d3 Qzb0 Qz2c6 Qz1d5 Qzb1.
+Import Qza2d Qza2e Qza31 Qz8a Qz22.
+Import Qzd61 Qzb39 Qz2c1 Qzd16 Qza08 Qzd0b.
+Import Qzd62 Qzd65 Qzd33 Qzd38 Qz9d2 Qzd1e Qzd09 Qz2ef Qzd68.
+Import Qz350 Qz9cc Qza03 Qzcf4.
+Import Qzafd Qz9d8 Qzd03.
+Import Qz9cb Qz9e8.
+Import Qzd07 Qza07.
+Import Qzd71 Qzd69 Qzd08 Qzd78 Qzd79 Qzd80.
+Import Qz2cba Qz1e5f.
+
+Import Qz1e80 Qz1dcb Qzd02 Qz9f7 Qz9fa Qz30f Qz5d6 Qz5d4 Qz1bc1 Qz1bc2 Qz45f Qz26.
+Import Qz84d Qza01.
+Import Qz2be Qzd Qz257 Qz342 Qz9af Qzd6c Qz9b0 Qz1e Qz1dd Qz1d0 Qz9c8 Qz432 Qz7ad Qzd6d Qz34e Qz1e3 Qzf Qz15 Qzd6b Qz84f Qz7d2 Qz9c9 Qz1e2 Qzc7 Qz9b.
+Import Qz1e83 Qz190f Qz18bb Qz1ea7 Qz1e8e Qzd7d Qz190a Qz19cd Qz19cf Qz176e Qz1a7b Qz81c Qzd81 Qz3c6.
+Import Qz1e81 Qz1518 Qzd6e Qz1f02.
+
+Import Qz2007.
+Import Qz2c8f.
+
+Import Qz2c92.
+Import Qz188a Qzd85 Qz19f Qzd7f Qz89e Qz848 Qz849 Qzd7b Qz1bd Qza12 Qzc42 Qzdfe Qz1a0 Qz96 Qz84b Qz12c Qzb Qza0.
+Import Qz2c97 Qz101c Qzddd Qz2c8b.
+Import Qz2c99 Qz2c98.
+Import Qz2cbb Qz18c4.
+
+Import Qz2cc0 Qz2d00 Qz2cc9 Qz2cbe Qz2cbf.
+Open Scope N_scope.
+
+
+(* Ready rows survive a step with the same memory, globals, domain and byte order. *)
+Lemma tx_rows_ready_same {F}(s t:state 64 F)tx:
+tx_rows_ready s tx ->memory t=memory s ->globals t=globals s ->memaddrs t=memaddrs s ->be t=be s ->tx_rows_ready t tx.
+Proof.
+intros(h & H & Rd0)Me Ge Dm Bm.
+exists h;split;[unfold heap_ptr_at;rewrite Ge;exact H|].
+intros off Hoff;destruct(Rd0 off Hoff)as(r & Sl & Ry).
+exists r;split;[unfold gas_cell;rewrite Me;exact Sl|].
+exact(ready_frame s t h h r Ry(N.le_refl _)Dm Bm(fun b n c _ _=>f_equal(fun m=>m c)Me)).
+Qed.
+
+(* SetDelegationSite13 with the ready transaction rows carried in J; the Links residual is gone. *)
+End Qz2d01.
+
+Module Qz2d02.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import SourceSemantics Parameters.
+Import Ast.
+Import Qz86f Qz1f78 Qz18dd Qz34e Qz2c4 Qz257 Qzddd Qz7ca Qz9f4 Qzdde Qz12c Qz2e4 Qz1d0 Qz1dd Qz15 Qza1 Qz1e Qzf Qzd Qz2ef Qz34c Qz1d6 Qz1a0 Qz9c Qz9b Qz26 Qzb.
+Import Qz17e9 Qz45f Qz4b1 Qz96 Qz351 Qz1db Qzd9b Qzde0 Qz4b2 Qzd9c Qzde4 Qz353 Qzaf Qz4b6 Qz350.
+Import Qz1e3 Qz348 Qz30c Qz9d6 Qz5e2 Qz2005 Qz1869 Qzd8c Qz186a.
+Import Qzd7d Qz13fc Qz1e3a Qz18bf Qz101c Qz156e Qz1773 Qz18cb Qzf20 Qzd80 Qz1839 Qzd77 Qzdfe Qze0d Qz209 Qz848 Qz30f.
+Import Qz2c8b.
+Import Qz18ce Qz1daa.
+Import panSem.
+Import Qz188a Qzd85 Qz19f Qzd7f Qz89e Qz848 Qz849 Qzd7b Qz1bd Qza12 Qzc42 Qzdfe Qz1a0 Qz96 Qz84b Qz12c Qzb Qza0.
+Import finite_map alist.
+Import Qzf Qzd Qz1d0 Qz1dd Qz248 Qz30f Qz310 Qz312 Qz2c4 Qz33e Qz15 Qz1e2 Qza1.
+Import asm.
+Import Qz33f Qz340 Qz1dd Qzb.
+Import Qz341 Qz342 Qz2e4 Qz1d5 Qz1d1.
+Import Qz34d Qz34f Qz1d4 Qz1db.
+Import Qz350 Qz351.
+Import Qz8e Qz12c Qz352 Qzb0 Qzb4 Qz353 Qzaf Qz9b Qzd7 Qza1 Qz355 Qz4b0 Qzc4 Qz96 Qzd5 Qz1e Qz2e2 Qz348 Qz1d6.
+Import Parameters.
+Import lemmas.
+Import Qz4b1 Qz4b2 Qz137 Qz311.
+Import Qzd9c.
+Import Qzde4 Qz957 Qz257 Qz101b Qz1008.
+Import Qz1019 Qzefa Qz2d0 Qz2ef.
+Import Qz18c4 Qz101c Qzddd.
+Import Qz2cbb Qz2cbe Qz2cbf Qzc42.
+Import Qze6a Qze32 Qz1607 Qza0f Qza12 Qzdfe Qzc45 Qz12c Qz186a Qze2a.
+Import Qz1ffd Qz9f5 Qz3ba Qz30c Qzd9f Qz37d Qz85b.
+
+Import Qz2000.
+Import Qz1e3 Qz2003 Qz2008 Qz2c8d Qz1dc9 Qz1ebe Qz1b3f Qz4f8 Qz36b Qzec0 Qz209 Qze0d Qz18ce Qz18cb Qz1e5f Qz1dc7 Qz85c Qz1029 Qz30f Qz1f78.
+Import Qz45f Qz5e2 Qz350 Qz2002 Qz5dd Qz1fff Qz4b6 Qz353 Qz1db Qz351 Qz9eb.
+Import Qz769 Qz1e34 Qzea0 Qze9e Qz136.
+Import Qzf66 Qz18d2 Qzd81 Qzf1f Qz2c8b Qz1773 Qz191.
+Import Qz1ae9.
+Import Qzdde Qzf57 Qzd77.
+Import Qz2c97 Qz2007.
+Import Qz2cc0 Qz2c8f Qz2c98 Qzd6c.
+Open Scope N_scope.
+
+
+(* One shared package per reached invoke_message site: catalog, bs bound, journal bound (same arr) and warm links. *)
+Definition invocation_warming_package {F}(start:state 64 F)lower:=forall sc,
+reached Qz15.entry_call start invoke_message sc ->lower<=clock sc ->
+(exists bo arr pl rows n bs c protected,warmed_catalog_range start sc bo arr pl rows n bs c protected /\w2n bs<=w2n arr+128 /\
+forall log,FLOOKUP(globals sc)(strlit "journal")=Some(ValWord log) ->w2n log+journal_bytes<=w2n arr+128) /\
+(forall msg,has_word sc(strlit "m")msg ->warm_link_at sc msg 152 /\warm_link_at sc msg 160).
+Lemma package_catalogs {F}(start:state 64 F)lower:invocation_warming_package start lower ->invocation_warming_catalogs_floors start lower.
+Proof.
+intros Pk sc R T;destruct(proj1(Pk sc R T))as(bo & arr & pl & rows & n & bs & c & pr & Cat & BsA & _).
+exists bo,arr,pl,rows,n,bs,c,pr;exact(conj Cat BsA).
+Qed.
+Lemma package_links {F}(start:state 64 F)lower:invocation_warming_package start lower ->invocation_warming_links start lower.
+Proof. intros Pk sc msg R T M;exact(proj2(Pk sc R T)msg M). Qed.
+
+(* authorization_scan_at_floors3 with the journal end bound for the same arr. *)
+Definition authorization_scan_at_floors4 {F}(s:state 64 F)msg:=exists bs pl rows n bo arr tx log buf ws dir floor (packet stop fence first:word 64) owns,
+registered_scan_tables s bs pl rows n bo arr tx log buf ws dir floor packet(w2n stop-w2n packet)msg fence first owns /\
+index_message_separation s msg /\88<=w2n bs /\w2n msg+176<=w2n packet /\
+(forall b len,message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first b len ->owns b len) /\
+owns packet(w2n stop-w2n packet) /\w2n bs<=w2n arr+128 /\w2n arr+128<=floor /\
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) /\storage_before s tx fence /\tx_rows_ready s tx /\w2n log+journal_bytes<=w2n arr+128.
+
+
+
+Theorem invocation_scan_at_open_floors4 {F}(start sc e w o:state 64 F)msg lower bo arr pl rows n bs c protected:
+mapped start ->base_addr start=n2w sourceBase ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start invoke_message sc ->lower<=clock sc ->has_word sc(strlit "m")msg ->
+warmed_catalog_range start sc bo arr pl rows n bs c protected ->
+reached invoke_message sc route_body e ->memory_globals e=memory_globals sc ->
+follows_route to_ordinary route_body e(plain_route(strlit "process_message"))w ->memory_globals o=memory_globals w ->
+reached Qz15.entry_call start root_open o ->w2n bs<=w2n arr+128 ->
+(forall log,FLOOKUP(globals sc)(strlit "journal")=Some(ValWord log) ->w2n log+journal_bytes<=w2n arr+128) ->authorization_scan_at_floors4 o msg.
+Proof.
+intros M B U P Rc Time Mc Cat Entry G0 Route Out Ro BsA JB.
+destruct Cat as(tx & log & buf & dir & floor & fence & anchor & _ & _ & _ & Jsc & _ & _ & ArrF & _ & Prior & Seed & Install &
+mv & first & Named & Warm & _).
+unfold has_word in Named,Mc;rewrite Mc in Named;injection Named as <-.
+destruct(Install msg first Warm)as(Tables & Cold & StB);pose proof Tables as(top & old & fresh & warm & H & A & Cap & Bs & Tx & Fence & Msg & Top & _).
+assert(Reg:allocated_region sc msg).
+{ apply(local_transaction_region_at_call start sc msg M);[|exact Rc|exact Mc].
+intros en R Before;eapply (paired_earlier_constructors start lower M B U P);[right;reflexivity|exact R|lia]. }
+destruct(region_globals sc e msg (f_equal snd G0) Reg)as(hp & fp & sp & Ptr & Ord & Ext).
+assert(Me:memory e=memory sc)by exact(f_equal fst G0).
+assert(Ge:globals e=globals sc)by exact(f_equal snd G0).
+pose proof(proj1 Ptr)as He;unfold heap_ptr_at in H;rewrite Ge,H in He;injection He as <-.
+assert(C:code e=guest_table)by exact(path_code _ _ (proj1 M) _ _ (reached_trans _ _ _ _ _ _ Rc Entry)).
+change(follows_route(out_path++[seq_first;conditional_no])route_body e(plain_route(strlit "process_message"))w)in Route.
+destruct(follows_app _ _ _ _ _ _ Route)as(r & mid & Pre & Tail).
+destruct(output_prefix_slot e mid r C Pre)as(_ & ->).
+pose proof(route_tail_state _ _ _ Tail)as ->.
+destruct(output_prefix_heap e mid route_site top fp sp C Ptr Ord Pre)as(New & OrdNew & Grow & Keep).
+assert(Mo:memory o=memory mid)by exact(f_equal fst Out).
+assert(Go:globals o=globals mid)by exact(f_equal snd Out).
+set(stop:=heap_next top(n2w 96))in *.
+assert(Keys:forall k,In k [strlit "bs";strlit "ts";strlit "bal_accounts";builder_index_name false] ->
+FLOOKUP(globals o)k=FLOOKUP(globals sc)k).
+{ intros k I;rewrite Go,<-Ge;exact(prefix_keeps_key k(proj1(forallb_forall _ _)wrapper_catalog_globals k I)e mid route_site top fp sp C Ptr Ord Pre). }
+assert(Frame:table_heap_frame sc o top stop).
+{ constructor.
+- exact H.
+- unfold heap_ptr_at;rewrite Go;exact(proj1 New).
+- exact(proj1(proj2(proj2(proj2(proj2(proj2 OrdNew)))))).
+- change(w2n top<=w2n stop<=scratchStart);pose proof(proj1(proj2 OrdNew));lia.
+- apply Keys;cbn;auto.
+- apply Keys;cbn;auto.
+- rewrite(reached_domain _ _ _ _ Ro),(reached_domain _ _ _ _ Rc);reflexivity.
+- rewrite(reached_byte_order _ _ _ _ Ro),(reached_byte_order _ _ _ _ Rc);reflexivity.
+- intros a Hi;rewrite Mo,Keep by exact Hi;exact(f_equal(fun m=>m a)Me). }
+pose proof(wrapper_prefix_registered sc o top stop bs pl rows n bo arr tx log buf c dir floor fence first msg
+_ (path_mapped _ _ _ _ M Rc) Tables Prior Frame Grow Keys)as(Runtime & _).
+assert(Own: add_interval (with_receipt_region(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first)protected arr) top stop top(w2n stop-w2n top))by(right;auto).
+destruct(Seed o top stop msg first _ Warm Frame (fun k I=>Keys k(or_intror(or_intror I))) Runtime Own)as(Scan & Index & _).
+pose proof Runtime as(h & os & fs & ws & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bounds).
+assert(Low:88<=w2n bs)by(exact(proj1(Bounds bs 80 ltac:(left;left;left;left;left;split;reflexivity)))).
+assert(Jo:FLOOKUP(globals o)(strlit "journal")=Some(ValWord log)).
+{ rewrite Go,(prefix_keeps_key _ journal_alloc_key e mid route_site top fp sp C Ptr Ord Pre),Ge;exact Jsc. }
+assert(So:storage_before o tx fence).
+{ apply(carried_storage_before sc o tx fence StB).
+- rewrite(reached_domain _ _ _ _ Ro),(reached_domain _ _ _ _ Rc);reflexivity.
+- apply Keys;cbn;auto.
+- intros a Lo Hi;rewrite Mo,Keep by lia;exact(f_equal(fun m=>m a)Me). }
+assert(Rsc:tx_rows_ready sc tx)by exact(tx_rows_of_cold sc bs tx fence top Cold H ltac:(lia)).
+assert(Ro2:tx_rows_ready o tx).
+{ apply(tx_rows_ready_low sc o tx top stop Rsc H).
+- unfold heap_ptr_at;rewrite Go;exact(proj1 New).
+- pose proof(proj1(proj2 OrdNew));lia.
+- rewrite(reached_domain _ _ _ _ Ro),(reached_domain _ _ _ _ Rc);reflexivity.
+- rewrite(reached_byte_order _ _ _ _ Ro),(reached_byte_order _ _ _ _ Rc);reflexivity.
+- lia.
+- intros a Hi;rewrite Mo,Keep by lia;exact(f_equal(fun m=>m a)Me). }
+exists bs,pl,rows,n,bo,arr,tx,log,buf,c,dir,floor,top,stop,fence,first; eexists;split;[exact Scan|split;[exact Index|split;[exact Low|split;[lia|split;[|split;[exact Own|split;[exact BsA|exact(conj ArrF(conj Jo(conj So(conj Ro2(JB log Jsc)))))]]]]]]].
+intros b len Reg0;left;left;exact Reg0.
+Qed.
+
+Theorem opening_keeps_scan_floors4 input ctxt s0 k o ls rt t child lower msg:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start(lower+1) ->saved_pair_words Qz15.entry_call start(lower+1) ->
+reached Qz15.entry_call start root_open o ->
+Qz1d0.entry_call o(strlit "frame_open")[Var Local(strlit "msg");panLang.Const(n2w 0)]frame_open_body ls rt ->
+evaluate(frame_open_body,set_locals ls(dec_clock o))=(Some(panSem.Return(ValWord child)),t) ->
+lower<=clock t ->has_word o(strlit "msg")msg ->authorization_scan_at_floors4 o msg ->
+authorization_scan_at_floors4 (set_var(strlit "child")(ValWord child)(set_locals(locals o)t)) msg.
+Proof.
+intros D start U P Ro Enter Run Time Name (bs & pl & rows & n & bo & arr & tx & log & buf & ws & dir & floor & packet & stop & fence & first & owns & Scan & Sep & Low & Room & Regions & Packet & BsA & ArrF & Jo & So & Ro2 & JBo).
+assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
+pose proof(path_mapped _ _ _ _ M Ro)as Mo.
+pose proof(proj1 Scan)as(h & os & fs & warm & Ptr & A & Cap & BsTx0 & TxF0 & FM0 & Msg & Bound & _).
+assert(Fit:w2n msg+176<=scratchStart)by(change(w2n h<=scratchStart)in Cap;lia).
+destruct(opened_root_heap_words input ctxt s0 k o ls rt t child lower D U P Ro Enter Run Time msg Name Fit)as(_ & Keep).
+pose proof(run_keeps_key _ _ opening_heap_table (frame_open_body,set_locals ls(dec_clock o))(proj1 Mo) opening_heap_check _ t Run)as Heap.
+assert(Ht:heap_ptr_at t h)by(unfold heap_ptr_at;rewrite Heap;exact Ptr).
+assert(Names:authorization_catalog_names o t).
+{ intros key I;pose proof(proj1(forallb_forall _ _)opening_catalog_names key I)as Q;apply andb_true_iff in Q as[C B].
+exact(run_keeps_key key _ C (frame_open_body,set_locals ls(dec_clock o))(proj1 Mo) B _ _ Run). }
+destruct(evaluate_invariants _ _ _ _ Run)as(Dom & _ & Byte & _).
+set(prep:=set_var(strlit "child")(ValWord child)(set_locals(locals o)t)).
+destruct(registered_scan_handler_field o prep bs pl rows n bo arr tx log buf ws dir floor packet(w2n stop-w2n packet)msg fence first owns h h
+Mo Scan Sep ltac:(apply Regions;right;auto) Ptr Ht A ltac:(lia) Names Dom Byte
+ltac:(intros a Old _;apply Keep;change(w2n h<=scratchStart)in Cap;lia))as(S & I).
+pose proof(run_keeps_key _ _ opening_journal_table(frame_open_body,set_locals ls(dec_clock o))(proj1 Mo)opening_journal_check _ t Run)as Jt.
+assert(Jp:FLOOKUP(globals prep)(strlit "journal")=Some(ValWord log))by(change(FLOOKUP(globals t)(strlit "journal")=Some(ValWord log));rewrite Jt;exact Jo).
+assert(Sp:storage_before prep tx fence).
+{ apply(carried_storage_before o prep tx fence So).
+- exact Dom.
+- change(FLOOKUP(globals t)(strlit "ts")=FLOOKUP(globals o)(strlit "ts"));apply Names;cbn;auto.
+- intros a Lo Hi;apply Keep;change(w2n h<=scratchStart)in Cap;lia. }
+assert(Rp:tx_rows_ready prep tx).
+{ apply(tx_rows_ready_low o prep tx h h Ro2 Ptr Ht(N.le_refl _)Dom Byte);[lia|].
+intros a Ha;apply Keep;change(w2n h<=scratchStart)in Cap;lia. }
+exists bs,pl,rows,n,bo,arr,tx,log,buf,ws,dir,floor,packet,stop,fence,first,owns.
+exact(conj S(conj I(conj Low(conj Room(conj Regions(conj Packet(conj BsA(conj ArrF(conj Jp(conj Sp(conj Rp JBo))))))))))).
+Qed.
+End Qz2d02.
+
+Module Qz2d03.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import SourceSemantics Parameters.
+Import Ast.
+Import Qz86f Qz18dd Qz34e Qz2c4 Qz257 Qzddd Qz7ca Qz9f4 Qz2e4 Qz1d0 Qz1dd Qz15 Qza1 Qz1e Qzf Qzd Qz2ef Qz34c Qz1d6 Qz1a0 Qz9c Qz9b Qz26 Qzb.
+Import Qz17e9 Qz4b1 Qz96 Qzd9b Qzde0 Qz4b2 Qzd9c Qzde4 Qzaf.
+Import Qz348 Qz9d6 Qz2005 Qz1869 Qzd8c.
+Import Qzd7d Qz13fc Qz1e3a Qz18bf Qz101c Qz156e Qzf20 Qzd80 Qz1839 Qz848.
+Import Qz1daa.
+Import Qze6a Qze32 Qz1607 Qza0f Qza12 Qzdfe Qzc45 Qz186a Qze2a.
+Import Qz1ffd Qz9f5 Qz3ba Qz30c Qzd9f Qz37d Qz85b.
+
+Import Qz2000.
+Import Qz1e3 Qz2003 Qz2008 Qz2c8d Qz1dc9 Qz1ebe Qz1b3f Qz4f8 Qz36b Qzec0 Qz209 Qze0d Qz18ce Qz18cb Qz1e5f Qz1dc7 Qz85c Qz1029 Qz30f Qz1f78.
+Import Qz45f Qz5e2 Qz350 Qz2002 Qz5dd Qz1fff Qz4b6 Qz353 Qz1db Qz351 Qz9eb.
+Import Qz769 Qz1e34 Qzea0 Qze9e Qz136.
+Import Qzf66 Qz18d2 Qzd81 Qzf1f Qz1773 Qz191.
+Import Qz1ae9.
+Import Qzdde Qzf57 Qzd77.
+Import Qz2c8b.
+Import Qz2007.
+Import Qz2c8f Qz2c98 Qz2c97.
+Import Qz12c.
+Import ffi.
+Import Qzede Qz95c Qz2df Qz377 Qz45f Qz33e Qz2c4 Qz207 Qz206.
+Import Qz13d3 Qz111c Qz70 Qzf58 Qz6de.
+Import Qz13e8 Qz1230 Qz197c Qz1b33 Qz122f Qzf0e Qz7cd Qzaf Qz13c8 Qz869 Qz13d6 Qz5dd Qz3bb Qz340 Qzef0 Qz36b Qzec0 Qz34e Qz9d.
+Import Qz1b34 Qz6f Qzeb Qzda1 Qzee5 Qz378 Qza1 Qzda3 Qzc7 Qz4af.
+Import Qz786 Qz785 Qz487 Qz505 Qza2 Qz30c Qz489 Qz1930.
+Import Qz1f77.
+Import Qzb.
+Import Qz1c64 Qz2d4 Qzf02 Qz9c Qz96 Qz483 Qz2d0 Qzd9f Qz1029 Qz95b Qz1e3 Qz97d Qz955 Qz18e.
+Import Qz1c65 Qz1b97 Qz16d1 Qz78f Qz257 Qz37d Qz255 Qz125c.
+Import Qz1b3b Qz341 Qz1e2 Qz1c63 Qz1ee3.
+Import Qz362.
+Import Qzf68.
+Import Qz12c Qzd Qz2e6 Qz136 Qzc4 Qz1ba0 Qz7ca Qz375 Qz1c62 Qz1ee8 Qz1dd Qz1d0 Qza0 Qz312 Qz37b Qzf Qz15 Qz13c7 Qz95e Qz787 Qz1ee9.
+Import Qz1eea Qz1b40 Qz1b3f Qz782 Qz791 Qz3ba Qz4f8 Qz13c3 Qz13c4 Qz876 Qz1b41 Qze6e Qz79a Qz1e Qz26 Qz2ef Qz30f Qz13cc.
+Import Qzda0 Qzee1 Qz1cb9.
+Import Qz1b4a Qz788.
+Import Base.
+Import SourceSemantics.
+Import Qz1ac0 Qzd Qz1ed1 Qzb Qz45e Qz26 Qz1ed4 Qz1ed6 Qz1eda Qzd6c Qz1e Qz95b Qze13 Qz959 Qz2ef Qz7ca Qz95a Qz1191 Qz1dd Qz30f Qz1d0 Qz489 Qz1e3 Qzf Qz1197 Qz15 Qza01 Qz84f Qz1e2 Qz1ede.
+Import Qz1abb Qz1ee2 Qz12c Qz136 Qz36b Qzd9f Qz375 Qz1ee3 Qz1b4a Qz202 Qz12dc Qz788 Qz1ee4 Qz9cc Qza1.
+Import Parameters.
+Import extra.
+Import Qz12ca Qz118d Qze0d.
+Import Qz1ee8 Qz1b41 Qz13cc.
+Import Qz1ca6 Qz1eeb Qz861 Qz860 Qz85f Qz12dc Qz255 Qz85c Qz85b Qz85e Qz85a Qzb4 Qz45f.
+
+Import Qz1eec.
+Import Qz2008 Qz95e Qz95d.
+Import Qz95a Qz1c61 Qz1b4d Qz1b49 Qz16db Qz2e6 Qz787 Qz16ca Qz959 Qzfe8 Qz957 Qz248 Qz13c7 Qz1b4c Qz7ca Qz87a Qz312 Qz37b Qz788 Qz782.
+Import Qza0 Qz95b.
+Import Qz13c3 Qz1029.
+Import Qz1b83 Qz1c63 Qz1c5e Qz786 Qz13c4 Qz96 Qz1b4a Qzd9f Qz1e.
+Import Qz1b3b Qz362 Qz2d0 Qz953 Qz9c Qza14 Qz6f.
+Import Qz785 Qz489 Qza1 Qz375 Qz4bc Qz15 Qz1d0 Qz1dd Qzf Qzd Qz30f Qz1e3 Qz483 Qz487 Qz78f Qz1b97 Qz1ba0 Qz136 Qz257 Qz37d.
+Import Qzc4 Qzee1 Qz12c Qz1cb8.
+Import Qz200a Qz2011.
+Import Qz16d1.
+Import list.
+Import Qz1b85 Qz78f Qz13ba Qz13c0 Qz16c5 Qz1b86 Qz1b87 Qz1b88 Qz1b89 Qz1b8b Qz1b90 Qz1b96 Qz16db Qz16ca Qz16af Qz1257 Qz125c Qzfe8 SiteEm.
+Import Qz1b97 Qz200a Qz200b Qz200c Qz200d Qz200e Qz200f.
+Import Qz1ba0.
+Import Qz1c62 Qz1c64 Qz2012 Qz2010 Qz1b4a Qz1eec Qz13c7 Qz13c4.
+Import Qz1b34.
+Import Qz37c Qz1b83 Qz11ad Qzede Qz11bf.
+
+Import Qz9f5 Qz9f6 Qz312 Qz9e8 Qz964 Qz2c1 Qzc7.
+
+Import Qz482 Qz47f Qz8a Qzf16.
+Import Qzf4d Qzf4f Qzf33 Qzf38 Qzf4b Qzf54 Qzf40 Qzd81.
+Import Qzf57.
+Import Qz11c0 Qz11be Qzef1.
+Import Qz11c1 Qz11c3.
+Import Qz11c5.
+Import Qz11c6.
+
+Import Qz1b3d Qz95b Qz111c.
+Import Qz1c81 Qz1c82.
+Import Qz1c85.
+Import Qzd Qzf Qzb Qz2da Qz258 Qz256 Qzfa Qz9f4 Qzd9e Qz3c6 Qz136 Qzd9f Qzda2 Qz2c4 Qz206 Qz1d0 Qza0.
+Import Qze04 Qzd80 Qzd8c Qzdfe Qz1e Qz257 ProtectedGlobal Qz255 Qz1a0 Qz9b Qz1e3.
+Import Qze74 Qz361.
+Import Qzc4 Qz1e8 Qz4d6 Qzee8 Qz4d0 Qz4c7 Qz12c Qz96.
+Import Qzee9 Qzeeb Qze14 Qz1e2 Qz489 Qz30f Qze0d Qze13 Qz483 Qz2ef Qz160 Qz133.
+Import Qzeec Qzeed Qz2e8 Qz2d0 Qz200 Qzee7 Qzeb Qz6f Qz487 Qza1.
+Import Qzef3 Qzef4 Qzef0 Qzef2.
+Import Qzf0d.
+Import Qzf1a Qzf15.
+Import Qzf1d Qzf56 Qzf55.
+Import Qz122e Qz9c Qz362 Qz37d Qzda1 Qzf0e Qz965 Qz4f8 Qz36b.
+Import Qz122f Qz13d9 Qz274 Qz203 Qzb4.
+Import Qz13da Qz13dc Qz13d3.
+Import Qz13e2 Qz13e1 Qz13e3 Qz13e0 Qz352 Qz13b8 Qzee5 Qz2e6 Qz13e4 Qz13e6.
+Import Qz13e7 Qz13e8 Qz13eb Qz13d6 Qzf58 Qz15 Qz1dd Qz45f Qz70 Qz26 Qz2df Qzaf.
+Import Qz13ff Qz1400.
+Import Qz981 Qz983 Qz1b7e Qz476 Qz6de Qz207 Qz782 Qz1b7f Qz13cc Qz1239 Qz7cd Qz36a Qz275 Qz6f7 Qz6e7 Qz6df Qz777 Qz774 Qz369 Qz202 Qz35c Qz2dc Qz87e Qz87a Qz6e8.
+Import Qz1c74 Qz357 Qz4c6 Qz1b7d Qz363.
+Import Qz1c75 Qz1c76 Qz1c01 Qz377 Qz1c77 Qz1c79 Qz1c7a Qz1bf8 Qz1c7b Qz1c7e.
+Import Qz1c72 Qz1bf2 Qz1414 Qz1418.
+Import Qz1c80 Qz1c0f Qzfc5.
+Import Qzf59 Qz30c.
+Import Qz1fe8 Qz1923 Qz2013 Qz1ff0 Qz1c84.
+Import Qz191c.
+Import Qz2014.
+Import Qz2015 Qz1ffb Qz1ffc Qz1f62 Qz2016.
+Import Qz1b41 Qz7ca Qz1b3c Qz1c83 Qz1c73.
+Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
+Import Ast GasLimit.
+Import Submission.
+Import Qz1fe7 Qz1fe0 Qz13d4 Qz13d3 Qz87a Qz111c Qz777 Qz1eec Qz1ee8 Qz1eeb Qz1ff1 Qz1ff2 Qz782 Qz1ff3 Qz783 Qz13e8 Qz1b7f Qz1fef Qz139 Qz11c Qz11d Qz0 Qz1308 Qz130b Qz12f2 Qzcf0 Qz87e.
+Import Qz2017.
+Import Qz2008 Qz2018 Qz2007.
+
+Import Qz1ca6 Qz9f5 Qz1b40 Qz1b3d Qz861 Qz12dc Qz1b41 Qz15 Qz1e Qzd Qzf Qz1d0 Qz96 Qz45f Qz26 Qzb Qz12c Qz1e3 Qza0 Qz375 Qz791 Qz79a Qz85a Qz85e Qz85d Qz85c Qz858 Qz1ca5 Qz1ca1 Qz7a3 Qz79c Qz7a2 Qz30f Qz7a4 Qz789 Qz1b3c Qz1c84 Qz13cc Qz1c85 Qz7ca Qz3ba Qz255 Qz1dd Qz85b Qz85f Qz860 Qz257 Qz37d Qz1c83 Qz1c73.
+Import Qzd9f Qza1 Qz1fe9 Qz1923 Qz1925 Qzc4 Qz206 Qz203 Qz275 Qz200 Qz274 Qz1418 Qz13e7 Qz13e3 Qz2c4 Qz6f Qzeb Qz136 Qz2e6 Qzaf Qzfa.
+Import Qz1feb Qz1fea Qz1f62.
+
+Import Relations.
+Import Qzfce Qz1c1a Qzf58 Qz1fea Qz7ca Qz87a Qz30c Qz13d6 Qzf59 Qz207 Qz206 Qzb Qzd9f Qz96 Qz769 Qz2dc Qz275 Qz352 Qz1e3 Qz2ef Qz1ff0 Qz12c Qz70 Qz2df Qz377 Qz1feb Qz368 Qz2e5 Qz2c4.
+Import Qz2015.
+Import Qz1b7d Qz1b7e Qz782 Qz111c Qz13d4 Qz980 Qz981 Qz36a.
+Import panSem.
+Import Qz760 Qz769 Qz981 Qz980 Qz13b8 Qzaf Qz869 Qz788 Qzef0 Qz122f Qz136 Qz96 Qz12c Qz352 Qz9c Qza0.
+Import Qz13e4 Qzf0e.
+Import lemmas.
+Import Qzd Qzf Qzb Qz14 Qz20 Qz1e Qz7b Qz7c Qz22 Qz11 Qz13 Qze Qz1f.
+Import asm.
+Import Qzee Qz77 Qz25 Qz71 Qz73 Qz8d Qz84 Qzed.
+Import Qz122 Qzf6 Qz127 Qz117 Qz116 Qz6f Qzeb Qzfc.
+Import Qz99 Qzb0 Qza8 Qzc4 Qz9c.
+Import Qz9d Qzb4.
+Import Qz129.
+Import Qz12a.
+
+Import Qz12b.
+Import Qz12c Qz96 Qz9a Qzaf Qzd7 Qz135 Qz8e Qzbf.
+Import alignment.
+
+
+Import Qz18f Qz37d.
+Import Qz472 Qz477 Qz313 Qz255 Qz1de.
+Import Qz33d.
+
+Import Qz497 Qz121d Qzef0 Qz120c Qz11e9 Qzd9f Qze74.
+Import Qz121e Qz1219 Qzf0d Qz1218 Qz121f Qzf4f Qz47c Qz2dc Qz206 Qz274.
+Import Qz2d9 Qz47d Qzeeb Qz171 Qze14 Qzeec Qz487 Qz8a Qz197 Qz120e Qz488.
+Import Qz1207.
+Import Qz973 Qz4a2 Qz4a4 Qz49c Qz1221 Qz314.
+Import Qz4a6 Qz256 Qz2d7 Qz1222.
+Import Qz1ae2 Qz122c Qz1ade Qz1adf Qz1227 Qz1223 Qz1ae1 Qz1ae0 Qz1720 Qz499 Qz49e.
+Import Qz11ad Qz1ae4.
+Import Qz1ae7 Qz1aeb Qz1aec Qzee9 Qz171d.
+
+Import Qz49a.
+Import Qz11be Qz7ca.
+Import Qz6f Qzeb Qzd Qzf Qz4cf Qz4d4 Qzc4 Qz11.
+Import Qzb Qz1e Qz12c Qz12b Qz190 Qz136 Qz352 Qz960 Qz4ff.
+Import Qz423 Qz1ba Qz9d Qz9c Qzb4 Qz22 Qz8e.
+Import Qz972 Qz277 Qz27c Qz99 Qzc7 Qza8 Qz278.
+Import Qz982 Qz27b Qz2e3 Qza2 Qz4fe Qz2ce Qz36b Qz1db Qz209 Qzb0 Qz250 Qz34d Qz311 Qze07 Qz1e2.
+Import Qze08.
+Import Qze09 Qzdac Qzdab Qz1dd Qz2ef Qz1e3 Qzaf Qz769 Qzda6 Qz191 Qz26 Qz96 Qz2d2 Qz4ae Qz2d0 Qze06 Qz15 Qz377 Qz1d0.
+Import Qze0a Qze05.
+Import Qz4f7 Qze0c Qzddc Qzdd4 Qz1a0 Qz4f8.
+Import Qz258 Qz18e Qzf0c Qzecf Qzf0e Qzdff Qze0d Qzf14 Qzf64 Qzf65 Qzf33 Qzf11 Qzf1f Qzddd Qzf67 Qz257 ProtectedGlobal Qza12 Qza0c Qza0f Qze32.
+Import Qzf74 Qzf38 Qzf73 Qzf77 Qz2d4.
+Import Qzf78 Qzda3.
+Import Qzf76 Qzf75 Qzf57.
+Import Qzf7b.
+Import Qza0 Qza1.
+Import Qzf7f Qz986 Qz490.
+Import Qzf7d Qzf69 Qz279 Qz1d1 Qz24e Qzf7a.
+Import Qzf80 Qz2da Qzf81 Qzf83 Qz30f Qz489.
+Import Qzf85 Qzf9d.
+Import Qzf9e Qzfa9.
+Import Qzfac Qzfaa.
+Import Qzfae.
+
+Import Qzfb4.
+Import Qz1b7e Qzfc5.
+Import Qz1f71 Qz1c84 Qzf58.
+Import Qz1418.
+Import Qz1b7f Qz1b7d Qz13e2.
+Import finite_map alist.
+Import Qzf Qzd Qz1d0 Qz1dd Qzb.
+Import Qz305.
+Import Qz8e.
+Import Qz306.
+Import Qz314 Qz1ee.
+Import Qz315 Qz309.
+Import Qz316 Qz15.
+Import Qz336 Qz337 Qz338.
+Import Qz339 Qz30f Qz313.
+Import Qz33b Qz1d6 Qz82 Qz8a Qz12c.
+Import Qz128 Qz136 Qz37e Qz1e2.
+Import Qz37f Qz2d4 Qza1 Qz377.
+Import Qz1e Qz380 Qz471 Qz2d0.
+Import Qz33d.
+Import Qz18f Qz18e Qz256 Qz255 Qz1de.
+Import Qz473 Qz475.
+Import Qz476 Qz478 Qz477 Qz472.
+Import Qz33e Qz459 Qz1e3 Qz207 Qz206 Qz37a.
+Import Qz479 Qz2ef.
+Import Challenge SourceSemantics NatE SubmissionModel Observations.
+Import Qz0 Qz15 Qzaf Qz233 Qz246 Qz268 Qz26c Qz26a.
+Import Qz26e Qz26d Qz208 Qz26f Qz270 Qz262 Qz264.
+Import Qz271 Qz272 Qz299 Qz29a.
+Import Qz29b Qz2a0.
+Import Qz2b4 Qz2b3 Qz2b5 Qz2b0 Qz2ab.
+Import Qz2b6 Qz2b7.
+Import Qz2ad Qz2ac Qz144 Qz29d Qz1e2.
+Import Qz116 Qz2c5 Qz1fc Qz285 Qz298.
+Import Qz207 Qz206 Qz2d3 Qz2d6 Qz12c Qzfc Qz70 Qzbf.
+Import Qz2db.
+Import Qz2dc Qz352.
+Import Qz2e4 Qz35b Qz368 Qz364.
+Import Qz36a Qz119 Qz145 Qz18d Qz104.
+Import Qz781 Qz479 Qz379.
+Import Qz782 Qz13e7.
+Import Qz1c83.
+Import Qz1f72.
+Import Qz30f Qz1dd Qz30a Qz468 Qz466 Qz871 Qz795 Qz3ba Qz259 ProtectedGlobal Qz30d Qz788 Qz46c Qz46f Qz37c Qz248.
+Import Qz256 Qz1e3 Qz30c Qz872 Qz463 Qz469 Qz957 Qzefd.
+Import Qz9b Qzb0 Qzf Qzb.
+Import Qz381 Qzff Qz99 Qz9a Qz2e9 Qz382 Qzed Qz1e.
+Import Qzd.
+Import Qz383 Qz8a Qz100 Qz159 Qzf2.
+Import Qz384 Qz385 Qz1d0 Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qz6f Qzf6.
+Import Qz343 Qzc7 Qz250.
+Import Qz128 Qz137 Qz3de.
+Import alist.
+Import panProps.
+Import Qz3ab Qz3b2 Qzb2 Qzc.
+Import Qz3df.
+Import Qz3e0 Qz3e1.
+Import Qzf2 Qz76 Qz3d6 Qz32d.
+
+Import Qz112 Qz3e4 Qzf0 Qz3e3.
+Import Qz3e5 Qz3e7 Qz3e6 Qz3e8 Qz3e9.
+Import Qz3ea.
+Import Qz3ec Qz3ed.
+Import Qz3ee.
+Import Qz3ef Qz3f0 Qz3aa.
+Import Qz3f1 Qz3f4 Qzcb.
+Import Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz332 Qz32c.
+Import Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f.
+Import Qz45d Qz45c Qz45a.
+Import Qz307 Qz308.
+
+Import Qz336 Qz317 Qz313 Qz25e.
+Import Qz46b Qz46f Qz464.
+Import Qz207.
+Import Qz7cc Qz7aa.
+Import Qz773 Qz747 Qz470.
+
+
+
+Import Qz129 Qz13a Qza8 Qz1d9.
+Import Qz1da Qz162.
+Import MessageFields Qz9a.
+Import Qz25b Qz1c6.
+Import Qz25c.
+
+
+Import Qz25f.
+
+
+Import Qz10f9.
+Import Qz1149.
+Import Qz10fa.
+Import Qz3ba.
+Import Qz1159 Qz33f.
+Import Qzd4 Qz8a Qz9c Qz9d.
+Import Qz1e5 Qz1e9 Qz1fe Qz1e7.
+Import Qz1ae Qz1c4 Qzec.
+Import Qzfc3 Qz1237.
+Import Qz201.
+Import Qz202.
+Import Qz203 Qz205.
+Import Qz479.
+
+
+
+Import Qz1f72 Qz2019 Qz47f.
+Import Qz11c1.
+Import Qz1b7f Qz1bf1.
+Import Qz1c70 Qz1c04 Qz1bfd Qz1c00 Qz1c02.
+Import Qz1c17 Qz1c0f Qzfc5.
+Import Qz1c1d.
+Import Qz1c1a Qzfc2.
+Import Qz1401 Qz140f Qz4a1 Qz49e Qz1416.
+Import Qz201a Qz1bf2 Qz1c72 Qz1c84 Qz1c83.
+
+Import Qz201b Qz482 Qz1c01.
+Import Qz1910 Qz1911.
+Import Qz1412 Qz1914.
+Import Qzef1 Qz1410 Qz1915 Qz1918 Qz1919.
+
+Import Qz1928 Qz1ba7 Qz17aa.
+Import Qz1c05 Qz1ba8 Qz1b30 Qz13e7 Qz1b20 Qz1b1f Qz13b8 Qz1b27 Qz13eb Qz13e3 Qz1b21.
+Import Qzf15.
+Import Qzf17 Qz504 Qz500 Qz6f3 Qz502 Qzf18 Qz506.
+Import Qz6eb Qz6ec Qz6f5.
+Import Qzf1b Qzf1c.
+Import Qz1c06 Qzf1d Qzf40 Qz1418.
+Import Qz1c82 Qz1c73 Qz7cd Qz13d6.
+Import Qz201d Qz201e Qz1414.
+Import BBJump Qz2020 Qz1417.
+Import BBSwap Qz2022.
+Import Qz2023 Qz2024 Qz1fea Qz1925.
+Import Qz2025 Qz2026.
+Import Qz2027 BBPc.
+Import Qz2028 Qz2029 Qz1bd9.
+Import Qz202a Qz202b Qz202c Qz202d Qz1cb1 Qz1429 Qz1c85 Qz1c22 Qz1c2b.
+Import BBCopy Qz2084.
+Import Qz12f2 Qz7f8 Qz13c1.
+
+Import Qze15 Qz17cf Qz785.
+Import Qz1974.
+Import Qz174a Qz17ce Qz17d1 Qz17d2 Qz1936 Qz13fd Qz281.
+Import Qz1973 Qz1983 Qz1982 Qz1793 Qz191 Qzd93 Qzdd1 Qz1976 Qz1984 Qz1985.
+Import Qz1c41 Qz125c.
+Import Qz1c44 Qz1c42 Qz1c43 Qz16f3.
+
+
+
+Import Qz47e Qz47d Qzf54 Qzf4f Qz47c Qz280 Qz22 Qz474 Qz47b Qz2de Qzf55.
+Import Qz178c Qzf56.
+Import Qz311 Qz33d Qz480 Qz143.
+Import Qz18bb Qz18c0 Qzf20.
+Import Qz1980 Qz203b Qz1972 Qz12dc Qz1929 Qz1971 Qz196f Qz196e Qz197c.
+Import Qz197b Qz1b51 Qz2045 Qz2046 Qz1977 Qz1720 Qz95a.
+Import Qz1b52 Qz1b56.
+Import Qz1975 Qz13e2 Qz17d0 Qz1248.
+Import Qz16c9 Qz13e1.
+
+Import Qz2048 Qz1ebb Qz2047 Qz1970 Qz337 Qz1c45.
+
+
+Import Qz1eb9 Qz1ebc Qz1c9c Qz1c9b Qz18f Qz477 Qz49c Qz4a4 Qz2d7 Qz4a2 Qz1223 Qz12a Qzf0e Qz314 Qz2c0 Qz11ad.
+Import Qz101 Qza2 Qzed.
+Import Qz1eba Qz2038 Qz1c6b.
+Import Qz1257 Qz165e Qz5d7 Qz463 Qz248 Qz633 Qzc8c Qz432 Qz168e Qz348 Qz255.
+Import Qzd Qzf Qzb Qz2da Qz258 Qz256 Qzfa Qz9f4 Qzd9e Qz3c6 Qz1037 Qz136.
+Import Qz96 Qz12c Qzd9f Qzda2 Qz275 Qz2c4 Qz200 Qz206 Qz1d0 Qza0 Qze04 Qzd80.
+Import Qzd8c Qzdfe Qz1e Qz257 ProtectedGlobal Qz1a0 Qz9b Qz1e3 Qze74 Qzee7 Qz2e8 Qz2d0.
+Import Qz361 Qz6f Qzeb Qzc4 Qz1e8 Qz4d6 Qz483 Qzee8 Qz4d0 Qz4c7.
+Import Qzee9 Qzeeb Qze14 Qz1e2 Qz489 Qz30f Qze0d Qze13 Qz2ef Qz160 Qz133 Qz1dd.
+Import Qzeec Qzeed Qz487 Qza1 Qzef3 Qzef4 Qzef0 Qzef2 Qz505 Qzf0a Qzf09 PlacedSites.
+Import Qzfe0 Qzfe1 Qzfe2 Qz4d4 Qzf36 Qz788 Qzb4 Qz190 Qz36b Qzfec RunInvCont Qzfe3.
+Import Qz959 Qzfe5 SiteEm Qzfd7 Qzfd6 Qzfbb Qzfc1 Qzfaa Qzfc9.
+Import Qzfd5 Qzfb3 Qzfe8 Qzfed Qzfee Qzfea Qz469 Qz468 Qz46c Qzefe Qz957 Qzfef.
+Import Qz958 HandlerFam3 Qzff0 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz956 CoreSites3.
+Import Qz1026 Qz1e4 Qzd5 Qz1ff Qz1027 Qzaf Qzb0 Qz2e9 Qz1028 Qz953 Qz509 Qz1029.
+Import Qzfcf Qzfce Qz15e Qzfbd Qz1e6 Qzfb1 Qz135 Qzfb0 Qz102a Qz1032 Qz1033 Qz1034.
+Import Qz1036 Qz426 Qz424 Qz422 Qz11 Qzfd8 Qz1031 Qz99 Qz2c1 Qz1038 Qz8ee Qz1252.
+Import Qz1253 Qz1254 Qz1255 Qz1256 Qz1053 Qz7b0 Qz14c9 Qz5d4 Qz5d5 Qz306 Qz15 Qz5d6.
+Import Qz30a Qz5d8 Qz168a Qz1684 Qz1685 Qz1688 Qze8a Qz350 Qz1022 Qz168b Qz852.
+Import Qz98a Qz862 Qz987 Qz988 Qz640 Qz163 Qzff3 Qz2be Qz9f1 Qzff4.
+Import Qzd23 Qzff6 Qzff7 Qz98c Qz85d Qz197 Qz9f3 Qzd24 Qz7b5 Qz45e.
+Import Qz342 Qz26 Qz30c Qz310 Qz9af Qz993 Qz459 Qz46a Qz858 Qz377 Qz428 Qz7f3.
+Import Qz7f2 Qz7b2 Qz7a8 Qz34b Qz5ec Qz7b3 Qz7cf Qz345 Qz9f8 Qzd28 Qz7b4.
+Import Qzff9 Qz7ca Qz5d1 Qz795 Qz7d9 Qz7ce Qz9c8 Qz7d0 Qz339 Qz7ad.
+Import Qz7d1 Qz7f7 Qz3d4 Qz34e Qz341 Qzd81 Qz7d6 Qz969 Qz850 Qz7ae Qz7d2 Qz7f0.
+Import Qz1009 Qz1008 Qz100a Qz1de Qzc7 Qz5cb Qz647 Qzd25 Qzaff Qzff5.
+Import Qz1007 Qzffa Qz1d6 Qz128 Qzd9 Qz166 Qz171 Qz1d7 Qz98 Qz8e Qz18e Qz3eb.
+Import Qz1d8 Qz2d4 Qz4f8 Qz789 Qz2e6 Qz37d Qz954 Qz9c5 Qzef5 Qz955 Qzefb.
+Import Qzefc Qz869 Qz466 Qz259 Qzeff Qzf00 Qzf03 Qzf04 Qz2d2 Qzfb8 Qzda6 Qz25d.
+Import Qz327 Qzfb9 Qzfe9 Qz100b Qz1011 Qz1012 LowCells Qz1013 Qz1014 Qz1017 Qz1018 Qzddd.
+Import Qz769 Qz1019 Qz101a Qz101b Qz4b2 Qz101c Qz1020 Qz45f Qz4b6.
+Import Qz4b5 Qz168c Qz168d Qz101d Qz101f Qzd9b Qz4b1 Qz101e Qz1689 Qz1687 Qz9ab.
+Import Qzcef Qzd78 Qzd7f Qzd79 Qzd77 Qza01 Qz1518 Qz822 Qzc41 Qz157f Qza14 Qza27.
+Import Qz157e Qz1150 Qz9cc Qz1537 Qz1509 Qz14eb Qzd02 Qz9b0 Qz84f Qzd04 Qz1493 Qzd6b.
+Import Qz157d Qz156d Qzafe Qz1487 Qz157c Qz1564 Qz1559 Qz155b Qz14ff Qz14fd Qz14d4 Qz1532.
+Import Qz1508 Qzdf8 Qz9a8 Qzdfa Qzd0f Qz1485 Qz155a Qze78 Qzd7b Qz819 Qzd97 Qz89e.
+Import Qz84d Qz848 Qzc45 Qzebc Qzf46 Qz1576 Qza12 Qz1bd Qz80b Qz15b1 Qza2a Qzb48.
+Import Qzb49 Qzb33 Qz1d1 Qz7b1 Qz9b1 Qz50f Qz9c9 Qz9d4 Qz9dd Qz351 Qz1db Qz462.
+Import Qz9e1 Qz847 Qz849 Qz9ca Qz9d8 Qz81f Qz9d9 Qz9fb Qz9fa Qza02 Qz9f9.
+Import Qz9f7 Qz637 Qza15 Qz3b0 Qz9bd Qz1d4 Qza16 Qza1e Qza1f Qza20 Qza29 Qza17.
+Import Qzb2d Qzb2e Qzb4a Qzb2f Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4.
+Import Qz6a7 Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7 Qzcb8 Qzcad Qzc81 Qzcb9 Qzcbf.
+Import Qzcbd Qzcc0 Qz7a5 Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qzce5.
+Import Qz208 Qzce8 Qzce7 Qzceb Qzcf0 Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f.
+Import Qzd5d Qzd5b Qzd60 Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qzc44 Qzd73 Qzd74 Qzd69.
+Import Qzd6c Qzc42 Qzd75 Qz5bd Qza0c Qz80c Qza11 Qzd7a Qzd8a Qz84b Qzdfb Qz465.
+Import Qz309 Qz1ee Qzd22 Qzd2e Qzd2d Qzdfc Qzeba Qz8a6 Qzebb Qzb1 Qz15b2 Qz1580.
+Import Qz15b3 Qze76.
+Import Qz169f.
+Import words alignment.
+Import Qz100d Qz1692 Qz1695 Qz1694 Qz16a0 Qz16a1.
+Import Qz16a2 Qz1696 Qz1258 Qz16a4 Qz16a7 Qz16a5 Qz16a8.
+Import Qzcac Qz16ab Qz1697 Qz1698 Qz1699 Qz169a.
+Import Qzf02 Qz1690 Qz168f Qz1691 Qz4ae Qz169b Qzc1 Qzed Qzecf Qz7cd Qz1693.
+Import Qz381 Qzff Qz9a Qz382 Qz383 Qz8a Qz100 Qz159 Qzf2 Qz384 Qz385.
+Import Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qzf6 Qz343 Qz250 Qz137.
+Import Qz3de Qz3ab Qz3b2 Qz9d Qzb2 Qzc Qz3df Qz9c Qz3e0 Qz3e1.
+Import Qz22 Qz76 Qz2c0 Qz3e3 Qz3d6 Qz32d Qz112 Qz3e4 Qzf0 Qz3e5 Qz3e7.
+Import Qz3e6 Qz3e8 Qz3e9 Qz3ea Qz3ec Qz3ed Qz3ee Qz3ef Qz3f0 Qz3aa Qz3f1 Qz3f4.
+Import Qzcb Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz332 Qz32c Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f Qz45d Qz45c Qz45a Qz307 Qz308 Qz336 Qz317 Qz313.
+Import Qz25e Qz46b Qz46f Qz464 Qz207 Qz7cc Qz7aa Qz773 Qz747 Qz470.
+Import Qzf06 Qz491 Qz37f Qz100c Qze07 Qz100f Qz1010 Qz169c Qz169d Qz9e8 Qz1021 Qz169e.
+Import Qz476 Qz312 Qz33e Qz33f Qz340 Qz2e4 Qz1d5 Qz34d Qz34f Qz352 Qz353.
+Import Qzd7 Qz355 Qz4b0 Qz2e2 Qz1d9 Qzc0 Qz3c4 Qz3d0 Qz3cf Qz4b7 Qz4b8 Qz9cf.
+Import Qz9d3 Qz9d5 Qz9d1 Qz9cb Qz9d6 Qz5e2 Qz305 Qz7f8 Qz311 Qzd9c Qzde4.
+Import Qz16ac Qz16b2.
+Import Qz16a6 Qzb45 Qzb42 Qz16a9 Qz16aa Qz16af Qz16b1 Qz16b0 Qze Qz16ae Qz1259.
+Import Qz7a6 Qz20e Qz12 Qz3d7 Qz429.
+Import Qz16b4 Qz16b3.
+Import Parameters SourceSemantics.
+Import option.
+Import Qz13bb Qz125a Qz125b Qz125c Qzcc9 Qzcc7 Qz2ed Qzcca Qzcc5 Qzcc6 Qz1e0 Qz1df.
+Import Qz209 Qz3da Qz90 Qz8f Qzcc2 Qza2 Qz17 Qzcc8 Qza Qz77 Qzfb Qzf7.
+Import Qz2ee Qz4c4 Qzcc3 Qzcc4 Qz78 Qz79.
+Import Qz130d Qza35 Qza36 Qz9e1 Qz7a5 Qz1259 Qz9af Qz7a6 Qz16b3 Qz16b5.
+Import Qz8a5 Qz19b Qz7d8 Qz7da Qz7db Qz7ee Qz7ef Qz7e9 Qz5be Qz19f.
+Import Qz1c0 Qz1b6 Qz7f1 Qz51e Qz5da Qz5bf Qz55b Qz7f4 Qz7f5 Qz5c9 Qz7f6 Qz525.
+Import Qz5c7 Qz7fc Qz7fb Qz7fd Qz802 Qz803 Qz81b Qz818 Qz81c.
+Import Qz19a Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz81e Qz83a Qz838 Qz82c Qz834 Qz83b Qz5ca Qz823 Qz83c Qz820 Qz846.
+Import Qz845 Qz84a Qz84c Qz9de Qz9df Qz9e0 Qz9c7 Qz9e2 Qza34.
+Import Qz16b6 Qz16b8 Qzcbd.
+Import Qzcbc Qzcff Qzcfe Qz16b7.
+Import Qz16c3 Qz16c2.
+Import Qz16c1 Qz30b Qz30d Qz30e Qz95 Qz16bf LinRel Qz16be Qz16b9 Qz16ba Qz16bb LinDom.
+Import Qz3b1 Qz123 Qz16c0.
+Import Qz16c4 Qz16c8 Qz16db Qz16da Qz16af.
+Import ZArith.
+Import Qz1264 Qz13ba Qz16c5 Qz16c6 Qz16c7 Qz16cc Qz16cb Qz16d0 Qz16d2 Qz1265 Qz16ca Qz16ce.
+Import Qz95a Qz502 Qz7a0 Qz98b Qz16d6 Qz16d5 RmdEffect ShaEffect.
+Import Qz16dc.
+Import Qz16f0 Qzce0 Qz16b3 Qz16b6 Qz16b8 Qzcbd Qz1697.
+Import Qz427 Qz16dd Qz16e0 Qzbfc Qzcba Qz16e2 Qz5ef Qz16e4 Qz102e Qz16e5 Qzff8.
+Import Qz10d5 Qz16e6 Qz16e7 Qz16ea Qzccc Qzce1 Qz16eb Qz16ec Qzcdf Qz16ed Qz16ee.
+Import Qz16ef Qzccb Qz13c1 Qz13be Qz13bf Qz13c0 Qz13bd Qzcd3 Qz16f1.
+Import Qz16f2 Qz16f3 Qz16f4 Qz16f5 Qz16f6 Qz16f7 Qz16f8 Qz16fa Qz16fb Qz16fc.
+Import Qz125a Qz1257 Qz1255 Qz1034 Qz953 Qz1029 Qz1038 Qz1011.
+Import Qz1c0 Qz1be Qza0d Qz19c Qz1bb Qz1b6 Qz1a0 Qz1bd Qz1b9 Qz1ae Qz195 Qz19a Qz12c.
+Import Qz7b2 Qz7a8 Qz258 Qz248 Qz256 Qz957.
+Import Classical.
+
+Import Qzdeb Qz169d.
+
+Import Qz428 Qz429.
+Import Qz170b.
+Import Qz1706 Qz1705 Qz84d.
+Import Qz171b Qz1716 Qz170c Qzf1f Qz348 Qz1709 Qze13 Qz84f Qzd6c.
+Import Qz171c Qz1724 Qzf32 Qz1725 Qz1726 Qz170a Qzf95 Qzf26 Qz1701 Qzf2b.
+Import Qz1727 Qz170f Qz170e Qz170d Qz16fb Qzd77 Qze02.
+Import Qz1728 Qz160a Qz1609 Qz163d Qz5cd Qz1633 Qz1631 Qz1638 Qz1607 Qz1636 Qz162b.
+Import Qz1707.
+Import Qzd80 Qzd7d Qzd79 Qzd78 Qzdff.
+Import Qzf20 Qzf0f.
+Import Qz172b.
+Import Qz15ea Qz822 Qz846 Qzd81.
+Import Qzdf4 Qz1612 Qz1613 Qz161c Qzd6e Qz9af Qz15cf Qz161b Qz15da Qz15f2.
+Import Qz172e.
+Import Qzf8d Qzf8f Qz123c Qzf8b.
+Import Qz1730 Qz162f.
+Import Qz1732.
+Import Qzc45 Qze6a Qze6d.
+Import Qz1734.
+Import Qz172f Qz1615 Qz162e Qze35.
+
+
+Import Qz1738 Qz1736 Qzd7b.
+Import Qz1739.
+Import Qz173a Qz1733 Qz1634.
+Import Qz162c Qz1629 Qz163a.
+Import Qz173e Qz173f.
+Import Qz1731 Qz1735 Qz817.
+Import Qz1741 Qzdee Qz1666.
+Import Qz1742 Qz1744 Qz142d Qzdec.
+Import Qz1737 Qze03 Qze2a.
+Import Qz1745 Qz1740 Qz173c Qz173b Qz15fd.
+Import Qz849 Qz848 Qz81f Qz89e Qz84a.
+Import Qz1747 Qz172c Qz172d Qz172a Qz1210.
+Import Qz1746 Qz1657 Qz1639 Qz1650 Qz1748 Qz169b Qz1729 Qz281.
+Import Qz174a Qz17ce Qz17cd Qz174c Qz17d1.
+Import Qze14 Qze15.
+Import Qzdfe.
+Import Qzee9 Qz4d0.
+Import Qz1025.
+Import Qzee8 Qz17d2.
+
+
+
+Import Qz1c6.
+Import Qzec Qz1205 Qz972 Qzf9.
+Import Qz1208 Qz1e7 Qz1225 Qz1c4.
+Import Qz71e.
+
+Import Qz1c98.
+Import Qz1226 Qz1c9d Qz204b Qz192f.
+Import SiteEm Qzfed Qzfea Qz469 Qzfef PlacedSites Qzf0a HandlerFam3 Qzf09 Qzff0 Qzfe1 CoreSites2 Qzfb5 Qzfdc Qzef6 Qzefa Qzef9 Qz1ff Qzfe2 Qzfe3 Qz959 Qz509 Qzfcf Qzfce Qz15e Qzfbd Qz1e6 Qz1e8 Qz160 Qz505 Qzfd6 Qzfd7 Qzfc9 Qzfd5 Qzfb1 Qz135 Qz133 Qzfb0 Qzfbb Qz956 Qz1032 Qz1033 Qz1034 Qz1036 Qz426 Qz424 Qz422 Qz1037 Qzfd8 Qz1031 Qz1e4 Qz1027 Qz1028 Qzfee Qzfe8 CoreSites3 Qz2c1 Qz1026 Qz8ee Qz1252 Qz1253 Qz1254 Qz953 Qz958 Qz1255 Qz1257 Qz1264 Qz1258 Qz1259 Qz13ba.
+Import Qz16c5 Qz16c6 Qz125a Qz16b9 Qz16ba Qz16bb LinDom LinRel Qz16be Qz3d4 Qzcc5 Qz16c7.
+Import Qz204a Qz16c8.
+Import Qz1973 Qz2034.
+
+
+Import Qz204e Qz204f Qz2050 Qz2051.
+Import Qz2039 Qz2052 Qz2053 Qz1c45.
+Import Qz2054 Qz2055 Qz49b.
+Import Qz2e9 Qz2056 Qz2058 Qz1afd.
+Import Qz2059 Qz2049.
+Import Qz310 Qz342.
+Import Qzf59.
+Import Qzf5a.
+Import Qzf5d Qze73.
+
+Import Qz7f8 Qz7f7 Qz7b2.
+
+Import Qz46a.
+
+
+
+Import Qz205a Qz13db Qze0d Qz1a84.
+Import Qz1ea1 Qz1ea2 Qz1ea4 Qz1ee6 Qz1e56 Qz205b.
+Import Qz205e.
+Import Qz205f Qz2061 Qz2038.
+Import Qz13b6 Qzf5b Qz13b7.
+Import Qz364 Qz775.
+
+
+Import Qzf4e.
+Import Qzb1 Qz47f Qz274 Qz482 Qz499.
+
+Import Qz481 Qz280 Qz47e.
+Import Qz49d Qz95.
+Import Qz49e.
+Import Qz49f Qz4a1 Qz4a9.
+Import Qz975.
+Import Qz2062 Qz1a86 Qz976 Qz20.
+Import Qz125c Qz1708 Qz2063 Qz960 Qz16f2 Qz11.
+Import Qz2065.
+Import Qza14.
+
+Import Qz468 Qz46c Qzefe Qz957 Qz45e Qz6de.
+Import Qz785 Qz10b3 Qz487 Qz12dc.
+Import Qz13b4 Qz955 Qz47c.
+Import Qz13b9 Qzf5f Qzf5e Qz13c1.
+Import Qz47b Qz47a.
+Import Qzf63.
+
+
+Import Qz4fb Qz4f9 Qz4c7.
+Import Qz4d4 Qz4ce Qz4c9 Qzeee Qzeef Qz4cf Qz4cd Qz4cc.
+Import Qz78 Qz79.
+
+Import Qz1eb9 Qz1c6b Qz1eba Qz1ebb Qz1029 Qz1c9c Qz102a Qz1c9b Qz1038 Qz18f Qz477 Qz2d9 Qz49c Qz4a4 Qz2d7 Qz4a2 Qz1223 Qz12a Qzeec Qz314 Qz2c0 Qz11ad.
+Import Qzf11 Qz1720 Qz197a Qzf60 Qz1ae1 Qz496 Qze32 Qza12 Qze00.
+Import Qz143a Qzf46.
+Import Qz122d Qzfc5.
+Import Qz1192 Qz309 Qz463 Qz248 Qz45c Qz464 Qz462 Qz459.
+Import Qz1ebd Qz1ebc Qz2035 Qz2085.
+Import Qz2069 Qz2086.
+Import Qz87e.
+Import Qz7ca Qz95f Qz777 Qz111c Qz87a Qz1e3 Qzf58 Qzf5c Qzf61 Qz47d Qzf62 Qzf54 Qzf4f Qz350 Qz50f Qz7ad Qz339 Qz351 Qz30c Qz473 Qzd9f Qz380.
+Import Qz878 Qz25e Qz13c2 Qz13d2 Qz7d9 Qz13c8 Qzede Qz95c Qz33b Qz950 Qz13c7 Qzda1.
+Import Qz1c6d Qz1b7f.
+Import Qzef0.
+Import Qz2d1 Qz2ce Qz2bb Qz25c.
+Import Qz2d2.
+
+Import Qz97c Qz869.
+
+Import Qz1b08.
+Import Qz2cb Qz978 Qz979.
+Import Qz2cc Qz1b09 Qzda5 Qzed Qz97b Qz977.
+
+
+Import Qz2dd Qz2da Qz2d6.
+Import Qz165 Qz164 Qz203 Qzfa.
+Import Qz356 Qz2e5 Qz206 Qz275 Qz2e4.
+Import Qz2d3 Qz190.
+Import Qz358.
+Import Qz359.
+Import Qz2e7 Qz35a Qz35b Qz2db Qz2dc.
+Import Qz258 ProtectedGlobal Qz202 Qz35d Qz360 Qz35c.
+Import Qz361 Qz362.
+Import Qz36a Qz366.
+Import Qz36c Qz376 Qz374 Qz375 Qz2e8 Qz200 Qza1.
+Import Qz378 Qz37a.
+Import Qz2c4 Qz312 Qz33e Qz209 Qz1dd Qz15.
+Import Qz26.
+Import Qz257 Qz37d Qz256 Qz255 Qz489 Qz30f Qz483.
+Import Qz782 Qz786 Qz37b Qz33f Qz781 Qz479.
+Import Qz787 Qz951 Qz78a.
+Import Qz12b Qz4f8 Qz2d0 Qz377 Qz967.
+Import Qz1ad4 Qz2cd Qz2c6.
+Import Qz1b0b Qzaf.
+Import Qz1b0a Qz1b0c Qz1b0d Qz1add Qz1b01 Qz769.
+Import Qz1b0e Qz1b16 Qz1af5 Qz97d Qz97a Qz1b14 Qz1af3 Qz1af1 Qz3c6 Qz10c4.
+Import Qz1b17 Qz1b19 Qz1b1a.
+
+Import Qzf33 Qzf34 Qzf37.
+Import Qzf76 Qzf38.
+Import Qz122e Qz13d7 Qz13d8.
+Import Qz13de Qz13df Qz13dd Qz13d4 Qz13dc.
+Import Qz13e0 Qz363 Qz357 Qz4c6 Qz2e6.
+Import Qz965 Qz207.
+Import Qz1b1f Qz13e7 Qz13e1.
+Import Qz204c Qz788 Qz981 Qz980.
+Import Qz33c Qz1d6 Qz1e2.
+Import Qz33d.
+Import Qz474.
+Import Qz2068 Qz204d Qz2064 Qz475 Qz13d6 Qz2df Qzda6.
+Import Qz13d3 Qz36b.
+Import Qz1f71 Qz1b80 Qz1c6e Qz1b7e Qz13e2 Qz352 Qz476 Qz13b8 Qz122f Qzf0e Qz13e3.
+Import Qz2087 Qz2028 Qz45f Qz2047.
+Import Qz2088.
+Import Qz128 Qzd9 Qzb0 Qz25 Qz191 Qz8e.
+Import Qz1f Qz171.
+Import Qz193 Qz13a Qz129.
+Import Qz194 Qz8b.
+
+
+Import Qz1a7.
+Import Qz196 Qzf6 Qz70 Qz6f Qzeb Qzbf.
+Import Qz1a8 Qz1d0 Qz1a9.
+
+Import Qz18e.
+Import Qz572 Qz571 Qz52e.
+Import Qz1a0 Qz5c8 Qz9b Qz1ae Qz1b9 Qz19d Qzd5 Qz9c Qz9d Qzc4 Qzb Qzc7 Qz136 Qz1b8 Qzfe Qz1bd Qz819 Qz12c Qzb4 Qz96 Qz199 Qz99 Qz8a Qzf Qzd Qz318 Qz1700 Qz1ad8 Qz198 Qz195.
+Import Qz1b5 Qz19c Qz7e2 Qz1bb Qz22 Qz99e.
+Import Qz7e3 Qz512 Qz5a4 Qz514 Qz16fe Qz16fd Qz1ac9 Qz16ff Qz1b7 Qz1bc Qz1ad0 Qz515 Qz197 Qz564 Qz1b6 Qz1e Qz19a Qz59c Qz594 Qz1c3 Qz1b0 Qz1b3 Qz54d Qza0 Qz1ad9 Qz534 Qz192 Qz1ad Qz1ad7.
+Import Qz1adc Qz1adb Qz5ca Qz432 Qz1aca Qz19f Qz1acd Qz1ada Qz53d Qz7fc Qz7fe Qz2ef Qz1ad3 Qz1acb Qz1ad2.
+Import SourceAllocation.
+Import Qz1b02.
+Import Qz1b06.
+Import Qz1b07 Qz1adc Qz1b25.
+Import Qz7f5.
+
+
+
+Import Qz4cd.
+Import Qz13fd Qzeed.
+
+Import Qzf76.
+Import Qzfcb Qz13dd Qz13d4.
+Import Qz13de Qzee8 Qzeef Qzf35 Qzeee Qz4d4 Qz4d0 Qzf36.
+Import Qz1e8 Qz4d6.
+
+
+Import Qz19ce.
+Import Qz1210.
+Import Qz1ba8.
+
+Import Qz1c30.
+Import Qzc1.
+Import Qz1c3c Qz1c33 Qz13fe Qz2e9 Qz186a Qz1c3b Qz1c32 Qz1b42 Qzfc9 Qz1265 Qz1c1d Qz95.
+Import Qz4c5 Qz1c24.
+Import Qz1c40 Qz17aa.
+Import Qz1c4b Qz1c50.
+
+Import Qze14 Qz1c4f Qz277 Qz1ba9.
+
+
+Import Qz1c2f Qzfe5 Qz1ff Qz157f Qz1bd3 Qzeeb Qz1e4 Qz192f Qzfaa.
+Import Qz1c53.
+Import Qz1c56.
+
+
+Import Qz1c57 Qze8f Qz1c58.
+
+Import Qz1bff.
+Import Qz1d7f.
+Import Qz1bf0 Qz1414 Qzf45.
+
+Import Qzf39.
+Import Qz11bf Qzef1.
+Import Qz11c0.
+Import Qz480 Qz9f4.
+Import Qz2089.
+Import Qz208a Qz208b Qz202a Qz2088.
+Import Qz1bd7.
+Import Qz959.
+Import Qz102a Qz8e0 Qz1cbf Qz3bd.
+
+Import Qz4cc Qz129 Qz135 Qz4c9 Qz9d.
+Import Qzf33 Qzf19.
+Import Qz120e Qz120c.
+Import Qz1c4c Qz49b Qz35f Qz4f8 Qz876.
+Import Qz1c5c Qz1156.
+Import Qzf73 Qzf38.
+Import Qz11e9 Qz191f Qze74.
+Import Qz1c47 Qz1c5f Qzddd.
+Import Qzf6b.
+Import Qzf69 Qzf6e.
+Import Qzf6f.
+Import Qz1b14 Qz1b0d Qz196e.
+
+Import Qz1b33 Qz1b80 Qz473.
+
+Import Qz1b34 Qz1b3c Qz788 Qzefe Qz468 Qz46c Qz1192 Qz312.
+Import Qz1b82.
+Import Qz1b81 Qz471 Qz2d4.
+
+Import Qz1b3b.
+Import Qzf0c Qz4ae Qz2d2 Qzecf Qz4c6 Qz3c6 Qzb4 Qz2d0 Qz965 Qzef3 Qzda6.
+
+Import Qzda3 Qzf70 Qzef5 Qzd9 Qz1d8 Qz99.
+
+Import Qzf68.
+Import Qz9c5.
+
+Import Qz27b Qz27c Qz37f Qz380 Qz37e MessageFields.
+
+
+Import Qz1c60 Qz1c65 Qz13c4 Qzf02 Qz1b17 Qz1ba5 Qz13c3.
+Import Qz1c66 Qz1b4a Qz375 Qz1ba6 Qz143a.
+Import Qzf7d Qz982 Qz2ce.
+Import Qzd9f.
+
+Import Qz1acd Qz1b03 Qz1acb Qz1add Qz1adb Qz16fe.
+Import Qz1b2b Qz1b2d Qz1401 Qz13ff Qz1b2a Qz1b1d Qzef0 Qz4c7.
+Import Qz1b2e Qz1b2f Qz1403 Qz1417 Qz2e8 Qz361 Qzee5 Qz362.
+Import Qz13e9 Qz13d9 Qz122e Qz122f.
+Import Qz13e0 Qz13d3 Qz769.
+
+Import Qz1b26.
+Import Qz1b31 Qz13eb.
+Import Qz1c59 Qz1b20 Qz1b27 Qz1b1a Qz1b21 Qz1b29.
+Import Qz13b8.
+Import Qz1c67 Qz1cb7.
+Import Qz1cb9 Qz16d1 Qzee1 Qz197c.
+
+
+
+
+Import Qz1c54 Qz4a1 Qz49e Qz49f Qz4a0 Qz27a Qz1252 Qzdaa.
+Import Qz1c52 Qz1f40 Qz1c51 Qz972 Qz22.
+Import Qz13e1 Qzf58.
+Import Qz1ba7 Qz1c4a.
+Import Qz1cb6 Qz1cb4 Qz95b Qz1c5b.
+
+Import Qz1cbc Qz1cbb Qz1930.
+Import Qz986 Qz489 Qz980.
+Import Qz2df.
+Import Qz1c6c Qz18e Qz274 Qz1ae7 Qzf1f Qz122d Qz1b0f.
+Import Qz1b7f Qz1c6e Qz121e Qz13e3 Qz1b1f.
+Import Qz1c06 Qz13e2 Qz1b7d Qz1b30 Qz1418.
+Import Qz1c07 Qz1bf2 Qz1bf1.
+Import Qz1b7e Qz1c5a Qz13e7 Qz1c68.
+Import Qz1c10 Qz1c04 Qz1c02 Qz207.
+Import Qz1c6f Qz1bb9 Qz1c00 Qzf20 Qz1a68 Qz1bfd.
+Import Qz1c18 Qz1bc8.
+Import Qz1c71 Qz1c70.
+Import Qz1c19 Qz1c17 Qz1c73 Qz7cd.
+Import Qz1c23 Qz1c22 Qz1c85.
+Import Qz1c25 Qz1bd9.
+Import Qz1c2c.
+Import Qz1c2b.
+Import Qz1c8c.
+Import Qz1cb3 Qz1cb2 Qz1cb1.
+Import Qz1c3e Qz1c3d Qz1c31 Qz1c2e Qz1029.
+Import Qz1cbe.
+
+Import Qz47d.
+Import Qz203 Qz481 Qz482 Qz47f Qz47c Qz8a.
+
+Import Qz483.
+Import Qz256 Qz1de Qz255 Qz476.
+Import Qz484 Qz479 Qz206 Qzfa Qz200.
+Import Qz485 Qz486.
+
+Import Qz487.
+Import Qz488.
+Import Qz48c.
+Import Qz48d.
+Import Qz48e Qz48f.
+Import Qz490 Qz492.
+Import Qz352 Qz2dc.
+Import Qz35c Qz2da Qz12a Qz190 Qz357 Qz2e6 Qz36b Qz136.
+Import Qz496 Qz12b.
+Import Qz498 Qz499 Qz2d9 Qz2d7 Qz472.
+Import Qz49a.
+Import Qz49c.
+Import Qz4a5 Qz37d Qz378.
+Import Qz258 Qz4a6 Qz4a7 Qz359 Qz35e Qz1d2 Qz358 Qz36a Qz2dd.
+
+
+Import Qz1cba Qz1cb5 Qz1c55 Qz171 Qz377 Qze0d.
+Import Qz4a8.
+Import Qz11ad Qzf0e.
+Import Qz278 Qz253 Qz24b Qz252 Qz251 Qz6f Qzeb Qzec Qz116 Qzfc Qz127 Qz144.
+Import Qz279 Qz209.
+
+Import Qz1cc0 Qz1c2d.
+Import Qz826.
+
+Import Qz1f42 Qz1f41 Qz11be Qz1f43 Qz1cc1.
+Import Qz1cc3 Qz1cc2 Qz1cc4.
+Import Qz1cc5 Qz1cc8 Qz1cc9 Qz1cc7 Qz1cc6.
+Import Qz1cca.
+Import Qz1f44 Qz1ccb.
+Import Qz9a8 Qz525.
+Import Qz5be Qz51e Qz5c7 Qz7e9 Qz7e7.
+Import Qz1b6 Qz987 Qz9c Qz5c2 Qz5c6 Qz1c0 Qz55b.
+Import Qz822 Qz3cf Qz1a1 Qz5c0.
+Import Qz9a9 Qz81b Qz80b Qz989.
+Import Qz353 Qz9cb Qz9cd Qz350.
+Import Qz818.
+Import Qz197 Qzd12 Qzafd Qz505 Qz1b8 Qzafb Qz34d Qz1d6 Qza27.
+Import Qzd13 Qza07 Qzd5.
+Import Qzd1f Qzd19.
+Import Qze82 Qzb1b.
+Import Qze83.
+Import Qzdfc Qze0e Qze84.
+Import Qze85.
+Import Qzfc5 Qz37c Qz5eb.
+Import Qzf2c Qzf88 Qze02 Qz19f.
+Import Qze66.
+
+Import Qzf95 Qze32.
+Import Qz1169 Qz116a.
+Import Qz116b.
+Import Qze6d Qzf0f Qzf12 Qzf8b Qzf96 Qzf8d Qze6a.
+Import Qz116e.
+Import Qz116f.
+Import Qz119a.
+Import Qzd77.
+Import Qzd80 Qzdff.
+Import Qz309 Qz1ee Qz1198 Qz465 Qz1187 Qz1197 Qzd8a Qzdfb Qzd22 Qzd2e.
+
+Import Qzd01 Qz9cc Qzd2d Qz9f8 Qz957 Qz8a5 Qzcac Qzaff.
+Import Qz1885.
+Import Qz84b.
+Import Qzd78.
+Import Qza2a.
+Import Qz7ca Qzb48 Qzb49 Qzb33.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
+Import Qz9af Qz9b1 Qz7ad Qz9c8 Qz11 Qz1e.
+Import Qz1e3 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz1db Qz1a0 Qz9b Qz30f Qz306.
+Import Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Import Qz9d9.
+Import Qz45f Qz12c Qzb Qzb0 Qzc4 Qz96 Qz9fb Qz9fa.
+Import Qza02 Qz9f9 Qz342 Qz9b0 Qz9f7 Qz34e Qz637 Qza15 Qz3b0 Qz9bd Qz459 Qz2ef Qz1e2 Qz1d4 Qza1.
+Import Qza1e Qza1f Qza20 Qza17.
+Import Qzb2d Qzb2e.
+Import Qzb4a Qzb2f.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7 Qza29 Qz45e.
+Import Qzbe6 Qzbe9.
+Import Qz30c Qzc82 Qzc8b Qzc8c.
+Import Qzc8d Qzcb7 Qzcb8 Qzcad Qz2c1.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5 Qzc7.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qz50f Qzc81 Qzaf Qz257.
+Import Qzce5 Qz208 Qza16.
+Import Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d.
+Import Qzd5f Qzd5d Qzd5b Qzd60.
+Import Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qza0.
+Import Qza01 Qzc44.
+Import Qzd73 Qza12 Qzd02 Qzcef Qzd74 Qzd69 Qzd6c.
+Import Qzc42 Qz89e Qzd75 Qz5bd Qza0c.
+Import Qzd76 Qzd79 Qzd7b.
+Import Qzd7c Qzd7d Qzc45 Qzd7f.
+Import Qzd8c.
+Import Qz819 Qzd81 Qza0f Qzd8d.
+Import Qzdfe.
+Import Ast HostMemory.
+Import Qz1876 Qz118c Qzc41 Qz1197.
+Import Qzf80 Qz2da Qzf81 Qzf83.
+Import Qze33 Qze5d Qzf88 Qze6a Qzd7d Qz4f8.
+Import Qzf8c Qzf0f Qze5e Qza0f.
+Import Qze35 Qzf8e.
+Import Qze6d Qzf8f Qzf8d Qzf27 Qzf26 Qzf28.
+Import Qzf95.
+
+
+
+
+Import Qz1abb.
+Import Qz9a9.
+Import Qz80c Qza11.
+Import Qzd79 Qzd78 Qzd7a Qz9a8.
+Import Qzd7f Qzd8a.
+Import Qzd97.
+Import Qze02 Qzd7b.
+
+Import Qze10.
+Import Qzf22.
+
+Import Qzf12.
+Import Qzea5.
+Import Qzdfb Qz1ee Qz9cc Qzd2d.
+Import Qzdfc.
+Import Qze79 Qze0f Qzd0f.
+Import Qzea6 Qzdfd Qze13 Qzd0e Qzcf7 Qzd02 Qze7b Qze0e.
+
+Import Qzebd Qzebe Qzecb.
+Import Qzecd Qzf11 Qzf1f Qz1172 Qz1173 Qzf14 Qz1163 Qzf2e Qz1174 Qzf2b.
+Import Qza01 Qz1171.
+Import Qzea8.
+
+Import Qz1183.
+Import Qz11a0 Qz119f Qz11a4.
+Import Qz11a6 Qz11a7 Qz1177.
+Import Qz11a8 Qz1175 Qz11aa.
+Import Qze29.
+Import Qzd8d Qz196f Qz196e Qzc45 Qzd80 Qz89e Qz1700 Qza12 Qza0c Qz1607.
+Import Qz1178 Qz117a Qz1179 Qz117e Qze32.
+Import Qz1186 Qz1185 Qz1169 Qz11ab Qz1180 Qz117f Qz1a68 Qz1abc Qz1abd.
+Import Qzf96.
+
+Import Qza2 Qz8e Qz3c6 Qz19b Qz3cf Qz7b2 Qzc0.
+Import Qz209 Qz7d2 Qz7d8 Qz7b0 Qz7d6 Qz7ca Qz7ad.
+Import Qz7da Qz7d9 Qz7b1.
+Import Qz7db Qz7ee Qz7ef Qz7e9 Qz5bd Qz19f Qz1c0 Qz1b6.
+Import Qz7f0 Qz7f2 Qz7f1.
+Import Qz7f3 Qz51e.
+Import Qz5bf Qz5be Qz55b.
+Import Qz7f4.
+Import Qz5c9.
+Import Qz7f6 Qz525 Qz5c7.
+Import Qz7fc Qz7fb.
+Import Qz7fd Qz802.
+Import Qz803 Qz81b Qz818.
+Import Qz81c Qz19a Qz80b.
+Import Qz81d Qz195 Qz531 Qz198 Qz537 Qz570 Qz595 Qz559 Qz545 Qz591 Qz52e.
+Import Qz81e Qz81f Qz83a Qz838 Qz82c Qz834.
+Import Qz83b Qz822 Qz5ca Qz823 Qz83c.
+Import Qz847 Qz1bd.
+Import Qz848.
+Import Qz849 Qz845 Qz846.
+Import Qz84a Qz84b Qz84c Qz7f5.
+Import Qz84d Qz820.
+Import Qz9de Qz9df.
+Import Qz9e0 Qz24e Qz2e3 Qz9c7 Qz311.
+Import Qz9e2 Qz9fa Qz9af Qz4b6.
+Import Qz9fb Qzc2c.
+Import Qzcfd Qz9d1 Qz5d1 Qz9d5.
+Import Qzcfe.
+Import Qzcff Qz8a5 Qz9f8 Qzd00 Qzaff.
+
+
+Import Qzd01 Qz1187.
+Import Qz11b6 Qz1ac3 Qz1ac4 Qz1ac2 Qz1ac1 Qz1abe Qz1abf Qz1ac0 Qzdff Qz1184 Qz1182.
+
+Import Qzea7 Qze11 Qzd22 Qzd2e Qzeb8 Qz876 Qz79a Qz819.
+Import Qz1199 Qzd81 Qz116e Qz116d Qz116b Qzf2c.
+Import Qz116f Qz1170 Qz119b Qz119e.
+Import Qz1ac5 Qz1aba Qz1ac6 Qzf8b.
+Import Qz13d0.
+Import Qz197 Qz640 Qz5cb Qz3d4.
+Import Qz969 Qz508 Qz1d5 Qzb1 Qz2c1.
+Import Qza03 Qzcf3 Qzcf4 Qzc81.
+Import Qzb1b.
+Import Qz15 Qzec9.
+Import Qz1d1 Qza0.
+Import Qz1ac8 Qz1ac7 Qzeca Qza27 Qzafe Qz1886 Qz95b.
+
+Import Qz258 Qz3ba Qz2c4 Qza1 Qz6f Qzeb.
+Import Qzed Qz98c Qz11b2 Qz382 Qz11b1.
+Import Qz465 Qz464 Qz5ec Qz348.
+Import Qz255.
+Import Qz309.
+Import Qz30a Qz30b Qz30c Qz30d Qz30e.
+Import Qz30f Qz306 Qz307 Qz308 Qz248.
+Import Qz1a0 Qz5ce Qz5ed Qz5da Qz5d8 Qz5cf Qz5cc.
+Import Qz5ef Qz45e Qz45d Qz462.
+Import Qz5f0 Qz1e2 Qz432 Qz428 Qz5d7 Qz5d6.
+Import Qz633 Qz9e1.
+Import Qza17 Qz3b0 Qz1df.
+Import Qz5d5 Qz5d4 Qz463 Qza1f.
+Import Qz1ba8 Qz1b2e Qz1b30 Qz1ba9.
+Import Qz17aa Qz1ba7 Qz1b1f Qz1b0d Qzf20 Qzdfe.
+Import Qz9b Qz2e9 Qz186a Qz1c2d.
+Import Qz102a Qz1c2c.
+Import Qz1c24 Qzfaa Qz1bd3 Qz1c25 Qz1e3 Qz95.
+
+Import Qz257 Qz13e9 Qz13d9 Qz13ea Qzf1a Qzf1d Qz274.
+Import Qz1cca Qz1ccb Qz1cc8.
+Import Qz1c2f Qz13eb Qz1b27 Qz1cb5.
+Import Qz3bb Qz11b3 Qzc8c Qz1ccc.
+
+Import Qzf46 Qzf48.
+Import Qz130d Qz1bef Qz45f Qz26 Qz7a5 Qz7a6 Qz16b6.
+Import Qz1bf7 Qz505 Qz4cb Qz22 Qz27c Qz1e5 Qz1bfa Qz1bf9.
+Import Qz13e6 Qzeeb Qze14 Qz1bfe.
+Import Qz1c00 Qz1c03 Qz1915 Qz486.
+Import Qz489.
+Import Qz1c04 Qz1bf3.
+Import Qzeef Qz4d4 Qz256 ProtectedGlobal.
+Import Qz1bf4 Qz1bf5 Qz4d6 Qz4a1.
+Import Qzc4 Qz166 Qz6e2 Qz164 Qz206 Qz203 Qz275 Qzd9.
+Import Qz1bf8 Qzb0 Qz4c5 Qzf1c Qz165.
+Import Qz8a.
+Import Qz754.
+Import Qz438 Qz1bf6 Qz1e8.
+Import Qz1bee Qzf47 Qz1c0f Qz1bf0 Qz1bff Qz785.
+Import Qz1c10 Qz1c11 Qz1c12 Qz1c0e Qz1c0b Qz1c0d Qz1b2b Qz1c07 Qz13e0 Qz13fe Qz13fd Qz1412 Qz1414 Qzf0d.
+Import Qz1c19 Qz1c1d Qz1c21 Qz1c22 Qz1bd7.
+Import Qzf Qzd Qzb Qz16 Qzfab Qz96 Qz12c Qz136 Qz1e Qz15d Qz15e Qzfc5 Qzef0 Qz769 Qz35c Qzaf Qzf0e Qz2d0 Qz99 Qzb4 Qz1e6 Qz9c Qzd9f.
+Import Qz1418 Qz13e7 Qz13e2 Qz13e1 Qz13d3 Qz13e3 Qz122f Qz2e6.
+Import Qz11ad Qzd5 Qz352.
+Import Qz1419 Qzfda Qz1427 Qzfd9 Qz1d0 Qz1dd Qz2ef Qzda6 Qz9d Qz36b Qz12b Qz190.
+Import Qz1c1a Qz1c1b.
+Import Qz1c1c Qz192f Qz12ca.
+Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
+Import Qz11c Qz11d Qz139 Qz37a Qz8e2 Qz10f1 Qz1057 Qz77f Qz94f Qz71c Qz0 Qz751 Qz746 Qz73f.
+Import Qz13b3 Qz1308 Qz130b Qz12f2.
+Import Qz1bae.
+
+
+
+
+Import Qz1bc8.
+
+Import Qz1bd0.
+Import Qz1bd2 Qz1bd5 Qzfaa Qzfb4 Qz1bd4.
+Import Qz1bd6 Qz1bd9.
+Import Qz1bda Qz1bdb.
+Import Qz1bcb Qz1bdc.
+Import Qz506 Qzeed Qzef2 Qzef4.
+Import Qz1e4.
+Import Qz1bdd Qz1bde Qz1bd8 Qz1bd7 Qz11c0 Qz11be.
+Import Qz1bdf Qz1031 Qz160 Qz133 Qz1be0 Qz1be3 Qzfc9 Qz1915 Qz48f Qz1416 Qzfda Qz1427 Qzfac Qzfc2.
+Import Qz102a.
+Import Qz1c23 Qz1c26 Qz1be7 Qz1be5.
+Import Qz1bd3 Qz1c24 Qz1c1d Qz95 Qz1bea.
+
+Import Qza07.
+Import Qz192c.
+Import Qz1bc6 Qz1c19 Qz1c18.
+Import Qz1c25.
+Import Qz1c27 Qz502 Qz1c28 Qz1c29 Qz1c2a Qz1c2b.
+
+Import Qz1c06 Qz1928.
+
+
+Import Qz1b13 Qz1af5 Qz1af3.
+Import Qz383.
+Import Qz1b1b Qz1b07 Qz1acd Qz1700.
+Import Qz129.
+Import Qz970 Qz1b1c.
+Import Qz14dd.
+Import Qz1af2 Qz1c6 Qz1b1e Qz1b19.
+
+Import Qzdee Qzdf4.
+
+
+Import Qz1210.
+Import Qz1b2c Qz1212 Qz1add Qz1b03.
+Import Qz18f.
+Import Qz1b0d Qz1b14.
+
+Import Qz1a68.
+
+
+Import Qzf02 Qz143a.
+Import Qz1b32 Qz1b3b Qzda0.
+Import Qz17aa.
+Import Qz1b47 Qz1b46.
+Import Qz1b25.
+Import Qz15d0.
+Import Qz1ae Qz175.
+Import Qz19b Qz19d Qz199 Qzfe.
+Import Qz19c Qz1b5 Qz1b9.
+
+Import Qz1bb Qz1b7.
+Import Qz195.
+Import Qz1bc.
+Import Qz1be Qz1bf.
+
+Import Qz510.
+Import Qz511 Qz1ad.
+
+Import Qz51f Qz5c1.
+Import Qz19a Qz1ac9 Qz16fe.
+Import Qz1aca Qz16fd Qz579.
+Import Qz1ccf Qz1acb.
+Import Qz519 Qz517 Qz1ac Qz51d Qz51c Qz1ab.
+Import Qz524 Qz1aa.
+Import Qz198 Qz52c Qz515.
+Import Qza10 Qza0e.
+Import Qza13 Qze03 Qz592 Qze19.
+Import Qzd90 Qz53c Qz55d Qz531 Qze1a Qze1b Qze1c Qza0d Qze1e Qz53d Qz318 Qze24 Qz537.
+Import Qze25 Qze2c Qze1f.
+Import Qze2d.
+Import Qze2e Qze2f.
+
+Import Qze35 Qze52 Qze4e Qze51 Qz817.
+Import Qze59 Qze34.
+Import Qz9a2.
+Import Qze61.
+Import Qze65 Qze62.
+Import Qz7f5 Qz382.
+Import Qz1cca Qz1ccb.
+Import Qzf41 Qzf42 Qzf44 Qz798.
+Import Qzf45 Qz1411.
+Import Qz13e0 Qz13e7 Qz13d3.
+Import Qz1bcf Qz1bb6 Qz1bef Qz16b6 Qz98d.
+
+Import Qz1c6f Qz1bfc.
+Import Qz1c07 Qz1b2b Qz1bf3 Qz121f Qz486.
+Import Qz1c00 Qz13b8 Qz1bfd.
+Import Qz16b7 Qz130d Qz8a6 Qzd44.
+Import Qz1412 Qz13fe Qz1410 Qzeec Qz13fd Qz192e Qzef3 Qz192f.
+Import Qz1931.
+Import Qz1c10 Qz1b2e Qz1b1f Qz1b26 Qz1b1d Qz1b21.
+Import Qz19ce Qz18d2 Qz1c13 Qz1a35.
+Import Qz1cef.
+Import Qz1c78.
+
+
+
+
+Import Qz9ea Qz9d6 Qzda4 Qz7cd.
+
+Import Qz97d Qz97a Qz13c3 Qz13c4 Qz13c5.
+
+Import Qz1cf1 Qz1ba6 Qz1b20 Qz1b17 Qz1c60 Qz1b29 Qz1b1a.
+Import Qz1b4a Qz1b31.
+Import Qz1b27 Qz1b30 Qz13e3.
+Import Qz111c Qz13e8 Qz1b7d.
+Import Qz1cb4 Qz1ba7 Qz1c5b.
+Import Qzd08.
+Import Qza2a Qzb48 Qzb49 Qzb33.
+
+
+
+
+
+Import Qz9d8 Qz81f Qz9d9.
+
+Import Qzb2d Qzb2e Qzb4a Qzb2f.
+Import Qzbe6 Qzbe9 Qzc82 Qzc8b Qzc8d Qzcb7.
+Import Qzcb8 Qzcad Qzc81.
+Import Qzce8 Qzce7 Qz2be Qzceb.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d Qzd5f Qzd5d Qzd5b Qzd60 Qzd71 Qzd72.
+Import Qzd73 Qzcef Qzd74.
+Import Qzd69 Qzd75.
+Import Qzd8a Qzd97.
+Import Qze79 Qze0f Qzd0f.
+
+Import Qz1173 Qz1163.
+Import Qz1174 Qz1171 Qz1177 Qz116d.
+Import Qz1182 Qz1184 Qz11a0 Qz119f Qz11a4 Qz11a6 Qz11a7.
+Import Qz4cf Qz4ff Qz423.
+Import Qz1ba Qz972 Qz277 Qza8.
+Import Qz278 Qz982 Qz27b Qz4fe Qz2ce Qze07.
+Import Qze08 Qze09 Qzdac Qzdab Qz191.
+Import Qze0a Qze05 Qz4f7 Qze0c Qzddc Qzdd4.
+Import Qzf65 Qzf67 Qzf74.
+Import Qzf73 Qzf77 Qzf78 Qzf76 Qzf75.
+Import Qzf7d Qzf7f.
+
+Import Qzfa6 Qzfa7.
+Import Qz11bd Qz11c9 Qz11c6 Qz11ce Qz11d3.
+
+
+Import Qz11d5 Qz11b9.
+
+
+Import Qzf86 Qz985.
+Import Qzf87.
+
+
+Import Qzfa2.
+Import Qzfa4.
+Import Qzfa5 Qzfa3.
+Import Qzfa8.
+Import Qz11d7.
+Import Qz10bb Qz11e7 Qz11d6.
+
+Import Qz1cf6 Qz11e8.
+
+Import Qz13d0.
+
+Import Qzf56 Qz1cf7.
+Import Qz1d5f.
+Import Qz1cbb Qz1d60.
+Import Qz1d61 Qz1d64.
+Import Qz1d65 Qz1d66 Qz1d5d Qzf69.
+Import Qz1d67 Qz1d6b.
+Import Qz1d6e Qz11d4 Qz1d54.
+Import Qz1d73.
+Import Qz1d74 Qz357.
+Import Qz1b7f Qz1d75.
+Import Qz1d76 Qz11c1.
+
+Import Qz1d77.
+Import Qz1d78 Qz482 Qz2df Qz47f.
+Import Qz1d84.
+
+Import Qz1ced Qz1cee Qz1cf0.
+
+Import Qz25f.
+
+Import Qz116f Qz116e.
+Import Qz1cce Qz1ac0 Qz1ccd.
+Import Qz166 Qz4c5.
+
+Import Qz1219 Qz1cea.
+
+Import Qz120d.
+Import Qz1cec Qz120e Qz1ceb Qz1cb5 Qz1cc8.
+Import Qzf4d Qzf4b.
+Import Qz1ae6 Qz121d Qz121b Qz11e9 Qz121c Qzf4f Qzf54.
+Import Qz1ae7.
+Import Qz13eb Qz11f0.
+Import Qze66 Qzf8b Qz1abe.
+Import Qzf88.
+
+Import Qzf89 Qzf24.
+Import Qzf98 Qzf99 Qzf8a.
+Import Qzf9a.
+Import Qz1183 Qz1186.
+Import Qz11a8 Qz11ca Qz116c Qz116b Qz1170 Qz11d0.
+Import Qz11d2.
+Import Qz1c4.
+Import Qzf96 Qz11d1.
+Import Qz1ccc Qz1418 Qz11ad Qzfc5 Qz13e2 Qz13e1.
+
+
+Import Qz192 Qzd8d Qze01 Qze00 Qz5cc.
+Import Qze5e Qze33 Qze5d.
+Import Qzf13.
+Import Qz165a Qz162b Qz1650 Qz15fd Qz1659.
+Import Qz1639 Qz1657 Qz163d Qz160b.
+Import Qz163a Qz17c6 Qz281 Qzd6c Qz1651 Qz1635 Qz1629.
+
+Import Qz87b.
+
+
+Import Qz951 Qz952.
+Import Qz95a.
+Import Qz7d9.
+Import Qz1f44 Qz1d86 Qz1725 Qz1f45 Qz1cd0 Qz1a87 Qz157f.
+Import Qz30d Qz467 Qz2e9 Qz259.
+Import Qz469.
+
+Import Qz46b Qz7aa Qz7ac Qz7a9 Qz7c6 Qz7c9 Qz337 Qz7c8 Qz7c5.
+Import Qzed Qzc1 Qz12 Qze.
+Import Qz14 Qz45b Qz13 Qz1f1.
+Import Qz468.
+
+Import Qz5cd Qzec3.
+Import Qz488.
+
+Import Qzec4.
+Import Qzf80.
+Import ReachReturning Qzf9c.
+
+
+Import Qzf30.
+Import Qz208d Qz1f46 Qz1d85.
+Import Qzf9b.
+Import Qzee9.
+Import Qzf82 Qze15 Qze14.
+
+Import Qzdaa.
+Import Qz1ff Qze06 Qzf34 Qz963.
+
+Import Qzf84.
+Import Qzd6 Qz2d9.
+Import Qz2d6.
+Import ReachKey Qzfa9 Qzf9e Qzf9d Qzf83 Qz2da.
+Import Qz5ef Qz85d Qz30e Qz79e Qz381.
+Import Qz463 Qz464.
+Import Qz98a Qz1f2 Qzd2 Qzd9.
+Import Qz98b Qz79f.
+Import Qz98c Qz990 Qz994 Qz7fa.
+
+Import Qz995.
+Import Qz4d4 Qz4a4.
+Import Qz960 Qz1e8 Qz2c0.
+Import Qz961 Qz250 Qz490.
+Import Qz962.
+Import Qz986 Qz279.
+
+
+Import Qz19e Qzfc.
+Import Qz2091 Qzf7e Qz1e5 Qzf85.
+
+
+Import Qze2a Qze29 Qz518.
+Import Qzf10 Qze6c Qze73.
+
+
+Import Qz2093 Qz2092 Qz2090 Qz208f Qz1930 Qz1f40 Qzf81 Qzf57.
+Import Qzf58 Qz70 Qzf64 Qzf3a Qzeeb Qzf63.
+
+Import Qz1bb0 Qz1bb3 Qz1bb4 Qz1bb2 Qz47d Qzf62 Qz33d.
+
+Import Qz1bb9 Qz1719.
+Import Qz1bc0 Qz1bc3 Qz171a Qz1bc4.
+
+
+
+Import Qz209c Qz209a Qz2099 Qz2098 BBCall Qz2095 Qz2094 Qz209d Qz1bb5 Qz1bd1 Qz1bcc Qz1bca Qz1bc5 Qz1bba Qz1bc9 Qz1bb1 Qz95c.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Import Qz2008 Qz2c88.
+
+
+
+
+Import Qz7b4 Qz5d5 Qz7b3 Qz7d2 Qz7ce Qz34b Qz5d4 Qz5d6 Qz7b1.
+Import Qz9b0 Qz9b1 Qz9c8 Qz11.
+Import Qz9c9 Qz9d4 Qz9dd Qz4b5.
+Import Qz462 Qz9e1 Qz7f3 Qz988.
+Import Qz9fb.
+Import Qza02 Qz9f9 Qz9f7 Qz637 Qza15 Qz3b0 Qz9bd.
+Import Qza16 Qza1e Qza1f Qza20 Qza29 Qza17.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz50a.
+Import Qzce5 Qz208.
+Import Qzc44.
+
+
+
+Import Qze77 Qze7a.
+
+
+Import Qze9f.
+
+
+
+
+Import Qzec Qz27c.
+
+Import Qz1579 Qz1585 Qz156e Qz1564 Qzc41 Qz1567.
+Import Qz1583.
+Import Qz1777 Qz1779 Qz1789.
+Import Qz178a.
+Import Qz178b.
+Import Qzd9e Qz12e4.
+Import Qzc46 Qz125c Qzee5.
+
+Import Qz17d9.
+
+
+
+Import Qze7c Qze76 Qze7d.
+Import Qze86 Qze8a Qz7b0 Qz7b5.
+
+Import Qzed0 Qzea3.
+
+
+
+
+
+
+Import Qz112f Qzaff Qz5d1.
+Import Qze98 Qzeaa Qz918 Qze9d.
+
+Import Qzf2c Qzf2d Qzf2e.
+
+
+
+Import Qzebc.
+Import Qzeae.
+Import Qz1164 Qz1162 Qzf14 Qzeb0.
+Import Qz1165 Qz1166 Qz1167 Qz1168.
+Import Qzed4 Qzed3.
+Import Qzed6 Qzed8.
+Import Qz115a.
+Import Qz1150.
+Import Qze12.
+Import Qz80c Qza11 Qz80b.
+
+Import Qzdfb Qz465 Qz30a Qzd22 Qzd2e Qz9f8 Qzd2d.
+
+Import Qz5be Qz51e Qz5c7 Qz7e9 Qz7e7.
+Import Qz1b6 Qz5c6 Qz55b.
+Import Qz3cf Qz1a1.
+Import Qz989.
+Import Qz9cd.
+Import Qz197 Qzd12 Qzafd.
+Import Qze84.
+
+Import Qze11.
+Import Qzea5.
+Import Qzeb8.
+
+Import Qzebe Qzecb.
+Import Qzecc.
+
+Import Qzd8c Qze02 Qz9a8 Qz9a9.
+
+Import Qzea7 Qze13 Qzea8 Qze0e.
+Import Qzeaf Qzeb1 Qzeb3 Qzeb5 Qze96.
+Import Qz339 Qz9ec Qz7d6 Qz25e Qz87a Qz950 Qz7da Qz7b2 Qz9f0.
+Import Qz9f1 Qz7f1 Qz9f2.
+Import Qz9e8 Qz9f3 Qz345 Qz349 Qz7f7.
+Import Qzd9a Qzd9d Qz9f6.
+Import Qzd24.
+Import Qzde2 Qzde3 Qzda1 Qz206.
+Import Qz9e7.
+Import Qzb17 Qz9ad.
+Import Qzde5.
+Import Qzde6 Qz10f Qz112.
+Import Qzde8.
+Import Qz99.
+Import Qza27.
+Import Qz105.
+Import Qz22 Qz13b Qz1b8.
+Import Qze97 Qz1e6.
+Import Qz525 Qz5c2 Qz5c0.
+Import Qze99.
+Import Qzeab.
+Import Qzead.
+Import Qz165 Qz164 Qz203 Qz200 Qz275 Qzfa Qz6f Qz8a.
+Import Qz356 Qz2dc.
+Import Qz18e Qz2d3.
+Import Qz207 Qz2e7 Qz35a Qz35b Qz2db.
+Import Qz35d Qz360 Qz35c.
+Import Qz361 Qz362 Qz363.
+Import Qz366.
+Import Qz36c Qz374.
+Import Qz37b.
+
+Import Qz782 Qz786 Qz781 Qz479.
+Import Qz787 Qz4af.
+Import Qz78a.
+
+
+
+
+Import Qz1df.
+
+
+
+
+Import Qz858.
+
+Import Qz85e Qz85f Qz860.
+
+
+
+
+
+Import Qzb1.
+Import Qzeb2.
+
+
+
+Import Qze32 Qze6a Qze6d Qz1607 Qz1c0.
+Import Qz5d8 Qz633 Qzc8c Qz432 Qz17de.
+Import Qz17db.
+Import Qz17df.
+Import Qzea4 Qzde9 Qze8c Qzdea Qze94 Qze93.
+Import Qzf2b.
+
+
+
+Import Qz114f Qzea6 Qzea9 Qzeb6 Qzebd Qz1172 Qzecd Qz11ee Qzed9 Qzeda Qz115b Qzed5 Qzeb7 Qz115e Qz17dc Qz17e0 Qzece Qz115c Qz115f Qzedb.
+Import Qz17e1.
+Import Qz2c8a Qz2c89.
+
+
+
+Import Qz13c7 Qz87e.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Import Qzf66.
+
+Import Qz17e3 Qz17da.
+
+
+
+Import Qz50f.
+
+Import Qz9ca.
+
+
+
+Import Qzcf0.
+
+Import Qzd02.
+
+
+
+Import Qze75 Qz9aa Qz9d5 Qz9d3 Qzd1a Qz822.
+Import Qzafb Qzd0e.
+Import Qzdfc Qze7b.
+Import Qze7e Qze80 Qze81 Qze85.
+Import Qzdde Qzde0 Qze89 Qzd9b.
+Import Qzea2.
+
+
+Import Qzd7c.
+
+
+Import Qzd9c.
+
+Import Qz9e9.
+
+Import Qzd04.
+Import Qz17e8.
+Import Qz17e9.
+Import Qz9ab.
+
+Import Qzcf7.
+Import Qzd76.
+
+
+
+
+
+Import Qzd14.
+
+
+Import Qzd7e Qz1459.
+Import Qz17ec Qz17ed.
+
+
+Import Qz9af.
+
+Import Qz9fa.
+Import Qzcf9 Qzcfb Qzcfa.
+Import Qz9cb.
+Import Qz150d.
+Import Qz17eb Qz17ea.
+
+
+Import Qz310 Qz33e.
+Import Qz33f.
+Import Qz341 Qz342 Qz2e4 Qz1d5.
+Import Qz34d Qz1d4.
+Import Qz34f.
+Import Qz306 Qz307.
+Import Qz308 Qz309.
+Import Qz17f0 Qz17f1 Qz2c86.
+
+Import Qz209f Qz209e.
+Import Qz2c8e.
+
+
+Import Qz2c90 Qz1ae9.
+Import Qz2c8f.
+
+Import Qz859 Qz2e6.
+Import Qz13c6 Qzef8 Qz4c7.
+Import Qz1b3d Qz1b3e Qz1b40 Qz11fa Qz1b41 Qze6e Qz85a Qz853 Qzef7.
+Import Qz48a Qzc0 Qz78d Qz790 Qz78b Qz9c.
+Import Qz12b Qz794 Qz795 Qz459 Qz509.
+Import Qz789 Qz796.
+Import Qz79b Qz799.
+
+Import Qz7a4 Qz84f Qz850 Qz852 Qz377 Qz7a6.
+Import Qz863.
+Import Qzda2 Qz999.
+Import Qze95 Qzb12.
+Import Qz861 Qz866 Qz867 Qz868 Qz865.
+Import Qz870 Qz869 Qz875.
+Import Qz4db.
+Import Qz7ad Qz2ca Qz1ee.
+Import Qzebf Qzddf.
+Import Qz30c Qz324 Qz9eb Qzec0 Qzd29 Qzec1 Qz2e3.
+Import Qzdfd Qz5dd Qz34e.
+Import Qz9d Qzedd Qz86f Qz340.
+Import Qzf0c Qzda6 Qz4ae Qzecf.
+Import Qz122f.
+Import Qz197c Qz115d Qz873 Qz872 Qz788 Qz466 Qz46c.
+Import Qz1b3c Qz1b34 Qz1feb Qz2018 Qz1230 Qz1b33 Qzeb.
+
+Import Qzf11 Qzf1f Qz19b8 Qz1ae8 Qzf31 Qz769 Qzf32 Qzf0e Qz27d Qzef0 Qz17e2 Qz1762.
+Import Qzf33.
+Import Qz2d2 Qz2c6.
+Import Qz2d4 Qz373.
+Import Qz375 Qz202 Qz378 Qz36a.
+Import Qz4b9 Qz4bc Qz285 Qz2e8.
+Import Qz4bb.
+Import Qzee3 Qzb04 Qzee2 Qzee1.
+Import Qzee4 Qzf79 Qzf7a Qz376.
+Import Qz2c87 Qzf7b Qzf38 Qz1ae5 Qzc7.
+Import Qz248 Qz256 Qz78e.
+
+
+
+Import Qz18d6 Qz1e3d Qz791 Qzde1 Qz85b Qz793 Qz37d Qz255 Qz1e39 Qz1e3c Qzed2 Qz4f8 Qz36b Qz45f Qz196e Qze16 Qz176e Qz18bb Qz18c0 Qz1e32 Qz1e34 Qz18d5 Qzd77 Qz1839 Qz9f5 Qz9f4 Qze9e Qze92 Qzed1 Qz3bb Qze91 Qzda3 Qz312 Qz1d1 Qz3ba Qz2c4 Qz34c Qz26 Qz7ca Qz1e33 ProtectedGlobal Qz258.
+Import Qz18de Qz1e42 Qzde7.
+Import Qz1e3b.
+Import Qz1e41 Qz1e44 Qz987 Qz18dc Qz18ea Qz1847 Qz45e Qz1518 Qz9cc Qz1e45 Qza01 Qz18fd Qzd9f Qz1e46 Qzeb4 Qz1e47 Qz18e1 Qz876 Qz79a Qz79d Qz79c Qz7a2 Qz7a3.
+Import Qz1e48 Qz1e50 Qz1e5b Qz1dbd Qz1e51 Qz1e53 Qz1e4e Qzec5 Qz864 Qz1e4b Qz1e4a Qz1e49 Qz1e4d Qz1e54 Qz7a1 Qz18df.
+
+Import Qzf43 Qz489 Qz785.
+Import Qz18d7 Qz78f Qza2 Qz483 Qz12dc Qz1e2.
+
+Import Qz1974 Qz1029.
+Import Qz144a Qzd7a Qza0c Qz819 Qzd79 Qzd78 Qzc45 Qz84d Qzd8b Qz15 Qz1d0 Qz1dd Qz1e3 Qzd Qzf Qz9a7.
+Import Qz15d6 Qz1532 Qz1507 Qz14eb Qz152a Qz1508 Qz14d4 Qz1457 Qz13fc Qz15d5.
+Import Qz15da Qzf20 Qzd81 Qzd80 Qz156a Qz15d1 Qzf0f Qz145a Qzd7d.
+Import Qz15db Qz15de Qz15d3 Qz15df Qz1454 Qz15af.
+Import Qzdff Qz844 Qz847 Qz15d2 Qz1569 Qz846 Qza0f.
+Import Qz3c6 Qz1da7 Qz15e2 Qz1773 Qz18cb.
+Import Qz1da9 Qz49f Qz4a1 Qze8f.
+Import Qz1daa Qz85c Qz33b.
+Import Qz1db Qz1dc1 Qz1da8 Qz49e Qz136 Qz818 Qz81b Qz2c1.
+Import Qz1dab Qz1dc2 Qz186a Qz5bd.
+Import Qz209 Qze0d Qz505.
+Import Qz1dc6.
+Import Qz1dc7 Qz487 Qza14.
+Import Qz1de4 Qz1de3 Qz1dc4 Qz1f78 Qz18ce Qz190 Qz95b Qz1e62 Qz1790 Qz18dd.
+Import Qz2c91.
+Import Qz2c92.
+Import Qz188a Qzd85 Qz19f Qzd7f Qz89e Qz848 Qz849 Qzd7b Qz1bd Qza12 Qzc42 Qzdfe Qz1a0 Qz84b Qzb Qza0.
+Import Qz350 Qz351.
+Import Qz8e Qz352 Qzb0 Qzb4 Qz353 Qzaf Qz9b Qzd7 Qza1 Qz355 Qz4b0 Qzc4 Qz96 Qzd5 Qz1e Qz2e2 Qz348 Qz1d6.
+Import Qz4b1 Qz4b2 Qz4b6 Qz137 Qz311.
+Import Qzde4 Qz957 Qz257 Qz101b Qz1008 Qz30f.
+Import Qz1019 Qzefa Qz2d0 Qz12c Qz2ef.
+Import Qz2c97 Qz18c4 Qz101c Qzddd Qz2c8b.
+Import Qz2c99 Qz2c98 Qz2cbb.
+Import Qz2cc0.
+Import Qz2d02.
+Open Scope N_scope.
+
+
+(* InvokeChainS5 with the floors4 scan (journal bound for the same arr), consuming the shared warming package. *)
+Theorem invoke_route_scan_floors4 input ctxt s0 k o ls rt(t:state 64 HostMemory.HostMemory)child msg p e sc w lower:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start(lower+1) ->saved_pair_words Qz15.entry_call start(lower+1) ->
+invocation_warming_package start(lower+1) ->
+reached Qz15.entry_call start root_open o ->has_word o(strlit "msg")msg ->p=set_var(strlit "child")(ValWord child)(set_locals(locals o)t) ->
+Qz1d0.entry_call o(strlit "frame_open")[Var Local(strlit "msg");panLang.Const(n2w 0)]frame_open_body ls rt ->
+evaluate(frame_open_body,set_locals ls(dec_clock o))=(Some(panSem.Return(ValWord child)),t) ->
+reached Qz15.entry_call start invoke_message sc ->has_word sc(strlit "m")msg ->
+memory_globals e=memory_globals sc ->follows_route to_ordinary route_body e(plain_route(strlit "process_message"))w ->memory_globals w=memory_globals o ->
+reached invoke_message sc route_body e ->reached(plain_route(strlit "process_message"))w process_child_tail p ->
+lower+1<=clock p ->
+authorization_scan_at_floors4 p msg.
+Proof.
+intros D start U P Warm Ro Name Ep Enter Run Rc Mc Gc Route Gw CE WP Tp.
+assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
+assert(Tt:clock p=clock t)by(rewrite Ep;reflexivity).
+assert(T:lower<=clock t)by lia.
+pose proof(path_clock_bound _ _ _ _ WP);pose proof(lexical_clock _ _ _ _ _ Route);pose proof(path_clock_bound _ _ _ _ CE).
+assert(Early:lower+1<=clock sc)by lia.
+destruct(proj1(Warm sc Rc Early))as(bo & arr & pl & rows & n & bs & c & prot & Cat & BsA & JB).
+pose proof(invocation_scan_at_open_floors4 start sc e w o msg (lower+1) bo arr pl rows n bs c prot M (declaration_base _ _ _ D)
+U P Rc Early Mc Cat CE Gc Route(eq_sym Gw)Ro BsA JB)as Scan.
+pose proof(opening_keeps_scan_floors4 input ctxt s0 k o ls rt t child lower msg D U P Ro Enter Run T Name Scan)as ScanP.
+rewrite <-Ep in ScanP.
+exact ScanP.
+Qed.
+
+Definition invoke_helper_named_s6(fname:mlstring)(start:state 64 HostMemory.HostMemory) lower:=forall p s child msg bs pl rows n bo arr tx log buf fence first,
+reached Qz15.entry_call start process_child_tail p ->evaluate(preparation,p)=(None,s) ->lower<=clock s ->
+active_child p child ->frame_record child ->gas_cell p child 112=Word msg ->
+prep_links p bs pl rows n bo arr tx log(BuilderKeyBuffer buf)msg fence first child ->authorization_scan_at_floors4 p msg ->authorization_recipient_at p msg ->
+forall en,reached preparation p depth_prepare en ->memory_globals en=memory_globals p ->
+forall site args,calls_here site fname args ->
+preserves_invocation depth_prepare en(fun u=>prep_links u bs pl rows n bo arr tx log(BuilderKeyBuffer buf)msg fence first child)site fname args.
+End Qz2d03.
+
+Module Qz2d04.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -31,27 +5557,1919 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz2f4 Qz1569 Qz184b Qz14f7 Qz19b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz996 Qz1565 Qz1820 Qz1878 Qz173f Qz173e.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz248 Qz157f Qz1862 Qz150d Qz1db.
+Local Definition price_site(p:prog 64):=match p with
+|DecCall _ _ f _ _=>bool_decide(f=strlit "check_transaction")|_=>false end.
+Local Example admission_after_output:
+forallb(cut_entry alloc_output_mark price_site before_block_output)(functions guestAst)=true /\
+before_cut alloc_output_mark price_site before_block_output Qz15.entry_call=true /\
+before_cut alloc_output_mark price_site before_block_output admission_binding=false.
+Proof. vm_compute;repeat split;reflexivity. Qed.
+End Qz2d04.
+
+Module Qz2d05.
+Import alist.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import string.
+Import finite_map.
+Import extra.
+Import option.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+
+Import Ast.
+Import Qz10b6 Qz505 Qz2c1 Qzd Qzdf2 Qzb Qz1e Qz2ef Qz1dd Qz1d0 Qza0 Qzc41 Qz822 Qzf Qz1a0 Qz1e2 Qz9b.
+Import alignment.
+Open Scope N_scope.
+Local Opaque evaluate guest_table guestAst.
+Import Qz10b7 Qz4c7 Qz822 Qz171 Qz96.
+Import Qz2211 Qz1701.
+Theorem sender_edit_commit_arguments {F} root(start b t:state 64 F) balance hp rv:
+mapped start ->reached root start(sender_edit_tail balance)b ->heap_ptr_at b hp ->w2n hp<=w2n heap_limit ->
+sender_amount_width b balance ->evaluate(sender_edit_tail balance,b)=(Some(panSem.Return rv),t) ->
+exists mid,reached root start commit_balance mid /\evaluate(commit_balance,mid)=(Some(panSem.Return rv),t) /\
+fresh_allocation_frame b mid hp(heap_next hp(n2w 56)) /\w2n hp+56<=w2n(heap_next hp(n2w 56))<=w2n heap_limit /\
+has_word mid(strlit "a")hp /\ FLOOKUP(locals mid)(strlit "addr")=FLOOKUP(locals b)(strlit "addr").
+Proof.
+intros M R H Hi Amount Run;pose proof(path_mapped _ _ _ _ M R)as Mb.
+destruct(returning_sequence _ _ b t rv (eq_refl:falls_through account_copy_call=true) Run)as(u & Copy & Rest).
+destruct(fresh_account_copy_call b u hp Mb H Hi Copy)as(A & Room & G & Old).
+destruct(returning_sequence _ _ u t rv (eq_refl:falls_through(sender_edit_store balance)=true) Rest)as(mid & Put & Commit).
+assert(Width:forall v,eval u(sender_edit_value balance)=Some v ->8*N.of_nat(List.length(flatten v))<=32).
+{ intros v Ev;destruct balance.
+- destruct(returning_local_call b u (Some(strlit "a"))(strlit "acct_copy")[Var Local(strlit "a")]Copy)as(pc & ls & sh & val & z & _ & _ & _ & Bind).
+change(FLOOKUP(locals u)(strlit "amount")=Some v)in Ev;rewrite Bind in Ev;cbn [restored_bindings]in Ev;rewrite FLOOKUP_UPDATE in Ev.
+specialize(Amount eq_refl v Ev);lia.
+- pose proof(scalar_op_width u _ _ v Ev);lia. }
+set(off:=sender_edit_offset balance);assert(Small:off<=8)by(unfold off,sender_edit_offset;destruct balance;lia).
+assert(At:w2n(hp+n2w off)%w=w2n hp+off)by(apply frame_slot_offset;pose proof(w2n_lt heap_limit);lia).
+destruct(bounded_store_effect _ _ u mid None _ 32 (increment_eval u _ hp (n2w off) A)
+ltac:(rewrite At;pose proof(w2n_lt heap_limit);lia) Width Put)as(Gm & Writes).
+exists mid;split;[eapply reached_child;[eapply reached_child;[exact R|apply seq_right_run;exact Copy]|apply seq_right_run;exact Put]|].
+split;[exact Commit|split].
+2: { split;[exact Room|].
+destruct(returning_local_call b u (Some(strlit "a"))(strlit "acct_copy")[Var Local(strlit "a")]Copy)
+as(pc & ls & sh & val & z & _ & _ & _ & Bind).
+pose proof(proj1(store_locals u mid _ _ Put))as L.
+split;[unfold has_word;rewrite L;exact A|rewrite L,Bind;cbn[restored_bindings];rewrite FLOOKUP_UPDATE;reflexivity]. }
+split;[rewrite Gm;exact G|].
+intros a Low;rewrite Writes;[apply Old;exact Low|left;lia].
+Qed.
+End Qz2d05.
+
+Module Qz2d06.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz2211 Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz188a Qz18a3 Qz2d05.
+Theorem ordinary_sender_mutation_regions input ctxt s0 k out s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key (regions:word 64->N->Prop):
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out(sender_edit_body balance)s ->
+(forall en nib,reached output_init out(function_body guestFn_get_account)en ->
+FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->w2n nib+64<=w2n bs ->
+forall b len,regions b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=floor ->w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->
+w2n(block_key_address bs)+52<=w2n tx ->w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "addr")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+evaluate(sender_edit_body balance,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+exists mid fin,reached(sender_edit_body balance)s commit_balance mid /\
+evaluate(commit_balance,mid)=(Some(panSem.Return rv),fin) /\state_frame t=state_frame fin /\clock t=clock fin /\
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions mid /\
+withdrawal_scan_catalog mid bs pl rows n bo arr tx log buf cell dir floor /\
+(forall b len a,regions b len ->contained_word b len a ->memory mid a=memory s a) /\
+has_word mid(strlit "addr")key /\ (exists copied,has_word mid(strlit "a")copied) /\
+forall storage,w2n bs<=w2n tx ->w2n tx+72<=w2n storage ->storage_root_cells tx storage s ->storage_root_cells tx storage mid.
+Proof.
+intros D start U P Out Site EF SB Floor Cell Buf Key Fit Q Addr Layout Scan Run Cut.
+pose proof(reached_trans _ _ _ _ _ _ Out Site)as R.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+pose proof(path_mapped _ _ _ _ M R)as Ms.
+pose proof(reached_root(sender_edit_body balance)s)as Self;rewrite sender_edit_shape in Self at 2;rewrite sender_edit_shape in Run.
+destruct(binding_returns_with_clock _ _ _ _ _ _ _ _ _ _ Self Run)
+as(vs & pc & ls & rt & value & z & fin & Args & Look & Enter & Get & Next & Rest & Exit & Time).
+assert(Fn:FLOOKUP guest_table(strlit "get_account")=Some([(strlit "addr",One)],(function_body guestFn_get_account,One)))by(vm_compute;reflexivity).
+pose proof(mapped_body s _ _ _ _ _ _ _ _ (proj1 Ms) Fn Look)as ->.
+rewrite(proj1 Ms)in Look;destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Look)as(v & -> & Name & _).
+cbn[extra.OPT_MMAP eval]in Args;unfold has_word in Addr;rewrite Addr in Args;injection Args as <-.
+lazymatch type of Get with evaluate(_,?st)=_=>set(en:=st)in * end.
+lazymatch type of Rest with evaluate(_,?st)=_=>set(b:=st)in * end.
+destruct(output_nibble_order input ctxt s0 k out _ en D Out (reached_trans _ _ _ _ _ _ Site Enter))as(owner & nib & B & Nib & Nlo).
+pose proof Layout as((_ & _ & _ & _ & _ & _ & _ & _ & Bs & _) & _);change(FLOOKUP(globals s)(strlit "bs")=Some(ValWord owner))in B;rewrite Bs in B;injection B as <-.
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf cell dir floor)
+by(exact(withdrawal_scan_catalog_frame s en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Scan)).
+pose proof(evaluate_clock _ _ _ _ Rest)as Rem;change(clock fin<=clock z)in Rem.
+destruct(ordinary_account_return input ctxt s0 k en z lower bs pl rows n bo arr tx log buf cell dir floor regions nib key value
+D (reached_trans _ _ _ _ _ _ R Enter) Nib Nlo SB ltac:(lia) ltac:(lia)
+(EF en nib (reached_trans _ _ _ _ _ _ Site Enter) Nib Nlo) Cell Buf Key U P Layout Ce Q Name Get ltac:(lia))
+as(Lz & Cz & Kz).
+assert(Amount:sender_amount_width b balance).
+{ intros Bal x X;apply(reached_edit_amount start s balance (proj1 M) R Bal x);unfold b in X;cbn [set_var set_locals locals]in X;rewrite FLOOKUP_UPDATE in X;exact X. }
+pose proof Lz as(Group & Bounds & _);pose proof Group as(h & _ & _ & Hp & _ & Limit & _).
+destruct(sender_edit_commit_arguments _ s b fin balance h rv Ms Next Hp Limit Amount Rest)as(mid & At & Commit & (G & Old) & Room & Copied & LocalAddr).
+pose proof(path_mapped _ _ _ _ Ms Next)as Mb.
+pose proof(path_mapped _ _ _ _ Ms At)as Mm.
+set(top:=heap_next h(n2w 56))in *.
+assert(Ht:heap_ptr_at mid top)by(unfold heap_ptr_at;rewrite G,FLOOKUP_UPDATE;reflexivity).
+assert(Cb:withdrawal_scan_catalog b bs pl rows n bo arr tx log buf cell dir floor)
+by(exact(withdrawal_scan_catalog_frame z b _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cz)).
+assert(Dm:memaddrs mid=memaddrs b)by(rewrite(proj2 Mm);exact(eq_sym(proj2 Mb))).
+assert(Be:be mid=be b)by(rewrite(Qze0d.reached_byte_order _ _ _ _ At);symmetry;exact(Qze0d.reached_byte_order _ _ _ _ Next)).
+destruct(active_catalog_older_frame b mid h top bs pl rows n bo arr tx log buf cell dir floor Mb Group Cb Hp Ht
+ltac:(apply aligned_align) ltac:(lia) Dm Be (fun a _ E=>Old a E)
+ltac:(intros nm [<-|[<-|[<-|[<-|[]]]]];rewrite G,FLOOKUP_UPDATE;reflexivity))as(Gm & Cm).
+exists mid,fin;split;[exact At|split;[exact Commit|split;[exact Exit|split;[exact Time|split]]]].
+- exact(ordinary_mark_layout_older b mid bs pl rows n bo arr tx log buf regions h top Lz Gm Hp Ht ltac:(lia) Dm Be(fun a _ E=>Old a E)).
+- split;[exact Cm|split].
++ intros base len a Inside W. destruct W as[Left Right].
+destruct(Bounds h Hp base len Inside)as(_ & _ & Hi).
+rewrite(Old a ltac:(lia));exact(Kz base len a Inside (conj Left Right)).
++ split.
+* unfold has_word;rewrite LocalAddr;unfold b;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact Addr.
+* split;[exists h;exact Copied|]. intros storage Ltx Above Empty.
+pose proof(ordinary_account_storage input ctxt s0 k en z lower bs pl rows n bo arr tx log buf cell dir floor regions nib key storage value
+D (reached_trans _ _ _ _ _ _ R Enter) Nib Nlo SB ltac:(lia) ltac:(lia)
+(EF en nib (reached_trans _ _ _ _ _ _ Site Enter) Nib Nlo) Cell Buf Key U P Layout Ce Q Name Get ltac:(lia) Ltx Above Empty)as Ez.
+exact(storage_root_older bs pl rows n bo arr tx log buf storage regions b mid h Lz Hp Ltx Above Ez (fun a _ E=>Old a E)).
+Qed.
+End Qz2d06.
+
+Module Qz2d07.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
+Open Scope N_scope.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
+Import Parameters.
+
+Import Qz174d Qz1813.
+Theorem ordinary_journal_frame {F}(s t:state 64 F)bs pl rows n bo arr tx log hp next buf cell directory floor extra:
+let builder:=BuilderKeyBuffer buf in
+mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell directory floor ->
+heap_ptr_at s hp ->heap_ptr_at t next ->aligned 3 next ->w2n hp<=w2n next<=w2n heap_limit ->
+w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+memaddrs t=memaddrs s ->be t=be s ->journal_older_frame s t hp log ->
+(forall nm,List.In nm [strlit "bs";strlit "ts";builder_index_name false;strlit "bal_accounts"] ->
+FLOOKUP(globals t)nm=FLOOKUP(globals s)nm) ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf extra t /\
+withdrawal_scan_catalog t bs pl rows n bo arr tx log buf cell directory floor.
+Proof.
+intros builder M (G & Ext & Xapart) (h0 & parts & records & zones & Dir & Snap & Live & Floor & Bound & Regions)
+H Ht Align Span Before Past Aft Fl D B W Names.
+destruct G as(h & old & fresh & Ptr & A & Hi & BsFit & TxFit & Bs & Ts & Block & Tx & Unique & Gr & Bounds).
+unfold heap_ptr_at in Ptr;rewrite H in Ptr;injection Ptr as <-.
+pose proof(proj1 Dir)as Ph0;unfold heap_ptr_at in Ph0;rewrite H in Ph0;injection Ph0 as <-.
+pose proof(Names _ (or_intror(or_intror(or_introl eq_refl))))as Name.
+pose proof(Names _ (or_intror(or_intror(or_intror(or_introl eq_refl)))))as Accounts.
+assert(Limit:w2n log+journal_bytes<=floor)by lia.
+destruct(Live hp old fresh H Block Tx Gr)as(r & Index & Width & Order & Ready & Apart & Scratch & Protected).
+set(owns:=plus_tx_record(withdrawal_block_regions bs pl rows n log bo arr builder tx)tx).
+assert(Journal:owns log journal_bytes).
+{ left;unfold withdrawal_block_regions;right;right;right;left;right;auto. }
+assert(Bo:table_bindings_frame s t bs 80).
+{ split;[exact D|intros x [Lo E];apply W;[lia|lia]]. }
+assert(Tf:table_bindings_frame s t tx 72).
+{ split;[exact D|intros x [Lo E];apply W;lia]. }
+assert(Keep:forall q b len a,List.In q(old++fresh) ->instance_segments q b len ->contained_word b len a ->memory t a=memory s a).
+{ intros q base len x Member Seg Cell;destruct(proj1 Gr q Member)as(Q & Frame).
+pose proof(instance_span s hp q base len Q Seg)as(_ & LimitQ).
+pose proof(Frame log journal_bytes base len Journal Seg)as Out.
+unfold contained_word in Cell;unfold segment_apart in Out;apply W;lia. }
+destruct(table_groups_data_frame s t hp next bs pl rows n bo arr tx log builder old fresh Block Tx Gr
+(proj1 Span) ltac:(pose proof(w2n_lt hp);lia) ltac:(pose proof(w2n_lt hp);lia) D B Bo Tf Keep)
+as(Bt' & Tt' & After).
+split.
+{ split.
+- exists next,old,fresh;split;[exact Ht|split;[exact Align|split;[lia|split;[lia|split;[lia|]]]]].
+rewrite(Names _ (or_introl eq_refl)),(Names _ (or_intror(or_introl eq_refl))).
+split;[exact Bs|split;[exact Ts|split;[exact Bt'|split;[exact Tt'|split;[exact Unique|split;[exact After|]]]]]].
+intros base len Reg;specialize(Bounds base len Reg);lia.
+- split.
++ intros top P base len Reg;unfold heap_ptr_at in P;rewrite Ht in P;injection P as <-;pose proof(Ext hp H base len Reg);lia.
++ intros top xs ys P Bl Tr All;destruct(record_groups_agree t next top bs tx _ _ old fresh xs ys _ _ Bt' Tt' After Bl Tr All)as(<- & <-).
+exact(Xapart hp old fresh H Block Tx Gr). }
+exists next,parts,records,zones;split.
+- exact(catalog_directory_journal_frame s t hp next directory parts records zones floor log M Dir Floor Limit Ht (proj1 Span) D B Accounts W).
+- split.
++ exists old,fresh;split;[exact Bt'|split;[exact Tt'|split;[exact After|]]].
+destruct Snap as(xs & ys & X & Y & Old & Separated).
+destruct(record_groups_agree s hp hp bs tx _ _ old fresh xs ys _ _ Block Tx Gr X Y Old)as(<- & <-).
+exact Separated.
++ split;[|exact(conj Floor(conj(ltac:(lia):floor<=w2n next)Regions))].
+intros h xs ys Ptr B' T' G;unfold heap_ptr_at in Ptr,Ht;rewrite Ht in Ptr;injection Ptr as <-.
+destruct(record_groups_agree t next next bs tx _ _ old fresh xs ys _ _ Bt' Tt' After B' T' G)as(<- & <-).
+exists r;split;[now rewrite Name|split;[exact Width|split;[exact Order|split;[|exact(conj Apart(conj Scratch Protected))]]]].
+pose proof Ready as(L & Width' & Wide & Content);split;[exact L|split;[exact Width'|split;[exact Wide|]]].
+refine(table_contents_frame s t hp next _ _ _ (table_lanes r) _ Content (proj1 Span) Width' eq_refl D B _).
+intros base len x Seg Cell;pose proof(instance_span s hp r base len Ready Seg).
+unfold contained_word in Cell;apply W;lia.
+Qed.
+End Qz2d07.
+
+Module Qz2d08.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
+Open Scope N_scope.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
+Import Parameters.
+
+Import Qz174d Qz1813.
+Import Ast.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qz1dd Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Theorem ordinary_sender_jset {F}(s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor extra tab key value ret:
+mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+FLOOKUP(globals s)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) ->
+gas_cell s tx 16=Word tab ->has_word s(strlit "t")tab ->has_word s(strlit "key")key ->has_word s(strlit "value")value ->
+query_owned extra key ->evaluate(function_body guestFn_jset,s)=(Some(panSem.Return ret),t) ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf extra t /\
+withdrawal_scan_catalog t bs pl rows n bo arr tx log buf cell dir floor /\
+forall b len a,extra b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros M Layout Scan Low Past Tx Floor Cell Buf Code J Cap Slot T K V (Fit & Cover) Run.
+pose proof Layout as((hp & old & fresh & H & A & Limit & BsFit & TxFit & Bs & Ts & Bl & Tr & _) & Bounds & _).
+destruct(returning_jset_writer (function_body guestFn_jset)s s t hp log tab key value ret M H Limit
+ltac:(pose proof(w2n_lt hp);lia) J Cap T K V(reached_root _ _)Run)
+as(en & fin & rv & next & count & At & Body & Frame & _ & Te & Ke & Ve & Al & Span & _ & Gl & Dom & Byte & Write).
+assert(Hn:heap_ptr_at en next)by(unfold heap_ptr_at;rewrite Gl,!FLOOKUP_UPDATE;reflexivity).
+destruct(ordinary_journal_frame s en bs pl rows n bo arr tx log hp next buf cell dir floor extra
+M Layout Scan H Hn Al Span Low Past Tx Floor Dom Byte Write
+ltac:(intros nm [<-|[<-|[<-|[<-|[]]]]];rewrite Gl,!FLOOKUP_UPDATE;reflexivity))as(Le & Ce).
+set(row:=Build_record_table 16 20 24 32).
+assert(Member:List.In row tx_rows)by(unfold row,tx_rows;cbn[List.In];tauto).
+assert(Se:gas_cell en tx(record_offset row)=Word tab).
+{ change(memory en(tx+n2w 16)%w=Word tab);rewrite Write;[exact Slot| |];
+rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia. }
+destruct(ordinary_catalog_set bs pl rows n bo arr tx log buf cell dir floor extra Cell Buf Code
+en fin false row tab key value rv Le Ce Member Se (path_mapped _ _ _ _ M At) Te Ke Ve Fit Cover Body)
+as(Lf & Cf & Keep).
+split;[change(ordinary_mark_layout bs pl rows n bo arr tx log buf extra(state_frame t));rewrite Frame;exact Lf|].
+split;[exact(withdrawal_scan_catalog_frame fin t _ _ _ _ _ _ _ _ _ _ _ _ Frame Cf)|].
+intros b len a R W Away;change(memory(state_frame t)a=memory s a);rewrite Frame;change(memory fin a=memory s a).
+rewrite(Keep b len a R W);apply Write;[destruct(Bounds hp H b len R)as(_ & _ & Hi);destruct W;lia|exact Away].
+Qed.
+End Qz2d08.
+
+Module Qz2d09.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
+Open Scope N_scope.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
+Import Parameters.
+
+Import Qz174d Qz1813.
+Import Ast.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qz1dd Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz1889.
+Theorem ordinary_sender_jset_storage {F}(s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor extra tab key value ret:
+mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+FLOOKUP(globals s)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) ->
+gas_cell s tx 16=Word tab ->has_word s(strlit "t")tab ->has_word s(strlit "key")key ->has_word s(strlit "value")value ->
+query_owned extra key ->evaluate(function_body guestFn_jset,s)=(Some(panSem.Return ret),t) ->
+FLOOKUP(globals t)(strlit "journal")=Some(ValWord log) /\
+FLOOKUP(globals t)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) /\
+forall storage,gas_cell s tx 32=Word storage ->
+gas_cell t tx 32=Word storage /\gas_cell t storage 56=gas_cell s storage 56.
+Proof.
+intros M Layout Scan Low Past Tx Floor Cell Buf Code J Cap Slot T K V (Fit & Cover) Run.
+pose proof Layout as((hp & old & fresh & H & A & Limit & BsFit & TxFit & Bs & Ts & Bl & Tr & _) & Bounds & _).
+destruct(returning_jset_writer (function_body guestFn_jset)s s t hp log tab key value ret M H Limit
+ltac:(pose proof(w2n_lt hp);lia) J Cap T K V(reached_root _ _)Run)
+as(en & fin & rv & next & count & At & Body & Frame & _ & Te & Ke & Ve & Al & Span & _ & Gl & Dom & Byte & Write).
+assert(Hn:heap_ptr_at en next)by(unfold heap_ptr_at;rewrite Gl,!FLOOKUP_UPDATE;reflexivity).
+destruct(ordinary_journal_frame s en bs pl rows n bo arr tx log hp next buf cell dir floor extra
+M Layout Scan H Hn Al Span Low Past Tx Floor Dom Byte Write
+ltac:(intros nm [<-|[<-|[<-|[<-|[]]]]];rewrite Gl,!FLOOKUP_UPDATE;reflexivity))as(Le & Ce).
+set(row:=Build_record_table 16 20 24 32).
+assert(Member:List.In row tx_rows)by(unfold row,tx_rows;cbn[List.In];tauto).
+assert(Se:gas_cell en tx(record_offset row)=Word tab).
+{ change(memory en(tx+n2w 16)%w=Word tab);rewrite Write;[exact Slot| |];
+rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia. }
+pose proof(set_frames_withdrawal_globals en fin rv (proj1(path_mapped _ _ _ _ M At)) Body)as Names.
+assert(Gf:globals t=globals fin)by(exact(f_equal (@globals _ _) Frame)).
+rewrite Gf,(Names (strlit "journal") ltac:(cbv[withdrawal_globals List.map List.In];tauto)),
+(Names (strlit "journal_cap") ltac:(cbv[withdrawal_globals List.map List.In];tauto)),Gl,!FLOOKUP_UPDATE.
+split;[exact J|split;[exact Cap|]].
+intros storage Slot32.
+assert(S32:gas_cell en tx 32=Word storage).
+{ unfold gas_cell;rewrite Write;[exact Slot32| |];
+rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia. }
+destruct(ordinary_storage_root_set bs pl rows n bo arr tx log buf extra en fin false row tab key value rv
+Le Member Se (path_mapped _ _ _ _ M At) Te Ke Ve Fit Cover Body storage S32 ltac:(discriminate))
+as(Stable & Root).
+change(gas_cell(state_frame t) tx 32=Word storage /\gas_cell(state_frame t) storage 56=gas_cell s storage 56).
+rewrite Frame;split;[exact Stable|];change(gas_cell fin storage 56=gas_cell s storage 56);rewrite Root.
+pose proof Layout as((h & os & fs & Hp & _ & _ & _ & _ & _ & _ & _ & Trs & _ & Group & _) & _).
+unfold heap_ptr_at in Hp;rewrite H in Hp;injection Hp as <-.
+set(peer:=Build_record_table 32 20 24 8).
+assert(InPeer:List.In peer tx_rows)by(unfold tx_rows,peer;cbn[List.In];tauto).
+destruct(row_binding_member _ _ _ _ _ Trs InPeer)as(xs & q & ys & Eq & (_ & Field) & _).
+change(gas_cell s tx 32=Word(table_address q))in Field;rewrite Slot32 in Field;injection Field as Addr.
+assert(I:List.In q(os++fs))by(apply in_or_app;right;rewrite Eq;apply in_elt).
+destruct(proj1 Group q I)as(Ready & Apart).
+assert(Seg:instance_segments q (table_address q) 88)by(left;auto).
+pose proof(instance_span s hp q _ _ Ready Seg)as(_ & LimitQ).
+assert(Jr:plus_tx_record(withdrawal_block_regions bs pl rows n log bo arr (BuilderKeyBuffer buf) tx)tx log journal_bytes).
+{ left;unfold withdrawal_block_regions;right;right;right;left;right;auto. }
+pose proof(Apart _ _ _ _ Jr Seg)as Away;unfold segment_apart in Away.
+unfold gas_cell;apply Write;rewrite Addr,frame_slot_offset by(pose proof(w2n_lt hp);lia);lia.
+Qed.
+End Qz2d09.
+
+Module Qz2d0a.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
+Open Scope N_scope.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
+Import Parameters.
+
+Import Qz174d Qz1813.
+Import Ast.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz2d08 Qz2d09 Qzdf8 Qz822 Qz2c1 Qz9a8 Qz89e Qz1dd Qzc7.
+Import extra.
+Theorem ordinary_sender_write_call {F}(s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor extra expr out key value:
+mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+FLOOKUP(globals s)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) ->
+eval s expr=Some(ValWord key) ->eval s out=Some(ValWord value) ->
+query_owned extra key ->evaluate(withdrawal_write_call TransactionWrite expr out,s)=(None,t) ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf extra t /\
+withdrawal_scan_catalog t bs pl rows n bo arr tx log buf cell dir floor /\
+FLOOKUP(globals t)(strlit "journal")=Some(ValWord log) /\
+FLOOKUP(globals t)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) /\
+(forall storage,gas_cell s tx 32=Word storage ->gas_cell t tx 32=Word storage /\ gas_cell t storage 56=gas_cell s storage 56) /\
+forall b len a,extra b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros M Layout Scan Low Past Tx Floor Cell Buf Code J Cap K V Q Run.
+pose proof Layout as((hp & old & fresh & H & A & Limit & BsFit & TxFit & Bs & Ts & Bl & Tr & _) & _).
+set(row:=Build_record_table 16 20 24 32).
+assert(Member:List.In row tx_rows)by(unfold row,tx_rows;cbn[List.In];tauto).
+destruct(row_binding_member _ _ _ _ _ Tr Member)as(xs & item & ys & Eq & Slot & _).
+set(tab:=table_address item)in *.
+assert(Dst:eval s(writer_field TransactionWrite)=Some(ValWord tab))
+by(exact(withdrawal_field_value s "ts" tx 16 tab Ts Slot)).
+destruct(ordinary_call_exit _ _ _ _ _ Run Logic.I)as(vs & pc & ls & sh & rv & z & Args & Look & Body & _ & ->).
+change(extra.OPT_MMAP(eval s)[writer_field TransactionWrite;expr;out]=Some vs)in Args.
+cbn[extra.OPT_MMAP]in Args;rewrite Dst,K,V in Args;injection Args as <-.
+unfold lookup_code in Look;rewrite(proj1 M),(withdrawal_writer_lookup TransactionWrite)in Look;
+destruct(_ && _)%bool in Look;[injection Look as <- <- <-|discriminate Look].
+lazymatch type of Body with evaluate(_,?st)=_=>set(en:=st)in * end.
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf cell dir floor)
+by(exact(withdrawal_scan_catalog_frame s en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Scan)).
+destruct(ordinary_sender_jset en z bs pl rows n bo arr tx log buf cell dir floor extra tab key value rv
+M Layout Ce Low Past Tx Floor Cell Buf Code J Cap (proj2 Slot) eq_refl eq_refl eq_refl Q Body)as(Lz & Cz & Keep).
+pose proof(ordinary_sender_jset_storage en z bs pl rows n bo arr tx log buf cell dir floor extra tab key value rv
+M Layout Ce Low Past Tx Floor Cell Buf Code J Cap (proj2 Slot) eq_refl eq_refl eq_refl Q Body)as(Jz & Capz & Storage).
+split;[exact Lz|split;[exact(withdrawal_scan_catalog_frame z (set_locals (locals s) z) _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cz)|exact(conj Jz(conj Capz(conj Storage Keep)))]].
+Qed.
+End Qz2d0a.
+
+Module Qz2d0b.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
+Open Scope N_scope.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
+Import Parameters.
+
+Import Qz174d Qz1813.
+Import Ast.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz2d08 Qz2d09 Qzdf8 Qz822 Qz2c1 Qz9a8 Qz89e Qz1dd Qzc7.
+Import extra.
+Import Qz2d0a Qz1883 Qz1fd5 Qzd85 Qz19f Qzdf7 Qza1.
+Import Qzdf2 Qzdf9 Qzb0 Qz2c1 Qz171 Qza27.
+Section SenderCommit.
+Context {F:Type}(bs pl rows n bo arr tx log buf cell dir:word 64)(floor:N)(extra:word 64->N->Prop)(key storage:word 64).
+Local Abbreviation layout := (ordinary_mark_layout bs pl rows n bo arr tx log buf extra).
+Local Abbreviation scan s := (withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor).
+Definition sender_commit_invariant (s:state 64 F):=
+layout s /\scan s /\ FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) /\
+FLOOKUP(globals s)(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) /\
+gas_cell s tx 32=Word storage /\ root_known_empty s storage.
+Theorem ordinary_sender_commit (s t:state 64 F) val ret:
+mapped s ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+query_owned extra key ->sender_commit_invariant s ->has_word s(strlit "addr")key ->has_word s(strlit "a")val ->
+evaluate(function_body guestFn_modify_state_commit,s)=(Some(panSem.Return ret),t) ->
+sender_commit_invariant t /\ forall b len a,extra b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros M Low Past Tx Floor Cell Buf Code Q Inv Addr Value Run.
+set(kept:=fun u:state 64 F=>forall b len a,extra b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory u a=memory s a).
+set(P:=fun u:state 64 F=>exists v,mapped v /\memory_globals u=memory_globals v /\memaddrs u=memaddrs v /\be u=be v /\sender_commit_invariant v /\kept v).
+assert(Get:forall u,P u ->sender_commit_invariant u /\kept u).
+{ intros u (v & Mv & Data & Dom & Byte & (Lv & Cv & J & Cap & Sl & Rt) & W).
+destruct(ordinary_lookup_data v u bs pl rows n bo arr tx log buf extra cell dir floor Mv Data Dom Byte Lv Cv)as(Lu & Cu).
+pose proof(f_equal fst Data:memory u=memory v)as Mem;pose proof(f_equal snd Data:globals u=globals v)as Gl.
+unfold sender_commit_invariant,root_known_empty,gas_cell,kept in *;rewrite Mem,Gl;auto 9. }
+assert(Build:forall u,mapped u ->sender_commit_invariant u ->kept u ->P u).
+{ intros u Mu I W;exists u;auto 8. }
+assert(Data:data_stable P).
+{ intros u v Mem Gl Dom Be (x & Mx & D & B & E & Invx & W);exists x;unfold memory_globals in *;rewrite Mem,Gl,Dom,Be;auto 8. }
+apply Get;unshelve refine(commit_from_journal_and_clear P key Data _ _ s t val ret M (Build s M Inv ltac:(intros b len a X Y Z;reflexivity)) Addr Value Run).
+- intros u v e1 e2 value Mu Pu A V Write.
+destruct(Get u Pu)as((Lu & Cu & J & Cap & Sl & Rt) & W).
+destruct(ordinary_sender_write_call u v bs pl rows n bo arr tx log buf cell dir floor extra e1 e2 key value
+Mu Lu Cu Low Past Tx Floor Cell Buf Code J Cap A V Q Write)as(Lv & Cv & Jv & Capv & Store & Words).
+destruct(Store storage Sl)as(Sv & Root).
+apply Build;[exact(mapped_preserved _ _ _ _ Write Mu)|unfold sender_commit_invariant,root_known_empty;rewrite Root;auto 8|].
+intros b len a X Y Z;exact(eq_trans(Words b len a X Y Z)(W b len a X Y Z)).
+- intros u v rv Mu Pu Clear;destruct(Get u Pu)as((Lu & Cu & J & Cap & Sl & Rt) & W).
+pose proof Lu as((h & os & fs & Hp & Al & Lim & Bf & Tf & Bs & Ts & Bl & Tr & _) & _).
+set(peer:=Build_record_table 32 20 24 8).
+assert(InPeer:List.In peer tx_rows)by(unfold tx_rows,peer;cbn[List.In];tauto).
+destruct(row_binding_member _ _ _ _ _ Tr InPeer)as(xs & q & ys & Eq & (Access & Field) & _).
+assert(Empty:empty_transaction_storage u)by(exists tx,storage;exact(conj Ts(conj(conj Access Sl) Rt))).
+pose proof(destroy_storage_empty_frame u v rv Mu Empty Clear)as E.
+destruct(evaluate_invariants _ _ _ _ Clear)as(D & _ & B & _);apply(Data u v (f_equal fst E)(f_equal snd E) D B Pu).
+Qed.
+Lemma sender_commit_frame (u v:state 64 F):
+state_frame v=state_frame u ->sender_commit_invariant u ->sender_commit_invariant v.
+Proof.
+intros Frame (Lu & Cu & J & Cap & Sl & Rt);split.
+- change(layout(state_frame v));rewrite Frame;exact Lu.
+- split;[exact(withdrawal_scan_catalog_frame u v _ _ _ _ _ _ _ _ _ _ _ _ Frame Cu)|].
+change(FLOOKUP(globals(state_frame v))(strlit "journal")=Some(ValWord log) /\
+FLOOKUP(globals(state_frame v))(strlit "journal_cap")=Some(ValWord(n2w journal_capacity)) /\
+gas_cell(state_frame v) tx 32=Word storage /\root_known_empty(state_frame v)storage).
+rewrite Frame;exact(conj J(conj Cap(conj Sl Rt))).
+Qed.
+Theorem ordinary_sender_commit_tail (s t:state 64 F) val ret:
+mapped s ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n arr+128 ->w2n arr+128<=w2n tx ->w2n arr+128<=floor ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+query_owned extra key ->sender_commit_invariant s ->has_word s(strlit "addr")key ->has_word s(strlit "a")val ->
+evaluate(commit_balance,s)=(Some(panSem.Return ret),t) ->
+sender_commit_invariant t /\ forall b len a,extra b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros M Low Past Tx Floor Cell Buf Code Q Inv Addr Value Run.
+destruct(returning_sequence _ _ s t ret (eq_refl:falls_through(withdraw_call(strlit "modify_state_commit")
+[panLang.Var panLang.Local(strlit "addr");panLang.Var panLang.Local(strlit "a")])=true)Run)as(u & Call & End).
+destruct(withdraw_binary s u (strlit "modify_state_commit") (panLang.Var panLang.Local(strlit "addr")) (panLang.Var panLang.Local(strlit "a")) (function_body guestFn_modify_state_commit) key val
+(proj1 M) ltac:(vm_compute;reflexivity) Addr Value Call)as(en & fin & rv & Body & A & V & Entry & Exit).
+assert(Me:mapped en)by(change(mapped(state_frame en));rewrite Entry;exact M).
+destruct(ordinary_sender_commit en fin val rv Me Low Past Tx Floor Cell Buf Code Q
+(sender_commit_frame s en Entry Inv) A V Body)as(I & W).
+pose proof(eq_trans(direct_return_frame _ _ _ _ End)Exit)as Last.
+split;[exact(sender_commit_frame fin t Last I)|].
+intros b len a X Y Z;change(memory(state_frame t)a=memory(state_frame s)a);rewrite Last,<-Entry;exact(W b len a X Y Z).
+Qed.
+End SenderCommit.
+End Qz2d0b.
+
+Module Qz2d0c.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz2211 Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz188a Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Theorem ordinary_sender_edit_regions input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage (regions:word 64->N->Prop):
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price(sender_edit_body balance)s ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+(forall en nib,reached output_init out(function_body guestFn_get_account)en ->
+FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->w2n nib+64<=w2n bs ->
+forall b len,regions b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "addr")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n tx+72<=w2n storage ->storage_root_cells tx storage s ->
+evaluate(sender_edit_body balance,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+sender_commit_invariant bs pl rows n bo arr tx log buf cell dir floor regions storage t /\
+w2n bs+80<=w2n log /\w2n log+journal_bytes<=w2n bo /\
+forall b len a,regions b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros D start U P Out Price Site Bo Journal EF SB Bs Arr Floor Tx Cell Buf Code Fit Q Addr Layout Scan Above Empty Run Cut.
+pose proof(reached_trans _ _ _ _ _ _ Out Price)as Rp.
+pose proof(reached_trans _ _ _ _ _ _ Price Site)as Inner.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+destruct(ordinary_sender_mutation_regions input ctxt s0 k out s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key regions
+D U P Out Inner EF SB ltac:(lia) Cell Buf Code Fit Q Addr Layout Scan Run Cut)
+as(mid & fin & Visit & Commit & Exit & Time & Lm & Cm & Words & A & (copied & V) & Root).
+destruct(price_journal_and_key start price lower bo M (declaration_base _ _ _ D) U P Rp
+ltac:(pose proof(path_clock_bound _ _ _ _ Site);pose proof(evaluate_clock _ _ _ _ Run);lia) Bo)
+as(scratch & actual & Order & Before & Globals).
+destruct(Globals _ _ Site)as(Js & Cs & Sk);rewrite Journal in Js;injection Js as <-.
+pose proof Layout as((_ & _ & _ & _ & _ & _ & _ & _ & B & _) & _).
+pose proof(initialized_output_storage_order input ctxt s0 k out _ s bs scratch D Out Inner B Sk)as Ls.
+destruct(Globals _ _ (reached_trans _ _ _ _ _ _ Site Visit))as(Jm & Cap & _).
+destruct(Root storage ltac:(lia) Above Empty)as(Slot & Zero).
+pose proof(path_mapped _ _ _ _ M (reached_trans _ _ _ _ _ _ Rp(reached_trans _ _ _ _ _ _ Site Visit)))as Mm.
+destruct(ordinary_sender_commit_tail bs pl rows n bo arr tx log buf cell dir floor regions key storage mid fin copied rv Mm
+ltac:(lia) ltac:(lia) Tx Floor Cell Buf Code Q (conj Lm(conj Cm(conj Jm(conj Cap(conj Slot Zero))))) A V Commit)
+as(Ifin & W).
+split;[exact(sender_commit_frame bs pl rows n bo arr tx log buf cell dir floor regions storage fin t Exit Ifin)|].
+split;[lia|split;[lia|]]. intros base len a R InWord Away;change(memory(state_frame t)a=memory s a);rewrite Exit;exact(eq_trans(W base len a R InWord Away)(Words base len a R InWord)).
+Qed.
+
+Theorem ordinary_returning_sender_edit input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price(sender_edit_body balance)s ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "addr")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n tx+72<=w2n storage ->storage_root_cells tx storage s ->
+evaluate(sender_edit_body balance,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+sender_commit_invariant bs pl rows n bo arr tx log buf cell dir floor regions storage t /\
+forall b len a,regions b len ->contained_word b len a ->
+~(w2n log<=w2n a<w2n log+journal_bytes) ->memory t a=memory s a.
+Proof.
+intros regions D start U P Out Price Site Bo Journal SB Bs Arr Floor Tx Cell Buf Code Fit Q Addr Layout Scan Above Empty Run Cut.
+destruct(ordinary_sender_edit_regions input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage regions
+D U P Out Price Site Bo Journal ltac:(intros en nib At Nib Low base len [[_ Hi]|[-> ->]];lia)
+SB Bs Arr Floor Tx Cell Buf Code Fit Q Addr Layout Scan Above Empty Run Cut)as(Inv & _ & _ & W).
+exact(conj Inv W).
+Qed.
+End Qz2d0c.
+
+Module Qz2d0d.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import alist.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d0c Qz18a4 Qz185a Qz10c0 Qz1038 Qz953 Qz188a Qz189f Qz2211.
+Local Abbreviation cut := (before_mark environment_mark second_account_tail).
+Local Definition edit_name (balance:bool):=if balance then strlit "set_account_balance" else strlit "increment_nonce".
+Local Definition edit_args (balance:bool):list(exp 64):=if balance then [Var Local(strlit "sender");Var Local(strlit "bal")] else [Var Local(strlit "sender")].
+Local Definition edit_params (balance:bool):=if balance then [(strlit "addr",One);(strlit "amount",Comb[One;One;One;One])] else [(strlit "addr",One)].
+Local Definition allowed f := bool_decide(f=edit_name false) || bool_decide(f=edit_name true) ||
+bool_decide(f=strlit "calculate_blob_gas_price") || arithmetic_reader 8 f.
+Local Example edits_checked:checked_frame_control fee_primitive allowed cut=true /\
+(keeps_local(strlit "sender")cut && nobind(strlit "sender")cut)%bool=true.
+Proof. vm_compute;split;reflexivity. Qed.
+Local Example edits_bound balance:allcalls(edit_name balance)cut=[edit_args balance] /\
+FLOOKUP guest_table(edit_name balance)=Some(edit_params balance,(sender_edit_body balance,One)).
+Proof. destruct balance;vm_compute;split;reflexivity. Qed.
+Lemma sender_edit_entry {F} balance (caller:state 64 F) args body ls rt key:
+code caller=guest_table ->args=edit_args balance ->has_word caller(strlit "sender")key ->
+Qz1d0.entry_call caller(edit_name balance)args body ls rt ->
+body=sender_edit_body balance /\ FLOOKUP ls(strlit "addr")=Some(ValWord key).
+Proof.
+intros C -> S (vs & A & Look & Tick);rewrite C in Look.
+pose proof(proj2(edits_bound balance))as Fn;unfold lookup_code in Look;rewrite Fn in Look.
+destruct balance;cbn[edit_args extra.OPT_MMAP eval]in A;unfold has_word in S;rewrite S in A.
+- destruct(FLOOKUP(locals caller)(strlit "bal"))as[v|]in A;[injection A as <-|discriminate A].
+destruct(_ && _)%bool in Look;[injection Look as <- <- <-|discriminate Look];split;[reflexivity|cbn[edit_params list.ZIP list.MAP List.map];rewrite FLOOKUP_FUPDATE_LIST;reflexivity].
+- injection A as <-;destruct(_ && _)%bool in Look;[injection Look as <- <- <-|discriminate Look];split;[reflexivity|cbn[edit_params list.ZIP list.MAP List.map];rewrite FLOOKUP_FUPDATE_LIST;reflexivity].
+Qed.
+
+Theorem ordinary_edits_regions (watch:state 64 HostMemory.HostMemory->Prop) input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage (regions:word 64->N->Prop):
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
+lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->w2n tx+72<=w2n storage ->
+(forall b len,regions b len ->w2n bs<=w2n b) ->
+(forall u v,memory v=memory u ->watch u ->watch v) ->
+(forall balance u v r,reached admission_binding price(sender_edit_body balance)u ->
+FLOOKUP(globals u)(strlit "journal")=Some(ValWord log) ->has_word u(strlit "addr")key ->
+inv u ->evaluate(sender_edit_body balance,u)=(Some(panSem.Return r),v) ->lower<=clock v ->w2n log+journal_bytes<=w2n bo ->
+(forall b len a,regions b len ->contained_word b len a ->~(w2n log<=w2n a<w2n log+journal_bytes) ->memory v a=memory u a) ->watch u ->watch v) ->
+(forall u v r,reached admission_binding price blob_price_body u ->evaluate(blob_price_body,u)=(Some(panSem.Return r),v) ->
+(forall a,w2n bs<=w2n a ->memory v a=memory u a) ->watch u ->watch v) ->inv s ->watch s ->inv e /\watch e.
+Proof.
+intros inv D start U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above FloorR Wdata Wedit Wprice Init StartW.
+set(pair:=fun u=>inv u /\watch u).
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+pose proof(reached_trans _ _ _ _ _ _ Out Price)as Rp.
+pose proof(path_mapped _ _ _ _ M (reached_trans _ _ _ _ _ _ Rp Site))as Ms.
+destruct(before_mark_frame _ _ _ _ _ Path)as(last & Before & Last).
+destruct(before_mark_clock _ _ _ _ _ Path)as(last' & Before' & Clock);rewrite Before in Before';injection Before' as <-.
+destruct(price_journal_and_key start price lower bo M (declaration_base _ _ _ D) U P Rp
+ltac:(pose proof(path_clock_bound _ _ _ _ Site);pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));lia) Bo)
+as(scratch & actual & _ & _ & Names).
+destruct(Names _ _ Site)as(Js & _);rewrite J in Js;injection Js as <-.
+assert(Frame:forall u v,state_frame v=state_frame u ->pair u ->pair v).
+{ intros u v Fr ((Lu & Cu & Eu) & Wu);split;[|exact(Wdata u v (f_equal(@memory _ _)Fr)Wu)]. split;[change(ordinary_mark_layout bs pl rows n bo arr tx log buf regions(state_frame v));rewrite Fr;exact Lu|].
+split;[exact(withdrawal_scan_catalog_frame u v _ _ _ _ _ _ _ _ _ _ _ _ Fr Cu)|].
+change(storage_root_cells tx storage(state_frame v));rewrite Fr;exact Eu. }
+assert(Calls:lexical_frame_calls cut s pair allowed).
+{ intros site u f args pc ls rt At Here NamesOk Call z val Exec AtU.
+pose proof(lreach_reached _ _ _ _ At)as R;pose proof(enter_observed_call cut s site u _ args pc ls rt R Here Call)as CutVisit.
+pose proof(before_mark_call_origins environment_mark second_account_tail s site u f args pc ls rt R Here Call)as Seen.
+set(en:=set_locals ls(dec_clock u))in *.
+pose proof(reached_trans _ _ _ _ _ _ Site Seen)as Inner.
+pose proof(path_mapped _ _ _ _ Ms Seen)as Me.
+destruct(Frame (state_frame u) en eq_refl AtU)as((L & Scan & Empty) & Wu).
+apply(Frame z (state_frame z) eq_refl).
+pose proof(lreach_code _ _ _ _ (proj1 Ms) At)as Cu.
+assert(Edit:forall balance,f=edit_name balance ->pair z).
+{ intros balance ->;pose proof(allcalls_reach _ _ _ _ _ _ At Here)as Actual;rewrite(proj1(edits_bound balance))in Actual;destruct Actual as[Eq|[]].
+assert(Addr:has_word u(strlit "sender")key)by(unfold has_word;rewrite(lreach_lkeep _ _ _ _ _ (proj2 edits_checked) At);exact Sender).
+destruct(sender_edit_entry balance u args pc ls rt key Cu (eq_sym Eq) Addr Call)as(-> & Name).
+pose proof(reached_return_time _ _ _ _ CutVisit)as Time;rewrite Before,Exec in Time;cbn[snd]in Time.
+destruct(ordinary_sender_edit_regions input ctxt s0 k out price en z lower balance val bs pl rows n bo arr tx log buf cell dir floor key storage regions
+D U P Out Price Inner Bo (proj1(Names _ _ Inner)) ltac:(intros en1 nib At1 Nib NB b len O;specialize(FloorR b len O);lia) SB Bs Arr Floor Tx Cell Buf Code Fit Q Name L Scan Above Empty Exec ltac:(lia))
+as((Lz & Cz & _ & _ & Sl & Root) & _ & JournalEnd & Words);split;[exact(conj Lz(conj Cz(conj Sl Root)))|exact(Wedit balance en z val Inner (proj1(Names _ _ Inner)) Name (conj L(conj Scan Empty)) Exec ltac:(lia) JournalEnd Words Wu)]. }
+unfold allowed in NamesOk;apply Bool.orb_true_iff in NamesOk as[W|Read].
+- apply Bool.orb_true_iff in W as[Either|Bl].
++ apply Bool.orb_true_iff in Either as[N|B];apply bool_decide_spec in N || apply bool_decide_spec in B;
+[exact(Edit false N)|exact(Edit true B)].
++ apply bool_decide_spec in Bl;subst f;destruct Call as(vs & Args & Look & Tick).
+assert(Fn:FLOOKUP guest_table(strlit "calculate_blob_gas_price")=Some([(strlit "excess_blob_gas",One)],(blob_price_body,Comb[One;One;One;One])))by(vm_compute;reflexivity).
+pose proof(mapped_body u _ _ _ _ _ _ _ _ Cu Fn Look)as Eq;subst pc.
+destruct(ordinary_admission_price input ctxt s0 k out en z val bs pl rows n bo arr tx log buf cell dir floor regions
+D Out (reached_trans _ _ _ _ _ _ Price Inner) ltac:(lia) L Scan Exec)as(Lz & Cz & High).
+pose proof L as((h & _ & _ & H & _) & _).
+split;[|exact(Wprice en z val Inner Exec High Wu)]. exact(conj Lz(conj Cz(storage_root_older bs pl rows n bo arr tx log buf storage regions en z h L H ltac:(lia) Above Empty (fun a Lo _=>High a Lo)))).
+- destruct Call as(vs & Args & Look & Tick);rewrite Cu in Look;pose proof(arithmetic_reader_sound 8 f Read vs pc ls rt Look en z _ (proj1 Me) Exec)as Data.
+destruct(evaluate_invariants _ _ _ _ Exec)as(Dom & _ & Byte & _).
+destruct(ordinary_lookup_data en z bs pl rows n bo arr tx log buf regions cell dir floor Me Data Dom Byte L Scan)as(Lz & Cz).
+split;[|exact(Wdata en z (f_equal fst Data) Wu)]. split;[exact Lz|split;[exact Cz|]];unfold storage_root_cells,root_known_empty,gas_cell;rewrite(f_equal fst Data:memory z=memory en);exact Empty. }
+apply(Frame (state_frame last)e(eq_sym Last)).
+refine(checked_lexical_frame_control _ s pair (proj1 Ms) fee_primitive allowed Calls _ _ (proj1 edits_checked) s last _
+(lr0 _ _)Before Logic.I (Frame s (state_frame s) eq_refl (conj Init StartW))).
+intros p Sp;apply frame_at_lexical_site;exact(primitive_frame_control cut s pair p Sp).
+Qed.
+Theorem ordinary_edits_preserve_region input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage (regions:word 64->N->Prop):
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
+lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->w2n tx+72<=w2n storage ->
+(forall b len,regions b len ->w2n bs<=w2n b) ->
+inv s ->inv e /\
+forall b len a,regions b len ->contained_word b len a ->w2n bo<=w2n a ->memory e a=memory s a.
+Proof.
+intros inv D start U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above High Init.
+set(watch:=fun v:state 64 HostMemory.HostMemory=>forall b len a,regions b len ->contained_word b len a ->
+w2n bo<=w2n a ->memory v a=memory s a).
+apply(ordinary_edits_regions watch input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage regions
+D U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above High).
+- intros u v Eq W b len a Own A Lo;rewrite Eq;exact(W b len a Own A Lo).
+- intros balance u v r R Jv Name I Run Time End Words W b len a Own A Lo.
+rewrite(Words b len a Own A ltac:(lia));exact(W b len a Own A Lo).
+- intros u v r R Run Words W b len a Own A Lo.
+rewrite(Words a ltac:(lia));exact(W b len a Own A Lo).
+- exact Init.
+- intros b len a Own A Lo;reflexivity.
+Qed.
+
+Theorem ordinary_edits_observed (watch:state 64 HostMemory.HostMemory->Prop) input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
+lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->w2n tx+72<=w2n storage ->
+(forall u v,memory v=memory u ->watch u ->watch v) ->
+(forall balance u v r,reached admission_binding price(sender_edit_body balance)u ->
+FLOOKUP(globals u)(strlit "journal")=Some(ValWord log) ->has_word u(strlit "addr")key ->
+inv u ->evaluate(sender_edit_body balance,u)=(Some(panSem.Return r),v) ->lower<=clock v ->watch u ->watch v) ->
+(forall u v r,reached admission_binding price blob_price_body u ->evaluate(blob_price_body,u)=(Some(panSem.Return r),v) ->
+watch u ->watch v) ->inv s ->watch s ->inv e /\watch e.
+Proof.
+intros regions inv D start U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above Wdata Wedit Wprice Init StartW.
+apply(ordinary_edits_regions watch input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage regions
+D U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Wdata).
+- intros balance u v r R Jv Name I Run Time _ _;exact(Wedit balance u v r R Jv Name I Run Time).
+- intros u v r R Run _;exact(Wprice u v r R Run).
+- exact Init.
+- exact StartW.
+Qed.
+
+Theorem ordinary_edits_to_environment input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
+lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->w2n tx+72<=w2n storage ->inv s ->inv e.
+Proof.
+intros regions inv D start U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above Init.
+exact(proj1(ordinary_edits_observed (fun _=>True) input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage
+D U P Out Price Site Path Cut Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above
+ltac:(auto) ltac:(auto) ltac:(auto) Init Logic.I)).
+Qed.
+End Qz2d0d.
+
+Module Qz2d0e.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+Import extra.
+Import panLang.
+Import Qz1813 Qz156d Qzafe Qzc41 Qzdfe Qz1487 Qz45f Qzd Qza27 Qz2c1 Qz2be Qzb1.
+Local Abbreviation account := (function_body guestFn_get_account).
+Import Qz1884.
+Definition header_regions (extra:word 64->N->Prop) (pl bo b:word 64) (len:N):=
+extra b len \/ (b=pl /\ len=64) \/ (b=bo /\ len=72).
+
+Lemma ordinary_header_layout {F}(s:state 64 F)bs pl rows n bo arr tx log buf extra:
+ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf (header_regions extra pl bo) s.
+Proof.
+intros(G & Ext & Apart);split;[exact G|split].
+pose proof G as(h & _ & _ & Hp & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bound).
+- intros hp Ptr b len [I|[[-> ->]|[-> ->]]];[exact(Ext hp Ptr b len I)| |];
+unfold heap_ptr_at in Ptr,Hp;rewrite Ptr in Hp;injection Hp as <-;apply Bound.
++ left;right;left;auto.
++ left;right;right;right;left;left;right;left;auto.
+- intros h os fs H Bl Tr Gr item I b len c k [O|[[-> ->]|[-> ->]]] Seg.
++ exact(Apart h os fs H Bl Tr Gr item I b len c k O Seg).
++ exact(proj2(proj1 Gr item I)pl 64 c k (or_introl(or_intror(or_introl(conj eq_refl eq_refl)))) Seg).
++ apply(proj2(proj1 Gr item I)bo 72 c k);[left;right;right;right;left;left;right;left;auto|exact Seg].
+Qed.
+
+Theorem ordinary_account_header_cells input ctxt s0 k s t lower bs pl rows n bo arr tx log buf cell directory floor
+(extra:word 64->N->Prop) nib addr rv:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached Qz15.entry_call start account s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
+w2n nib+64<=w2n pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->w2n bs<=w2n bo ->w2n bs<=floor ->
+(forall b len,extra b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell directory floor ->
+query_owned extra addr ->has_word s(strlit "addr")addr ->
+evaluate(account,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+(forall off,List.In off [48;56] ->gas_cell t pl off=gas_cell s pl off) /\
+(forall off,List.In off [56;64] ->gas_cell t bo off=gas_cell s bo off).
+Proof.
+intros D start At Nib NB SB PB BO Floor EF Cell Buf Key U P L C (Fit & Cover) Name Run Cut.
+pose proof(ordinary_header_layout s bs pl rows n bo arr tx log buf extra L)as Lh.
+set(reg:=header_regions extra pl bo)in *.
+assert(Q:query_owned reg addr).
+{ split;[exact Fit|intros a A;destruct(Cover a A)as(b & len & R & W);exists b,len;exact(conj(or_introl R)W)]. }
+assert(EFh:forall b len,reg b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b).
+{ intros b len [R|[[-> ->]|[-> ->]]];[exact(EF b len R)|lia|lia]. }
+destruct(ordinary_account_return input ctxt s0 k s t lower bs pl rows n bo arr tx log buf cell directory floor reg nib addr rv
+D At Nib ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) EFh Cell Buf Key U P Lh C Q Name Run Cut)as(_ & _ & Words).
+destruct Lh as((hp & os & fs & Hp & _) & Bound & _).
+assert(Pl:reg pl 64)by(right;left;auto).
+assert(Bo:reg bo 72)by(right;right;auto).
+pose proof(Bound hp Hp pl 64 Pl)as Pfit;pose proof(Bound hp Hp bo 72 Bo)as Bfit.
+split;intros off I;unfold gas_cell;[apply(Words pl 64 _ Pl)|apply(Words bo 72 _ Bo)];
+cbn[List.In]in I;destruct I as[<-|[<-|[]]];unfold contained_word;rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia.
+Qed.
+End Qz2d0e.
+
+Module Qz2d0f.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+Import extra.
+Import panLang.
+Import Qz1813 Qz156d Qzafe Qzc41 Qzdfe Qz1487 Qzd Qza27 Qz2c1 Qz2be Qzb1.
+Import Qz2d0e Qz1888 Qz2216 Qzd44 Qz7a6 Qz157b Qz257 Qz7a5 Qz45f Qz16b7.
+Theorem admission_get_code_header_cells {F}(s t:state 64 F)rv bs pl rows n bo arr tx log buf extra:
+mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
+extra(block_key_address bs)64 ->FLOOKUP(globals s)(strlit "sk_buf")=Some(ValWord(block_key_address bs)) ->
+w2n pl+64<=w2n bs ->w2n bs+80<=w2n(block_key_address bs) ->
+w2n(block_key_address bs)+64<=w2n bo ->w2n(block_key_address bs)+64<=w2n tx ->
+evaluate(function_body guestFn_get_code,s)=(Some(panSem.Return rv),t) ->
+(forall off,List.In off [48;56] ->gas_cell t pl off=gas_cell s pl off) /\
+(forall off,List.In off [56;64] ->gas_cell t bo off=gas_cell s bo off).
+Proof.
+intros M L Own Key PlFit KeyLow BoFit TxFit Run.
+pose proof(ordinary_header_layout s bs pl rows n bo arr tx log buf extra L)as Lh.
+set(reg:=header_regions extra pl bo)in *.
+destruct(ordinary_code_lookup bs pl rows n bo arr tx log buf reg s t rv M Lh (or_introl Own) Key KeyLow TxFit Run)as(_ & Words).
+destruct Lh as((hp & os & fs & Hp & _) & Bound & _).
+assert(Pl:reg pl 64)by(right;left;auto).
+assert(Bo:reg bo 72)by(right;right;auto).
+pose proof(Bound hp Hp pl 64 Pl)as Pfit;pose proof(Bound hp Hp bo 72 Bo)as Bfit.
+split;intros off I;unfold gas_cell;[apply(Words pl 64 _ Pl)|apply(Words bo 72 _ Bo)];
+cbn[List.In]in I;destruct I as[<-|[<-|[]]];unfold contained_word;rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia.
+Qed.
+
+Theorem ordinary_blob_price_payload_words input ctxt s0 k m s t rv pl:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached Qz15.entry_call start(transaction_after_fresh false)m ->
+reached(transaction_after_fresh false)m blob_price_body s ->
+digit_workspace_before start pl ->evaluate(blob_price_body,s)=(Some(panSem.Return rv),t) ->
+forall a,w2n pl<=w2n a ->memory t a=memory s a.
+Proof.
+intros D start At Path Digit Run a A.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+destruct(ordinary_prefix_workspace_origin start m M (declaration_base _ _ _ D)(declared_workspace_zero _ _ D)At)
+as(_ & ws & Hp & W).
+assert(Name:FLOOKUP(globals s)workspace_key=Some(ValWord ws)).
+{ rewrite(proj2(reached_keeps_key _ _ workspace_table_checked _ _ _ _ (path_code _ _ (proj1 M) _ _ At)
+(eq_refl:keeps_key workspace_key post_workspace_function(transaction_after_fresh false)=true)Path));exact W. }
+apply(blob_price_high_words start s t ws rv M (reached_trans _ _ _ _ _ _ At Path)Name Run a).
+specialize(Digit ws Hp);lia.
+Qed.
+End Qz2d0f.
+
+Module Qz2d10.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz2d0f Qzd44 Qzd02 Qz1493 Qz1580 Qze0e.
+Definition admission_header_words {F}(s t:state 64 F) pl bo:=
+(forall off,List.In off [48;56] ->gas_cell t pl off=gas_cell s pl off) /\
+(forall off,List.In off [56;64] ->gas_cell t bo off=gas_cell s bo off).
+Lemma admission_header_words_trans {F}(s u v:state 64 F) pl bo:
+admission_header_words s u pl bo ->admission_header_words u v pl bo ->admission_header_words s v pl bo.
+Proof.
+intros(P & B)(P' & B');split;intros off I;[exact(eq_trans(P' off I)(P off I))|exact(eq_trans(B' off I)(B off I))].
+Qed.
+Theorem ordinary_admission_suffix_cells input ctxt s0 k out m s t rv bs pl rows n bo arr tx log buf c dir floor key:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached Qz15.entry_call start output_init out ->reached output_init out checked_account_tail s ->
+reached Qz15.entry_call start(transaction_after_fresh false)m ->reached(transaction_after_fresh false)m checked_account_tail s ->
+digit_workspace_before start pl ->w2n pl+64<=w2n bs ->w2n bs<=w2n bo ->w2n bs<=floor ->w2n c+8<=w2n bs ->
+w2n buf+64<=w2n tx ->w2n(block_key_address bs)+64<=w2n bo ->w2n bo+88<=w2n arr ->w2n arr+128<=w2n tx ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf c dir floor ->evaluate(checked_account_tail,s)=(Some(panSem.Return rv),t) ->
+admission_header_words s t pl bo.
+Proof.
+intros regions D start Out Site At Path Digit Pl BoOrder Floor Low Buf Key Order Tx L C Run.
+set(watch:=fun v=>admission_header_words s v pl bo).
+assert(Data:forall u v,memory v=memory u ->watch u ->watch v).
+{ intros u v H (A & B);split;intros off I;unfold gas_cell;rewrite H;[exact(A off I)|exact(B off I)]. }
+assert(Code:forall u v r,reached output_init out(function_body guestFn_get_code)u ->mapped u ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions u ->watch u ->
+evaluate(function_body guestFn_get_code,u)=(Some(panSem.Return r),v) ->watch v).
+{ intros u v r Visit Mu Lu Wu Cr.
+destruct(output_storage_key_binding input ctxt s0 k out _ u D Out Visit)as(owner & Bs & Sk).
+pose proof Lu as((_ & _ & _ & _ & _ & _ & _ & _ & B & _) & _);rewrite B in Bs;injection Bs as <-.
+pose proof(initialized_output_storage_order input ctxt s0 k out _ u _ _ D Out Visit B Sk)as Bound.
+assert(Own:regions(block_key_address bs)64)by(left;split;[apply active_key_region|lia]).
+apply(admission_header_words_trans s u v pl bo Wu).
+exact(admission_get_code_header_cells u v r bs pl rows n bo arr tx log buf regions Mu Lu Own Sk Pl ltac:(lia) Key ltac:(lia) Cr). }
+assert(Price:forall (u v:state 64 HostMemory.HostMemory) r,reached checked_account_tail s blob_price_body u ->
+evaluate(blob_price_body,u)=(Some(panSem.Return r),v) ->ordinary_mark_layout bs pl rows n bo arr tx log buf regions u ->
+(forall a,w2n bs<=w2n a ->memory v a=memory u a) ->watch u ->watch v).
+{ intros u v r Visit Exec Lu High Wu;apply(admission_header_words_trans s u v pl bo Wu).
+pose proof(ordinary_blob_price_payload_words input ctxt s0 k m u v r pl D At (reached_trans _ _ _ _ _ _ Path Visit) Digit Exec)as Keep.
+split;intros off I;cbn[List.In]in I;destruct I as[<-|[<-|[]]];unfold gas_cell;apply Keep;
+rewrite frame_slot_offset by(pose proof(w2n_lt arr);lia);lia. }
+destruct(ordinary_admission_suffix_calls watch input ctxt s0 k out s t rv bs pl rows n bo arr tx log buf c dir floor key
+D Out Site Floor Low Buf ltac:(lia) Tx Data Code Price Run (conj L(conj C (conj (fun _ _=>eq_refl)(fun _ _=>eq_refl)))) )as(_ & _ & W).
+exact W.
+Qed.
+End Qz2d10.
+
+Module Qz2d11.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz257 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qzb Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
+Open Scope N_scope.
+
+Import Parameters.
+Import Qz9af Qz9b0 Qz9b1 Qz34e Qz7ad Qz9c8 Qzc7 Qz1e2 Qz11 Qza1 Qzc4 Qz1e.
+Import Qz1e3 Qz50f Qz342 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz15 Qz1db Qz1a0 Qz9b Qz30f Qz306.
+Import SourceSemantics.
+Import Qz2ef Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz96 Qz459 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Local Opaque guestAst guest_table.
+Import Qz9d9.
+Import lemmas.
+Import Qz45f Qz12c Qzb Qzb0 Qzc4 Qz96 Qz45e Qz9fa.
+Import Qza02 Qzcbc Qz7a6 Qz7a5 Qz9fb Qz342 Qz9f7 Qz34e Qz2c1.
+Import Qzcff Qzcfe Qz9d3 Qz9d1 Qz5d1 Qz9d4 Qz9b0 Qzcac.
+Local Opaque functions keeps_key Qz257.entry_ok after_fork_routine forallb.
+Import Qzd01 Qz9f8 Qz8a5 Qzaff.
+Import Qzd2d Qzd6b Qzd3c Qz2be.
+Import Qzeba Qz1847.
+Theorem output_nibble_before_payload input ctxt s0 k out p u pl:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached Qz15.entry_call start output_init out ->reached output_init out p u ->
+input_nibble_order start pl ->exists nib,FLOOKUP(globals u)nibble_key=Some(ValWord nib) /\w2n nib+64<=w2n pl.
+Proof.
+intros D start At Later Order;assert(C:code start=guest_table)by exact(evaluate_decls_functions _ guestAst s0 D).
+destruct output_init_after_tail as(Closed & Good & Bad).
+destruct(reached_cut _ _ _ Closed _ _ _ _ C Good Bad At)as(q & st & K & Reach & Sub).
+pose proof(reached_selected tail_marker _ _ _ _ C Reach K)as Member;rewrite unique_initialized_tail in Member;destruct Member as[<-|[]].
+destruct(initialized_block_nibble input ctxt s0 k st D Reach)as(bs & nib & B & Nib & Fit).
+pose proof(reached_trans _ _ _ _ _ _ Sub Later)as Full.
+assert(Stable:keeps_key nibble_key after_mpt_calls initialized_attempt_tail=true)by(vm_compute;reflexivity).
+exists nib;split.
+- rewrite(proj2(reached_keeps_key _ _ (proj1 nibble_key_checked) _ _ _ _ (path_code _ _ C _ _ Reach) Stable Full));exact Nib.
+- apply Order;exact(eq_trans(eq_sym(initialized_attempt_nibble_origin input ctxt s0 k st D Reach))Nib).
+Qed.
+End Qz2d11.
+
+Module Qz2d12.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Local Abbreviation mark:=(binding_name "acct").
+Definition second_account_site:=match first_before mark environment_mark after_check with Some q=>q|None=>Skip end.
+Import Qz18a4 Qz18a3 Qz188a Qz19f.
+Import Qz2d0e Qz2d10 Qz2d11 Qz1847.
+Theorem ordinary_second_account_observed input ctxt s0 k out p e lower bs pl rows n bo arr tx log buf c dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out after_check p ->
+caller_path environment_mark environment_allocation e after_check p ->lower<=clock e ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n arr ->w2n(block_key_address bs)+52<=w2n arr+128 ->
+w2n arr+128<=floor ->w2n arr+128<=w2n tx ->w2n c+8<=w2n bs ->w2n buf+64<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word p(strlit "sender")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions p ->withdrawal_scan_catalog p bs pl rows n bo arr tx log buf c dir floor ->
+w2n tx+72<=w2n storage ->storage_root_cells tx storage p ->
+exists bound,reached after_check p second_account_tail bound /\
+caller_path environment_mark environment_allocation e second_account_tail bound /\
+has_word bound(strlit "sender")key /\ordinary_mark_layout bs pl rows n bo arr tx log buf regions bound /\
+withdrawal_scan_catalog bound bs pl rows n bo arr tx log buf c dir floor /\storage_root_cells tx storage bound /\
+(input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl+64<=w2n bs ->w2n bs<=w2n bo ->
+admission_header_words p bound pl bo).
+Proof.
+intros regions D start U P Out Site Path Cut SB Order Key Fl Tx Low Buf Fit Q Sender Layout Scan Above Empty.
+destruct ProofBatch0076.Qz18a4.shape_checks as(First & Pure & Slots & Shape).
+destruct(split_caller_path mark environment_mark _ _ _ _ _ Path First)as(s & Head & Tail).
+pose proof(cut_path_reaches _ _ _ _ _ Head)as Seen.
+pose proof(reached_trans _ _ _ _ _ _ Site Seen)as S.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+pose proof(path_mapped _ _ _ _ M (reached_trans _ _ _ _ _ _ Out Site))as Mp.
+pose proof(path_mapped _ _ _ _ Mp Seen)as Ms.
+pose proof(arithmetic_prefix_data _ _ _ _ _ Head Pure(proj1 Mp))as Data.
+assert(Send:has_word s(strlit "sender")key)by(unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ Head Slots);exact Sender).
+rewrite Shape in Tail,Seen.
+destruct(cut_binding_edge environment_mark environment_allocation e s (strlit "acct") One (strlit "get_account")
+[Var Local(strlit "sender")] second_account_tail eq_refl Tail)as(pc & ls & rt & value & z & Call & Run & Edge & End).
+set(en:=set_locals ls(dec_clock s)) in *.
+destruct Call as(vs & Args & Look & Tick).
+assert(Fn:FLOOKUP guest_table(strlit "get_account")=Some([(strlit "addr",One)],(function_body guestFn_get_account,One)))by(vm_compute;reflexivity).
+pose proof(mapped_body s _ _ _ _ _ _ _ _ (proj1 Ms) Fn Look)as ->.
+assert(Here:reached output_init out(function_body guestFn_get_account) en).
+{ eapply reached_child;[exact S|rewrite Shape;eapply bound_run with(rt:=rt);exists vs;auto]. }
+rewrite(proj1 Ms)in Look.
+destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Look)as(arg & -> & Name & _).
+cbn[extra.OPT_MMAP eval]in Args;unfold has_word in Send;rewrite Send in Args;injection Args as <-.
+destruct(output_nibble_order input ctxt s0 k out _ en D Out Here)as(owner & nib & B & Nib & Nlo).
+pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ End))as Time;change(clock e<=clock z)in Time.
+eexists;split;[exact(reached_child _ _ _ _ _ _ Seen Edge)|split;[exact End|]].
+split;[exact Send|].
+destruct(ordinary_lookup_data p s bs pl rows n bo arr tx log buf regions c dir floor Mp Data
+ltac:(rewrite(proj2 Ms);exact(eq_sym(proj2 Mp)))
+(Qze0d.reached_byte_order _ _ _ _ (cut_path_reaches _ _ _ _ _ Head)) Layout Scan)as(Ls & Cs).
+pose proof Ls as((_ & _ & _ & _ & _ & _ & _ & _ & Bs & _) & _).
+change(FLOOKUP(globals s)(strlit "bs")=Some(ValWord owner))in B;rewrite Bs in B;injection B as <-.
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame s en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cs)).
+destruct(ordinary_account_return input ctxt s0 k en z lower bs pl rows n bo arr tx log buf c dir floor regions nib key value
+D (reached_trans _ _ _ _ _ _ Out Here) Nib Nlo SB ltac:(lia) ltac:(lia) ltac:(intros b len [[_ Hi]|[-> ->]];lia)
+Low Buf ltac:(lia) U P Ls Ce Q Name Run ltac:(lia))as(Lz & Cz & _).
+assert(Ee:storage_root_cells tx storage en).
+{ change(storage_root_cells tx storage s);unfold storage_root_cells,root_known_empty,gas_cell;rewrite(f_equal fst Data:memory s=memory p);exact Empty. }
+pose proof(ordinary_account_storage input ctxt s0 k en z lower bs pl rows n bo arr tx log buf c dir floor regions nib key storage value
+D (reached_trans _ _ _ _ _ _ Out Here) Nib Nlo SB ltac:(lia) ltac:(lia) ltac:(intros b len [[_ Hi]|[-> ->]];lia)
+Low Buf ltac:(lia) U P Ls Ce Q Name Run ltac:(lia) ltac:(lia) Above Ee)as Ez.
+split;[exact Lz|split;[exact(withdrawal_scan_catalog_frame z (set_var(strlit "acct")value(set_locals(locals s)z)) _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cz)|split;[exact Ez|]]].
+intros Ord Sp Pl Bo.
+destruct(output_nibble_before_payload input ctxt s0 k out _ en pl D Out Here Ord)as(nib2 & N2 & Nb).
+rewrite Nib in N2;injection N2 as <-.
+pose proof(ordinary_account_header_cells input ctxt s0 k en z lower bs pl rows n bo arr tx log buf c dir floor regions nib key value D
+(reached_trans _ _ _ _ _ _ Out Here) Nib Nb Sp ltac:(lia) Bo ltac:(lia)
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Low Buf ltac:(lia) U P Ls Ce Q Name Run ltac:(lia))as Cells.
+change(admission_header_words p z pl bo);apply(admission_header_words_trans p en z pl bo);[|exact Cells].
+change(admission_header_words p s pl bo);split;intros off I;unfold gas_cell;rewrite(f_equal fst Data:memory s=memory p);reflexivity.
+Qed.
+End Qz2d12.
+
+Module Qz2d13.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
+
+Import Qz183a Qz1839 Qz150a Qza0c.
+
+Import Qz1813 Qze0e Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzd5 Qzafb Qz1578.
+Import panLang.
+Import Qzd Qz9a8 Qz9a9 Qz80b.
+Local Abbreviation body:=(function_body guestFn_get_code).
+
+Import Qz1888 Qz188a Qz1889 Qz19f.
+Section CodeStorage.
+Variable storage:word 64.
+Context {F:Type}(bs pl rows n bo arr tx log buf:word 64)(extra:word 64->N->Prop).
+Local Abbreviation layout:= (ordinary_mark_layout bs pl rows n bo arr tx log buf extra (F:=F)).
+Local Abbreviation addr:=(block_key_address bs).
+Lemma code_mark_storage (s t:state 64 F):
+mapped s ->layout s ->extra addr 64 ->w2n addr+64<=w2n tx ->
+has_word s(strlit "k")addr ->evaluate(mark_read_call 40 "k",s)=(None,t) ->
+storage_root_cells tx storage s ->storage_root_cells tx storage t.
+Proof.
+intros M Layout Own Bound Addr Run (Sl & Rt).
+pose proof Layout as((hp & old & fresh & Ptr & A & Limit & BsEnd & TxEnd & Bs & Ts & Bl & Tr & _) & _).
+set(row:=Build_record_table 40 52 56 8).
+assert(Member:List.In row tx_rows)by(unfold row,tx_rows;cbn[List.In];tauto).
+destruct(row_binding_member s tx tx_rows fresh row Tr Member)as(pre & item & post & Cut & (Slot & _)).
+destruct(returning_mark_read s t 40 "k" tx (table_address item) addr (proj1 M) Ts Slot Addr Run)
+as(en & fin & rv & T & K & V & Entry & Body & Exit).
+assert(Le:layout en)by(change(layout(state_frame en));rewrite Entry;exact Layout).
+assert(Se:gas_cell en tx(record_offset row)=Word(table_address item))
+by(change(gas_cell(state_frame en)tx(record_offset row)=Word(table_address item));rewrite Entry;exact(proj2 Slot)).
+assert(Me:mapped en)by(change(mapped(state_frame en));rewrite Entry;exact M).
+assert(Fit:w2n addr+record_key_size row<=dimword 64).
+{ change(w2n addr+52<=dimword 64);pose proof(w2n_lt tx);lia. }
+assert(Query:forall a,query_words addr(record_key_size row)a ->exists b len,extra b len /\contained_word b len a).
+{ intros a(j & J & ->);change(j<52)in J;exists addr,64;split;[exact Own|].
+unfold contained_word;rewrite(query_cell_address addr 52 j ltac:(pose proof(w2n_lt tx);lia) J).
+assert(Al:aligned 3 addr)by(apply aligned_align);apply aligned_w2n in Al;change(w2n addr mod 8=0)in Al.
+pose proof(N.div_mod(w2n addr)8 ltac:(discriminate));lia. }
+assert(SlE:gas_cell en tx 32=Word storage)by(change(gas_cell(state_frame en)tx 32=Word storage);rewrite Entry;exact Sl).
+destruct(ordinary_storage_root_set bs pl rows n bo arr tx log buf extra en fin false row (table_address item) addr (n2w 1) rv
+Le Member Se Me T K V Fit Query Body storage SlE ltac:(discriminate))as(Sf & Root).
+change(storage_root_cells tx storage(state_frame t));rewrite Exit;split;[exact Sf|].
+change(gas_cell fin storage 56=Word(n2w 0));rewrite Root;change(gas_cell(state_frame en)storage 56=Word(n2w 0));rewrite Entry;exact Rt.
+Qed.
+Theorem code_lookup_storage (s t:state 64 F)rv:
+mapped s ->layout s ->extra addr 64 ->FLOOKUP(globals s)(strlit "sk_buf")=Some(ValWord addr) ->
+w2n bs+80<=w2n addr ->w2n addr+64<=w2n tx ->evaluate(body,s)=(Some(panSem.Return rv),t) ->
+w2n tx+72<=w2n storage -> storage_root_cells tx storage s ->storage_root_cells tx storage t.
+Proof.
+intros M Layout Own Key Low Bound Run Above E.
+destruct(get_code_storage_key_transition s t addr rv M Key ltac:(pose proof(w2n_lt tx);lia) Run)
+as[(Data & Dom & Byte)|(u & mid & At & K & Gl & Dom & Byte & Around & Mark & Final & Df & Bf)].
+- unfold storage_root_cells,root_known_empty,gas_cell;rewrite(f_equal fst Data:memory t=memory s);exact E.
+- pose proof(ordinary_key_scratch_layout s u bs pl rows n bo arr tx log buf extra Layout Low Bound Gl Dom Byte Around)as Lu.
+pose proof Layout as((hp & _ & _ & H & _) & _).
+pose proof(storage_root_above bs pl rows n bo arr tx log buf storage extra s u hp (w2n tx) Layout H (N.le_refl _) Above E
+(fun x Lo _=>Around x (or_intror (ltac:(lia):w2n addr+52<=w2n x))))as Eu.
+pose proof(code_mark_storage u mid (path_mapped _ _ _ _ M At) Lu Own Bound K Mark Eu)as Em.
+unfold storage_root_cells,root_known_empty,gas_cell;rewrite(f_equal fst Final:memory t=memory mid);exact Em.
+Qed.
+End CodeStorage.
+End Qz2d13.
+
+Module Qz2d14.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Local Abbreviation check := (function_body guestFn_check_transaction).
+Local Abbreviation acct := (function_body guestFn_get_account).
+Import Qz1895 Qz18a0 Qz188a Qz18a3 Qz2d13 Qze0e Qz1580 Qz1888 Qz189f Qz19f Qz1493 Qz2be Qz9af Qzd02.
+Local Example first_check_lookup:first_sender_account_site=
+DecCall(strlit "acct")One(strlit "get_account")[Var Local(strlit "sender")]checked_account_tail.
+Proof. reflexivity. Qed.
+Local Example first_check_prefix:
+prefix_target(binding_name "acct")[strlit "sender"]check=Some first_sender_account_site /\
+arithmetic_prefix(binding_name "acct")check=true.
+Proof. vm_compute;split;reflexivity. Qed.
+Theorem ordinary_check_storage input ctxt s0 k out s t lower bs pl rows n bo arr tx log buf c dir floor key storage rv:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out check s ->
+evaluate(check,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
+w2n arr+128<=floor ->w2n arr+128<=w2n tx ->w2n buf+64<=w2n tx ->w2n c+8<=w2n bs ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf c dir floor ->
+w2n tx+72<=w2n storage ->storage_root_cells tx storage s ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions t /\
+withdrawal_scan_catalog t bs pl rows n bo arr tx log buf c dir floor /\storage_root_cells tx storage t.
+Proof.
+intros regions D start U P Out Site Run Cut SB Order KeyFit Fl Tx Buf Low Fit Q Sender Layout Scan Above Empty.
+pose proof(reached_trans _ _ _ _ _ _ Out Site)as At.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+pose proof(path_mapped _ _ _ _ M At)as Ms.
+destruct first_check_prefix as(Prefix & Pure).
+destruct(checked_prefix_path _ _ _ _ Prefix check s s t rv (reached_root _ _) Run)
+as(seen & done_ & Path & Seen & Slots & Sub).
+destruct(caller_path_exit_frame _ _ _ _ _ Path _ _ Sub)as(t' & Run' & Fm);rewrite Run in Run';injection Run' as <-.
+pose proof(arithmetic_prefix_data _ _ _ _ _ Path Pure (proj1 Ms))as Data.
+pose proof(reached_trans _ _ _ _ _ _ At Seen)as Rs.
+pose proof(path_mapped _ _ _ _ M Rs)as Mseen.
+assert(Send:has_word seen(strlit "sender")key)by(unfold has_word;rewrite(Slots _ (or_introl eq_refl));exact Sender).
+destruct(sender_read_nibble_order input ctxt s0 k seen D Rs)as(bs' & nib & B & Nib & Nlo).
+rewrite first_check_lookup in Sub,Seen.
+destruct(binding_returns_with_clock _ _ _ _ _ _ _ _ _ _ Seen Sub)
+as(vs & pc & ls & rt & value & mid & last & Args & Look & Enter & Get & Next & Rest & Exit & _).
+assert(Fn:FLOOKUP guest_table(strlit "get_account")=Some([(strlit "addr",One)],(acct,One)))by(vm_compute;reflexivity).
+rewrite(proj1 Mseen)in Look.
+destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Look)as(value' & -> & Name & ->).
+cbn[extra.OPT_MMAP eval]in Args;unfold has_word in Send;rewrite Send in Args;injection Args as <-.
+lazymatch type of Next with reached _ _ _ ?st=>set(q:=st)in * end.
+lazymatch type of Get with evaluate(_,?st)=_=>set(en:=st)in * end.
+pose proof(reached_return_time _ _ _ _ Enter)as Time;rewrite Run,Get in Time.
+destruct(ordinary_lookup_data s seen bs pl rows n bo arr tx log buf regions c dir floor Ms Data
+ltac:(rewrite(proj2 Mseen);exact(eq_sym(proj2 Ms)))
+ltac:(rewrite(Qze0d.reached_byte_order _ _ _ _ Rs);symmetry;exact(Qze0d.reached_byte_order _ _ _ _ At))
+Layout Scan)as(Ls & Cs).
+pose proof Ls as((_ & _ & _ & _ & _ & _ & _ & _ & Bs & _) & _);rewrite Bs in B;injection B as <-.
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame seen en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cs)).
+assert(Ee:storage_root_cells tx storage en).
+{ change(storage_root_cells tx storage seen);unfold storage_root_cells,root_known_empty,gas_cell;rewrite(f_equal fst Data:memory seen=memory s);exact Empty. }
+pose proof(ordinary_account_storage input ctxt s0 k en mid lower bs pl rows n bo arr tx log buf c dir floor regions nib key storage value
+D (reached_trans _ _ _ _ _ _ At Enter) Nib Nlo SB ltac:(lia) ltac:(lia)
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Low Buf ltac:(lia) U P Ls Ce Q Name Get ltac:(cbn in Time;lia)
+ltac:(lia) Above Ee)as Em.
+destruct(ordinary_account_return input ctxt s0 k en mid lower bs pl rows n bo arr tx log buf c dir floor regions nib key value
+D (reached_trans _ _ _ _ _ _ At Enter) Nib Nlo SB ltac:(lia) ltac:(lia)
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Low Buf ltac:(lia) U P Ls Ce Q Name Get ltac:(cbn in Time;lia))as(Lm & Cm & _).
+assert(Cq:withdrawal_scan_catalog q bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame mid q _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cm)).
+assert(DataWatch:forall u v:state 64 HostMemory.HostMemory,memory v=memory u ->storage_root_cells tx storage u ->storage_root_cells tx storage v).
+{ intros u v Mem E;unfold storage_root_cells,root_known_empty,gas_cell;rewrite Mem;exact E. }
+assert(CodeWatch:forall u v r,reached output_init out(function_body guestFn_get_code)u ->mapped u ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions u ->storage_root_cells tx storage u ->
+evaluate(function_body guestFn_get_code,u)=(Some(panSem.Return r),v) ->storage_root_cells tx storage v).
+{ intros u v r Visit Mu Lu Eu CodeRun.
+destruct(output_storage_key_binding input ctxt s0 k out _ u D Out Visit)as(block & Global & Key).
+pose proof Lu as((_ & _ & _ & _ & _ & _ & _ & _ & BlockName & _) & _);rewrite BlockName in Global;injection Global as <-.
+pose proof(initialized_output_storage_order input ctxt s0 k out _ u _ _ D Out Visit BlockName Key)as Ord.
+assert(Own:regions(block_key_address bs)64)by(left;split;[apply active_key_region|lia]).
+exact(code_lookup_storage storage bs pl rows n bo arr tx log buf regions u v r Mu Lu Own
+Key ltac:(lia) ltac:(lia) CodeRun Above Eu). }
+assert(PriceWatch:forall u v:state 64 HostMemory.HostMemory,ordinary_mark_layout bs pl rows n bo arr tx log buf regions u ->
+(forall a,w2n bs<=w2n a ->memory v a=memory u a) ->storage_root_cells tx storage u ->storage_root_cells tx storage v).
+{ intros u v Lu High Eu;pose proof Lu as((h & _ & _ & H & _) & _).
+exact(storage_root_older bs pl rows n bo arr tx log buf storage regions u v h Lu H ltac:(lia) Above Eu (fun a L _=>High a L)). }
+destruct(ordinary_admission_suffix_observed (storage_root_cells tx storage) input ctxt s0 k out q last rv bs pl rows n bo arr tx log buf c dir floor key
+D Out (reached_trans _ _ _ _ _ _ Site Next) ltac:(lia) Low Buf KeyFit Tx DataWatch CodeWatch PriceWatch Rest (conj Lm(conj Cq Em)))as(Lt & Ct & Et).
+pose proof(eq_trans Fm Exit)as Frame.
+split;[change(ordinary_mark_layout bs pl rows n bo arr tx log buf regions(state_frame t));rewrite Frame;exact Lt|].
+split;[exact(withdrawal_scan_catalog_frame last t _ _ _ _ _ _ _ _ _ _ _ _ Frame Ct)|].
+change(storage_root_cells tx storage(state_frame t));rewrite Frame;exact Et.
+Qed.
+End Qz2d14.
+
+Module Qz2d15.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Local Abbreviation check := (function_body guestFn_check_transaction).
+Local Abbreviation acct := (function_body guestFn_get_account).
+Import Qz1895 Qz18a0 Qz188a Qz18a3 Qz2d13 Qze0e Qz1580 Qz1888 Qz189f Qz19f Qz1493 Qz2be Qz9af Qzd02.
+Local Example first_check_lookup:first_sender_account_site=
+DecCall(strlit "acct")One(strlit "get_account")[Var Local(strlit "sender")]checked_account_tail.
+Proof. reflexivity. Qed.
+Local Example first_check_prefix:
+prefix_target(binding_name "acct")[strlit "sender"]check=Some first_sender_account_site /\
+arithmetic_prefix(binding_name "acct")check=true.
+Proof. vm_compute;split;reflexivity. Qed.
+Import Qz2d0e Qz2d10 Qz2d11 Qz1847 Qzd44.
+Theorem ordinary_check_header_cells input ctxt s0 k out m s t lower bs pl rows n bo arr tx log buf c dir floor key rv:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out check s ->
+evaluate(check,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+reached Qz15.entry_call start(transaction_after_fresh false)m ->reached(transaction_after_fresh false)m check s ->
+digit_workspace_before start pl ->input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->
+w2n pl+64<=w2n bs ->w2n bs<=w2n bo ->w2n(block_key_address bs)+64<=w2n bo ->w2n bo+88<=w2n arr ->
+w2n arr+128<=floor ->w2n arr+128<=w2n tx ->w2n buf+64<=w2n tx ->w2n c+8<=w2n bs ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf c dir floor ->
+admission_header_words s t pl bo.
+Proof.
+intros regions D start U P Out Site Run Cut AtM FromM Digit NOrder Sponge Pl Bo KeyFit Order Fl Tx Buf Low Fit Q Sender Layout Scan.
+pose proof(reached_trans _ _ _ _ _ _ Out Site)as At.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+pose proof(path_mapped _ _ _ _ M At)as Ms.
+destruct first_check_prefix as(Prefix & Pure).
+destruct(checked_prefix_path _ _ _ _ Prefix check s s t rv (reached_root _ _) Run)
+as(seen & done_ & Path & Seen & Slots & Sub).
+destruct(caller_path_exit_frame _ _ _ _ _ Path _ _ Sub)as(t' & Run' & Fm);rewrite Run in Run';injection Run' as <-.
+pose proof(arithmetic_prefix_data _ _ _ _ _ Path Pure (proj1 Ms))as Data.
+pose proof(reached_trans _ _ _ _ _ _ At Seen)as Rs.
+pose proof(path_mapped _ _ _ _ M Rs)as Mseen.
+assert(Send:has_word seen(strlit "sender")key)by(unfold has_word;rewrite(Slots _ (or_introl eq_refl));exact Sender).
+destruct(output_nibble_before_payload input ctxt s0 k out _ seen pl D Out (reached_trans _ _ _ _ _ _ Site Seen) NOrder)as(nib & Nib & Nlo).
+rewrite first_check_lookup in Sub,Seen.
+destruct(binding_returns_with_clock _ _ _ _ _ _ _ _ _ _ Seen Sub)
+as(vs & pc & ls & rt & value & mid & last & Args & Look & Enter & Get & Next & Rest & Exit & _).
+assert(Fn:FLOOKUP guest_table(strlit "get_account")=Some([(strlit "addr",One)],(acct,One)))by(vm_compute;reflexivity).
+rewrite(proj1 Mseen)in Look.
+destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Look)as(value' & -> & Name & ->).
+cbn[extra.OPT_MMAP eval]in Args;unfold has_word in Send;rewrite Send in Args;injection Args as <-.
+lazymatch type of Next with reached _ _ _ ?st=>set(q:=st)in * end.
+lazymatch type of Get with evaluate(_,?st)=_=>set(en:=st)in * end.
+pose proof(reached_return_time _ _ _ _ Enter)as Time;rewrite Run,Get in Time.
+destruct(ordinary_lookup_data s seen bs pl rows n bo arr tx log buf regions c dir floor Ms Data
+ltac:(rewrite(proj2 Mseen);exact(eq_sym(proj2 Ms)))
+ltac:(rewrite(Qze0d.reached_byte_order _ _ _ _ Rs);symmetry;exact(Qze0d.reached_byte_order _ _ _ _ At))
+Layout Scan)as(Ls & Cs).
+
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame seen en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cs)).
+pose proof(ordinary_account_header_cells input ctxt s0 k en mid lower bs pl rows n bo arr tx log buf c dir floor regions nib key value
+D (reached_trans _ _ _ _ _ _ At Enter) Nib Nlo Sponge ltac:(lia) Bo ltac:(lia)
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Low Buf ltac:(lia) U P Ls Ce Q Name Get ltac:(cbn in Time;lia))as Head.
+destruct(ordinary_account_return input ctxt s0 k en mid lower bs pl rows n bo arr tx log buf c dir floor regions nib key value
+D (reached_trans _ _ _ _ _ _ At Enter) Nib ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)
+ltac:(intros b len [[_ Hi]|[-> ->]];lia) Low Buf ltac:(lia) U P Ls Ce Q Name Get ltac:(cbn in Time;lia))as(Lm & Cm & _).
+assert(Cq:withdrawal_scan_catalog q bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame mid q _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cm)).
+pose proof(ordinary_admission_suffix_cells input ctxt s0 k out m q last rv bs pl rows n bo arr tx log buf c dir floor key
+D Out (reached_trans _ _ _ _ _ _ Site Next) AtM (reached_trans _ _ _ _ _ _ FromM Next) Digit Pl Bo ltac:(lia) Low Buf KeyFit Order Tx Lm Cq Rest)as Tail.
+pose proof(eq_trans Fm Exit)as Frame.
+change(admission_header_words s (state_frame t) pl bo);rewrite Frame.
+apply(admission_header_words_trans s q last pl bo);[|exact Tail].
+change(admission_header_words s mid pl bo).
+apply(admission_header_words_trans s en mid pl bo);[|exact Head].
+change(admission_header_words s seen pl bo);split;intros off I;unfold gas_cell;rewrite(f_equal fst Data:memory seen=memory s);reflexivity.
+Qed.
+End Qz2d15.
+
+Module Qz2d16.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz2211 Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz188a Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d0c Qz2d0e Qz2d10 Qz2d11 Qz1847.
+Theorem ordinary_sender_edit_header_cells input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price(sender_edit_body balance)s ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->
+FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl+64<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "addr")key ->
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions s ->
+withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
+w2n tx+72<=w2n storage ->storage_root_cells tx storage s ->
+evaluate(sender_edit_body balance,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+admission_header_words s t pl bo.
+Proof.
+intros regions D start U P Out Price Site Bo Journal NOrder Sp Pl Bs Arr Floor Tx Cell Buf Code Fit Q Addr Layout Scan Above Empty Run Cut.
+pose proof(ordinary_header_layout s bs pl rows n bo arr tx log buf regions Layout)as Lh.
+set(reg:=header_regions regions pl bo)in *.
+assert(Qh:query_owned reg key).
+{ destruct Q as(F & Cover);split;[exact F|intros a W;destruct(Cover a W)as(b & len & R & In);exists b,len;exact(conj(or_introl R)In)]. }
+assert(EF:forall en nib,reached output_init out(function_body guestFn_get_account)en ->
+FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->w2n nib+64<=w2n bs ->
+forall b len,reg b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b).
+{ intros en nib At Nib NB b len R;destruct(output_nibble_before_payload input ctxt s0 k out _ en pl D Out At NOrder)as(other & Name & Bound).
+rewrite Nib in Name;injection Name as <-. destruct R as[[[_ Hi]|[-> ->]]|[[-> ->]|[-> ->]]];lia. }
+destruct(ordinary_sender_edit_regions input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage reg
+D U P Out Price Site Bo Journal EF ltac:(lia) Bs Arr Floor Tx Cell Buf Code Fit Qh Addr Lh Scan Above Empty Run Cut)
+as(_ & LogStart & LogEnd & W).
+destruct Lh as((hp & os & fs & Hp & _) & Bound & _).
+assert(Preg:reg pl 64)by(right;left;auto).
+assert(Breg:reg bo 72)by(right;right;auto).
+pose proof(Bound hp Hp pl 64 Preg)as Pfit;pose proof(Bound hp Hp bo 72 Breg)as Bfit.
+split;intros off I;unfold gas_cell;[apply(W pl 64 _ Preg)|apply(W bo 72 _ Breg)];
+cbn[List.In]in I;destruct I as[<-|[<-|[]]];unfold contained_word;rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia.
+Qed.
+End Qz2d16.
+
+Module Qz2d17.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import alist.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d0c Qz18a4 Qz185a Qz10c0 Qz1038 Qz953 Qz188a Qz189f Qz2211.
+Local Abbreviation cut := (before_mark environment_mark second_account_tail).
+Import Qz2d0d Qz2d16 Qz2d10 Qz2d0f Qzd44 Qz1847.
+Theorem ordinary_edits_header_cells input ctxt s0 k out m price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
+reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
+lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
+reached Qz15.entry_call start(transaction_after_fresh false)m ->reached(transaction_after_fresh false)m admission_binding price ->
+digit_workspace_before start pl ->input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl+64<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word s(strlit "sender")key ->w2n tx+72<=w2n storage ->inv s ->admission_header_words s e pl bo.
+Proof.
+intros regions inv D start U P Out Price Site Path Cut Bo J AtM FromM Digit Ord Sp Pl Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above Init.
+set(watch:=fun v=>admission_header_words s v pl bo).
+assert(Data:forall u v,memory v=memory u ->watch u ->watch v).
+{ intros u v H (A & B);split;intros off I;unfold gas_cell;rewrite H;[exact(A off I)|exact(B off I)]. }
+assert(Edit:forall balance u v r,reached admission_binding price(sender_edit_body balance)u ->
+FLOOKUP(globals u)(strlit "journal")=Some(ValWord log) ->has_word u(strlit "addr")key ->
+inv u ->evaluate(sender_edit_body balance,u)=(Some(panSem.Return r),v) ->lower<=clock v ->watch u ->watch v).
+{ intros balance u v r R Journal Name (L & Scan & Empty) Exec Time W.
+apply(admission_header_words_trans s u v pl bo W).
+exact(ordinary_sender_edit_header_cells input ctxt s0 k out price u v lower balance r bs pl rows n bo arr tx log buf cell dir floor key storage
+D U P Out Price R Bo Journal Ord Sp Pl Bs Arr Floor Tx Cell Buf Code Fit Q Name L Scan Above Empty Exec Time). }
+assert(Blob:forall u v r,reached admission_binding price blob_price_body u ->evaluate(blob_price_body,u)=(Some(panSem.Return r),v) ->
+watch u ->watch v).
+{ intros u v r R Exec W;apply(admission_header_words_trans s u v pl bo W).
+pose proof(ordinary_blob_price_payload_words input ctxt s0 k m u v r pl D AtM (reached_trans _ _ _ _ _ _ FromM R) Digit Exec)as Keep.
+destruct Init as(((hp & _ & _ & H & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bnd) & _) & _).
+pose proof(Bnd bo 72 ltac:(left;right;right;right;left;left;right;left;auto))as Bound.
+split;intros off I;cbn[List.In]in I;destruct I as[<-|[<-|[]]];unfold gas_cell;apply Keep;
+rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia. }
+exact(proj2(ordinary_edits_observed watch input ctxt s0 k out price s e lower bs pl rows n bo arr tx log buf cell dir floor key storage
+D U P Out Price Site Path Cut Bo J ltac:(lia) Bs Arr Floor Tx Cell Buf Code Fit Q Sender Above Data Edit Blob Init
+(conj(fun _ _=>eq_refl)(fun _ _=>eq_refl)))).
+Qed.
+End Qz2d17.
+
+Module Qz2d18.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Local Abbreviation check := (function_body guestFn_check_transaction).
+Import Qz18a1 Qz2d0d Qz2d12 Qz2d14 Qz188a Qz2226.
+Import Qz2d10 Qz2d15 Qz2d17 Qz1847 Qzd44.
+Theorem ordinary_price_environment_observed input ctxt s0 k out p e lower bs pl rows n bo arr tx log buf c dir floor key storage:
+let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
+withdrawal_scan_catalog u bs pl rows n bo arr tx log buf c dir floor /\storage_root_cells tx storage u in
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding p ->
+caller_path environment_mark environment_allocation e admission_binding p ->lower<=clock e ->
+FLOOKUP(globals p)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals p)(strlit "journal")=Some(ValWord log) ->
+w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
+w2n c+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+64<=w2n arr+128 ->
+w2n bs+80<=w2n key ->query_owned regions key ->has_word p(strlit "sender")key ->w2n tx+72<=w2n storage ->inv p ->inv e /\
+(forall m,reached Qz15.entry_call start(transaction_after_fresh false)m ->reached(transaction_after_fresh false)m admission_binding p ->
+digit_workspace_before start pl ->input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl+64<=w2n bs ->
+w2n(block_key_address bs)+64<=w2n bo ->w2n bo+88<=w2n arr ->admission_header_words p e pl bo).
+Proof.
+intros regions inv D start U P Out Site Path Cut Bo J SB Bs Arr Floor Tx Low Buf Code Fit Q Sender Above (Lp & Cp & Ep).
+destruct(cut_binding_edge environment_mark environment_allocation e p (strlit "price")(Comb[One;One;One;One])
+(strlit "check_transaction")tx_args after_check eq_refl Path)as(pc & ls & rt & value & z & Call & Run & Edge & Tail).
+assert(C:code p=guest_table)by(exact(path_code _ start (evaluate_decls_functions _ guestAst s0 D) _ _
+(reached_trans _ _ _ _ _ _ Out Site))).
+destruct Call as(vs & Args & Look & Tick).
+pose proof(mapped_body p _ _ _ _ _ _ _ _ C ProofBatch0076.Qz18a1.check_decl Look)as ->.
+set(en:=set_locals ls(dec_clock p))in *.
+assert(Slot:FLOOKUP(locals en)(strlit "sender")=FLOOKUP(locals p)(strlit "sender"))by(exact(ProofBatch0076.Qz18a1.check_sender_argument p vs check ls rt C Args Look)).
+assert(Here:reached output_init out check en).
+{ eapply reached_child;[exact Site|];eapply bound_run with(rt:=rt);exists vs;exact(conj Args(conj Look Tick)). }
+pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Tail))as Time.
+change(clock e<=clock z)in Time.
+assert(Se:has_word en(strlit "sender")key)by(unfold has_word;rewrite Slot;exact Sender).
+assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame p en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cp)).
+destruct(ordinary_check_storage input ctxt s0 k out en z lower bs pl rows n bo arr tx log buf c dir floor key storage value
+D U P Out Here Run ltac:(lia) SB ltac:(lia) Code Floor Tx Buf Low Fit Q Se Lp Ce Above Ep)as(Lz & Cz & Ez).
+set(bound:=set_var(strlit "price")value(set_locals(locals p)z))in *.
+assert(Re:reached admission_binding p after_check bound)
+by(eapply reached_child;[apply reached_root|exact Edge]).
+assert(Cb:withdrawal_scan_catalog bound bs pl rows n bo arr tx log buf c dir floor)
+by(exact(withdrawal_scan_catalog_frame z bound _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cz)).
+assert(Sb:has_word bound(strlit "sender")key)by(unfold bound,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact Sender).
+destruct(ordinary_second_account_observed input ctxt s0 k out bound e lower bs pl rows n bo arr tx log buf c dir floor key storage
+D U P Out (reached_trans _ _ _ _ _ _ Site Re) Tail Cut SB ltac:(lia) ltac:(lia) Floor Tx Low Buf Fit Q Sb Lz Cb Above Ez)
+as(q & Seen & Way & Send & Lq & Cq & Eq & QWords).
+pose proof(reached_trans _ _ _ _ _ _ Re Seen)as Second.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+destruct(price_journal_and_key start p lower bo M (declaration_base _ _ _ D) U P (reached_trans _ _ _ _ _ _ Out Site)
+ltac:(pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));lia) Bo)
+as(scratch & actual & _ & _ & Names).
+destruct(Names _ _ (reached_root admission_binding p))as(Jp & _);rewrite J in Jp;injection Jp as <-.
+split.
+- exact(ordinary_edits_to_environment input ctxt s0 k out p q e lower bs pl rows n bo arr tx log buf c dir floor key storage
+D U P Out Site Second Way Cut Bo (proj1(Names _ _ Second)) SB Bs Arr Floor Tx Low Buf ltac:(lia) Fit Q Send Above (conj Lq(conj Cq Eq))).
+- intros m Rm From Digit Nb Sp Pl Kfit Gap.
+assert(AtEn:reached admission_binding p check en)
+by(eapply reached_child;[apply reached_root|eapply bound_run with(rt:=rt);exists vs;exact(conj Args(conj Look Tick))]).
+pose proof(ordinary_check_header_cells input ctxt s0 k out m en z lower bs pl rows n bo arr tx log buf c dir floor key value
+D U P Out Here Run ltac:(lia) Rm (reached_trans _ _ _ _ _ _ From AtEn) Digit Nb Sp Pl Bs Kfit Gap Floor Tx Buf Low Fit Q Se Lp Ce)as Checked.
+apply(admission_header_words_trans p q e pl bo).
++ apply(admission_header_words_trans p bound q pl bo);[exact Checked|exact(QWords Nb Sp Pl Bs)].
++ exact(ordinary_edits_header_cells input ctxt s0 k out m p q e lower bs pl rows n bo arr tx log buf c dir floor key storage
+D U P Out Site Second Way Cut Bo (proj1(Names _ _ Second)) Rm From Digit Nb Sp Pl Bs Arr Floor Tx Low Buf ltac:(lia) Fit Q Send Above
+(conj Lq(conj Cq Eq))).
+Qed.
+End Qz2d18.
+
+Module Qz2d19.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188c Qzd86 Qz9ca Qz19f Qz9ab.
+Theorem ordinary_sender_allocation_storage {F}(start first pre m alloc:state 64 F)lower bs pl rows n bo arr cells tx log buf c dir floor:
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->reached Qz15.entry_call start(transaction_after_fresh false)m ->
+caller_path mark sender_allocation alloc(transaction_after_fresh false)m ->lower<=clock m ->
+mapped first ->encoded_descriptor_seed start first bo arr ->transaction_request_invariant bo arr pl rows n bs cells m ->
+w2n arr+128<=floor ->w2n arr+128<=w2n buf ->w2n buf+64<=w2n tx ->
+active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
+withdrawal_scan_catalog m bs pl rows n bo arr tx log buf c dir floor ->w2n bs+80<=w2n bo ->
+gas_cell m bo 24=gas_cell first bo 24 ->
+(forall tx log buf,active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
+active_receipt_gap m bs pl rows n bo arr tx log(BuilderKeyBuffer buf)) ->
+reached Qz15.entry_call start Qz9ab.fresh_tx_call pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
+active_block_transaction_tables alloc bs pl rows n bo arr tx log(BuilderKeyBuffer buf) /\
+withdrawal_scan_catalog alloc bs pl rows n bo arr tx log buf c dir floor /\
+exists storage,gas_cell alloc tx 32=Word storage /\ root_known_empty alloc storage /\
+w2n tx+72<=w2n storage /\ forall hp,heap_ptr_at m hp ->w2n storage+88<=w2n hp.
+Proof.
+intros M B U P At Path Cut Mf Seed Inv Fl Buf Tx Group Scan Bs Slot Gap Site Fresh.
+destruct(ordinary_sender_allocation_witness start first m alloc lower bs pl rows n bo arr cells tx log buf c dir floor
+M B U P At Path Cut Mf Seed Inv Fl Buf Tx Group Scan Bs Slot Gap)as(G & C & Words).
+split;[exact G|split;[exact C|]].
+destruct(fresh_record_geometry start pre m M B Site Fresh)as(base & h & Low & Step & Ts & Hp & Al & Size & Tables).
+pose proof Group as(_ & _ & _ & _ & _ & _ & _ & _ & _ & T & _);rewrite T in Ts;injection Ts as <-.
+set(row:=Build_record_table 32 20 24 8).
+assert(I:List.In row tx_rows)by(unfold row,tx_rows;cbn[List.In];tauto).
+destruct(ordered_row_member _ _ _ _ _ row I Tables)as(storage & stop & After & ((_ & Sl) & Room & ks & ns & ord & half & Layout & Head & Root & Rest) & End).
+rewrite Step in After. exists storage;unfold root_known_empty,gas_cell.
+split;[rewrite(Words h _ Hp);[exact Sl|rewrite frame_slot_offset by(pose proof(w2n_lt h);lia);lia|rewrite frame_slot_offset by(pose proof(w2n_lt h);lia);lia]|].
+split;[rewrite(Words h _ Hp);[exact Root|rewrite frame_slot_offset by(pose proof(w2n_lt h);lia);lia|rewrite frame_slot_offset by(pose proof(w2n_lt h);lia);lia]|].
+split;[exact After|intros hp H;unfold heap_ptr_at in H;rewrite Hp in H;injection H as <-;lia].
+Qed.
+End Qz2d19.
+
+Module Qz2d1a.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
+Local Abbreviation mark:=(binding_name "sender").
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Local Abbreviation price := (binding_name "price").
+Local Definition validation (f:funname) := bool_decide(f=strlit "validate_transaction").
+Import Qz1890 Qz2d19 Qzd86 Qz19f Qz9ab.
+Theorem ordinary_admission_storage input ctxt s0 k first pre m p lower bs pl rows n bo arr cells tx log buf c dir floor:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start(transaction_after_fresh false)m ->lower<=clock p ->
+caller_path price admission_binding p(transaction_after_fresh false)m ->
+mapped first ->encoded_descriptor_seed start first bo arr ->transaction_request_invariant bo arr pl rows n bs cells m ->
+w2n arr+128<=floor ->w2n arr+128<=w2n buf ->w2n buf+64<=w2n tx ->
+active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
+withdrawal_scan_catalog m bs pl rows n bo arr tx log buf c dir floor ->w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->
+gas_cell m bo 24=gas_cell first bo 24 ->
+(forall tx log buf,active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
+active_receipt_gap m bs pl rows n bo arr tx log(BuilderKeyBuffer buf)) ->
+reached Qz15.entry_call start Qz9ab.fresh_tx_call pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
+exists key storage,let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
+has_word p(strlit "sender")key /\w2n bs+80<=w2n key /\query_owned regions key /\
+ordinary_mark_layout bs pl rows n bo arr tx log buf regions p /\
+withdrawal_scan_catalog p bs pl rows n bo arr tx log buf c dir floor /\
+gas_cell p tx 32=Word storage /\root_known_empty p storage /\w2n tx+72<=w2n storage.
+Proof.
+intros D start U P At Cut Path Mf Seed Im Fl Buf Tx Group Scan SB BO Ptr Gap Site Fresh.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
+destruct(ordinary_admission_route input ctxt s0 k m p lower D U P At Cut Path)as(alloc & key & Head & Hp & Sender & Transfer).
+pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path))as Time.
+destruct(ordinary_sender_allocation_storage start first pre m alloc lower bs pl rows n bo arr cells tx log buf c dir floor
+M (declaration_base _ _ _ D) U P At Head ltac:(lia) Mf Seed Im Fl Buf Tx Group Scan BO Ptr Gap Site Fresh)
+as(G & C & storage & Sl & Rt & Order & _).
+assert(Below:w2n bs<=w2n arr)by(destruct Im as((h & sk & hdr & tab & _ & _ & _ & Ord & _) & _);lia).
+destruct(Transfer bs pl rows n bo arr tx log buf c dir floor SB ltac:(lia) G C)as(Fit & Q & L & Sc & Words).
+destruct G as(h & os & fs & H & Al & Limit & BsFit & TxFit & Bs & Ts & Bl & Tr & Uq & Gr & B).
+unfold heap_ptr_at in H;rewrite Hp in H;injection H as <-.
+set(peer:=Build_record_table 32 20 24 8).
+assert(InPeer:List.In peer tx_rows)by(unfold tx_rows,peer;cbn[List.In];tauto).
+destruct(row_binding_member _ _ _ _ _ Tr InPeer)as(xs & q & ys & Eq & (_ & Field) & _).
+change(gas_cell alloc tx 32=Word(table_address q))in Field;rewrite Sl in Field;injection Field as Addr.
+assert(I:List.In q(os++fs))by(apply in_or_app;right;rewrite Eq;apply in_elt).
+pose proof(instance_span alloc key q (table_address q) 88 (proj1(proj1 Gr q I)) ltac:(left;auto))as(_ & Bound).
+rewrite <-Addr in Bound.
+exists key,storage;cbv zeta;refine(conj Sender(conj Fit(conj Q(conj L(conj Sc(conj _ (conj _ Order))))))).
+- unfold gas_cell;rewrite Words;[exact Sl|rewrite frame_slot_offset by(pose proof(w2n_lt key);lia);lia|rewrite frame_slot_offset by(pose proof(w2n_lt key);lia);lia].
+- unfold root_known_empty,gas_cell;rewrite Words;[exact Rt|rewrite frame_slot_offset by(pose proof(w2n_lt key);lia);lia|rewrite frame_slot_offset by(pose proof(w2n_lt key);lia);lia].
+Qed.
+End Qz2d1a.
+
+Module Qz2d1b.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import panSem panProps.
+Import mlstring.
+Import string.
+Import lemmas.
+Import Ast.
+Import SourceSemantics Parameters.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
+Open Scope N_scope.
+Local Opaque guestAst guest_table.
+
+
+Import panLang.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
+Import extra.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz248 Qz157f Qz1862 Qz150d Qz1db.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz9ab Qz157b Qz1837 Qz188f Qz1756 Qz1755.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
 Lemma ordinary_request_same_headers {F}(s t:state 64 F)bs pl rows n bo arr cells c:
 transaction_request_invariant bo arr pl rows n bs cells s ->transaction_request_invariant bo arr pl rows n bs cells t ->
 cells c ->admission_header_words s t pl bo.
@@ -67,12 +7485,12 @@ split;intros off E;cbn[List.In]in E;destruct E as[<-|[<-|[]]].
 - exact(eq_trans(proj2(proj2(Fields' 64 (n2w 0)(or_intror(or_introl eq_refl)))))(eq_sym(proj2(proj2(Fields 64 (n2w 0)(or_intror(or_introl eq_refl))))))).
 Qed.
 
-Import Qzb38.
+Import Qzb4d.
 Local Example admission_sender_local:spine_slot environment_mark(strlit "sender")admission_binding=true.
 Proof. vm_compute;reflexivity. Qed.
-End Qz2d00.
+End Qz2d1b.
 
-Module Qz2d01.
+Module Qz2d1c.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -82,27 +7500,27 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz2f4 Qz1569 Qz184b Qz14f7 Qz19b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz996 Qz1565 Qz1820 Qz1878 Qz173f Qz173e.
-Import Qz1598 Qz1597 Qzd24 Qz40a Qzd5c Qzced Qz6b7 Qzd57 Qz13e5 Qzd54 Qz183 Qz156d.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz248 Qz157f Qz1862 Qz150d Qz1db.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz9ab Qz157b Qz1837 Qz188f Qz1756 Qz1755.
+Import Qz15ae Qz15ad Qzd39 Qz432 Qzd71 Qzd02 Qz84f Qzd6c Qz13fa Qzd69 Qz1bd Qz1583.
 Theorem ordinary_catalog_from_environment_cells {F}(pre e:state 64 F) p bs pl rows n bo arr tx log buf c dir floor:
 mapped pre ->reached tx_body pre p e ->installed_key_address e ->
 request_output_state pre bo arr(n2w 0) ->prior_withdrawal_catalog pre bo arr pl rows n bs c ->
@@ -148,9 +7566,9 @@ Je Be Al Lo Hi Floor KeyEnd).
 exact(conj Bs(conj PlLow(conj PlHigh(conj RowsLow(conj RowsHigh(conj (eq_trans(PlCells 48 (or_introl eq_refl)) P48)
 (eq_trans(PlCells 56 (or_intror(or_introl eq_refl))) P56))))))).
 Qed.
-End Qz2d01.
+End Qz2d1c.
 
-Module Qz2d02.
+Module Qz2d1d.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -160,7 +7578,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
 Open Scope N_scope.
 Local Opaque guest_table guestAst.
 Local Abbreviation sysbody:=(function_body guestFn_process_unchecked_system_transaction).
@@ -168,19 +7586,19 @@ Local Abbreviation request_body:=(function_body guestFn_process_general_purpose_
 Local Abbreviation catalog:=prior_withdrawal_catalog.
 Local Abbreviation heap_bound s:=(forall hp,heap_ptr_at s hp ->w2n hp<=w2n heap_limit).
 
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Qz173f Qzd95 Qz2c8 Qz248 Qz630.
-Import Qz1740 Qz1820 Qz751 Qz17dc.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
+Import Qz1756 Qzdaa Qz2e3 Qz24e Qz7ce.
+Import Qz1757 Qz1837 Qz5f6 Qz17f3.
 Section EnvironmentStage.
 Context {F:Type}(start:state 64 F)(lower:N)(bo arr pl rows n bs:word 64)(cells:word 64->Prop).
 Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells).
 
 
 End EnvironmentStage.
-End Qz2d02.
+End Qz2d1d.
 
-Module Qz2d03.
+Module Qz2d1e.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -190,19 +7608,19 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz14be Qz13e7 Qz14e8 Qz14e7 Qz14e9 Qz14f4 Qz14f5 Qz1443 Qzd5c Qzc88 Qzc93 Qz3a6 Qz7e Qz162 Qz46 Qz437 Qz31c Qz60f Qz50 Qz9c4 Qz4d Qz436 Qz17 Qz1d Qz5 Qz3 Qz19d Qz2ff Qz62f Qz4b Qz5f Qz942 Qz2f5 Qz6b7 Qzd24 Qz40a Qzd01 Qz9f2 Qzcf6.
+Import Qz14d4 Qz13fc Qz14fe Qz14fd Qz14ff Qz150a Qz150b Qz1459 Qzd71 Qzc9d Qzca8 Qz3ce Qz1d0 Qz1a0 Qz96 Qz45f Qz30c Qz7ca Qza0 Qz9d9 Qz9d Qz45e Qz1e Qz15 Qzf Qzd Qz1dd Qz2ef Qz7cd Qz9b Qzaf Qz957 Qz257 Qz84f Qzd39 Qz432 Qzd16 Qza07 Qzd0b.
 Open Scope N_scope.
 
-Import Qz67b Qz7f Qzdb Qz14f7 Qz17df Qz17e0.
+Import Qz819 Qzc4 Qz12c Qz150d Qz17f6 Qz17f7.
 
-Import Qz17e1 Qz194 Qzfea Qz173e Qz17e3 Qzfe3 Qz4b2.
+Import Qz17f8 Qz1d4 Qz1006 Qz1755 Qz17fa Qzfff Qz78e.
 
-Import Qz17e5 Qzd01 Qz9f2 Qzd55.
-Import Qz17e4 Qzc2d Qz9f7 Qz9fd Qz1441 Qz1433 Qzd63 Qzd69 Qz6b0 Qzc30 Qz6b5 Qz14f3 Qz13e7.
-Import Qz17e6 Qzd66 Qz1444 Qzefa Qz14e9.
-Import Qz17e7 Qz17f7.
-Import Qz184a Qz1443 Qz14f4 Qz6b1.
-Import Qz185d Qz1597.
+Import Qz17fc Qzd16 Qza07 Qzd6a.
+Import Qz17fb Qzc42 Qza0c Qza12 Qz1457 Qz1448 Qzd78 Qzd7e Qz848 Qzc45 Qz84d Qz1509 Qz13fc.
+Import Qz17fd Qzd7b Qz145a Qzf0f Qz14ff.
+Import Qz17fe Qz180e.
+Import Qz1861 Qz1459 Qz150a Qz849.
+Import Qz1874 Qz15ad.
 Theorem catalog_table_header_floor {F}(s:state 64 F)bs pl rows n bo arr c:
 prior_withdrawal_catalog s bo arr pl rows n bs c ->block_header_floor s bs (w2n bs+80).
 Proof.
@@ -214,15 +7632,15 @@ assert(Sep:segment_apart(n2w 88)(w2n bs+80-88)(table_address item)88).
 { apply Apart;[unfold buffer_block_regions,withdrawal_block_regions;do 5 right;auto|left;auto]. }
 unfold segment_apart in Sep;change(w2n(n2w 88:word 64))with 88 in Sep;unfold sourceBase in Base;lia.
 Qed.
-End Qz2d03.
+End Qz2d1e.
 
-Module Qz2d04.
+Module Qz2d1f.
 Import Base Classical.
 Import List.
 Import ListNotations.
 Import words.
 Import panSem.
-Import Qz14f7 Qz6b5 Qz189b Qz19a9 Qz2d03 Qz185d Qz184f Qz17e0 Qz1444 Qz9fd Qzc2d Qzc30 Qzd60 Qz1433 Qz9c4 Qz173e Qz1822 Qz67b Qz162 Qz7e Qz4b Qz436.
+Import Qz150d Qz84d Qz18b2 Qz19c0 Qz2d1e Qz1874 Qz1866 Qz17f7 Qz145a Qza12 Qzc42 Qzc45 Qzd75 Qz1448 Qz9d9 Qz1755 Qz1839 Qz819 Qz1a0 Qz1d0 Qz9b Qz45e.
 Open Scope N_scope.
 
 Theorem warming_block_rows {F}(e site:state 64 F)bs pl rows n bo arr ws prop:
@@ -237,7 +7655,7 @@ destruct Cat as(_ & _ & (h & log & buf & items & r & Ptr & _ & _ & _ & _ & _ & B
 unfold heap_ptr_at in Ptr,He;rewrite He in Ptr;injection Ptr as <-.
 pose proof(Bounds bs 80 (or_introl(conj eq_refl eq_refl)))as HB.
 assert(Bt:List.Forall2(represents_block_row site bs)(block_rows++[account_index_table])items).
-{ refine(ProofBatch0074.Qz17e0.append_block_slots e site bs hp items ltac:(lia) Dom _ Bind).
+{ refine(ProofBatch0074.Qz17f7.append_block_slots e site bs hp items ltac:(lia) Dom _ Bind).
 intros a [Lo Hi];apply(Words hp a He);lia. }
 assert(G:instance_group site hp(buffer_block_regions bs pl rows n log bo arr buf)items).
 { apply(group_data_frame e site hp hp _ items Group (N.le_refl _) Dom Byte).
@@ -249,9 +7667,9 @@ intros last xs Slots Ready.
 assert(E:xs=items)by(exact(bound_instance_list_unique site last hp bs _ xs items Slots Bt Ready (fun q I=>proj1(proj1 G q I)))).
 subst xs;exact(Sep hp items Bind (fun q I=>proj1(proj1 Group q I))).
 Qed.
-End Qz2d04.
+End Qz2d1f.
 
-Module Qz2d05.
+Module Qz2d20.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -259,10 +7677,10 @@ Import string.
 Import mlstring.
 Import panSem.
 Import Parameters.
-Import Qz1851 Qzd6a Qz1822 Qz1823 Qzd77 Qzd6b Qz67b Qz9fd Qzd63 Qz889 Qzc30 Qzd62 Qzd68 Qzd64 Qz162 Qzc2d Qz14f0 Qzde7 Qzd60 Qz46 Qz6b5 Qz4b Qz6b0.
+Import Qz1868 Qzd7f Qz1839 Qz183a Qzd8c Qzd80 Qz819 Qza12 Qzd78 Qz89e Qzc45 Qzd77 Qzd7d Qzd79 Qz1a0 Qzc42 Qz1506 Qzdfc Qzd75 Qz96 Qz84d Qz9b Qz848.
 Open Scope N_scope.
 
-Import Qz1736 Qz1444 Qz9ec Qz19a4 Qz9f7 Qz680 Qz1852.
+Import Qz174d Qz145a Qza01 Qz19bb Qza0c Qz81e Qz1869.
 Import List.
 Import ListNotations.
 
@@ -328,9 +7746,9 @@ Proof.
 intros Gap tx log buf (h & old & fresh & H & _ & _ & _ & _ & _ & Name & _) hp xs ys Bl Tr G.
 exact(Gap tx hp xs ys _ Name Bl Tr G).
 Qed.
-End Qz2d05.
+End Qz2d20.
 
-Module Qz2d06.
+Module Qz2d21.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -343,12 +7761,12 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1d Qz7e Qz2f4 Qz431 Qz17 Qz5e2 Qz436 Qz435 Qz400 Qz43a Qz434 Qz432 Qz16cd Qz1012 Qz16ce Qz4be Qz4bf Qz1 Qz5 Qz3 Qz63 Qz4b Qz2f9 Qz8c Qz2ff.
+Import Qz15 Qz1d0 Qz248 Qz459 Qz1e Qz5ef Qz45e Qz45d Qz428 Qz462 Qz45c Qz45a Qz16e4 Qz102e Qz16e5 Qz351 Qz509 Qzb Qzf Qzd Qzb0 Qz9b Qz2e9 Qzc7 Qz2ef.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
-Import Qz7 Qz5ea Qz5eb Qz891 Qz29d Qzfdc Qz40a Qz78e Qz31f Qz5dc Qz5db Qz316 Qz22 Qz437 Qz2f5 Qz19d Qz1a3 Qz51 Qz3a5 Qz31c.
-Import Qz1565 Qz16cf Qz436 Qz400 Qz435.
-Import Qz751 Qz185e Qz1867 Qz1866 Qz1853 Qz185c Qz162 Qz67b Qz1869 Qz1737 Qz17e8 Qz17dc Qz173e Qzdf8 Qz19b Qz17f9 Qz1741 Qz1820 Qz191 Qz248 Qz159 Qz185d Qz5f Qz60f.
+Import Qz11 Qz7a5 Qz7a6 Qz8a6 Qz2be Qzff8 Qz432 Qz633 Qz30f Qz5d7 Qz5d6 Qz306 Qz26 Qz45f Qz257 Qz1dd Qz1e3 Qza1 Qz348 Qz30c.
+Import Qz157b Qz16e6 Qz45e Qz428 Qz45d.
+Import Qz5f6 Qz1875 Qz187e Qz187d Qz186a Qz1873 Qz1a0 Qz819 Qz1880 Qz174e Qz17ff Qz17f3 Qz1755 Qze0d Qz1db Qz1810 Qz1758 Qz1837 Qz1d1 Qz24e Qz197 Qz1874 Qzaf Qz7ca.
 Definition warming_listed_rows {F}(a:state 64 F):=forall sn s1 tab,reached msg_node a aa_node sn ->child_run aa_node sn aa_cont s1 ->heap_ptr_at sn tab ->
 (exists nalv,FLOOKUP(locals s1)(strlit "nal")=Some(ValWord nalv) /\w2n nalv+1<9223372036854775808 /\
 forall(s:state 64 F)j,(forall y,y<>strlit "i" ->FLOOKUP(locals s)y=FLOOKUP(locals s1)y) ->
@@ -373,10 +7791,10 @@ Example ordinary_message_cuts:
 first_before mark_msg process_message_binding(transaction_after_fresh false)=Some msg_node /\
 first_before environment_mark mark_msg(transaction_after_fresh false)=Some environment_allocation.
 Proof. vm_compute;split;reflexivity. Qed.
-Import Qz186a Qz184e Qz17e7 Qz752 Qz186b.
-Import Qz188e Qzb06 Qz2f5 Qz14f7.
-Import Qz1852 Qz189a.
-Import Qz189b Qz1899 Qzdc9 Qzdb Qz46.
+Import Qz1881 Qz1865 Qz17fe Qz5f7 Qz1882.
+Import Qz18a5 Qzb1b Qz257 Qz150d.
+Import Qz1869 Qz18b1.
+Import Qz18b2 Qz18b0 Qzdde Qz12c Qz96.
 Import Parameters.
 
 Definition creation_count_source {F}(e:state 64 F) lower:=
@@ -417,9 +7835,9 @@ exact(proj1(warm_binding_message_fields a sn s1 msg tab M Ha Limit At Edge Htab)
 apply Older;[rewrite frame_slot_offset|rewrite frame_slot_offset|intros u R Send Mem;exact(Read a u Path Ha Order R Send Mem)];
 change(dimword 64)with 18446744073709551616 in *;change scratchStart with 2952790016 in *;lia.
 Qed.
-End Qz2d06.
+End Qz2d21.
 
-Module Qz2d07.
+Module Qz2d22.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -427,10 +7845,10 @@ Import string.
 Import mlstring.
 Import panSem.
 Import Parameters.
-Import Qz1851 Qzd6a Qz1822 Qz1823 Qzd77 Qzd6b Qz67b Qz9fd Qzd63 Qz889 Qzc30 Qzd62 Qzd68 Qzd64 Qz162 Qzc2d Qz14f0 Qzde7 Qzd60 Qz46 Qz6b5 Qz4b Qz6b0.
+Import Qz1868 Qzd7f Qz1839 Qz183a Qzd8c Qzd80 Qz819 Qza12 Qzd78 Qz89e Qzc45 Qzd77 Qzd7d Qzd79 Qz1a0 Qzc42 Qz1506 Qzdfc Qzd75 Qz96 Qz84d Qz9b Qz848.
 Open Scope N_scope.
 
-Import Qz1852.
+Import Qz1869.
 
 Theorem own_warmed_regions_with_rows {F}(e site:state 64 F)bs pl rows n bo arr tx log buf msg fence first top warm (extra:word 64->N->Prop):
 let builder:=BuilderKeyBuffer buf in
@@ -488,9 +7906,9 @@ split;[rewrite BG;exact B|split;[rewrite TG;exact T|split;[exact BlS|split;[exac
 intros b len d size [[O|New]|Rec] Sg;apply(Apart b len d size);try exact Sg;unfold add_interval,extended;tauto.
 - intros b len [[O|(-> & ->)]|Rec];[pose proof(Bounds b len O)| |pose proof(Range b len (or_intror Rec))];try lia.
 Qed.
-End Qz2d07.
+End Qz2d22.
 
-Module Qz2d08.
+Module Qz2d23.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -498,10 +7916,10 @@ Import string.
 Import mlstring.
 Import panSem.
 Import Parameters.
-Import Qz1851 Qzd6a Qz1822 Qz1823 Qzd77 Qzd6b Qz67b Qz9fd Qzd63 Qz889 Qzc30 Qzd62 Qzd68 Qzd64 Qz162 Qzc2d Qz14f0 Qzde7 Qzd60 Qz46 Qz6b5 Qz4b Qz6b0.
+Import Qz1868 Qzd7f Qz1839 Qz183a Qzd8c Qzd80 Qz819 Qza12 Qzd78 Qz89e Qzc45 Qzd77 Qzd7d Qzd79 Qz1a0 Qzc42 Qz1506 Qzdfc Qzd75 Qz96 Qz84d Qz9b Qz848.
 Open Scope N_scope.
 
-Import Qz1736 Qz1852 Qz2d07.
+Import Qz174d Qz1869 Qz2d22.
 
 Theorem warmed_admission_regions {F}(e site:state 64 F)bs pl rows n bo arr tx log buf msg fence first extra:
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra e ->heap_ptr_at e fence ->
@@ -520,7 +7938,7 @@ exact(own_warmed_regions_with_rows e site bs pl rows n bo arr tx log buf msg fen
 Fence Top Al Max (Bounds fence Fence) Start Msg Fit D B Bs Ts Keep Bind Warm Unique Low).
 Qed.
 
-Import Qz189b Qz1899 Qz1853 Qz188e Qz1 Qzb38 Qzdb Qz46 Qz67e.
+Import Qz18b2 Qz18b0 Qz186a Qz18a5 Qzb Qzb4d Qz12c Qz96 Qz81c.
 
 Theorem warmed_admission_sender {F}(e site:state 64 F)bs pl rows n bo arr tx log buf msg fence first extra sender:
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra e ->heap_ptr_at e fence ->
@@ -541,9 +7959,9 @@ unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ Path(proj1(proj2 environmen
 - split;[split;[exact Fit|intros w W;destruct(Cover w W)as(b & len & R & C);exists b,len;exact(conj(or_intror R)C)]|].
 exact(proj1(warmed_admission_regions e site bs pl rows n bo arr tx log buf msg fence first extra Layout Fence D B Bs Ts Keep Tables)).
 Qed.
-End Qz2d08.
+End Qz2d23.
 
-Module Qz2d09.
+Module Qz2d24.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -553,18 +7971,18 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz14f7 Qz1564 Qz154e Qz996 Qzd6a Qzd62 Qz1a2 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz60f Qz9ff Qz60 Qz162 Qz2a0.
-Import Qz1565.
+Import Qz150d Qz157a Qz1564 Qz9ab Qzd7f Qzd77 Qz1e2 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qz7ca Qza14 Qzb1 Qz1a0 Qz2c1.
+Import Qz157b.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 (* returning_transaction_catalog_after_fresh_with_journal without the current transaction's return:
    only the fresh call and a clock floor after it are needed. *)
 Theorem fresh_transaction_catalog_with_journal {F}(start s mid:state 64 F)system lower bo arr pl rows n bs cell:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start(transaction_with_catalog system)s ->
-evaluate(Qz996.fresh_tx_call,s)=(None,mid) ->lower<=clock mid ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start(transaction_with_catalog system)s ->
+evaluate(Qz9ab.fresh_tx_call,s)=(None,mid) ->lower<=clock mid ->
 prior_withdrawal_catalog s bo arr pl rows n bs cell ->w2n cell+8<=w2n bs ->
 exists tx log keybuf directory floor,
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) /\
@@ -578,7 +7996,7 @@ FLOOKUP(globals s)(strlit "bal_key_buf")=Some(ValWord keybuf).
 Proof.
 intros M B U P At Fresh Clock C CellOrder.
 rewrite checked_transaction_fresh_prefix in At|-*.
-assert(Site:reached Qz1d.entry_call start Qz996.fresh_tx_call s)
+assert(Site:reached Qz15.entry_call start Qz9ab.fresh_tx_call s)
 by(eapply reached_child;[exact At|apply seq_left_run]).
 assert(Before:lower<=clock s)by(pose proof(evaluate_clock _ _ _ _ Fresh);lia).
 pose proof(fresh_call_prior_withdrawal_catalog start s mid lower bo arr pl rows n bs cell M B U P Clock Site Fresh C)as Kept.
@@ -590,9 +8008,9 @@ as(tx & log & _ & JournalName & Align & KeyLow & KeyFit & Group & Active).
 exists tx,log,keybuf,directory,floor;split;[exact JournalName|];split;[eapply reached_child;[apply reached_root|apply seq_right_run;exact Fresh]|].
 exact(conj Kept(conj(proj1 Bound)(conj KeyLow(conj Align(conj KeyFit(conj Group(conj Active Buf))))))).
 Qed.
-End Qz2d09.
+End Qz2d24.
 
-Module Qz2d0a.
+Module Qz2d25.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -602,30 +8020,30 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f Qz1756.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz14f7 Qz1564 Qz154e Qz996 Qzd6a Qzd62 Qz1a2 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz60f Qz9ff Qz60 Qz162 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f Qz2d09.
+Import Qz150d Qz157a Qz1564 Qz9ab Qzd7f Qzd77 Qz1e2 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qz7ca Qza14 Qzb1 Qz1a0 Qz2c1.
+Import Qz157b.
+Import Qz2d1b Qz1756 Qz2d24.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 Local Example admission_sender_local:spine_slot environment_mark(strlit "sender")admission_binding=true.
@@ -633,15 +8051,15 @@ Proof. vm_compute;reflexivity. Qed.
 
 (* ordinary_fresh_invariant without the current transaction's return. *)
 Theorem ordinary_fresh_invariant_reach {F}(start:state 64 F)(lower:N)(bo arr pl rows n bs:word 64)(cells:word 64->Prop)(s mid:state 64 F):
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body s ->evaluate(Qz996.fresh_tx_call,s)=(None,mid) ->lower<=clock mid ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body s ->evaluate(Qz9ab.fresh_tx_call,s)=(None,mid) ->lower<=clock mid ->
 (exists c,cells c) ->(forall c,cells c ->w2n c+8<=w2n bs) ->transaction_request_invariant bo arr pl rows n bs cells s ->
 transaction_request_invariant bo arr pl rows n bs cells mid /\ordinary_fresh_tables bo arr pl rows n bs cells mid.
 Proof.
 intros M B U P At Fresh Time(c0 & H0)Low(Out & Cat).
-assert(At2:reached Qz1d.entry_call start(Seq Qz996.fresh_tx_call(transaction_after_fresh false))s)by exact At.
-assert(Site:reached Qz1d.entry_call start Qz996.fresh_tx_call s)by(eapply reached_child;[exact At2|apply seq_left_run]).
+assert(At2:reached Qz15.entry_call start(Seq Qz9ab.fresh_tx_call(transaction_after_fresh false))s)by exact At.
+assert(Site:reached Qz15.entry_call start Qz9ab.fresh_tx_call s)by(eapply reached_child;[exact At2|apply seq_left_run]).
 pose proof(Cat c0 H0)as(_ & (idx & h & key & log & hdr & tab & _ & _ & _ & _ & Klo & Before & End & _) & _).
 assert(Bo:88<=w2n bo)by lia.
 pose proof(fresh_transaction_request_output start s mid lower bo arr (n2w 0) M B Site U P
@@ -657,9 +8075,9 @@ Qed.
 (* ordinary_transaction_environment_named without the current transaction's return. *)
 Theorem ordinary_transaction_environment_named_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -689,7 +8107,7 @@ destruct(fresh_transaction_catalog_with_journal start pre m false lower bo arr p
 destruct(ordinary_fresh_invariant_reach start lower bo arr pl rows n bs cells pre m M B U P Root Fresh Tm Cells Low Initial)
 as(Im & FreshTables).
 pose proof(reached_trans _ _ _ _ _ _ Root Step)as At.
-assert(FreshSite:reached Qz1d.entry_call start Qz996.fresh_tx_call pre)
+assert(FreshSite:reached Qz15.entry_call start Qz9ab.fresh_tx_call pre)
 by(eapply reached_child;[exact Root|apply seq_left_run]).
 assert(First:first_before(binding_name "price")environment_mark(transaction_after_fresh false)=Some admission_binding)by(vm_compute;reflexivity).
 destruct(split_caller_path (binding_name "price") environment_mark _ _ _ _ _ Path First)as(p & Head & Tail).
@@ -700,7 +8118,7 @@ destruct Receipt as(pub & rcs & count & _ & _ & _ & Margin & Rc & End & _).
 destruct(ordinary_admission_storage input ctxt s0 k first pre m p lower bs pl rows n bo arr cells tx log buf c dir floor
 D U P At ltac:(lia) Head Mf Seed Im Floor BufLow Buf Group Scan ltac:(lia) Margin Ptr Gap FreshSite Fresh)
 as(key & storage & Sender & Fit & Q & L & Cs & Sl & Rt & Order).
-destruct ProofBatch0116.Qz2ce9.admission_after_output as(Closed & Allowed & Bad).
+destruct Qz2d04.admission_after_output as(Closed & Allowed & Bad).
 destruct(reached_cut _ _ _ Closed _ _ _ _ (proj1 M) Allowed Bad Rp)as(cmd & out & Marked & Ro & Site).
 pose proof(reached_selected alloc_output_mark _ _ _ _ (proj1 M) Ro Marked)as I;destruct block_output_dominates_messages as(_ & _ & _ & Only & _).
 rewrite Only in I;destruct I as[<-|[]].
@@ -730,9 +8148,9 @@ pose proof L as((_ & _ & _ & _ & _ & _ & _ & _ & BsP & _) & _).
 rewrite BsP in Owner;injection Owner as <-;rewrite Key in Named;injection Named as <-.
 exact(Words m At A Digit Nb Sp Pl ltac:(lia) Arr).
 Qed.
-End Qz2d0a.
+End Qz2d25.
 
-Module Qz2d0b.
+Module Qz2d26.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -742,22 +8160,22 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
-Import Qz14e8 Qz14e7 Qz151b Qz14d5 Qz13e7 Qz151c Qz1557.
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
 
-Import Qz1823 Qz1822 Qz14f4 Qz9f7.
+Import Qz183a Qz1839 Qz150a Qza0c.
 
-Import Qz17fc Qzdf9 Qz1513 Qz156a Qz1521 Qz157b Qzcfd Qzae8 Qza4 Qzae6 Qz1562.
+Import Qz1813 Qze0e Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzd5 Qzafb Qz1578.
 Import panLang.
-Import Qz3 Qz993 Qz994 Qz66d.
+Import Qzd Qz9a8 Qz9a9 Qz80b.
 Local Abbreviation body:=(function_body guestFn_get_code).
 
-Import Qz1871 Qz1873 Qz1872 Qz161.
-Import Qz1882 Qz1881 Qz1880 Qzd65 Qzf76 Qz1444 Qz992 Qz6b1 Qz889.
-Import Qz1819 Qz2c87.
+Import Qz1888 Qz188a Qz1889 Qz19f.
+Import Qz1899 Qz1898 Qz1897 Qzd7a Qzf8b Qz145a Qz9a7 Qz849 Qz89e.
+Import Qz1830 Qz2ca2.
 Section AccountCode.
 Context {F:Type}(bs pl rows count bo arr tx log buf:word 64).
 Variable extra:word 64->N->Prop.
@@ -802,9 +8220,9 @@ refine(sender_read_carry mid t tx key _ Df Bf _ Sm);[rewrite(f_equal snd Final:g
 intros;rewrite(f_equal fst Final:memory t=memory mid);reflexivity.
 Qed.
 End AccountCode.
-End Qz2d0b.
+End Qz2d26.
 
-Module Qz2d0c.
+Module Qz2d27.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -814,24 +8232,24 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1882 Qz1881 Qz1880 Qz2d0b Qz156a Qzdf9 Qz147d Qzced.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz1899 Qz1898 Qz1897 Qz2d26 Qz1580 Qze0e Qz1493 Qzd02.
 Local Definition allowed f := bool_decide(f=strlit "get_code") || bool_decide(f=strlit "calculate_blob_gas_price") || arithmetic_reader 8 f.
 Local Example checked_tail:checked_frame_control fee_primitive allowed checked_account_tail=true.
 Proof. vm_compute;reflexivity. Qed.
@@ -841,7 +8259,7 @@ let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)
 let pair:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
 withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\sender_read_before_edit u tx key in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start output_init out ->reached output_init out checked_account_tail s ->
+reached Qz15.entry_call start output_init out ->reached output_init out checked_account_tail s ->
 w2n bs<=floor ->w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+64<=w2n arr+128 ->w2n arr+128<=w2n tx ->
 aligned 3 key ->w2n tx<=w2n key ->
 evaluate(checked_account_tail,s)=(Some(panSem.Return rv),t) ->pair s ->pair t.
@@ -908,9 +8326,9 @@ refine(checked_lexical_frame_control _ s pair (proj1 Ms) fee_primitive allowed C
 (lr0 _ _)Run Logic.I (Frame s (state_frame s) eq_refl Initial)).
 intros p Sp;apply frame_at_lexical_site;exact(primitive_frame_control checked_account_tail s pair p Sp).
 Qed.
-End Qz2d0c.
+End Qz2d27.
 
-Module Qz2d0d.
+Module Qz2d28.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -920,18 +8338,18 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
-Import Qz1882 Qz1881 Qz1880 Qz2f5 Qz1c8 Qzde5 Qzcfa Qz1577 Qz994 Qz993 Qz9ff Qz3 Qz17fc Qz187c.
+Import Qz1899 Qz1898 Qz1897 Qz257 Qz209 Qzdfa Qzd0f Qz158d Qz9a9 Qz9a8 Qza14 Qzd Qz1813 Qz1893.
 Theorem sender_after_account_witness input ctxt s0 k en last lower bs pl rows n bo arr tx log buf
 (extra:word 64->N->Prop) nib key rv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start after_block_read en ->FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->
+reached Qz15.entry_call start after_block_read en ->FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->
 w2n nib+64<=w2n bs ->w2n sponge_frontier<=w2n bs ->
 (forall b len,extra b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra en ->query_owned extra key ->sender_read_before_edit en tx key ->
 evaluate(after_block_read,en)=(Some(panSem.Return rv),last) ->lower<=clock last ->sender_read_before_edit last tx key.
 Proof.
@@ -957,16 +8375,16 @@ destruct Ready as(Base & _);unfold sourceBase in Base;lia. }
 exact(initialized_witness_word input ctxt s0 k en last hp nib x lower rv D At Ptr Limit
 (proj2(proj2 Range)) Nib (proj1 Range)(proj1(proj2 Range)) U P Run Cut).
 Qed.
-Import Qz187d Qz2a0 Qz7 Qzaea Qz890 Qz99a Qz1a2 Qz681.
+Import Qz1894 Qz2c1 Qz11 Qzaff Qz8a5 Qz9af Qz1e2 Qz81f.
 Local Abbreviation optional := (function_body guestFn_get_account_optional).
 Theorem optional_sender_marked_return input ctxt s0 k s t lower bs pl rows n bo arr tx log buf c dir floor
 (extra:word 64->N->Prop) nib key rv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start optional s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
+reached Qz15.entry_call start optional s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
 w2n nib+64<=w2n bs ->w2n sponge_frontier<=w2n bs ->
 (forall b len,extra b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
 w2n c+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
 withdrawal_scan_catalog s bs pl rows n bo arr tx log buf c dir floor ->
 query_owned extra key ->has_word s(strlit "addr")key ->(sender_read_before_edit s tx key \/exists h,aligned 3 key /\w2n h<=w2n key /\sender_empty_rows s tx h) ->evaluate(optional,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
@@ -1015,9 +8433,9 @@ refine(sender_after_account_witness input ctxt s0 k before last lower bs pl rows
 D (reached_trans _ _ _ _ _ _ At Visit) _ NB SB Extra U P Lb Q Sb End ltac:(lia)).
 rewrite(proj2(reached_keeps_key _ _ (proj1 nibble_key_checked) _ _ _ _ (proj1 Ms) optional_nibble_stable Visit));exact Nib.
 Qed.
-End Qz2d0d.
+End Qz2d28.
 
-Module Qz2d0e.
+Module Qz2d29.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1027,23 +8445,23 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 Import extra.
 Import panLang.
-Import Qz17fc Qz1557 Qzae9 Qzc2c Qzde9 Qz1471 Qz437 Qz3 Qza12 Qz2a0 Qz29d Qz60.
+Import Qz1813 Qz156d Qzafe Qzc41 Qzdfe Qz1487 Qz45f Qzd Qza27 Qz2c1 Qz2be Qzb1.
 Local Abbreviation account := (function_body guestFn_get_account).
-Import Qz2d0d Qz1882 Qz1881 Qz1880 Qz187d.
+Import Qz2d28 Qz1899 Qz1898 Qz1897 Qz1894.
 Theorem account_marked_return input ctxt s0 k s t lower bs pl rows n bo arr tx log buf cell directory floor
 (extra:word 64->N->Prop) nib addr rv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start account s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
+reached Qz15.entry_call start account s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
 w2n nib+64<=w2n bs ->w2n sponge_frontier<=w2n bs ->w2n nib+64<=floor ->w2n sponge_frontier<=floor ->
 (forall b len,extra b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
 w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
 withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell directory floor ->
 query_owned extra addr ->has_word s(strlit "addr")addr ->
@@ -1079,7 +8497,7 @@ destruct(returning_sequence (If empty_sender_test empty_sender_call Skip) _ b fi
 pose proof(eq_trans Exit(direct_return_frame _ _ _ _ End))as Result.
 change(sender_read_before_edit(state_frame t)tx addr);rewrite Result.
 destruct(if_or_skip _ _ _ _ Test)as[(flag & G & Nonzero & Call)| ->];[|exact Sz].
-assert(E:reached Qz1d.entry_call start empty_sender_call b).
+assert(E:reached Qz15.entry_call start empty_sender_call b).
 { eapply reached_child;[eapply reached_child;[exact Next|apply seq_left_run]|].
 pose proof(branch_run _ empty_sender_call Skip b _ G)as Edge;destruct(bool_decide(flag=n2w 0))eqn:V;[apply bool_decide_spec in V;contradiction|exact Edge]. }
 pose proof Lb as(Group & Ext & _).
@@ -1097,11 +8515,11 @@ Qed.
 Theorem first_account_marked_return input ctxt s0 k s t lower bs pl rows n bo arr tx log buf cell directory floor
 (extra:word 64->N->Prop) nib addr h rv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start account s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
+reached Qz15.entry_call start account s ->FLOOKUP(globals s)nibble_key=Some(ValWord nib) ->
 w2n nib+64<=w2n bs ->w2n sponge_frontier<=w2n bs ->w2n nib+64<=floor ->w2n sponge_frontier<=floor ->
 (forall b len,extra b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
 w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
 withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell directory floor ->
 query_owned extra addr ->has_word s(strlit "addr")addr ->
@@ -1114,9 +8532,9 @@ refine(account_marked_return input ctxt s0 k s t lower bs pl rows n bo arr tx lo
 D At Nib NB SB NF SF EF Cell Buf Key U P LayoutS C Q Addr _ Run Cut).
 right;exists h;auto.
 Qed.
-End Qz2d0e.
+End Qz2d29.
 
-Module Qz2d0f.
+Module Qz2d2a.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1126,21 +8544,21 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
 Local Abbreviation check := (function_body guestFn_check_transaction).
 Local Abbreviation acct := (function_body guestFn_get_account).
@@ -1153,12 +8571,12 @@ prefix_target(binding_name "acct")[strlit "sender"]check=Some first_sender_accou
 arithmetic_prefix(binding_name "acct")check=true.
 Proof. vm_compute;split;reflexivity. Qed.
 
-Import Qz187d Qz1880 Qz2d0e.
+Import Qz1894 Qz1897 Qz2d29.
 Theorem admission_sender_marked_tail input ctxt s0 k s t lower bs pl rows n bo arr tx log buf c dir floor key h rv:
 let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start check s ->evaluate(check,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start check s ->evaluate(check,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=floor ->w2n bs<=w2n key ->w2n c+8<=w2n bs ->
 w2n buf+64<=w2n tx ->w2n(block_key_address bs)+52<=w2n tx ->
 has_word s(strlit "sender")key ->aligned 3 key ->w2n h<=w2n key ->sender_empty_rows s tx h ->
@@ -1194,7 +8612,7 @@ lazymatch type of Get with evaluate(_,?st)=_=>set(en:=st)in * end.
 pose proof(reached_return_time _ _ _ _ Enter)as Time;rewrite Run,Get in Time.
 destruct(ordinary_lookup_data s seen bs pl rows n bo arr tx log buf regions c dir floor Ms Data
 ltac:(rewrite(proj2 Mseen);exact(eq_sym(proj2 Ms)))
-ltac:(rewrite(Qzdf8.reached_byte_order _ _ _ _ Rs);symmetry;exact(Qzdf8.reached_byte_order _ _ _ _ At))
+ltac:(rewrite(Qze0d.reached_byte_order _ _ _ _ Rs);symmetry;exact(Qze0d.reached_byte_order _ _ _ _ At))
 Layout Scan)as(Ls & Cs).
 pose proof Ls as((_ & _ & _ & _ & _ & _ & _ & _ & Bs & _) & _);rewrite Bs in B;injection B as <-.
 assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
@@ -1213,9 +8631,9 @@ exists q,last;split;[exact Next|split;[exact Rest|split;[exact(eq_trans Fm Exit)
 split;[exact Send|split;[exact Marked|split;[exact Lm|]]].
 exact(withdrawal_scan_catalog_frame mid q _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cm).
 Qed.
-End Qz2d0f.
+End Qz2d2a.
 
-Module Qz2d10.
+Module Qz2d2b.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1225,33 +8643,33 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
 Local Abbreviation check := (function_body guestFn_check_transaction).
-Import Qz188a Qz2cf2 Qz2cf7 Qz2cf9 Qz1873 Qz220b.
-Import Qz2cf5 Qz2cfa Qz2cfc Qz1830 Qzd2f.
-Import Qz2d0c Qz2d0f Qz1880 Qz187d.
+Import Qz18a1 Qz2d0d Qz2d12 Qz2d14 Qz188a Qz2226.
+Import Qz2d10 Qz2d15 Qz2d17 Qz1847 Qzd44.
+Import Qz2d27 Qz2d2a Qz1897 Qz1894.
 Theorem price_binding_marked_sender input ctxt s0 k out p e lower bs pl rows n bo arr tx log buf c dir floor key h:
 let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding p ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding p ->
 caller_path environment_mark environment_allocation e admission_binding p ->lower<=clock e ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=floor ->w2n(block_key_address bs)+64<=w2n arr+128 ->w2n arr+128<=w2n tx ->
 w2n c+8<=w2n bs ->w2n buf+64<=w2n tx ->w2n bs+80<=w2n key ->query_owned regions key ->
@@ -1269,9 +8687,9 @@ destruct(cut_binding_edge environment_mark environment_allocation e p (strlit "p
 assert(C:code p=guest_table)by(exact(path_code _ start (evaluate_decls_functions _ guestAst s0 D) _ _
 (reached_trans _ _ _ _ _ _ Out Site))).
 destruct Call as(vs & Args & Look & Tick).
-pose proof(mapped_body p _ _ _ _ _ _ _ _ C ProofBatch0076.Qz188a.check_decl Look)as ->.
+pose proof(mapped_body p _ _ _ _ _ _ _ _ C ProofBatch0076.Qz18a1.check_decl Look)as ->.
 set(en:=set_locals ls(dec_clock p))in *.
-assert(Slot:FLOOKUP(locals en)(strlit "sender")=FLOOKUP(locals p)(strlit "sender"))by(exact(ProofBatch0076.Qz188a.check_sender_argument p vs check ls rt C Args Look)).
+assert(Slot:FLOOKUP(locals en)(strlit "sender")=FLOOKUP(locals p)(strlit "sender"))by(exact(ProofBatch0076.Qz18a1.check_sender_argument p vs check ls rt C Args Look)).
 assert(Here:reached output_init out check en).
 { eapply reached_child;[exact Site|];eapply bound_run with(rt:=rt);exists vs;exact(conj Args(conj Look Tick)). }
 pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Tail))as Time.
@@ -1295,9 +8713,9 @@ intros storage Ord Fl Above Ep.
 exact(proj2(proj2(ordinary_check_storage input ctxt s0 k out en z lower bs pl rows n bo arr tx log buf c dir floor key storage value
 D U P Out Here Run ltac:(lia) SB Ord Code Fl Tx Buf Low Fit Q Se Lp Ce Above Ep))).
 Qed.
-End Qz2d10.
+End Qz2d2b.
 
-Module Qz2d11.
+Module Qz2d2c.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1307,34 +8725,34 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a Qz146f.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
 Local Abbreviation mark:=(binding_name "acct").
 Definition second_account_site:=match first_before mark environment_mark after_check with Some q=>q|None=>Skip end.
-Import Qz188d Qz188c Qz1873 Qz161.
-Import Qz2cf3 Qz2cf5 Qz2cf6 Qz1830.
-Import Qz2d0e Qz1881 Qz1880.
+Import Qz18a4 Qz18a3 Qz188a Qz19f.
+Import Qz2d0e Qz2d10 Qz2d11 Qz1847.
+Import Qz2d29 Qz1898 Qz1897.
 Theorem second_account_marked_return input ctxt s0 k out p e lower bs pl rows n bo arr tx log buf c dir floor key:
 let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out after_check p ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out after_check p ->
 caller_path environment_mark environment_allocation e after_check p ->lower<=clock e ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=w2n arr ->w2n(block_key_address bs)+52<=w2n arr+128 ->
 w2n arr+128<=floor ->w2n arr+128<=w2n tx ->w2n c+8<=w2n bs ->w2n buf+64<=w2n tx ->
@@ -1348,7 +8766,7 @@ withdrawal_scan_catalog bound bs pl rows n bo arr tx log buf c dir floor /\sende
 (forall storage,w2n tx+72<=w2n storage ->storage_root_cells tx storage p ->storage_root_cells tx storage bound).
 Proof.
 intros regions D start U P Out Site Path Cut SB Order Key Fl Tx Low Buf Fit Q Sender Layout Scan Marked.
-destruct ProofBatch0076.Qz188d.shape_checks as(First & Pure & Slots & Shape).
+destruct ProofBatch0076.Qz18a4.shape_checks as(First & Pure & Slots & Shape).
 destruct(split_caller_path mark environment_mark _ _ _ _ _ Path First)as(s & Head & Tail).
 pose proof(cut_path_reaches _ _ _ _ _ Head)as Seen.
 pose proof(reached_trans _ _ _ _ _ _ Site Seen)as S.
@@ -1375,7 +8793,7 @@ eexists;split;[exact(reached_child _ _ _ _ _ _ Seen Edge)|split;[exact End|]].
 split;[exact Send|].
 destruct(ordinary_lookup_data p s bs pl rows n bo arr tx log buf regions c dir floor Mp Data
 ltac:(rewrite(proj2 Ms);exact(eq_sym(proj2 Mp)))
-(Qzdf8.reached_byte_order _ _ _ _ (cut_path_reaches _ _ _ _ _ Head)) Layout Scan)as(Ls & Cs).
+(Qze0d.reached_byte_order _ _ _ _ (cut_path_reaches _ _ _ _ _ Head)) Layout Scan)as(Ls & Cs).
 pose proof Ls as((_ & _ & _ & _ & _ & _ & _ & _ & Bs & _) & _).
 change(FLOOKUP(globals s)(strlit "bs")=Some(ValWord owner))in B;rewrite Bs in B;injection B as <-.
 assert(Ce:withdrawal_scan_catalog en bs pl rows n bo arr tx log buf c dir floor)
@@ -1387,7 +8805,7 @@ assert(MarkEn:sender_read_before_edit en tx key).
 { change(sender_read_before_edit s tx key);refine(sender_read_carry p s tx key _ _ _ _ Marked).
 - rewrite(f_equal snd Data:globals s=globals p);reflexivity.
 - rewrite(proj2 Ms);exact(eq_sym(proj2 Mp)).
-- exact(Qzdf8.reached_byte_order _ _ _ _ (cut_path_reaches _ _ _ _ _ Head)).
+- exact(Qze0d.reached_byte_order _ _ _ _ (cut_path_reaches _ _ _ _ _ Head)).
 - intros;rewrite(f_equal fst Data:memory s=memory p);reflexivity. }
 pose proof(account_marked_return input ctxt s0 k en z lower bs pl rows n bo arr tx log buf c dir floor regions nib key value
 D (reached_trans _ _ _ _ _ _ Out Here) Nib Nlo SB ltac:(lia) ltac:(lia) ltac:(intros b len [[_ Hi]|[-> ->]];lia)
@@ -1400,9 +8818,9 @@ exact(ordinary_account_storage input ctxt s0 k en z lower bs pl rows n bo arr tx
 D (reached_trans _ _ _ _ _ _ Out Here) Nib Nlo SB ltac:(lia) ltac:(lia) ltac:(intros b len [[_ Hi]|[-> ->]];lia)
 Low Buf ltac:(lia) U P Ls Ce Q Name Run ltac:(lia) ltac:(lia) Above Ee).
 Qed.
-End Qz2d11.
+End Qz2d2c.
 
-Module Qz2d12.
+Module Qz2d2d.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1412,26 +8830,26 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
-Import Qz14e8 Qz14e7 Qz151b Qz14d5 Qz13e7 Qz151c Qz1557.
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
 
-Import Qz1823 Qz1822 Qz14f4 Qz9f7.
+Import Qz183a Qz1839 Qz150a Qza0c.
 
-Import Qz17fc Qzdf9 Qz1513 Qz156a Qz1521 Qz157b Qzcfd Qzae8 Qza4 Qzae6 Qz1562.
+Import Qz1813 Qze0e Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzd5 Qzafb Qz1578.
 Import panLang.
-Import Qz3 Qz993 Qz994 Qz66d.
+Import Qzd Qz9a8 Qz9a9 Qz80b.
 Local Abbreviation body:=(function_body guestFn_get_code).
 
-Import Qz1871 Qz1873 Qz1872 Qz161.
-Import Qz1882 Qz1881 Qz1880 Qzd65 Qzf76 Qz1444 Qz992 Qz6b1 Qz889.
-Import Qz187f Qz1866 Qz149d Qz187c Qz681 Qz5c7 Qz40c Qz186 Qz17c Qz598 Qz176c Qzdeb Qz157 Qz63 Qz15a Qz956 Qz553.
-Import Qz1883 Qz958 Qz67f.
-Import Qz1819 Qzd57.
-Import Qz1884.
-Import Qz1885.
+Import Qz1888 Qz188a Qz1889 Qz19f.
+Import Qz1899 Qz1898 Qz1897 Qzd7a Qzf8b Qz145a Qz9a7 Qz849 Qz89e.
+Import Qz1896 Qz187d Qz14b3 Qz1893 Qz81f Qz5c0 Qz434 Qz1c0 Qz1b6 Qz591 Qz1783 Qze00 Qz195 Qzb0 Qz198 Qz96b Qz54c.
+Import Qz189a Qz96d Qz81d.
+Import Qz1830 Qzd6c.
+Import Qz189b.
+Import Qz189c.
 Lemma sender_phase_high {F}(s t:state 64 F)bs pl rows count bo arr tx log buf extra key live:
 ordinary_mark_layout bs pl rows count bo arr tx log buf extra s ->extra key 24 ->aligned 3 key ->w2n bs<=w2n key ->
 FLOOKUP(globals t)(strlit "ts")=FLOOKUP(globals s)(strlit "ts") ->memaddrs t=memaddrs s ->be t=be s ->
@@ -1457,9 +8875,9 @@ destruct live.
 intros r ks ns o R O Vw x X;apply Cells.
 exact(sender_cells_peer bs pl rows count bo arr tx log buf solo s key r ks ns o ltac:(pose proof(w2n_lt hp);lia) Q R O Vw x X).
 Qed.
-End Qz2d12.
+End Qz2d2d.
 
-Module Qz2d13.
+Module Qz2d2e.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1469,23 +8887,23 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
-Import Qz14e8 Qz14e7 Qz151b Qz14d5 Qz13e7 Qz151c Qz1557.
+Import Qz14fe Qz14fd Qz1531 Qz14eb Qz13fc Qz1532 Qz156d.
 
-Import Qz1823 Qz1822 Qz14f4 Qz9f7.
+Import Qz183a Qz1839 Qz150a Qza0c.
 
-Import Qz17fc Qzdf9 Qz1513 Qz156a Qz1521 Qz157b Qzcfd Qzae8 Qza4 Qzae6 Qz1562.
+Import Qz1813 Qze0e Qz1529 Qz1580 Qz1537 Qz1591 Qzd12 Qzafd Qzd5 Qzafb Qz1578.
 Import panLang.
-Import Qz3 Qz993 Qz994 Qz66d.
+Import Qzd Qz9a8 Qz9a9 Qz80b.
 Local Abbreviation body:=(function_body guestFn_get_code).
 
-Import Qz1871 Qz1873 Qz1872 Qz161.
-Import Qz1882 Qz1881 Qz1880 Qzd65 Qzf76 Qz1444 Qz992 Qz6b1 Qz889.
-Import Qz187f Qz1866 Qz149d Qz187c Qz681 Qz5c7 Qz40c Qz186 Qz17c Qz598 Qz176c Qzdeb Qz157 Qz63 Qz15a Qz956 Qz553.
-Import Qz1883 Qz958 Qz67f.
+Import Qz1888 Qz188a Qz1889 Qz19f.
+Import Qz1899 Qz1898 Qz1897 Qzd7a Qzf8b Qz145a Qz9a7 Qz849 Qz89e.
+Import Qz1896 Qz187d Qz14b3 Qz1893 Qz81f Qz5c0 Qz434 Qz1c0 Qz1b6 Qz591 Qz1783 Qze00 Qz195 Qzb0 Qz198 Qz96b Qz54c.
+Import Qz189a Qz96d Qz81d.
 Lemma overlay_value_outside_search {F}(s:state 64 F) hp item ks ns key (extra:word 64->N->Prop):
 instance_ready s hp item ->table_bytes item=20 ->table_stride item=24 ->apart_from extra item ->
 query_owned extra key ->singleton_sender_view s (table_address item)ks(n2w 24)ns(n2w 1)key ->
@@ -1551,26 +8969,26 @@ rewrite Keep by(right;reflexivity);exact Lane.
 apply(singleton_view_frame s t _ _ _ _ _ _ D E);[|exact Ov].
 intros x Cell;apply Other;intro X;subst x;contradiction.
 Qed.
-End Qz2d13.
+End Qz2d2e.
 
-Module Qz2d14.
+Module Qz2d2f.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panSem panProps.
-Import Qzd62.
-Import Qzd74 Qzd75 Qzd5c Qzd57 Qzdd9 Qzd6a Qzd60 Qzd66 Qz6b3 Qz6b5 Qz889 Qz4b Qz162 Qz46 Qzd63 Qzd64 Qz67b Qzdb Qz183.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
 Open Scope N_scope.
-Import Qz14a5 Qz1444 Qz9fd Qzc2d Qzc30 Qz9f7 Qz13e7 Qz6af.
-Import Qz154e Qz18a5 Qz151c Qz14f2 Qz14e9 Qz14f0 Qz14be Qz14d5 Qz151b Qz17.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
 Import Parameters.
 
-Import Qz1736 Qz17fc.
+Import Qz174d Qz1813.
 Import Ast.
-Import Qz2cec Qzddf Qz1562 Qz3 Qz154e Qz50 Qz5 Qz7e Qz19d Qz1 Qz9b7 Qz9ec Qz6b0 Qz2ff.
-Import Qz1883 Qz2d13 Qz1884 Qz1881 Qz1882 Qz1880 Qz1819.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qz1dd Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz189a Qz2d2e Qz189b Qz1898 Qz1899 Qz1897 Qz1830.
 Theorem journal_set_sender_present {F}(s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor extra tab key value ret:
 mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
 withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
@@ -1614,28 +9032,28 @@ exact(sender_cells_peer bs pl rows n bo arr tx log buf solo s key r ks ns o ltac
 (path_mapped _ _ _ _ M At) Te Ke Ve Q Body).
 exact(sender_present_transport bs pl rows n bo arr tx log buf key s en ltac:(pose proof(w2n_lt hp);lia) Ticket G Dom Byte PeerKeep Present).
 Qed.
-End Qz2d14.
+End Qz2d2f.
 
-Module Qz2d15.
+Module Qz2d30.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panSem panProps.
-Import Qzd62.
-Import Qzd74 Qzd75 Qzd5c Qzd57 Qzdd9 Qzd6a Qzd60 Qzd66 Qz6b3 Qz6b5 Qz889 Qz4b Qz162 Qz46 Qzd63 Qzd64 Qz67b Qzdb Qz183.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
 Open Scope N_scope.
-Import Qz14a5 Qz1444 Qz9fd Qzc2d Qzc30 Qz9f7 Qz13e7 Qz6af.
-Import Qz154e Qz18a5 Qz151c Qz14f2 Qz14e9 Qz14f0 Qz14be Qz14d5 Qz151b Qz17.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
 Import Parameters.
 
-Import Qz1736 Qz17fc.
+Import Qz174d Qz1813.
 Import Ast.
-Import Qz2cec Qzddf Qz1562 Qz3 Qz154e Qz50 Qz5 Qz7e Qz1 Qz9b7 Qz9ec Qz6b0 Qz2ff.
-Import Qz2ced Qz2cee Qzde3 Qz684 Qz2a0 Qz993 Qz889 Qz19d Qz8c.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz2d08 Qz2d09 Qzdf8 Qz822 Qz2c1 Qz9a8 Qz89e Qz1dd Qzc7.
 Import extra.
-Import Qz2d14 Qz1883 Qz1880.
+Import Qz2d2f Qz189a Qz1897.
 Theorem ordinary_write_sender_present {F}(s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor extra expr out key value:
 mapped s ->ordinary_mark_layout bs pl rows n bo arr tx log buf extra s ->
 withdrawal_scan_catalog s bs pl rows n bo arr tx log buf cell dir floor ->
@@ -1667,9 +9085,9 @@ by(exact(withdrawal_scan_catalog_frame s en _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Scan
 exact(journal_set_sender_present en z bs pl rows n bo arr tx log buf cell dir floor extra tab key value rv
 M Layout Ce Low Past Tx Floor Cell Buf Code J Cap (proj2 Slot) eq_refl eq_refl eq_refl Own Align Above Status Q Body).
 Qed.
-End Qz2d15.
+End Qz2d30.
 
-Module Qz2d16.
+Module Qz2d31.
 Import Base.
 Import words alignment.
 Import lemmas.
@@ -1679,20 +9097,20 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz183 Qz50 Qz4b Qz436 Qzd6c Qz1158 Qzea6 Qz9fd.
+Import Qz1bd Qza0 Qz9b Qz45e Qzd81 Qz116e Qzebb Qza12.
 Open Scope N_scope.
-Import Qz12e3 Qzd78 Qze1d Qzdb Qz1.
-Import Qzdea Qze58 Qz12e5 Qze55 Qz9f7 Qz67b Qz46.
-Import Qz12f4 Qz12f3.
-Import Qz1f92 Qz12ec.
-Import Qz6b0 Qz1f93 Qzc30 Qz6b5 Qz6af Qzd6a Qz162.
+Import Qz12f8 Qzd8d Qze32 Qz12c Qzb.
+Import Qzdff Qze6d Qz12fa Qze6a Qza0c Qz819 Qz96.
+Import Qz1309 Qz1308.
+Import Qz1fae Qz1301.
+Import Qz848 Qz1faf Qzc45 Qz84d Qz847 Qzd7f Qz1a0.
 Import alignment.
-Import Qz5 Qz3 Qz1f94 Qzf81 Qzf80 Qzf13 Qz17 Qzded Qz46 Qz1 Qz67b Qz2f5 Qz9ae Qzc6c Qz9f7 Qz562.
+Import Qzf Qzd Qz1fb0 Qzf96 Qzf95 Qzf28 Qz1e Qze02 Qz96 Qzb Qz819 Qz257 Qz9c3 Qzc81 Qza0c Qz55b.
 Local Abbreviation setter := (function_body guestFn_htab_set).
-Import Qz66d Qz889 Qzd63 Qzd64 Qzd65 Qzd66 Qzefa Qz66e Qzd82 Qzc2d Qzc30.
-Import Qz993 Qz1f97.
-Import Qz63 Qzde4 Qzde3 Qzde2 Qz464 Qz60 Qza12 Qzd70 Qz7 Qz2a0 Qz7f Qz17e.
-Import Qz1fb9.
+Import Qz80b Qz89e Qzd78 Qzd79 Qzd7a Qzd7b Qzf0f Qz80c Qzd97 Qzc42 Qzc45.
+Import Qz9a8 Qz1fb3.
+Import Qzb0 Qzdf9 Qzdf8 Qzdf7 Qz505 Qzb1 Qza27 Qzd85 Qz11 Qz2c1 Qzc4 Qz1b8.
+Import Qz1fd5.
 Section Commit.
 Context {F:Type}(Pre P:state 64 F->Prop)(addr:word 64).
 Hypothesis PreFrame:forall s t,state_frame t=state_frame s ->Pre s ->Pre t.
@@ -1732,34 +9150,34 @@ lazymatch goal with |- P ?fin=>apply(frame last fin eq_refl) end;apply(frame z l
 destruct(if_or_skip _ _ _ _ Test)as[(bit & _ & _ & Destroy)| ->];[|exact Up].
 destruct(withdraw_unary b z (strlit "destroy_account") (Var Local(strlit "addr")) (strlit "addr")(function_body guestFn_destroy_account)addr (proj1 Mb)ltac:(vm_compute;reflexivity) Ab Destroy)as(en & fin & v0 & E & Addr & Entry & Exit).
 assert(Me:mapped en)by(change(mapped(state_frame en));rewrite Entry;exact Mb).
-exact(frame fin z Exit(ProofBatch0090.Qz1fb9.destroy_returns P addr Data Put Clear en fin v0 Me(frame b en Entry Up)Addr E)).
+exact(frame fin z Exit(ProofBatch0090.Qz1fd5.destroy_returns P addr Data Put Clear en fin v0 Me(frame b en Entry Up)Addr E)).
 Qed.
 
 End Commit.
-End Qz2d16.
+End Qz2d31.
 
-Module Qz2d17.
+Module Qz2d32.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panSem panProps.
-Import Qzd62.
-Import Qzd74 Qzd75 Qzd5c Qzd57 Qzdd9 Qzd6a Qzd60 Qzd66 Qz6b3 Qz6b5 Qz889 Qz4b Qz162 Qz46 Qzd63 Qzd64 Qz67b Qzdb Qz183.
+Import Qzd77.
+Import Qzd89 Qzd8a Qzd71 Qzd6c Qzdee Qzd7f Qzd75 Qzd7b Qz84b Qz84d Qz89e Qz9b Qz1a0 Qz96 Qzd78 Qzd79 Qz819 Qz12c Qz1bd.
 Open Scope N_scope.
-Import Qz14a5 Qz1444 Qz9fd Qzc2d Qzc30 Qz9f7 Qz13e7 Qz6af.
-Import Qz154e Qz18a5 Qz151c Qz14f2 Qz14e9 Qz14f0 Qz14be Qz14d5 Qz151b Qz17.
+Import Qz14bb Qz145a Qza12 Qzc42 Qzc45 Qza0c Qz13fc Qz847.
+Import Qz1564 Qz18bc Qz1532 Qz1508 Qz14ff Qz1506 Qz14d4 Qz14eb Qz1531 Qz1e.
 Import Parameters.
 
-Import Qz1736 Qz17fc.
+Import Qz174d Qz1813.
 Import Ast.
-Import Qz2cec Qzddf Qz1562 Qz3 Qz154e Qz50 Qz5 Qz7e Qz1 Qz9b7 Qz9ec Qz6b0 Qz2ff.
-Import Qz2ced Qz2cee Qzde3 Qz684 Qz2a0 Qz993 Qz889 Qz19d Qz8c.
+Import Qz2d07 Qzdf4 Qz1578 Qzd Qz1564 Qza0 Qzf Qz1d0 Qzb Qz9cc Qza01 Qz848 Qz2ef.
+Import Qz2d08 Qz2d09 Qzdf8 Qz822 Qz2c1 Qz9a8 Qz89e Qz1dd Qzc7.
 Import extra.
-Import Qz2cef Qz186c Qz1fb9 Qzd70 Qz161 Qzde2 Qz51.
-Import Qzddd Qzde4 Qz63 Qz2a0 Qz131 Qza12.
-Import Qz2cf0 Qz2d15 Qz2d16 Qz1884 Qz1883 Qz1880 Qz1819 Qz1881.
+Import Qz2d0a Qz1883 Qz1fd5 Qzd85 Qz19f Qzdf7 Qza1.
+Import Qzdf2 Qzdf9 Qzb0 Qz2c1 Qz171 Qza27.
+Import Qz2d0b Qz2d30 Qz2d31 Qz189b Qz189a Qz1897 Qz1830 Qz1898.
 Section SenderCommit.
 Context {F:Type}(bs pl rows n bo arr tx log buf cell dir:word 64)(floor:N)(extra:word 64->N->Prop)(key storage:word 64).
 Local Abbreviation layout := (ordinary_mark_layout bs pl rows n bo arr tx log buf extra).
@@ -1835,9 +9253,9 @@ pose proof(eq_trans(direct_return_frame _ _ _ _ End)Exit)as Last.
 change(sender_overlay_present(state_frame t)tx key);rewrite Last;exact Present.
 Qed.
 End SenderCommit.
-End Qz2d17.
+End Qz2d32.
 
-Module Qz2d18.
+Module Qz2d33.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1847,31 +9265,31 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a.
-Import Qz21f6 Qz109a Qzddd Qz21f7 Qz146f Qzde9.
-Import Qz1873 Qz188c Qz2cea.
-Import Qz1867 Qz2d0e Qz1883 Qz1885.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz2211 Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz188a Qz18a3 Qz2d05.
+Import Qz187e Qz2d29 Qz189a Qz189c.
 Theorem sender_mutation_phase input ctxt s0 k out s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key live (regions:word 64->N->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out(sender_edit_body balance)s ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out(sender_edit_body balance)s ->
 (forall en nib,reached output_init out(function_body guestFn_get_account)en ->
 FLOOKUP(globals en)nibble_key=Some(ValWord nib) ->w2n nib+64<=w2n bs ->
 forall b len,regions b len ->w2n nib+64<=w2n b /\w2n sponge_frontier<=w2n b) ->
@@ -1936,7 +9354,7 @@ assert(Ht:heap_ptr_at mid top)by(unfold heap_ptr_at;rewrite G,FLOOKUP_UPDATE;ref
 assert(Cb:withdrawal_scan_catalog b bs pl rows n bo arr tx log buf cell dir floor)
 by(exact(withdrawal_scan_catalog_frame z b _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cz)).
 assert(Dm:memaddrs mid=memaddrs b)by(rewrite(proj2 Mm);exact(eq_sym(proj2 Mb))).
-assert(Be:be mid=be b)by(rewrite(Qzdf8.reached_byte_order _ _ _ _ At);symmetry;exact(Qzdf8.reached_byte_order _ _ _ _ Next)).
+assert(Be:be mid=be b)by(rewrite(Qze0d.reached_byte_order _ _ _ _ At);symmetry;exact(Qze0d.reached_byte_order _ _ _ _ Next)).
 destruct(active_catalog_older_frame b mid h top bs pl rows n bo arr tx log buf cell dir floor Mb Group Cb Hp Ht
 ltac:(apply aligned_align) ltac:(lia) Dm Be (fun a _ E=>Old a E)
 ltac:(intros nm [<-|[<-|[<-|[<-|[]]]]];rewrite G,FLOOKUP_UPDATE;reflexivity))as(Gm & Cm).
@@ -1953,9 +9371,9 @@ D (reached_trans _ _ _ _ _ _ R Enter) Nib Nlo SB ltac:(lia) ltac:(lia)
 (EF en nib (reached_trans _ _ _ _ _ _ Site Enter) Nib Nlo) Cell Buf Key U P Layout Ce Q Name Get ltac:(lia) Ltx Above Empty)as Ez.
 exact(storage_root_older bs pl rows n bo arr tx log buf storage regions b mid h Lz Hp Ltx Above Ez (fun a _ E=>Old a E)).
 Qed.
-End Qz2d18.
+End Qz2d33.
 
-Module Qz2d19.
+Module Qz2d34.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1965,32 +9383,32 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a.
-Import Qz21f6 Qz109a Qzddd Qz21f7 Qz146f Qzde9.
-Import Qz1873 Qz188c Qz2cea.
-Import Qz2ceb Qz2cf0 Qz220b Qzd57 Qz147d Qz161.
-Import Qz2d17 Qz1885 Qz1883 Qz1880 Qz2d18.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz2211 Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz188a Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d32 Qz189c Qz189a Qz1897 Qz2d33.
 Theorem returning_edit_sender_present input ctxt s0 k out price s t lower balance rv bs pl rows n bo arr tx log buf cell dir floor key storage live (regions:word 64->N->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding price ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
 reached admission_binding price(sender_edit_body balance)s ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 (forall en nib,reached output_init out(function_body guestFn_get_account)en ->
@@ -2027,9 +9445,9 @@ pose proof(sender_commit_tail_present bs pl rows n bo arr tx log buf cell dir fl
 ltac:(lia) ltac:(lia) Tx Floor Cell Buf Code Own AlignKey KeyLow Q (conj Lm(conj Cm(conj Jm(conj Cap(conj Slot Zero))))) Status A V Commit)as Present.
 change(sender_overlay_present(state_frame t)tx key);rewrite Exit;exact Present.
 Qed.
-End Qz2d19.
+End Qz2d34.
 
-Module Qz2d1a.
+Module Qz2d35.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2040,29 +9458,29 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a.
-Import Qz109a Qzddd Qz21f7 Qz146f Qzde9.
-Import Qz188c Qz2cea.
-Import Qz2ceb Qz2cf0 Qz220b Qzd57 Qz147d Qz161.
-Import Qz2cf1 Qz188d Qz1843 Qz10a4 Qz101c Qz93e Qz1873 Qz1888 Qz21f6.
-Import Qz2cf2 Qzde4 Qz1885 Qz2d12 Qz2d19 Qz1883 Qz1880.
+Import Qz1895 Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d0c Qz18a4 Qz185a Qz10c0 Qz1038 Qz953 Qz188a Qz189f Qz2211.
+Import Qz2d0d Qzdf9 Qz189c Qz2d2d Qz2d34 Qz189a Qz1897.
 Definition balance_mark(p:prog 64):=match p with Seq(Call _ f _) _=>bool_decide(f=strlit "set_account_balance")|_=>false end.
 Definition balance_site:=Seq(withdraw_call(strlit "set_account_balance")[Var Local(strlit "sender");Var Local(strlit "bal")])(Seq Skip environment_allocation).
 Local Abbreviation cut := (before_mark balance_mark second_account_tail).
@@ -2077,8 +9495,8 @@ let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)
 let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
 withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding price ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
 reached admission_binding price second_account_tail s ->caller_path balance_mark balance_site e second_account_tail s ->
 lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
@@ -2158,9 +9576,9 @@ refine(checked_lexical_frame_control _ s pair (proj1 Ms) fee_primitive allowed C
 (lr0 _ _)Before Logic.I (Frame s (state_frame s) eq_refl (conj Init(ex_intro _ false StartW)))).
 intros p Sp;apply frame_at_lexical_site;exact(primitive_frame_control cut s pair p Sp).
 Qed.
-End Qz2d1a.
+End Qz2d35.
 
-Module Qz2d1b.
+Module Qz2d36.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2171,30 +9589,30 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a.
-Import Qz109a Qzddd Qz21f7 Qz146f Qzde9.
-Import Qz188c Qz2cea.
-Import Qz2ceb Qz2cf0 Qz220b Qzd57 Qz147d Qz161.
-Import Qz2cf1 Qz188d Qz1843 Qz10a4 Qz101c Qz93e Qz1873 Qz1888 Qz21f6.
-Import Qz2cf2 Qzde4 Qz1885 Qz2d12 Qz2d19 Qz1883 Qz1880.
-Import Qz2d1a Qz684 Qz8c Qz9b4.
+Import Qz1895 Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1.
+Import Qz10b6 Qzdf2 Qz2212 Qz1485 Qzdfe.
+Import Qz18a3 Qz2d05.
+Import Qz2d06 Qz2d0b Qz2226 Qzd6c Qz1493 Qz19f.
+Import Qz2d0c Qz18a4 Qz185a Qz10c0 Qz1038 Qz953 Qz188a Qz189f Qz2211.
+Import Qz2d0d Qzdf9 Qz189c Qz2d2d Qz2d34 Qz189a Qz1897.
+Import Qz2d35 Qz822 Qzc7 Qz9c9.
 Local Abbreviation balance_call := (withdraw_call(strlit "set_account_balance")[Var Local(strlit "sender");Var Local(strlit "bal")]).
 Lemma balance_call_exit {F}(s e:state 64 F):
 caller_path environment_mark environment_allocation e balance_site s ->
@@ -2214,8 +9632,8 @@ let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)
 let inv:=fun u:state 64 HostMemory.HostMemory=>ordinary_mark_layout bs pl rows n bo arr tx log buf regions u /\
 withdrawal_scan_catalog u bs pl rows n bo arr tx log buf cell dir floor /\storage_root_cells tx storage u in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding price ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding price ->
 reached admission_binding price second_account_tail s ->caller_path environment_mark environment_allocation e second_account_tail s ->
 lower<=clock e ->FLOOKUP(globals price)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=floor ->w2n arr+128<=w2n tx ->
@@ -2233,7 +9651,7 @@ D U P Out Price Site Head ltac:(lia) Bo J SB Bs Arr Floor Tx Cell Buf Code Fit Q
 as((L & Scan & Empty) & live & Phase).
 destruct(balance_call_exit u e Tail)as(z & Call & Frame & Cl).
 destruct(ordinary_call_exit _ _ _ _ _ Call Logic.I)as(vs & pc & ls & rt & val & fin & Args & Look & Body & _ & Exit).
-assert(Entry:Qz7e.entry_call u (strlit "set_account_balance") [Var Local(strlit "sender");Var Local(strlit "bal")] pc ls rt).
+assert(Entry:Qz1d0.entry_call u (strlit "set_account_balance") [Var Local(strlit "sender");Var Local(strlit "bal")] pc ls rt).
 { exists vs;split;[exact Args|split;[exact Look|eapply returned_discard_has_clock;exact Call]]. }
 assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
 pose proof(reached_trans _ _ _ _ _ _ Site Seen)as Visit.
@@ -2256,9 +9674,9 @@ D U P Out Price Esite Bo (proj1(Names _ _ Esite)) ltac:(intros entry nib AtNib N
 SB Bs Arr Floor Tx Cell Buf Code Fit Q Name L Ce Above Empty (or_intror(conj eq_refl eq_refl)) AlignKey KeyLo Phase Body Cf)as Present.
 change(sender_overlay_present(state_frame e)tx key);rewrite <-Frame,Exit;exact Present.
 Qed.
-End Qz2d1b.
+End Qz2d36.
 
-Module Qz2d1c.
+Module Qz2d37.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2268,41 +9686,41 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2d00 Qz2d01.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f Qz1756.
+Import Qz2d1b Qz2d1c.
 
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz14f7 Qz1564 Qz154e Qz996 Qzd6a Qzd62 Qz1a2 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz60f Qz9ff Qz60 Qz162 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f Qz2d09.
-Import Qz2d0a.
+Import Qz150d Qz157a Qz1564 Qz9ab Qzd7f Qzd77 Qz1e2 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qz7ca Qza14 Qzb1 Qz1a0 Qz2c1.
+Import Qz157b.
+Import Qz2d1b Qz1756 Qz2d24.
+Import Qz2d25.
 Open Scope N_scope.
 
 (* The environment-level request invariant without the current transaction's return. *)
 Theorem ordinary_transaction_environment_observed_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -2329,9 +9747,9 @@ Qed.
 
 Theorem ordinary_transaction_environment_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -2358,9 +9776,9 @@ Qed.
 
 Theorem ordinary_environment_invariant_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -2383,7 +9801,7 @@ pose proof(reached_trans _ _ _ _ _ _ FromPre (cut_path_reaches _ _ _ _ _ Path))a
 assert(First:first_before(binding_name "price")environment_mark(transaction_after_fresh false)=Some admission_binding)by(vm_compute;reflexivity).
 destruct(split_caller_path (binding_name "price") environment_mark _ _ _ _ _ Path First)as(p & Head & Tail).
 pose proof(reached_trans _ _ _ _ _ _ Root (reached_trans _ _ _ _ _ _ FromPre(cut_path_reaches _ _ _ _ _ Head)))as Rp.
-destruct ProofBatch0116.Qz2ce9.admission_after_output as(Closed & Allowed & Bad).
+destruct Qz2d04.admission_after_output as(Closed & Allowed & Bad).
 destruct(reached_cut _ _ _ Closed _ _ _ _ (proj1 M) Allowed Bad Rp)as(cmd & out & Marked & Ro & Site).
 pose proof(reached_selected alloc_output_mark _ _ _ _ (proj1 M) Ro Marked)as I;destruct block_output_dominates_messages as(_ & _ & _ & Only & _).
 rewrite Only in I;destruct I as[<-|[]].
@@ -2398,9 +9816,9 @@ Qed.
 
 Theorem ordinary_initialized_environment_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -2418,9 +9836,9 @@ as(tx & log & buf & dir & floor & key & storage & _ & _ & _ & _ & _ & _ & _ & _ 
 destruct(Words Digit Nib)as(Pl & Bo).
 exact(ordinary_environment_invariant_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells D U P Root Fresh Path Cut Mf Catalog Receipt Seed Sp Cells Low Initial Ptr Gap Pl Bo).
 Qed.
-End Qz2d1c.
+End Qz2d37.
 
-Module Qz2d1d.
+Module Qz2d38.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2430,42 +9848,42 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qz187d Qz2d10 Qz2d11 Qz1880.
-Import Qz2d1b Qz1883 Qz2cf2.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f Qz1756.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qz1894 Qz2d2b Qz2d2c Qz1897.
+Import Qz2d36 Qz189a Qz2d0d.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz14f7 Qz1564 Qz154e Qz996 Qzd6a Qzd62 Qz1a2 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz60f Qz9ff Qz60 Qz162 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f.
-Import Qz2d0a Qz2d09.
+Import Qz150d Qz157a Qz1564 Qz9ab Qzd7f Qzd77 Qz1e2 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qz7ca Qza14 Qzb1 Qz1a0 Qz2c1.
+Import Qz157b.
+Import Qz2d1b Qz1756.
+Import Qz2d25 Qz2d24.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 (* transaction_sender_before_nonce without the current transaction's return. *)
 Theorem transaction_sender_before_nonce_reach input ctxt s0 k first pre m e lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path environment_mark environment_allocation e (transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->w2n sponge_frontier<=w2n pl ->
@@ -2476,7 +9894,7 @@ gas_cell m bo 24=gas_cell first bo 24 ->
 active_receipt_gap m bs pl rows n bo arr tx log(BuilderKeyBuffer buf)) ->
 forall c,cells c ->exists out p q tx log buf dir floor key,
 let regions:=sender_regions(high_account_regions bs pl rows n bo arr tx log buf)key in
-reached Qz1d.entry_call start output_init out /\reached output_init out admission_binding p /\
+reached Qz15.entry_call start output_init out /\reached output_init out admission_binding p /\
 reached admission_binding p second_account_tail q /\caller_path environment_mark environment_allocation e second_account_tail q /\
 aligned 3 key /\w2n tx+72<=w2n key /\has_word q(strlit "sender")key /\
 ordinary_mark_layout bs pl rows n bo arr tx log buf regions q /\withdrawal_scan_catalog q bs pl rows n bo arr tx log buf c dir floor /\
@@ -2493,7 +9911,7 @@ destruct(fresh_transaction_catalog_with_journal start pre m false lower bo arr p
 destruct(ordinary_fresh_invariant_reach start lower bo arr pl rows n bs cells pre m M B U P Root Fresh Tm Cells Low Initial)
 as(Im & FreshTables).
 pose proof(reached_trans _ _ _ _ _ _ Root Step)as At.
-assert(FreshSite:reached Qz1d.entry_call start Qz996.fresh_tx_call pre)
+assert(FreshSite:reached Qz15.entry_call start Qz9ab.fresh_tx_call pre)
 by(eapply reached_child;[exact Root|apply seq_left_run]).
 assert(First:first_before(binding_name "price")environment_mark(transaction_after_fresh false)=Some admission_binding)by(vm_compute;reflexivity).
 destruct(split_caller_path (binding_name "price") environment_mark _ _ _ _ _ Path First)as(p & Head & Tail).
@@ -2504,7 +9922,7 @@ destruct Receipt as(pub & rcs & count & _ & _ & _ & Margin & Rc & End & _).
 destruct(ordinary_admission_storage input ctxt s0 k first pre m p lower bs pl rows n bo arr cells tx log buf c dir floor
 D U P At ltac:(lia) Head Mf Seed Im Floor BufLow Buf Group Scan ltac:(lia) Margin Ptr Gap FreshSite Fresh)
 as(key & storage & Sender & Fit & Q & L & Cs & Sl & Rt & Order).
-destruct ProofBatch0116.Qz2ce9.admission_after_output as(Closed & Allowed & Bad).
+destruct Qz2d04.admission_after_output as(Closed & Allowed & Bad).
 destruct(reached_cut _ _ _ Closed _ _ _ _ (proj1 M) Allowed Bad Rp)as(cmd & out & Marked & Ro & Site).
 pose proof(reached_selected alloc_output_mark _ _ _ _ (proj1 M) Ro Marked)as I;destruct block_output_dominates_messages as(_ & _ & _ & Only & _).
 rewrite Only in I;destruct I as[<-|[]].
@@ -2545,9 +9963,9 @@ exact(proj1(ordinary_edits_to_environment input ctxt s0 k out p q e lower bs pl 
 D U P Ro Site Second Final Cut BoP (proj1(Names _ _ Second)) ltac:(lia) ltac:(lia) ltac:(lia) Floor ltac:(lia)
 (Low c InC) Buf ltac:(lia) Fit Q Sq Order (conj Lq(conj Cq Eq)))).
 Qed.
-End Qz2d1d.
+End Qz2d38.
 
-Module Qz2d1e.
+Module Qz2d39.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2556,13 +9974,13 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Parameters.
-Import Qz189b Qz1817 Qz1551 Qzde7 Qzd6a Qzd62 Qz154e Qz14f7 Qz436 Qz162 Qz630 Qz1d Qz7e Qz19b Qz3a5 Qz249 Qz1a3 Qz5f Qz31c Qz60f Qz13e7 Qz1 Qz5 Qz3 Qz17 Qz22 Qz19d Qz2ff.
-Import Qz13e5 Qz1e1f.
-Import Qz751 Qz1853 Qz189a Qz4b.
-Import Qz18ad Qz1822 Qzd77 Qzd6b.
-Import Qzdc9 Qzdb.
-Import Qz1fe9.
-Import Qz1fea Qz1852.
+Import Qz18b2 Qz182e Qz1567 Qzdfc Qzd7f Qzd77 Qz1564 Qz150d Qz45e Qz1a0 Qz7ce Qz15 Qz1d0 Qz1db Qz348 Qz250 Qz1e3 Qzaf Qz30c Qz7ca Qz13fc Qzb Qzf Qzd Qz1e Qz26 Qz1dd Qz2ef.
+Import Qz13fa Qz1e3a.
+Import Qz5f6 Qz186a Qz18b1 Qz9b.
+Import Qz18c4 Qz1839 Qzd8c Qzd80.
+Import Qzdde Qz12c.
+Import Qz2004.
+Import Qz2005 Qz1869.
 Open Scope N_scope.
 
 
@@ -2595,9 +10013,9 @@ split.
 (withdrawal_catalog_before_seed e eh bs pl rows n bo arr tx log buf ws dir floor(w2n eh)Scan He(N.le_refl _))
 Bs ltac:(lia) He Ht Al Span Dom Byte Keep Names).
 Qed.
-End Qz2d1e.
+End Qz2d39.
 
-Module Qz2d1f.
+Module Qz2d3a.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -2610,15 +10028,15 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1d Qz7e Qz2f4 Qz431 Qz17 Qz5e2 Qz43a Qz434 Qz432 Qz16cd Qz1012 Qz16ce Qz4be Qz4bf Qz1 Qz5 Qz3 Qz63 Qz4b Qz2f9 Qz8c Qz2ff.
-Import Qz7 Qz5ea Qz5eb Qz891 Qz29d Qzfdc Qz40a Qz78e Qz31f Qz5dc Qz5db Qz316 Qz22 Qz437 Qz19d Qz1a3 Qz51 Qz3a5 Qz31c.
-Import Qz1565 Qz16cf Qz436 Qz400 Qz435.
-Import Qz751 Qz185e Qz1867 Qz1866 Qz1853 Qz185c Qz162 Qz67b Qz1869 Qz1737 Qz17e8 Qz17dc Qz173e Qzdf8 Qz19b Qz17f9 Qz1741 Qz1820 Qz191 Qz248 Qz159 Qz185d Qz5f Qz60f.
-Import Qz186a Qz184e Qz17e7 Qz752 Qz186b.
-Import Qz188e Qzb06 Qz2f5 Qz14f7.
-Import Qz1852 Qz189a.
-Import Qz1899 Qzdb.
-Import Qz189b Qz1e48 Qz1ad2.
+Import Qz15 Qz1d0 Qz248 Qz459 Qz1e Qz5ef Qz462 Qz45c Qz45a Qz16e4 Qz102e Qz16e5 Qz351 Qz509 Qzb Qzf Qzd Qzb0 Qz9b Qz2e9 Qzc7 Qz2ef.
+Import Qz11 Qz7a5 Qz7a6 Qz8a6 Qz2be Qzff8 Qz432 Qz633 Qz30f Qz5d7 Qz5d6 Qz306 Qz26 Qz45f Qz1dd Qz1e3 Qza1 Qz348 Qz30c.
+Import Qz157b Qz16e6 Qz45e Qz428 Qz45d.
+Import Qz5f6 Qz1875 Qz187e Qz187d Qz186a Qz1873 Qz1a0 Qz819 Qz1880 Qz174e Qz17ff Qz17f3 Qz1755 Qze0d Qz1db Qz1810 Qz1758 Qz1837 Qz1d1 Qz24e Qz197 Qz1874 Qzaf Qz7ca.
+Import Qz1881 Qz1865 Qz17fe Qz5f7 Qz1882.
+Import Qz18a5 Qzb1b Qz257 Qz150d.
+Import Qz1869 Qz18b1.
+Import Qz18b0 Qz12c.
+Import Qz18b2 Qz1e63 Qz1ae9.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -2626,9 +10044,9 @@ Local Opaque evaluate guest_table guestAst.
 Theorem ordinary_environment_warming_frame_links {F}(start mid site:state 64 F)lower bo arr pl rows n bs cells (watch:state 64 F->word 64->Prop):
 let inv:=transaction_request_invariant bo arr pl rows n bs cells (F:=F) in
 (forall e h,caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->
-lower<=clock e ->inv e ->heap_ptr_at e h ->forall x,watch e x ->w2n sponge_frontier<=w2n x /\w2n x+8<=w2n h) ->mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start(transaction_after_fresh false)mid ->lower<=clock site ->
+lower<=clock e ->inv e ->heap_ptr_at e h ->forall x,watch e x ->w2n sponge_frontier<=w2n x /\w2n x+8<=w2n h) ->mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start(transaction_after_fresh false)mid ->lower<=clock site ->
 caller_path process_message_binding invoke_message site(transaction_after_fresh false)mid ->
 (exists c,cells c) ->w2n sponge_frontier<=w2n pl ->w2n bs<=w2n bo ->
 (forall e,caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->
@@ -2718,10 +10136,10 @@ apply(frozen_receipt_rows e a eh bs pl rows n bo arr c cells Me Ma (reached_byte
 (proj2 Ie c C) (Before e ToE ltac:(lia))).
 exact Fa.
 Qed.
-End Qz2d1f.
+End Qz2d3a.
 
-Module Qz2d20.
-Import Qz18ad.
+Module Qz2d3b.
+Import Qz18c4.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2731,54 +10149,54 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1e1f Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz1e3a Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878.
-Import Qz2d00 Qz2d01.
-Import Qz2d02 Qz1740 Qz173f Qz1991 Qz1837 Qzd5e Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qz2d03.
-Import Qz189a.
-Import Qz1823 Qz1852 Qz1fea Qz13e5 Qzd57.
-Import Qz2d04 Qz184f Qz2d05.
-Import Qz2d06 Qzdc9.
-Import Qz2d08 Qz1fe9 Qzf0b.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qz46 Qz183 Qz9b7 Qz39b.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f.
+Import Qz2d1b Qz2d1c.
+Import Qz2d1d Qz1757 Qz1756 Qz19a8 Qz184e Qzd73 Qzcf0 Qz1865.
+Import Qz18b2 Qz186a Qz187d Qz187e Qz1874.
+Import Qz18a5 Qz189a Qz1830 Qz2d1e.
+Import Qz18b1.
+Import Qz183a Qz1869 Qz2005 Qz13fa Qzd6c.
+Import Qz2d1f Qz1866 Qz2d20.
+Import Qz2d21 Qzdde.
+Import Qz2d23 Qz2004 Qzf20.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qz96 Qz1bd Qz9cc Qz3c6.
 
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz1564 Qz996 Qz1a2 Qz9ff Qz60 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f.
+Import Qz157a Qz9ab Qz1e2 Qza14 Qzb1 Qz2c1.
+Import Qz157b.
+Import Qz2d1b Qz1756.
 
-Import Qz187d Qz2d10 Qz2d11 Qz1880.
-Import Qz2d1b Qz1883 Qz2cf2.
-Import Qz2d0a Qz2d09.
-Import Qz189b Qz1817 Qz1551 Qzde7 Qzd6a Qzd62 Qz154e Qz14f7 Qz436 Qz162 Qz630 Qz1d Qz7e Qz19b Qz3a5 Qz249 Qz1a3 Qz5f Qz31c Qz60f Qz13e7 Qz1 Qz5 Qz3 Qz17 Qz22 Qz19d Qz2ff.
-Import Qz13e5 Qz1e1f.
-Import Qz751 Qz1853 Qz189a Qz4b.
-Import Qz18ad Qz1822 Qzd77 Qzd6b.
-Import Qzdc9 Qzdb.
-Import Qz1fe9.
-Import Qz1fea Qz1852.
-Import Qz2d1c Qz2d1d Qz2d1e.
-Import Qz2d1f Qz1ad2.
+Import Qz1894 Qz2d2b Qz2d2c Qz1897.
+Import Qz2d36 Qz189a Qz2d0d.
+Import Qz2d25 Qz2d24.
+Import Qz18b2 Qz182e Qz1567 Qzdfc Qzd7f Qzd77 Qz1564 Qz150d Qz45e Qz1a0 Qz7ce Qz15 Qz1d0 Qz1db Qz348 Qz250 Qz1e3 Qzaf Qz30c Qz7ca Qz13fc Qzb Qzf Qzd Qz1e Qz26 Qz1dd Qz2ef.
+Import Qz13fa Qz1e3a.
+Import Qz5f6 Qz186a Qz18b1 Qz9b.
+Import Qz18c4 Qz1839 Qzd8c Qzd80.
+Import Qzdde Qz12c.
+Import Qz2004.
+Import Qz2005 Qz1869.
+Import Qz2d37 Qz2d38 Qz2d39.
+Import Qz2d3a Qz1ae9.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
@@ -2786,17 +10204,17 @@ Local Opaque guestAst guest_table.
 Theorem ordinary_prefix_layout_links_reach input ctxt s0 k b first lower bs pl rows n bo arr ws cells:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let inv:=transaction_request_invariant bo arr pl rows n bs cells (F:=HostMemory.HostMemory) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start beacon_call_site b ->lower<=clock b ->has_word b(strlit "pl")pl ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start beacon_call_site b ->lower<=clock b ->has_word b(strlit "pl")pl ->
 mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
 encoded_descriptor_seed start first bo arr ->(exists c,cells c) ->(forall c,cells c ->w2n c+8<=w2n bs) ->
-(forall pre mid e a mv,reached Qz1d.entry_call start tx_body pre ->inv pre ->evaluate(Qz996.fresh_tx_call,pre)=(None,mid) ->
+(forall pre mid e a mv,reached Qz15.entry_call start tx_body pre ->inv pre ->evaluate(Qz9ab.fresh_tx_call,pre)=(None,mid) ->
 caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->lower<=clock e ->
 caller_path mark_msg msg_node a environment_allocation e ->caller_path mark_msg msg_node a(transaction_after_fresh false)mid ->
 lower<=clock a ->heap_ptr_at a mv ->w2n mv<=w2n heap_limit ->warming_anchor_inputs a /\environment_recipient_seed e) ->
-forall pre m site,reached Qz1d.entry_call start tx_body pre ->inv pre ->
+forall pre m site,reached Qz15.entry_call start tx_body pre ->inv pre ->
 gas_cell pre bo 24=gas_cell first bo 24 /\block_receipt_rows pre bs bo arr ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 caller_path process_message_binding invoke_message site(transaction_after_fresh false)m ->
 lower<=clock site ->
 inv m ->ordinary_fresh_tables bo arr pl rows n bs cells m ->
@@ -2817,12 +10235,12 @@ pose proof(beacon_payload_digits input ctxt s0 k b lower pl D U P Beacon Cut Nam
 destruct(initialized_beacon_spans input ctxt s0 k b lower D U P Cut Beacon)as(other & hdr & block & count & _ & Nib & Sponge & Pl & _).
 unfold has_word in Name,Pl;rewrite Name in Pl;injection Pl as <-.
 intros pre m site At Initial ReceiptPre Fresh Path TimeS Im Tables.
-assert(Mid:reached Qz1d.entry_call start(transaction_after_fresh false)m)
+assert(Mid:reached Qz15.entry_call start(transaction_after_fresh false)m)
 by(eapply reached_child;[exact At|apply seq_right_run;exact Fresh]).
 pose proof Receipt as(pub & rcs & receipt_count & _ & _ & _ & Order & Before & RcEnd & _).
 destruct ReceiptPre as(PtrPre & SepPre).
 pose proof Cells as(c & C);pose proof Initial as(_ & Cats).
-assert(Fsite:reached Qz1d.entry_call start Qz996.fresh_tx_call pre)
+assert(Fsite:reached Qz15.entry_call start Qz9ab.fresh_tx_call pre)
 by(eapply reached_child;[exact At|apply seq_left_run]).
 destruct(ordinary_fresh_receipt_guards start pre m lower bs pl rows n bo arr c M (declaration_base _ _ _ D) U P
 ltac:(pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));pose proof(evaluate_clock _ _ _ _ Fresh);lia) Fsite Fresh(Cats c C) SepPre)as(Keep & Gap).
@@ -2938,10 +10356,10 @@ Recipient R Edge Tab).
 destruct(Hits e a u mv EnvPath CutE ToA Ha Bound R Send MemKeep)as(key & Named & Pair).
 exists key;split;[exact Named|split;[apply Pair|intros;apply Pair]].
 Qed.
-End Qz2d20.
+End Qz2d3b.
 
-Module Qz2d21.
-Import Qz18ad.
+Module Qz2d3c.
+Import Qz18c4.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -2951,31 +10369,31 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1e1f Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz1e3a Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz2f4 Qz1569 Qz184b Qz19b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz996 Qz1565 Qz1820 Qz1878.
-Import Qz2d00 Qz2d01 Qz156a Qzced.
-Import Qz2d02 Qz1740 Qz173f Qz3a5 Qz249 Qz1991 Qz1837 Qzd5e Qzce6 Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qzb38 Qz2d03.
-Import Qz189a.
-Import Qz1823 Qz1852 Qz1fea Qz13e5 Qzd57.
-Import Qz2d04 Qz184f Qz2d05.
-Import Qz2d06 Qzdc9.
-Import Qz2d08 Qz1fe9 Qzf0b.
-Import Qz173e Qz14f7 Qzd5c.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz248 Qz157f Qz1862 Qz1db.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz9ab Qz157b Qz1837 Qz188f.
+Import Qz2d1b Qz2d1c Qz1580 Qzd02.
+Import Qz2d1d Qz1757 Qz1756 Qz348 Qz250 Qz19a8 Qz184e Qzd73 Qzcfb Qzcf0 Qz1865.
+Import Qz18b2 Qz186a Qz187d Qz187e Qz1874.
+Import Qz18a5 Qz189a Qz1830 Qzb4d Qz2d1e.
+Import Qz18b1.
+Import Qz183a Qz1869 Qz2005 Qz13fa Qzd6c.
+Import Qz2d1f Qz1866 Qz2d20.
+Import Qz2d21 Qzdde.
+Import Qz2d23 Qz2004 Qzf20.
+Import Qz1755 Qz150d Qzd71.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
@@ -2998,7 +10416,7 @@ Qed.
 (* The same, with the site given by the transaction's fresh call and caller path (as in the guarded warming framework). *)
 Lemma guarded_journal_bound_at {F}(en mid site:state 64 F)bo arr pl rows n bs cells c log:
 code en=guest_table ->transaction_request_invariant bo arr pl rows n bs cells en ->cells c ->
-evaluate(Qz996.fresh_tx_call,en)=(None,mid) ->
+evaluate(Qz9ab.fresh_tx_call,en)=(None,mid) ->
 caller_path process_message_binding invoke_message site(transaction_after_fresh false)mid ->
 FLOOKUP(globals site)(strlit "journal")=Some(ValWord log) ->
 w2n log+journal_bytes<=w2n arr+128.
@@ -3008,9 +10426,9 @@ assert(LocalSite:reached tx_body en invoke_message site)
 by(eapply reached_trans;[eapply reached_child;[apply reached_root|apply seq_right_run;exact Fresh]|exact(cut_path_reaches _ _ _ _ _ Path)]).
 destruct(guarded_journal_bound en site bo arr pl rows n bs cells c log C Inv Cc LocalSite Js)as(E & G);lia.
 Qed.
-End Qz2d21.
+End Qz2d3c.
 
-Module Qz2d22.
+Module Qz2d3d.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -3020,30 +10438,30 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
 Local Abbreviation check := (function_body guestFn_check_transaction).
 
 Theorem returning_check_regions input ctxt s0 k out s t lower key rv bs pl rows n bo arr tx log buf cell dir floor (regions:word 64->N->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out check s ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out check s ->
 evaluate(check,s)=(Some(panSem.Return rv),t) ->lower<=clock t ->has_word s(strlit "sender")key ->
 w2n sponge_frontier<=w2n bs ->w2n bs<=floor ->w2n cell+8<=w2n bs ->w2n buf+64<=w2n tx ->
 w2n(block_key_address bs)+64<=w2n arr+128 ->w2n arr+128<=w2n tx ->
@@ -3065,17 +10483,17 @@ split;[change(ordinary_mark_layout bs pl rows n bo arr tx log buf regions(state_
 - intros b len a I A Lo Hi;change(memory(state_frame t)a=memory s a);rewrite Exit.
 exact(eq_trans(Words b len a I A Lo Hi)(First b len a I A)).
 Qed.
-End Qz2d22.
+End Qz2d3d.
 
-Module Qz2d23.
-Import Qz162.
-Import Qz1de4.
-Import Qzc39 Qz1de0.
-Import Qz1de3.
-Import Qz159.
-Import Qz4da.
+Module Qz2d3e.
+Import Qz1a0.
+Import Qz1dff.
+Import Qzc4e Qz1dfb.
+Import Qz1dfe.
+Import Qz197.
+Import Qz4b6.
 Import alignment.
-Import Qzd87 Qz4bf Qz4be.
+Import Qzd9c Qz509 Qz351.
 Import alist.
 Import Base Classical.
 Import words.
@@ -3089,26 +10507,26 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz1dde Qz1de2 Qz1dd3 Qz65.
-Import Qzd87 Qz1de3 Qz1de1 Qz50 Qz9af.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qz1df9 Qz1dfd Qz1dee Qzb5.
+Import Qzd9c Qz1dfe Qz1dfc Qza0 Qz9c4.
 Local Opaque evaluate guest_table guestAst function_body.
 Local Definition tag_write:prog 64:=Store(increment(strlit "tx")(n2w 0))(loc "t").
 Local Definition check_top:prog 64:=If(Cmp asm.NotEqual(RField 0(loc "top"))(Const(n2w 1)))(Raise(strlit "TxErr")(Const(n2w 3)))Skip.
@@ -3131,10 +10549,10 @@ unfold has_word in Tx,Tag;rewrite Loc in Tx,Tag.
 destruct(stored_word _ after_store _ (loc "t") _ tag (increment_eval _ _ tx (n2w 0) Tx) Tag Put)as(_ & Cell & _).
 exact Cell.
 Qed.
-End Qz2d23.
+End Qz2d3e.
 
-Module Qz2d24.
-Import Qz2ff.
+Module Qz2d3f.
+Import Qz2ef.
 Import alist.
 Import Base Classical.
 Import words.
@@ -3148,29 +10566,29 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz65 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz4b8.
-Import Qzb2 Qz71 Qz2c8 Qz29a Qz29c Qz70 Qzca Qz3e.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb5 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qz34b.
+Import Qze3 Qzc1 Qz2e3 Qz2bb Qz2bd Qzc0 Qz112 Qz8e.
 Import alignment.
-Import Qzc8f Qz1dde Qz1ddf Qz10d2 Qz321 Qz4be Qz4bf Qz17dc.
-Import Qz1de1 Qz1de4 Qz2c8 Qzd87.
+Import Qzca4 Qz1df9 Qz1dfa Qz10ee Qz311 Qz351 Qz509 Qz17f3.
+Import Qz1dfc Qz1dff Qz2e3 Qzd9c.
 Local Abbreviation choice:=(Seq decode_recipient_choice(Seq write_recipient recipient_suffix)).
 Local Opaque evaluate guest_table guestAst.
 Local Example choice_scoped:prefix_target recipient_mark [strlit "t"; strlit "tx"]after_slices=Some choice.
@@ -3178,12 +10596,12 @@ Proof. reflexivity. Qed.
 Local Lemma tag_before_choice {F}:@record_prefix_frame 8 F(before_mark recipient_mark after_slices).
 Proof.
 cbv [after_slices slices_binding after_tx_alloc binding_continuation transaction_alloc prefix_target binding_name recipient_mark rlp_decoder function_body guestFn_decode_transaction_rlp body before_mark].
-repeat first [apply ProofBatch0086.Qz1de1.prefix_read;reflexivity|
-apply ProofBatch0086.Qz1de1.prefix_store;split;vm_compute;discriminate ||reflexivity|
-apply ProofBatch0086.Qz1de1.prefix_seq;[reflexivity| |]|apply ProofBatch0086.Qz1de1.prefix_if|
-apply ProofBatch0086.Qz1de1.prefix_decl;[discriminate|]|
-apply ProofBatch0086.Qz1de1.prefix_framed_call;[lia|first [exact(@scalar_word_frame F)|exact(@scalar_value_frame F)|exact(@fixed_item_frame F)|exact(@to_item_frame F)]]|
-apply ProofBatch0086.Qz1de1.prefix_bind;[lia|discriminate|exact(@bytes_item_frame F)|]].
+repeat first [apply ProofBatch0086.Qz1dfc.prefix_read;reflexivity|
+apply ProofBatch0086.Qz1dfc.prefix_store;split;vm_compute;discriminate ||reflexivity|
+apply ProofBatch0086.Qz1dfc.prefix_seq;[reflexivity| |]|apply ProofBatch0086.Qz1dfc.prefix_if|
+apply ProofBatch0086.Qz1dfc.prefix_decl;[discriminate|]|
+apply ProofBatch0086.Qz1dfc.prefix_framed_call;[lia|first [exact(@scalar_word_frame F)|exact(@scalar_value_frame F)|exact(@fixed_item_frame F)|exact(@to_item_frame F)]]|
+apply ProofBatch0086.Qz1dfc.prefix_bind;[lia|discriminate|exact(@bytes_item_frame F)|]].
 Qed.
 Theorem tag_at_recipient_choice {F}(en b:state 64 F) tx hp fp sp:
 mapped en ->has_word en(strlit "tx")tx ->aligned 3 tx ->arena_pointers en hp fp sp ->ordered_arenas hp fp sp ->w2n tx+400<=w2n hp ->
@@ -3196,9 +10614,9 @@ destruct(tag_before_choice en z tx hp fp sp M P O T A Fit E)as(_ & Words).
 unfold gas_cell;rewrite <-(f_equal fst Data:memory z=memory b),Words;[reflexivity|rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia].
 - exact(checked_path_slots _ _ _ _ _ _ Route choice_scoped _ (or_introl eq_refl)).
 Qed.
-End Qz2d24.
+End Qz2d3f.
 
-Module Qz2d25.
+Module Qz2d40.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3206,19 +10624,19 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem.
-Import Qz3 Qz7f Qz3d Qz29f Qzdb Qz346 Qz4c Qz3e Qz5d3 Qz5d4 Qz5df Qz1a3 Qz5 Qz4ba Qz8c Qz7e Qz1.
+Import Qzd Qzc4 Qz8b Qz2c0 Qz12c Qz336 Qz9c Qz8e Qz5cc Qz5ce Qz5cf Qz1e3 Qzf Qz34f Qzc7 Qz1d0 Qzb.
 Open Scope N_scope.
 
 Import lemmas.
 Import asm.
-Import Qz73b Qz46 Qz163 Qz64 Qz4d Qz63 Qz36.
-Import Qz73c Qz3c Qz1b Qz60 Qz58 Qz159 Qz191 Qz31 Qz465 Qz1a2 Qz194.
+Import Qz5d0 Qz96 Qz1a1 Qzb4 Qz9d Qzb0 Qz79.
+Import Qz5db Qz8a Qz22 Qzb1 Qza8 Qz197 Qz1d1 Qz76 Qz5cd Qz1e2 Qz1d4.
 Import panProps.
 Import Ast.
-Import Qz67 Qz18d Qz65 Qz17 Qzd7 Qz131 Qz49.
-Import Qz1dd2.
-Import Qz1dd3 Qz3b5 Qz39a Qz248 Qz2c8 Qz1ddd Qz195 Qz2a0 Qz19b Qz1c8.
-Import Qz1dde.
+Import Qzb7 Qz1cc Qzb5 Qz1e Qz128 Qz171 Qz99.
+Import Qz1ded.
+Import Qz1dee Qz3dd Qz3c5 Qz24e Qz2e3 Qz1df8 Qz1d5 Qz2c1 Qz1db Qz209.
+Import Qz1df9.
 Local Opaque evaluate guest_table guestAst recipient_suffix.
 Lemma setcode_recipient_value {F}(s t:state 64 F) tx arr j count lo hi (tab:word 64):
 mapped s ->has_word s(strlit "tx")tx ->has_word s(strlit "arr")arr ->has_word s(strlit "k")(n2w j) ->
@@ -3239,10 +10657,10 @@ lazymatch type of Body with evaluate(_,?st)=_=>set(en:=st)in * end.
 destruct(address_from_descriptor_table en z arr count lo hi j tab val M ltac:(reflexivity) ltac:(reflexivity) ltac:(reflexivity) Rows J End Body)as(key & -> & Range).
 exists key;exact(conj(bind_same _ _ _)Range).
 Qed.
-End Qz2d25.
+End Qz2d40.
 
-Module Qz2d26.
-Import Qz5f.
+Module Qz2d41.
+Import Qzaf.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3250,22 +10668,22 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem.
-Import Qz3 Qz7f Qz3d Qz29f Qzdb Qz346 Qz4c Qz3e Qz5d3 Qz5d4 Qz5df Qz1a3 Qz5 Qz4ba Qz8c Qz7e Qz1.
+Import Qzd Qzc4 Qz8b Qz2c0 Qz12c Qz336 Qz9c Qz8e Qz5cc Qz5ce Qz5cf Qz1e3 Qzf Qz34f Qzc7 Qz1d0 Qzb.
 Open Scope N_scope.
 
 Import lemmas.
 Import asm.
-Import Qz73b Qz46 Qz163 Qz64 Qz4d Qz63 Qz36.
-Import Qz73c Qz3c Qz1b Qz60 Qz58 Qz159 Qz191 Qz31 Qz465 Qz1a2 Qz194.
+Import Qz5d0 Qz96 Qz1a1 Qzb4 Qz9d Qzb0 Qz79.
+Import Qz5db Qz8a Qz22 Qzb1 Qza8 Qz197 Qz1d1 Qz76 Qz5cd Qz1e2 Qz1d4.
 Import panProps.
 Import Ast.
-Import Qz67 Qz18d Qz65 Qz17 Qzd7 Qz131 Qz49.
-Import Qz1dd2.
-Import Qz1dd3 Qz3b5 Qz39a Qz248 Qz2c8 Qz1ddd Qz195 Qz2a0 Qz19b Qz1c8.
-Import Qz1dde Qz1de1 Qzc8f Qz399 Qz2ff Qz321 Qz4b8 Qz3a5 Qz39b Qz1b0.
+Import Qzb7 Qz1cc Qzb5 Qz1e Qz128 Qz171 Qz99.
+Import Qz1ded.
+Import Qz1dee Qz3dd Qz3c5 Qz24e Qz2e3 Qz1df8 Qz1d5 Qz2c1 Qz1db Qz209.
+Import Qz1df9 Qz1dfc Qzca4 Qz3c4 Qz2ef Qz311 Qz34b Qz348 Qz3c6 Qz1f1.
 Import alignment.
 Local Opaque evaluate guest_table guestAst recipient_suffix.
-Import Qz2d25 Qz70.
+Import Qz2d40 Qzc0.
 Local Example returns_tx:returns_local(strlit "tx")recipient_suffix=true.
 Proof. vm_compute;reflexivity. Qed.
 Lemma decoder_recipient_tag {F}(s t:state 64 F):
@@ -3288,10 +10706,10 @@ intros Mb Exec Tx A K Rows J End Al P O Fit.
 destruct(returning_sequence decode_recipient_choice _ b fin ret eq_refl Exec)as(c & Read & Rest).
 destruct(returning_sequence write_recipient _ c fin ret eq_refl Rest)as(after & Put & Tail).
 assert(Choice:@record_prefix_frame 8 F decode_recipient_choice).
-{ unfold decode_recipient_choice;apply ProofBatch0086.Qz1de1.prefix_if;unfold read_recipient_arm,width_call;
-apply ProofBatch0086.Qz1de1.prefix_framed_call;try lia;[apply fixed_item_frame|apply to_item_frame]. }
+{ unfold decode_recipient_choice;apply ProofBatch0086.Qz1dfc.prefix_if;unfold read_recipient_arm,width_call;
+apply ProofBatch0086.Qz1dfc.prefix_framed_call;try lia;[apply fixed_item_frame|apply to_item_frame]. }
 destruct(Choice b c tx hp fp sp Mb P O Tx Al Fit Read)as(Pc & Prev).
-assert(T:has_word c(strlit "tx")tx)by(unfold has_word;rewrite(Qz3e.framed_sound (strlit "tx") decode_recipient_choice eq_refl _ _ _ Read Logic.I);exact Tx).
+assert(T:has_word c(strlit "tx")tx)by(unfold has_word;rewrite(Qz8e.framed_sound (strlit "tx") decode_recipient_choice eq_refl _ _ _ Read Logic.I);exact Tx).
 assert(Ta:has_word after(strlit "tx")tx)by(unfold has_word;rewrite(proj1(store_keeps_bindings _ _ _ _ Put));exact T).
 assert(Pa:arena_pointers after hp fp sp)by(unfold arena_pointers;rewrite(proj2(store_keeps_bindings _ _ _ _ Put));exact Pc).
 pose proof(recipient_tail_preserves_record after fin tx hp fp sp ret (mapped_preserved _ _ _ _ Put (mapped_preserved _ _ _ _ Read Mb))
@@ -3307,17 +10725,17 @@ destruct(stored_word c after _ (loc "w") _ key (increment_eval c _ tx (n2w 152) 
 exists key;split;[eapply(returns_local_sound _ _ returns_tx);[exact Ta|exact Tail]|split;[|exact Bounds]].
 unfold gas_cell;rewrite Keep by lia;exact Cell.
 Qed.
-End Qz2d26.
+End Qz2d41.
 
-Module Qz2d27.
-Import Qz162.
-Import Qz1de4.
-Import Qzc39 Qz1de0.
-Import Qz1de3.
-Import Qz159.
-Import Qz4da.
+Module Qz2d42.
+Import Qz1a0.
+Import Qz1dff.
+Import Qzc4e Qz1dfb.
+Import Qz1dfe.
+Import Qz197.
+Import Qz4b6.
 Import alignment.
-Import Qzd87 Qz4bf Qz4be.
+Import Qzd9c Qz509 Qz351.
 Import alist.
 Import Base Classical.
 Import words.
@@ -3331,25 +10749,25 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz1dde Qz1de2 Qz1dd3 Qz65.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qz1df9 Qz1dfd Qz1dee Qzb5.
 Local Example read_path:prefix_target recipient_mark [strlit "tx";strlit "lst"] after_slices=
 Some(Seq decode_recipient_choice(Seq write_recipient recipient_suffix)).
 Proof. reflexivity. Qed.
@@ -3408,7 +10826,7 @@ Local Example tx_outer_slots:prefix_target(binding_name "tx")[strlit "p";strlit 
 Proof. reflexivity. Qed.
 Local Example tx_before_heap:call_global_check heap_key(enabled decoder_heap_readers)(before_mark(binding_name "tx")rlp_decoder)=true.
 Proof. vm_compute;reflexivity. Qed.
-Import Qz2d23 Qz2d24 Qz2d26.
+Import Qz2d3e Qz2d3f Qz2d41.
 Theorem allocated_recipient_with_tag {F}(s t:state 64 F)ret:
 mapped s ->guest_arenas s ->evaluate(rlp_decoder,s)=(Some(panSem.Return ret),t) ->
 exists b pre tx arr count j,reached rlp_decoder s slices_binding b /\reached rlp_decoder s decode_recipient_choice pre /\has_word pre(strlit "tx")tx /\
@@ -3526,17 +10944,17 @@ assert(Cast:w2n(n2w limit:word 64)=limit)by(rewrite w2n_n2w,N.mod_small;auto).
 destruct(Read _ _ (n2w limit)(Cells data sz V1 V2 ltac:(lia)) ltac:(rewrite End,Cast;reflexivity ||lia))as(key & Ret & W & Bounds & Typed).
 exists key;split;[exact Ret|split;[exact W|split;[|intro Tag;destruct(Typed Tag);lia]]];destruct Bounds as[Z|(D & E)];[left;exact Z|right;rewrite Cast in E;split;[lia|exact E]].
 Qed.
-End Qz2d27.
+End Qz2d42.
 
-Module Qz2d28.
-Import Qz162.
-Import Qz1de4.
-Import Qzc39 Qz1de0.
-Import Qz1de3.
-Import Qz159.
-Import Qz4da.
+Module Qz2d43.
+Import Qz1a0.
+Import Qz1dff.
+Import Qzc4e Qz1dfb.
+Import Qz1dfe.
+Import Qz197.
+Import Qz4b6.
 Import alignment.
-Import Qzd87 Qz4bf Qz4be.
+Import Qzd9c Qz509 Qz351.
 Import alist.
 Import Base Classical.
 Import words.
@@ -3550,26 +10968,26 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz1dde Qz1de2 Qz1dd3 Qz65.
-Import Qz2d27.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qz1df9 Qz1dfd Qz1dee Qzb5.
+Import Qz2d42.
 Local Lemma transaction_input_locals {F}(en:state 64 F) name body pc params sh (p len:word 64):
 FLOOKUP guest_table name=Some([(strlit "p",One);(strlit "len",One)],(body,One)) ->
 lookup_code guest_table name [ValWord p;ValWord len]=Some(pc,(params,sh)) ->
@@ -3580,7 +10998,7 @@ has_word s(strlit "len")len ->evaluate(rlp_decoder,s)=(Some(panSem.Return rv),t)
 Proof.
 intros Len Run;destruct(N.eq_dec(w2n len)0)as[Zero|Pos];[|lia].
 assert(Eq:len=n2w 0)by(rewrite <-(n2w_w2n len),Zero;reflexivity);subst len.
-lazymatch eval hnf in rlp_decoder with Seq ?p ?q=>destruct(seq_return_after p q s t rv (Qze6.all_returns_sound (fun _=>false)(fun _=>False) ltac:(intros;discriminate) p eq_refl) Run)as(u & Guard & _) end.
+lazymatch eval hnf in rlp_decoder with Seq ?p ?q=>destruct(seq_return_after p q s t rv (Qz137.all_returns_sound (fun _=>false)(fun _=>False) ltac:(intros;discriminate) p eq_refl) Run)as(u & Guard & _) end.
 rewrite evaluate_eqn in Guard;cbn [evaluate_body eval]in Guard;rewrite Len in Guard.
 change(evaluate(Raise(strlit "TxErr")(Const(n2w 1)),s)=(None,u))in Guard;rewrite evaluate_eqn in Guard;cbn[evaluate_body eval]in Guard;
 repeat match type of Guard with context[match ?x with _=>_ end]=>destruct x in Guard end;discriminate.
@@ -3625,9 +11043,9 @@ exists key,rv=ValWord base /\gas_cell t base 152=panSem.Word key /\
 Proof.
 intros M Aren P Len H Fit Run;destruct(transaction_recipient_with_type s t rv p len base M Aren P Len H Fit Run)as(key & V & W & B & _);exists key;auto.
 Qed.
-End Qz2d28.
+End Qz2d43.
 
-Module Qz2d29.
+Module Qz2d44.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3637,12 +11055,12 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
 Definition iteration_pointer_address:exp 64:=Op Add[loc "ptxs";scaled_index].
@@ -3663,9 +11081,9 @@ change(extra.OPT_MMAP(eval s)[panLang.Load One iteration_pointer_address;panLang
 cbn[extra.OPT_MMAP]in Args;destruct(eval s(panLang.Load One iteration_pointer_address))as[a|]eqn:A;[|discriminate];destruct(eval s(panLang.Load One iteration_length_address))as[b|]eqn:B;[|discriminate].
 pose proof(successful_descriptor_load s _ _ _ _ Pa P A)as ->;pose proof(successful_descriptor_load s _ _ _ _ La L B)as ->;injection Args as <-;exists p,len;auto.
 Qed.
-End Qz2d29.
+End Qz2d44.
 
-Module Qz2d2a.
+Module Qz2d45.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3675,14 +11093,14 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a.
-Theorem decoder_before_dispatch_binding {F}(start u:state 64 F):mapped start ->reached Qz1d.entry_call start tx_call u ->
-exists iter ls rv last,reached Qz1d.entry_call start tx_iteration iter /\reached tx_iteration iter tx_call u /\
-Qz7e.entry_call iter (strlit "decode_transaction") decode_args tx_decoder_body ls One /\
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f.
+Theorem decoder_before_dispatch_binding {F}(start u:state 64 F):mapped start ->reached Qz15.entry_call start tx_call u ->
+exists iter ls rv last,reached Qz15.entry_call start tx_iteration iter /\reached tx_iteration iter tx_call u /\
+Qz1d0.entry_call iter (strlit "decode_transaction") decode_args tx_decoder_body ls One /\
 evaluate(tx_decoder_body,set_locals ls(dec_clock iter))=(Some(panSem.Return rv),last) /\
 FLOOKUP(locals u)(strlit "tx")=Some rv /\ globals u=globals last /\memory u=memory last /\memaddrs u=memaddrs last /\
 FLOOKUP(locals u)(strlit "i")=FLOOKUP(locals iter)(strlit "i").
@@ -3702,9 +11120,9 @@ exists iter,ls,rv,last;split;[exact At|split;[|split;[exists vs;auto|split;[exac
 { eapply reached_child;[eapply reached_child;[eapply reached_child;[apply reached_root|exact Bind]|exact Sk]|exact Left]. }
 repeat split;cbn [set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity.
 Qed.
-End Qz2d2a.
+End Qz2d45.
 
-Module Qz2d2b.
+Module Qz2d46.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3714,29 +11132,29 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qz436 Qzc93 Qz2d28 Qzc7a Qz2d29 Qzbf2.
-Import Qz198c Qz2d2a.
+Import Qz45e Qzca8 Qz2d43 Qzc8f Qz2d44 Qzc07.
+Import Qz19a3 Qz2d45.
 Theorem dispatch_decoder_recipient_with_type {F}(start u:state 64 F):
-mapped start ->reached Qz1d.entry_call start tx_call u ->
-(forall iter,reached Qz1d.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
-exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz1d.entry_call start tx_iteration iter /\
+mapped start ->reached Qz15.entry_call start tx_call u ->
+(forall iter,reached Qz15.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
+exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz15.entry_call start tx_iteration iter /\
 extra.OPT_MMAP (eval iter) decode_args=Some[ValWord p;ValWord len] /\heap_ptr_at iter base /\
 has_word u(strlit "tx")base /\gas_cell u base 152=panSem.Word key /\
 (key=n2w 0 \/w2n p<=w2n key /\w2n key+27<=w2n base /\w2n key+20<=w2n p+w2n len) /\
 (gas_cell u base 0=Word(n2w 4) ->w2n p<=w2n key) /\w2n sponge_frontier<=w2n base /\exists next fp sp,arena_pointers u next fp sp /\ordered_arenas next fp sp /\w2n base+400<=w2n next.
 Proof.
-intros M R Bounds;destruct(Qz2d2a.decoder_before_dispatch_binding start u M R)as(iter & ls & rv & last & At & Path & Enter & Run & Tx & G & Mem & Dom & I).
+intros M R Bounds;destruct(Qz2d45.decoder_before_dispatch_binding start u M R)as(iter & ls & rv & last & At & Path & Enter & Run & Tx & G & Mem & Dom & I).
 destruct(Bounds iter At Path)as(arr & n & j & pl & base & Arr & Ord & J & Rows & Aren & Hp & Fit).
 pose proof(path_mapped _ _ _ _ M At)as Mi.
 destruct Enter as(vs & Args & L & Tick);destruct(iteration_span_arguments iter arr n j pl vs Arr Ord J Rows Args)as(p & len & -> & End).
 assert(Fn:FLOOKUP guest_table(strlit "decode_transaction")=Some([(strlit "p",One);(strlit "len",One)],(tx_decoder_body,One)))by(vm_compute;reflexivity).
 rewrite(proj1 Mi)in L.
-destruct(Qz2d28.transaction_input_locals (dec_clock iter) _ _ _ _ _ p len Fn L)as(P & Len).
+destruct(Qz2d43.transaction_input_locals (dec_clock iter) _ _ _ _ _ p len Fn L)as(P & Len).
 assert(Ain:guest_arenas(set_locals ls(dec_clock iter)))by(destruct Aren as(h & f & sp & Gs & Regions);exists h,f,sp;exact(conj Gs Regions)).
 destruct(transaction_recipient_with_type (set_locals ls(dec_clock iter)) last rv p len base Mi Ain P Len Hp ltac:(lia) Run)as(key & -> & Cell & Safe & Typed).
 destruct Aren as(old & fp & sp & Ptr & OrdA);unfold heap_ptr_at in Hp;rewrite(proj1 Ptr)in Hp;injection Hp as <-.
@@ -3749,9 +11167,9 @@ exists next,fp,sp;split;[unfold arena_pointers;rewrite G;exact Last|auto].
 Qed.
 
 Theorem dispatch_decoder_recipient_span_on_path {F}(start u:state 64 F):
-mapped start ->reached Qz1d.entry_call start tx_call u ->
-(forall iter,reached Qz1d.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
-exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz1d.entry_call start tx_iteration iter /\
+mapped start ->reached Qz15.entry_call start tx_call u ->
+(forall iter,reached Qz15.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
+exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz15.entry_call start tx_iteration iter /\
 extra.OPT_MMAP (eval iter) decode_args=Some[ValWord p;ValWord len] /\heap_ptr_at iter base /\
 has_word u(strlit "tx")base /\gas_cell u base 152=panSem.Word key /\
 (key=n2w 0 \/w2n p<=w2n key /\w2n key+27<=w2n base /\w2n key+20<=w2n p+w2n len) /\
@@ -3763,9 +11181,9 @@ exists iter,p,len,base,key;exact(conj Path(conj At(conj Args(conj Hp(conj Tx(con
 Qed.
 
 Theorem dispatch_decoder_recipient_on_path {F}(start u:state 64 F):
-mapped start ->reached Qz1d.entry_call start tx_call u ->
-(forall iter,reached Qz1d.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
-exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz1d.entry_call start tx_iteration iter /\
+mapped start ->reached Qz15.entry_call start tx_call u ->
+(forall iter,reached Qz15.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter) ->
+exists iter p len base key,reached tx_iteration iter tx_call u /\reached Qz15.entry_call start tx_iteration iter /\
 extra.OPT_MMAP (eval iter) decode_args=Some[ValWord p;ValWord len] /\heap_ptr_at iter base /\
 has_word u(strlit "tx")base /\gas_cell u base 152=panSem.Word key /\
 (key=n2w 0 \/w2n p<=w2n key /\w2n key+27<=w2n base) /\
@@ -3776,9 +11194,9 @@ as(iter & p & len & base & key & Path & At & Args & Hp & Tx & Cell & K & Rest).
 exists iter,p,len,base,key;split;[exact Path|split;[exact At|split;[exact Args|split;[exact Hp|split;[exact Tx|split;[exact Cell|]]]]]].
 split;[destruct K as[Zero|(Low & High & _)];auto|exact Rest].
 Qed.
-End Qz2d2b.
+End Qz2d46.
 
-Module Qz2d2c.
+Module Qz2d47.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3788,20 +11206,20 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzc7c Qz195.
-Import Qz399 Qz436 Qz162 Qz46.
+Import Qzc91 Qz1d5.
+Import Qz3c4 Qz45e Qz1a0 Qz96.
 Definition process_recipient_layout {F}(s:state 64 F) tx key:=
 has_word s(strlit "tx")tx /\gas_cell s tx 152=panSem.Word key /\
 (key=n2w 0 \/w2n key+27<=w2n tx) /\w2n sponge_frontier<=w2n tx /\
 exists hp fp sp,arena_pointers s hp fp sp /\ordered_arenas hp fp sp /\w2n tx+400<=w2n hp.
-End Qz2d2c.
+End Qz2d47.
 
-Module Qz2d2d.
+Module Qz2d48.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3811,25 +11229,25 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzc7c Qz195.
+Import Qzc91 Qz1d5.
 Lemma process_call_transaction {F}(s en:state 64 F) tx:
 code s=guest_table ->has_word s(strlit "tx")tx ->child_run tx_call s tx_body en ->has_word en(strlit "tx")tx.
 Proof.
 intros C Tx Edge;unfold tx_call in Edge;inversion Edge;subst.
-match goal with H:Qz7e.entry_call _ _ _ _ _ _ |- _=>destruct H as(vs & A & L & _)end.
+match goal with H:Qz1d0.entry_call _ _ _ _ _ _ |- _=>destruct H as(vs & A & L & _)end.
 cbn [extra.OPT_MMAP loc eval]in A;rewrite Tx in A;destruct(FLOOKUP(locals s)(strlit "i"))as[i|]in A;[injection A as <-|discriminate].
 assert(Fn:FLOOKUP guest_table(strlit "process_transaction")=Some([(strlit "tx",One);(strlit "index",One)],(tx_body,One)))by(vm_compute;reflexivity).
 unfold lookup_code in L;rewrite C,Fn in L;destruct(_ && _)%bool in L;[injection L as <- <-|discriminate L].
 reflexivity.
 Qed.
-End Qz2d2d.
+End Qz2d48.
 
-Module Qz2d2e.
+Module Qz2d49.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -3839,15 +11257,15 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qz31c Qz2d2b Qz2d29 Qz198c Qzc7c Qz2d2c Qz2d2d Qz436.
+Import Qz30c Qz2d46 Qz2d44 Qz19a3 Qzc91 Qz2d47 Qz2d48 Qz45e.
 
 Lemma bounded_iteration_pointer {F}(s:state 64 F)p len:
 iteration_input_bounded s ->extra.OPT_MMAP(eval s)decode_args=Some[ValWord p;ValWord len] ->
@@ -3864,14 +11282,14 @@ rewrite(successful_descriptor_load s _ _ _ _ Pa P A)in Args;injection Args as ->
 Qed.
 
 Theorem process_recipient_warming_origin {F}(start en:state 64 F) lower (floor:N):
-mapped start ->reached Qz1d.entry_call start tx_body en ->
+mapped start ->reached Qz15.entry_call start tx_body en ->
 lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter /\forall hp,heap_ptr_at iter hp ->floor<=w2n hp) ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter /\forall hp,heap_ptr_at iter hp ->floor<=w2n hp) ->
 exists tx key,floor<=w2n tx /\process_recipient_layout en tx key /\aligned 3 tx /\(key=n2w 0 \/w2n sponge_frontier<=w2n key).
 Proof.
 intros M R Cut Bounds;destruct(reached_transaction_caller_edge start en M R)as(u & At & Edge & G & Mem & Dom & I).
 pose proof(path_clock_bound _ _ _ _ (reached_child _ _ _ _ _ _ (reached_root _ _) Edge))as Tu.
-assert(OnPath:forall iter,reached Qz1d.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->
+assert(OnPath:forall iter,reached Qz15.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->
 iteration_input_bounded iter /\forall hp,heap_ptr_at iter hp ->floor<=w2n hp).
 { intros iter Site To;apply Bounds;[pose proof(path_clock_bound _ _ _ _ To);lia|exact Site]. }
 destruct(dispatch_decoder_recipient_on_path start u M At (fun iter Site To=>proj1(OnPath iter Site To)))
@@ -3890,14 +11308,14 @@ Qed.
 
 
 Theorem creation_recipient_excludes_setcode {F}(start en:state 64 F) lower tx:
-mapped start ->reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+mapped start ->reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
 has_word en(strlit "tx")tx ->gas_cell en tx 152=panSem.Word(n2w 0) ->gas_cell en tx 0<>panSem.Word(n2w 4).
 Proof.
 intros M R Cut Input Name Zero Is4.
 destruct(reached_transaction_caller_edge start en M R)as(u & At & Edge & G & Mem & Dom & I).
 pose proof(path_clock_bound _ _ _ _ (reached_child _ _ _ _ _ _ (reached_root _ _) Edge))as Tu.
-assert(Bounds:forall iter,reached Qz1d.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter).
+assert(Bounds:forall iter,reached Qz15.entry_call start tx_iteration iter ->reached tx_iteration iter tx_call u ->iteration_input_bounded iter).
 { intros iter Site To;apply Input;[pose proof(path_clock_bound _ _ _ _ To);lia|exact Site]. }
 destruct(dispatch_decoder_recipient_with_type start u M At Bounds)as(iter & p & len & base & key & To & Site & Args & Hp & Tx & Cell & _ & Typed & _).
 pose proof(process_call_transaction u en base (proj1(path_mapped _ _ _ _ M At))Tx Edge)as Bound.
@@ -3907,9 +11325,9 @@ rewrite Zero in Cell;injection Cell as <-.
 specialize(Typed Is4);pose proof(bounded_iteration_pointer iter p len (Bounds iter Site To)Args)as Floor.
 change(w2n p<=0)in Typed;change(w2n sponge_frontier)with 2701132496 in Floor;lia.
 Qed.
-End Qz2d2e.
+End Qz2d49.
 
-Module Qz2d2f.
+Module Qz2d4a.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3919,26 +11337,26 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
 Import alignment.
-Import Qz19a3 Qzd55 Qzd24 Qz40a Qz2d2e Qz2d2c Qz198c Qz436.
+Import Qz19ba Qzd6a Qzd39 Qz432 Qz2d49 Qz2d47 Qz19a3 Qz45e.
 Section Guarded.
 Context {F:Type}(start first:state 64 F)(lower:N)(bo arr pl rows n bs ws:word 64).
 Local Abbreviation guard:=(guarded_transaction_state first bo arr pl rows n bs ws).
 Hypothesis M:mapped start.
 Hypothesis B:base_addr start=n2w sourceBase.
-Hypothesis U:unpaired_releases_from Qz1d.entry_call start lower.
-Hypothesis P:saved_pair_words Qz1d.entry_call start lower.
-Hypothesis Seed:forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
-Hypothesis Body:forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
+Hypothesis U:unpaired_releases_from Qz15.entry_call start lower.
+Hypothesis P:saved_pair_words Qz15.entry_call start lower.
+Hypothesis Seed:forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
+Hypothesis Body:forall u v rv,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
 lower<=clock v ->guard u ->guard v.
 
-Lemma guarded_iteration iter:reached Qz1d.entry_call start tx_iteration iter ->lower<=clock iter ->guard iter.
+Lemma guarded_iteration iter:reached Qz15.entry_call start tx_iteration iter ->lower<=clock iter ->guard iter.
 Proof.
 intros At Cut;destruct(recover_sole_parent _ _ _ _ _ (proj1 transaction_loop_origins)(proj1 M)At eq_refl)as(head & Loop & Edge).
 inversion Edge;subst.
@@ -3955,8 +11373,8 @@ split;[exact(mapped_preserved _ _ _ _ Run Mu)|split;[split|exact(conj(eq_trans E
 Qed.
 
 Theorem guarded_decoder_origin en:
-reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
 exists tx key,w2n arr+128<=w2n tx /\process_recipient_layout en tx key /\aligned 3 tx /\
 (key=n2w 0 \/w2n sponge_frontier<=w2n key).
 Proof.
@@ -3967,9 +11385,9 @@ destruct Out as(h & buf & block & tab & _ & _ & _ & _ & (_ & _ & (top & Ptr & Bo
 intros hp H;unfold heap_ptr_at in H;rewrite Ptr in H;injection H as <-;lia.
 Qed.
 End Guarded.
-End Qz2d2f.
+End Qz2d4a.
 
-Module Qz2d30.
+Module Qz2d4b.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3979,34 +11397,34 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
 Import alignment.
-Import Qz19a3 Qzd55 Qzd24 Qz40a Qz2d2e Qz2d2c Qz198c Qz436.
-Import Qz2d2f Qz184d Qzb38 Qz17dc Qz511 Qzbe8 Qz2208.
+Import Qz19ba Qzd6a Qzd39 Qz432 Qz2d49 Qz2d47 Qz19a3 Qz45e.
+Import Qz2d4a Qz1864 Qzb4d Qz17f3 Qz50a Qzbfd Qz2223.
 Section Guarded.
 Context {F:Type}(start first:state 64 F)(lower:N)(bo arr pl rows n bs ws:word 64).
 Local Abbreviation guard:=(guarded_transaction_state first bo arr pl rows n bs ws).
 Hypothesis M:mapped start.
 Hypothesis B:base_addr start=n2w sourceBase.
-Hypothesis U:unpaired_releases_from Qz1d.entry_call start lower.
-Hypothesis P:saved_pair_words Qz1d.entry_call start lower.
-Hypothesis Seed:forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
-Hypothesis Body:forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
+Hypothesis U:unpaired_releases_from Qz15.entry_call start lower.
+Hypothesis P:saved_pair_words Qz15.entry_call start lower.
+Hypothesis Seed:forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
+Hypothesis Body:forall u v rv,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
 lower<=clock v ->guard u ->guard v.
 
 
 
 End Guarded.
-End Qz2d30.
+End Qz2d4b.
 
-Module Qz2d31.
-Import Qz2b7.
-Import Qz2ff.
+Module Qz2d4c.
+Import Qz255.
+Import Qz2ef.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4020,30 +11438,30 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz65 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz4b8.
-Import Qzb2 Qz71 Qz2c8 Qz29a Qz29c Qz70 Qzca Qz3e.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb5 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qz34b.
+Import Qze3 Qzc1 Qz2e3 Qz2bb Qz2bd Qzc0 Qz112 Qz8e.
 Import alignment.
-Import Qzc8f Qz1dde Qz1ddf Qz10d2 Qz321 Qz4be Qz4bf Qz17dc.
-Import Qz18c2 Qz1242 Qz1240 Qz39e.
-Import Qz1de0 Qz18c1 Qza8 Qz29b.
+Import Qzca4 Qz1df9 Qz1dfa Qz10ee Qz311 Qz351 Qz509 Qz17f3.
+Import Qz18d9 Qz1257 Qz1255 Qz3c9.
+Import Qz1dfb Qz18d8 Qzd9 Qz2bc.
 Definition clear_tx:=Call(Some(None,None))(strlit "memzero")[Var Local tx_key;Const(n2w 400)]:prog 64.
 Definition save_input off k:=Store(increment tx_key(n2w off))(Var Local k):prog 64.
 Example clear_to_extent:after_tx_alloc=Seq clear_tx(Seq(save_input 384(strlit "p"))(Seq(save_input 392(strlit "len"))after_source_extent)).
@@ -4094,9 +11512,9 @@ unfold gas_cell;rewrite<-(f_equal fst Same:memory z=memory b),(Keep (tx+n2w off)
 - intro E;apply(f_equal w2n)in E;rewrite Off,frame_slot_offset in E by(pose proof(w2n_lt hp);lia);lia.
 - intro E;apply(f_equal w2n)in E;rewrite Off,frame_slot_offset in E by(pose proof(w2n_lt hp);lia);lia.
 Qed.
-End Qz2d31.
+End Qz2d4c.
 
-Module Qz2d32.
+Module Qz2d4d.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4110,29 +11528,29 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz68 Qz65 Qzc39 Qz123d Qz3e Qz18c1 Qz1ca4.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qzb8 Qzb5 Qzc4e Qz1252 Qz8e Qz18d8 Qz1cbf.
 Example nfields_range:pvrange(strlit "nfields")(binding_name "lst")after_tx_alloc 0 18446744073709551615=Some(9,14).
 Proof. vm_compute;reflexivity. Qed.
 
-Import Qz2d31.
+Import Qz2d4c.
 Theorem decoder_list_fields_cleared {F}(s t:state 64 F) rv hp0 fp0 sp0 src n:
 mapped s ->arena_pointers s hp0 fp0 sp0 ->ordered_arenas hp0 fp0 sp0 ->
 has_word s(strlit "p")src ->has_word s(strlit "len")n ->w2n src+w2n n<=w2n hp0 ->
@@ -4199,8 +11617,8 @@ destruct(path_seq _ _ _ _ _ _ Q7 eq_refl)as(y2 & St3 & Q8).
 destruct(path_seq _ _ _ _ _ _ Q8 eq_refl)as(y3 & Gd & Q9).
 pose proof(path_at _ _ _ _ Q9 slices_marked)as ->.
 pose proof(guard_skip _ _ _ _ _ Gd)as ->.
-assert(Pu1:has_word u1(strlit "p")src)by(unfold has_word;rewrite(Qz3e.framed_sound _ _ Fp _ _ _ Mz Logic.I);exact P1p).
-assert(Lu1:has_word u1(strlit "len")n)by(unfold has_word;rewrite(Qz3e.framed_sound _ _ Fl _ _ _ Mz Logic.I);exact L1p).
+assert(Pu1:has_word u1(strlit "p")src)by(unfold has_word;rewrite(Qz8e.framed_sound _ _ Fp _ _ _ Mz Logic.I);exact P1p).
+assert(Lu1:has_word u1(strlit "len")n)by(unfold has_word;rewrite(Qz8e.framed_sound _ _ Fl _ _ _ Mz Logic.I);exact L1p).
 destruct(store_keeps_bindings _ _ _ _ St1)as(K1 & _);destruct(store_keeps_bindings _ _ _ _ St2)as(K2 & _).
 destruct(store_keeps_bindings _ _ _ _ St3)as(K3 & _).
 assert(Mu3:mapped u3)by exact(mapped_preserved _ _ _ _ St2(mapped_preserved _ _ _ _ St1(mapped_preserved _ _ _ _ Mz M1))).
@@ -4247,9 +11665,9 @@ assert(W1:w2n src<=w2n ta)by lia;assert(W2:w2n ta+w2n tm<=w2n src+w2n n)by lia.
 split;[exact(descriptors_widen second _ _ _ _ _ _ D W1 W2)|split;[lia|split;[exact P2|split;[exact O2|split;[exact SliceRoom|]]]]].
 intros w W;apply NFb;unfold second,has_word in W;cbn[set_var set_locals locals]in W;rewrite FLOOKUP_UPDATE in W;exact W.
 Qed.
-End Qz2d32.
+End Qz2d4d.
 
-Module Qz2d33.
+Module Qz2d4e.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4263,19 +11681,19 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qz398 Qz399 Qz39c.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qz3c3 Qz3c4 Qz3c7.
 
 Lemma record_cells_distinct p i:w2n p+w2n i*24+24<=dimword 64 ->
 (indexed_word p i 24+n2w 8)%w<>(indexed_word p i 24+n2w 0)%w /\(indexed_word p i 24+n2w 16)%w<>(indexed_word p i 24+n2w 0)%w.
@@ -4330,7 +11748,7 @@ lazymatch type of Both with evaluate(_,?st)=_=>set(start:=st) in * end.
 destruct(seq_done _ _ _ _ Both) as (z & Loop & Finish).
 assert(K:has_word start(strlit "keys")base) by (unfold start,has_word;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity).
 assert(Ns:eval start slot_count=Some(ValWord count)) by (rewrite(same_count_field start s ltac:(unfold start;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity));exact Count).
-assert(Kept:forall k,Qz3e.framed k copy_keys=true ->FLOOKUP(locals z)k=FLOOKUP(locals start)k) by (intros k Ok;exact(Qz3e.framed_sound k copy_keys Ok _ _ _ Loop Logic.I)).
+assert(Kept:forall k,Qz8e.framed k copy_keys=true ->FLOOKUP(locals z)k=FLOOKUP(locals start)k) by (intros k Ok;exact(Qz8e.framed_sound k copy_keys Ok _ _ _ Loop Logic.I)).
 change(memory u(indexed_word p i 24+n2w 0)%w=panSem.Word addr);apply(finish_record_address z u p i addr base count);try assumption.
 - unfold has_word;rewrite(Kept (strlit "recs") eq_refl);unfold start;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;exact P.
 - unfold has_word;rewrite(Kept (strlit "i") eq_refl);unfold start;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;exact I.
@@ -4339,7 +11757,7 @@ change(memory u(indexed_word p i 24+n2w 0)%w=panSem.Word addr);apply(finish_reco
 - rewrite(same_count_field z start (Kept slot_key eq_refl));exact Ns.
 Qed.
 
-Import Qz67 Qz65 Qzc39 Qz1dd2 Qz5f.
+Import Qzb7 Qzb5 Qzc4e Qz1ded Qzaf.
 
 Lemma raise_guard_none {F} g eid arg tail (s t:state 64 F):
 evaluate(Seq (If g (Raise eid arg) panLang.Skip) tail,s)=(None,t) ->
@@ -4452,9 +11870,9 @@ assert(A5:has_word st5(strlit "addr")key)by(unfold st5,st4,st3,has_word;cbn[set_
 pose proof(keys_bind_address st5 u5 p i key M5 P5 I5 A5 Room Keys)as Wk.
 change(w2n(n2w 20:word 64))with 20 in K20;exists key;split;[exact Wk|split;lia].
 Qed.
-End Qz2d33.
+End Qz2d4e.
 
-Module Qz2d34.
+Module Qz2d4f.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4468,20 +11886,20 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qz398 Qz399 Qz39c.
-Import Qz67 Qz65 Qzc39 Qz1dd2 Qz5f Qz2d33.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qz3c3 Qz3c4 Qz3c7.
+Import Qzb7 Qzb5 Qzc4e Qz1ded Qzaf Qz2d4e.
 
 Lemma descriptors_frame {F}(s t:state 64 F) arr cnt lo hi:
 bounded_descriptors s arr cnt lo hi ->w2n arr+cnt*16<dimword 64 ->
@@ -4519,9 +11937,9 @@ assert(Inc:w2n(i+n2w 1)%w=w2n i+1) by (apply frame_slot_offset;lia).
 assert(RoomI:w2n p+w2n i*24+24<=dimword 64)by lia.
 destruct(outer_row_address(dec_clock s)u hp fp sp p i arr cnt lo hi M Ptr O P I Lst Desc ltac:(lia)Hi RoomI H)as(key & Wk & Kl & Kh).
 destruct(outer_arenas(dec_clock s) _ _ _ _ M Ptr O H) as (next & At & Ord & Grow).
-assert(Pu:has_word u(strlit "recs")p) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "recs") access_outer eq_refl _ _ _ H Logic.I);exact P).
+assert(Pu:has_word u(strlit "recs")p) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "recs") access_outer eq_refl _ _ _ H Logic.I);exact P).
 assert(Lu:FLOOKUP(locals u)(strlit "lst")=Some(panSem.RStruct[ValWord arr;ValWord cnt]))
-by(rewrite(Qz3e.framed_sound (strlit "lst") access_outer eq_refl _ _ _ H Logic.I);exact Lst).
+by(rewrite(Qz8e.framed_sound (strlit "lst") access_outer eq_refl _ _ _ H Logic.I);exact Lst).
 pose proof(nested_stride_sound (strlit "i") access_outer 1 eq_refl (dec_clock s) i I) as Next;rewrite H in Next.
 assert(Sep:forall cell,w2n cell<w2n p+w2n i*24 ->forall off,In off [0;8;16] ->cell<>(indexed_word p i 24+n2w off)%w).
 { intros cell L off Off Eq;assert(Sm:off<24)by(destruct Off as [<-|[<-|[<-|[]]]];lia).
@@ -4540,7 +11958,7 @@ apply(access_row_disjoint_cell(dec_clock s)u hp fp sp p i _ M Ptr O P I);[|rewri
 apply Sep;rewrite row_cell_number by lia;lia.
 Qed.
 
-Import Qz2200 Qz397 Qza6 Qza5 Qz66 Qz6f Qz6c Qz5a Qz8c Qz8b Qz97 Qz196.
+Import Qz221b Qz3c2 Qzd7 Qzd6 Qzb6 Qzbf Qzbc Qzaa Qzc7 Qzc6 Qzc8 Qz1d6.
 
 (* decode_access_list: every decoded row address lies inside the list payload (p,len) it was decoded from *)
 Theorem decoded_access_keys {F} (s t:state 64 F) ret hp fp sp src len:
@@ -4593,9 +12011,9 @@ ltac:(rewrite Length;cbn;lia) ltac:(lia) Bnd ltac:(lia) ltac:(lia))as(Keys & _).
 assert(Mem:memory_globals end_=memory_globals finish).
 { rewrite evaluate_eqn in Done;cbn [decoder_return evaluate_body] in Done;destruct(eval finish _) in Done;[|discriminate Done];destruct(_ <=? _) in Done;[injection Done as _ <-;reflexivity|discriminate Done]. }
 pose proof(returned_expression _ _ _ _ Done) as V.
-assert(Pf:has_word finish(strlit "recs")p) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "recs") access_loop eq_refl _ _ _ Loop Logic.I);exact P).
+assert(Pf:has_word finish(strlit "recs")p) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "recs") access_loop eq_refl _ _ _ Loop Logic.I);exact P).
 assert(Nf:eval finish list_count_expr=Some(ValWord count)).
-{ unfold list_count_expr in *;cbn [eval] in Cnt |- *;rewrite(Qz3e.framed_sound (strlit "lst") access_loop eq_refl _ _ _ Loop Logic.I);unfold entry;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;exact Cnt. }
+{ unfold list_count_expr in *;cbn [eval] in Cnt |- *;rewrite(Qz8e.framed_sound (strlit "lst") access_loop eq_refl _ _ _ Loop Logic.I);unfold entry;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;exact Cnt. }
 cbn [decoder_return eval extra.OPT_MMAP] in V;fold(eval finish list_count_expr) in V;rewrite Pf,Nf in V;injection V as <-.
 exists p,count;split;[reflexivity|].
 change(w2n(n2w 0:word 64))with 0 in Keys,Length.
@@ -4604,9 +12022,9 @@ exists k;split;[|exact K].
 change(memory end_(indexed_word p(n2w j)24)=panSem.Word k);rewrite(f_equal fst Mem:memory end_=memory finish).
 rewrite<-(proj1 WORD_ADD_0(indexed_word p(n2w j)24));exact W.
 Qed.
-End Qz2d34.
+End Qz2d4f.
 
-Module Qz2d35.
+Module Qz2d50.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4620,20 +12038,20 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qz398 Qz399 Qz39c.
-Import Qz67 Qz65 Qzc39 Qz1dd2 Qz5f Qz2d33.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qz3c3 Qz3c4 Qz3c7.
+Import Qzb7 Qzb5 Qzc4e Qz1ded Qzaf Qz2d4e.
 
 Lemma descriptors_frame {F}(s t:state 64 F) arr cnt lo hi:
 bounded_descriptors s arr cnt lo hi ->w2n arr+cnt*16<dimword 64 ->
@@ -4671,9 +12089,9 @@ assert(Inc:w2n(i+n2w 1)%w=w2n i+1) by (apply frame_slot_offset;lia).
 assert(RoomI:w2n p+w2n i*24+24<=dimword 64)by lia.
 destruct(outer_row_address(dec_clock s)u hp fp sp p i arr cnt lo hi M Ptr O P I Lst Desc ltac:(lia)Hi RoomI H)as(key & Wk & Kl & Kh).
 destruct(outer_arenas(dec_clock s) _ _ _ _ M Ptr O H) as (next & At & Ord & Grow).
-assert(Pu:has_word u(strlit "recs")p) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "recs") access_outer eq_refl _ _ _ H Logic.I);exact P).
+assert(Pu:has_word u(strlit "recs")p) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "recs") access_outer eq_refl _ _ _ H Logic.I);exact P).
 assert(Lu:FLOOKUP(locals u)(strlit "lst")=Some(panSem.RStruct[ValWord arr;ValWord cnt]))
-by(rewrite(Qz3e.framed_sound (strlit "lst") access_outer eq_refl _ _ _ H Logic.I);exact Lst).
+by(rewrite(Qz8e.framed_sound (strlit "lst") access_outer eq_refl _ _ _ H Logic.I);exact Lst).
 pose proof(nested_stride_sound (strlit "i") access_outer 1 eq_refl (dec_clock s) i I) as Next;rewrite H in Next.
 assert(Sep:forall cell,w2n cell<w2n p+w2n i*24 ->forall off,In off [0;8;16] ->cell<>(indexed_word p i 24+n2w off)%w).
 { intros cell L off Off Eq;assert(Sm:off<24)by(destruct Off as [<-|[<-|[<-|[]]]];lia).
@@ -4692,8 +12110,8 @@ apply(access_row_disjoint_cell(dec_clock s)u hp fp sp p i _ M Ptr O P I);[|rewri
 apply Sep;rewrite row_cell_number by lia;lia.
 Qed.
 
-Import Qz2200 Qz397 Qza6 Qza5 Qz66 Qz6f Qz6c Qz5a Qz8c Qz8b Qz97 Qz196.
-Import Qz2d34 Qz1dd2 Qz39f Qz2203.
+Import Qz221b Qz3c2 Qzd7 Qzd6 Qzb6 Qzbf Qzbc Qzaa Qzc7 Qzc6 Qzc8 Qz1d6.
+Import Qz2d4f Qz1ded Qz3ca Qz221e.
 
 (* tx_list_item returns a payload inside its descriptor *)
 Lemma list_item_slice {F}(s t:state 64 F) arr idx p n hi ret:
@@ -4773,9 +12191,9 @@ assert(T216:w2n(tx+n2w 216)%w=w2n tx+216)by(apply frame_slot_offset;lia).
 change(memory last2(indexed_word p(n2w j)24)=panSem.Word k).
 rewrite Clean;[exact W|intro X;rewrite X in RS;lia|intro X;rewrite X in RS;lia].
 Qed.
-End Qz2d35.
+End Qz2d50.
 
-Module Qz2d36.
+Module Qz2d51.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4789,27 +12207,27 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz4b Qz63 Qz194 Qz390 Qz2a5 Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c.
-Import Qz39f.
-Import Qz18f Qz17e Qz15f Qz14f Qza4 Qz3d ProtectedGlobal Qz3e Qz1 Qz31.
-Import Qzc8a Qz3a1 Qz39e Qz2b7.
-Import Qzc8c Qzc8b.
-Import Qzc8d Qz2200 Qz2204 Qz2d35 Qz2203 Qz65.
+Import Qz343 Qz1cc Qz1cb Qz9b Qzb0 Qz1d4 Qz3bb Qz258 Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7.
+Import Qz3ca.
+Import Qz1ce Qz1b8 Qz19d Qz13b Qzd5 Qz8b ProtectedGlobal Qz8e Qzb Qz76.
+Import Qzc9f Qz3cc Qz3c9 Qz255.
+Import Qzca1 Qzca0.
+Import Qzca2 Qz221b Qz221f Qz2d50 Qz221e Qzb5.
 
 (* the decoder suffix after the access arm keeps every cell below the arena outside the blob, authorization and signature fields *)
 Lemma after_access_keeps {F}(post last:state 64 F) ret tx tag next fp sp cell:
@@ -4819,8 +12237,8 @@ evaluate(after_access,post)=(Some(panSem.Return ret),last) ->memory last cell=me
 Proof.
 intros M Tx Tag Ptr O Low Out Run.
 rewrite following_access in Run;destruct(returning_sequence blob_arm _ _ _ _ eq_refl Run) as (b & Blob & Tail).
-assert(Tb:has_word b(strlit "tx")tx) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "tx") blob_arm eq_refl _ _ _ Blob Logic.I);exact Tx).
-assert(Tagb:has_word b(strlit "t")tag) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "t") blob_arm eq_refl _ _ _ Blob Logic.I);exact Tag).
+assert(Tb:has_word b(strlit "tx")tx) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "tx") blob_arm eq_refl _ _ _ Blob Logic.I);exact Tx).
+assert(Tagb:has_word b(strlit "t")tag) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "t") blob_arm eq_refl _ _ _ Blob Logic.I);exact Tag).
 assert(Kb:exists q,arena_pointers b q fp sp /\ordered_arenas q fp sp /\w2n next<=w2n q /\memory b cell=memory post cell).
 { destruct(classical_dec(tag=n2w 3)) as [->|Other].
 - exact(blob_arm_preserves post b cell tx M Tx Tag ltac:(intros d D;apply Out;lia) Blob next fp sp Ptr O Low).
@@ -4829,7 +12247,7 @@ exists next;split;[exact Ptr|split;[exact O|split;[lia|reflexivity]]]. }
 destruct Kb as(q & Q & Oq & Gq & Mb).
 pose proof(mapped_preserved _ _ _ _ Blob M) as Mb'.
 destruct(returning_sequence tagged_arm _ _ _ _ eq_refl Tail) as (z & Auth & Done).
-assert(Tz:has_word z(strlit "tx")tx) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "tx") tagged_arm eq_refl _ _ _ Auth Logic.I);exact Tb).
+assert(Tz:has_word z(strlit "tx")tx) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "tx") tagged_arm eq_refl _ _ _ Auth Logic.I);exact Tb).
 assert(Mz:memory z cell=memory b cell).
 { destruct(classical_dec(tag=n2w 4)) as [->|Other].
 - destruct(authorizations_preserve_cell b z cell tx Mb' Tb Tagb ltac:(apply Out;lia) ltac:(apply Out;lia) Auth q fp sp Q Oq ltac:(lia))as(_ & _ & _ & _ & E);exact E.
@@ -4858,8 +12276,8 @@ destruct(access_arm_keys pre post hp fp sp tx arr kk cnt lo hi M P O Tx Size A K
 destruct Table as(p0 & n0 & ws0 & B0 & N0 & _ & _ & _ & (next & Ptr & Ord & (Start & Pn) & Region)).
 rewrite B in B0;injection B0 as <-;rewrite C in N0;injection N0 as <-.
 pose proof(mapped_preserved _ _ _ _ Arm M) as Mp.
-assert(Tp:has_word post(strlit "tx")tx) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "tx") optional_access eq_refl _ _ _ Arm Logic.I);exact Tx).
-assert(Tagp:has_word post(strlit "t")tag) by (unfold has_word;rewrite(Qz3e.framed_sound (strlit "t") optional_access eq_refl _ _ _ Arm Logic.I);exact Tag).
+assert(Tp:has_word post(strlit "tx")tx) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "tx") optional_access eq_refl _ _ _ Arm Logic.I);exact Tx).
+assert(Tagp:has_word post(strlit "t")tag) by (unfold has_word;rewrite(Qz8e.framed_sound (strlit "t") optional_access eq_refl _ _ _ Arm Logic.I);exact Tag).
 pose proof(w2n_lt next)as Nfit;pose proof(w2n_lt hp)as Hfit.
 assert(Keep:forall cell,w2n tx+384<=w2n cell ->w2n cell+8<=w2n next ->memory last cell=memory post cell).
 { intros cell L1 L2;apply(after_access_keeps post last ret tx tag next fp sp cell Mp Tp Tagp Ptr Ord L2);[|exact Run].
@@ -4876,9 +12294,9 @@ destruct(Region _ Jw)as(Rl & Rh).
 pose proof(row_start_before_width p(n2w j) ltac:(pose proof(proj1 O)as H;unfold sourceBase in H;lia))as RS.
 rewrite Keep by lia;exact W.
 Qed.
-End Qz2d36.
+End Qz2d51.
 
-Module Qz2d37.
+Module Qz2d52.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4892,32 +12310,32 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz4b Qz63 Qz194 Qz390 Qz2a5 Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c.
-Import Qz39f.
-Import Qz18f Qz17e Qz15f Qz14f Qza4 Qz3d ProtectedGlobal Qz3e Qz1 Qz31.
-Import Qzc8a Qz3a1 Qz39e Qz2b7.
-Import Qzc8c Qzc8b Qzc8d Qz3a6.
-Import Qzc8e.
+Import Qz343 Qz1cc Qz1cb Qz9b Qzb0 Qz1d4 Qz3bb Qz258 Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7.
+Import Qz3ca.
+Import Qz1ce Qz1b8 Qz19d Qz13b Qzd5 Qz8b ProtectedGlobal Qz8e Qzb Qz76.
+Import Qzc9f Qz3cc Qz3c9 Qz255.
+Import Qzca1 Qzca0 Qzca2 Qz3ce.
+Import Qzca3.
 
-Import Qz2204 Qzbe9 Qz3ad Qz4be Qz3a8 Qzbe7 Qzbe8 Qz65.
+Import Qz221f Qzbfe Qz3d5 Qz351 Qz3d0 Qzbfc Qzbfd Qzb5.
 Local Opaque guest_table.
 
-Import Qz2200 Qzc8a.
+Import Qz221b Qzc9f.
 Theorem legacy_exit_keys {F}(pre post last:state 64 F) rv tx hp fp sp (P:word 64->Prop):
 mapped pre ->arena_pointers pre hp fp sp ->ordered_arenas hp fp sp ->w2n tx+400<=w2n hp ->
 has_word pre(strlit "tx")tx ->has_word pre(strlit "t")(n2w 0) ->
@@ -4945,9 +12363,9 @@ exists hp,fp,sp;split;[unfold arena_pointers;rewrite(signature_globals _ _ _ _ (
 split;[exact O|split;[exact Room|intros j J;change(w2n j<0)in J;lia]].
 - intros p n _ C;rewrite Nn in C;injection C as <-;intros j J;change(j<0)in J;lia.
 Qed.
-End Qz2d37.
+End Qz2d52.
 
-Module Qz2d38.
+Module Qz2d53.
 Import alist.
 Import Base Classical.
 Import words.
@@ -4961,26 +12379,26 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz68 Qz65 Qzc39 Qz123d Qz3e Qz18c1 Qz1ca4.
-Import Qz2d32 Qz18c2 Qz2d34 Qz2d36 Qz2204 Qz2d35 Qz943 Qz2c8 Qzc8b Qzc8d Qzc8e.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qzb8 Qzb5 Qzc4e Qz1252 Qz8e Qz18d8 Qz1cbf.
+Import Qz2d4d Qz18d9 Qz2d4f Qz2d51 Qz221f Qz2d50 Qz958 Qz2e3 Qzca0 Qzca2 Qzca3.
 
 Example after_slices_shape:exists sh er ea rest2,after_slices=
 Dec(strlit "arr")sh(RField 0(Var Local(strlit "lst")))
@@ -5022,7 +12440,7 @@ cbn in Sk;destruct(shaped_one vk(eq_sym Sk))as(kk & ->);exists kk;exact K.
 Qed.
 
 (* the access-list field descriptor at the actual optional_access state of a returning decoder *)
-Import Qz2d37 Qz1de0.
+Import Qz2d52 Qz1dfb.
 Theorem decoder_access_field_cleared {F}(s t:state 64 F) rv hp0 fp0 sp0 src n:
 mapped s ->arena_pointers s hp0 fp0 sp0 ->ordered_arenas hp0 fp0 sp0 ->good_locals small s ->
 has_word s(strlit "p")src ->has_word s(strlit "len")n ->w2n src+w2n n<=w2n hp0 ->
@@ -5106,9 +12524,9 @@ assert(K:rv=ValWord tx /\located_keys last tx(fun k=>w2n src<=w2n k /\w2n k+20<=
 exact(typed_exit_keys pre post last rv hp fp sp tx tag arr kk(w2n cnt)(w2n src)(w2n src+w2n n) Mp P O Tx Tag Nonzero Before Ar Id D(Kc kk Id)Hi Arm Tail). }
 split;[exact(proj1 K)|exact(same_located_keys _ _ _ _ Mem(proj2 K))].
 Qed.
-End Qz2d38.
+End Qz2d53.
 
-Module Qz2d39.
+Module Qz2d54.
 Import alist.
 Import Base Classical.
 Import words.
@@ -5122,27 +12540,27 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz3c Qz60 Qz1b Qz2a0.
-Import Qz38d Qz38e Qz12 Qz38c Qz46 Qz17 Qz321 Qz51 Qz52 Qz58 Qz96 Qz72 Qz1c8.
-Import Qz29f Qz3d Qzdb Qz131.
+Import Qz8a Qzb1 Qz22 Qz2c1.
+Import Qz3b8 Qz3b9 Qz1c Qz3b7 Qz96 Qz1e Qz311 Qza1 Qza2 Qza8 Qz101 Qzed Qz209.
+Import Qz2c0 Qz8b Qz12c Qz171.
 Import Parameters SourceSemantics.
 
-Import Qz387 Qz18d Qz18c Qz31 Qz4b Qz63 Qz194 Qz390 Qz2a5 ProtectedGlobal Qz72.
-Import Qz393.
-Import Qz395 Qz391 Qz64 Qz4d Qz4c Qz396.
-Import Qza5 Qza6 Qz66 Qz6f Qz5f Qz6c Qz5a Qz8c Qz8b.
-Import Qz397 Qz398 Qz97 Qz196.
-Import Qz399.
-Import Qz39a Qz39c Qz39e.
-Import Qz39f Qz3a0.
-Import Qz3a1 Qz1b0 Qz3a2 Qz248 Qz3a5.
-Import Qz3a6 Qz68 Qz65 Qzc39 Qz123d Qz3e Qz18c1 Qz1ca4.
-Import Qz2d32 Qz18c2 Qz2d34 Qz2d36 Qz2204 Qz2d35 Qz943 Qz2c8 Qzc8b Qzc8d Qzc8e.
-Import Qz2d38 Qz1c7.
+Import Qz343 Qz1cc Qz1cb Qz76 Qz9b Qzb0 Qz1d4 Qz3bb Qz258 ProtectedGlobal Qzed.
+Import Qz3be.
+Import Qz3c0 Qz3bc Qzb4 Qz9d Qz9c Qz3c1.
+Import Qzd6 Qzd7 Qzb6 Qzbf Qzaf Qzbc Qzaa Qzc7 Qzc6.
+Import Qz3c2 Qz3c3 Qzc8 Qz1d6.
+Import Qz3c4.
+Import Qz3c5 Qz3c7 Qz3c9.
+Import Qz3ca Qz3cb.
+Import Qz3cc Qz1f1 Qz3cd Qz24e Qz348.
+Import Qz3ce Qzb8 Qzb5 Qzc4e Qz1252 Qz8e Qz18d8 Qz1cbf.
+Import Qz2d4d Qz18d9 Qz2d4f Qz2d51 Qz221f Qz2d50 Qz958 Qz2e3 Qzca0 Qzca2 Qzca3.
+Import Qz2d53 Qz208.
 
 (* decode_transaction forwards its (p,len) to decode_transaction_rlp *)
 Theorem transaction_decoder_entry {F}(s t:state 64 F) rv src n:
@@ -5182,9 +12600,9 @@ Qed.
 
 
 (* at the transaction iteration's decode_transaction call, with the decoded slice read from the transaction table *)
-End Qz2d39.
+End Qz2d54.
 
-Module Qz2d3a.
+Module Qz2d55.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5194,23 +12612,23 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qz31c Qz2d2b Qz2d29 Qzc7c Qz2d2c Qz2d2d Qz436.
+Import Qz30c Qz2d46 Qz2d44 Qzc91 Qz2d47 Qz2d48 Qz45e.
 
-Import Qz2d2e Qz2d2a Qz2d28 Qz2d39 Qz2d38 Qz2204 Qz2200 Qz198c Qz51 Qz399.
-Import Qz184f Qz14f7 Qzc93 Qzdf8.
+Import Qz2d49 Qz2d45 Qz2d43 Qz2d54 Qz2d53 Qz221f Qz221b Qz19a3 Qza1 Qz3c4.
+Import Qz1866 Qz150d Qzca8 Qze0d.
 Theorem process_decoder_boundary_range {F}(start en:state 64 F)lower tx:
-mapped start ->reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+mapped start ->reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
 has_word en(strlit "tx")tx ->
-(exists iter,reached Qz1d.entry_call start tx_iteration iter /\lower<=clock iter /\
+(exists iter,reached Qz15.entry_call start tx_iteration iter /\lower<=clock iter /\
 forall bo arr pl rows n bs c,prior_withdrawal_catalog iter bo arr pl rows n bs c ->represented_rows en bs(segments_below tx)) /\
 located_keys en tx(fun key=>w2n sponge_frontier<=w2n key /\w2n key+20<=w2n tx).
 Proof.
@@ -5225,7 +12643,7 @@ destruct Enter as(vs & Args & Look & Tick);destruct(iteration_span_arguments ite
 pose proof(bounded_iteration_pointer iter src len Bd Args)as Floor.
 assert(Fn:FLOOKUP guest_table(strlit "decode_transaction")=Some([(strlit "p",One);(strlit "len",One)],(tx_decoder_body,One)))by(vm_compute;reflexivity).
 rewrite(proj1 Mi)in Look.
-destruct(Qz2d28.transaction_input_locals (dec_clock iter) _ _ _ _ _ src len Fn Look)as(Ps & Ls).
+destruct(Qz2d43.transaction_input_locals (dec_clock iter) _ _ _ _ _ src len Fn Look)as(Ps & Ls).
 destruct(transaction_decoder_entry (set_locals ls(dec_clock iter)) last rv src len Mi Ps Ls Run)
 as(rlp & finish & Dec & Mr & MG0 & MG1 & P & L & Good).
 assert(A:arena_pointers rlp old fp sp)by(unfold arena_pointers;rewrite(f_equal snd MG0:globals rlp=globals iter);exact Ap).
@@ -5248,9 +12666,9 @@ as(next & _ & _ & _ & Keep);exact Keep. }
 split;[exact Widths|intros p count Pn Cn i Bound].
 destruct(Keys p count Pn Cn i Bound)as(key & Word & Bnd);exists key;split;[exact Word|split;lia].
 Qed.
-End Qz2d3a.
+End Qz2d55.
 
-Module Qz2d3b.
+Module Qz2d56.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5260,24 +12678,24 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qz31c Qz2d2b Qz2d29 Qzc7c Qz2d2c Qz2d2d Qz436.
+Import Qz30c Qz2d46 Qz2d44 Qzc91 Qz2d47 Qz2d48 Qz45e.
 
-Import Qz2d2e Qz2d2a Qz2d28 Qz2d39 Qz2d38 Qz2204 Qz2200 Qz198c Qz51 Qz399.
-Import Qz184f Qz14f7 Qzc93 Qzdf8.
-Import Qz2d3a.
+Import Qz2d49 Qz2d45 Qz2d43 Qz2d54 Qz2d53 Qz221f Qz221b Qz19a3 Qza1 Qz3c4.
+Import Qz1866 Qz150d Qzca8 Qze0d.
+Import Qz2d55.
 Theorem process_decoder_boundary {F}(start en:state 64 F)lower tx:
-mapped start ->reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+mapped start ->reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
 has_word en(strlit "tx")tx ->
-(exists iter,reached Qz1d.entry_call start tx_iteration iter /\lower<=clock iter /\
+(exists iter,reached Qz15.entry_call start tx_iteration iter /\lower<=clock iter /\
 forall bo arr pl rows n bs c,prior_withdrawal_catalog iter bo arr pl rows n bs c ->represented_rows en bs(segments_below tx)) /\
 located_keys en tx(fun key=>w2n sponge_frontier<=w2n key).
 Proof.
@@ -5287,15 +12705,15 @@ split;[exact Origin|split;[exact Width|]];intros p n Pn Cn j Bound.
 destruct(Keys p n Pn Cn j Bound)as(key & Word & Low & High);exists key;auto.
 Qed.
 Theorem process_access_row_keys {F}(start en:state 64 F)lower tx:
-mapped start ->reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+mapped start ->reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
 has_word en(strlit "tx")tx ->located_keys en tx(fun key=>w2n sponge_frontier<=w2n key).
 Proof.
 intros M R Cut Input Name;exact(proj2(process_decoder_boundary start en lower tx M R Cut Input Name)).
 Qed.
-End Qz2d3b.
+End Qz2d56.
 
-Module Qz2d3c.
+Module Qz2d57.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5305,27 +12723,27 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qzcff Qz9b5 Qzd69 Qz1443 Qz1433 Qz14f7 Qz996.
-Import Qz184e Qz184f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qzd14 Qz9ca Qzd7e Qz1459 Qz1448 Qz150d Qz9ab.
+Import Qz1865 Qz1866.
 Definition decoded_region (base top b:word 64)(bytes:N):=b=base /\bytes=w2n top-w2n base.
 Theorem fresh_decoded_layout {F}(start pre m:state 64 F) lower bs pl rows n bo arr c base tx log buf:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->lower<=clock pre ->
-reached Qz1d.entry_call start Qz996.fresh_tx_call pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->lower<=clock pre ->
+reached Qz15.entry_call start Qz9ab.fresh_tx_call pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 prior_withdrawal_catalog pre bo arr pl rows n bs c ->represented_rows pre bs (segments_below base) ->
 88<=w2n base ->(forall hp,heap_ptr_at pre hp ->w2n base+400<=w2n hp) ->
 active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
@@ -5343,9 +12761,9 @@ apply in_app_or in I as[I|I];unfold segment_apart.
 + right;exact(Sep tx old Bind Ready r I addr len Seg).
 + left;pose proof(New r I addr len Seg);lia.
 Qed.
-End Qz2d3c.
+End Qz2d57.
 
-Module Qz2d3d.
+Module Qz2d58.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -5355,33 +12773,33 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
 Import alignment.
-Import Qz19a3 Qzd55 Qzd24 Qz40a Qz2d2e Qz2d2c Qz198c Qz436.
-Import Qz2d2f Qz184d Qzb38 Qz17dc Qz511 Qzbe8 Qz2208.
-Import Qz2d30 Qz2d3b Qz2204 Qz16cd Qz16cc Qzbe7.
-Import Qz2d3c Qz996 Qz1736 Qzd6a Qzd62 Qz399.
+Import Qz19ba Qzd6a Qzd39 Qz432 Qz2d49 Qz2d47 Qz19a3 Qz45e.
+Import Qz2d4a Qz1864 Qzb4d Qz17f3 Qz50a Qzbfd Qz2223.
+Import Qz2d4b Qz2d56 Qz221f Qz16e4 Qz16e3 Qzbfc.
+Import Qz2d57 Qz9ab Qz174d Qzd7f Qzd77 Qz3c4.
 Section Guarded.
 Context {F:Type}(start first:state 64 F)(lower:N)(bo arr pl rows n bs ws:word 64).
 Local Abbreviation guard:=(guarded_transaction_state first bo arr pl rows n bs ws).
 Hypothesis M:mapped start.
 Hypothesis B:base_addr start=n2w sourceBase.
-Hypothesis U:unpaired_releases_from Qz1d.entry_call start lower.
-Hypothesis P:saved_pair_words Qz1d.entry_call start lower.
-Hypothesis Seed:forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
-Hypothesis Body:forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
+Hypothesis U:unpaired_releases_from Qz15.entry_call start lower.
+Hypothesis P:saved_pair_words Qz15.entry_call start lower.
+Hypothesis Seed:forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
+Hypothesis Body:forall u v rv,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
 lower<=clock v ->guard u ->guard v.
 
 
 Theorem guarded_fresh_decoded en m decoded ts log buf:
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->lower<=clock en ->has_word en(strlit "tx")decoded ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body en ->lower<=clock en ->has_word en(strlit "tx")decoded ->
+evaluate(Qz9ab.fresh_tx_call,en)=(None,m) ->
 active_block_transaction_tables m bs pl rows n bo arr ts log(BuilderKeyBuffer buf) ->
 ordinary_mark_layout bs pl rows n bo arr ts log buf(decoded_region decoded ts)m.
 Proof.
@@ -5392,7 +12810,7 @@ unfold has_word in Name,Tx;rewrite Name in Tx;injection Tx as <-.
 destruct(process_decoder_boundary start en lower decoded M At Cut Input Name)as((it & Seen & Time & Blocks) & _).
 destruct(guarded_iteration start first lower bo arr pl rows n bs ws M B U P Seed Body it Seen Time)as(_ & [_ Catalog] & _).
 destruct(guarded_transaction_entry start first lower bo arr pl rows n bs ws en M B U P Seed Body At Cut)as(_ & [_ Current] & _).
-assert(Site:reached Qz1d.entry_call start Qz996.fresh_tx_call en)
+assert(Site:reached Qz15.entry_call start Qz9ab.fresh_tx_call en)
 by(eapply reached_child;[exact At|apply seq_left_run]).
 apply(fresh_decoded_layout start en m lower bs pl rows n bo arr ws decoded ts log buf M B U P Cut Site Fresh (Current ws eq_refl)
 (Blocks bo arr pl rows n bs ws (Catalog ws eq_refl))).
@@ -5401,9 +12819,9 @@ apply(fresh_decoded_layout start en m lower bs pl rows n bo arr ws decoded ts lo
 - exact Group.
 Qed.
 End Guarded.
-End Qz2d3d.
+End Qz2d58.
 
-Module Qz2d3e.
+Module Qz2d59.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5413,21 +12831,21 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qzcff Qz9b5 Qzd69 Qz1443 Qz1433 Qz14f7 Qz996.
-Import Qz184e Qz1875.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qzd14 Qz9ca Qzd7e Qz1459 Qz1448 Qz150d Qz9ab.
+Import Qz1865 Qz188c.
 Lemma active_gap_block_rows {F}(s:state 64 F)bs pl rows n bo arr tx log builder:
 active_block_transaction_tables s bs pl rows n bo arr tx log builder ->
 active_receipt_gap s bs pl rows n bo arr tx log builder ->block_receipt_rows s bs bo arr.
@@ -5452,9 +12870,9 @@ split;[exact G|split].
 - intros h old fresh H Bl Tr Gr item I b len c k [Q|Q] Seg;
 [exact(Apart h old fresh H Bl Tr Gr item I b len c k Q Seg)|exact(Sep h old fresh H Bl Tr Gr item I b len c k Q Seg)].
 Qed.
-End Qz2d3e.
+End Qz2d59.
 
-Module Qz2d3f.
+Module Qz2d5a.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5464,23 +12882,23 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz2c8 Qz34f.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz2e3 Qz33f.
 Local Abbreviation mark:=(binding_name "sender").
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
 Local Abbreviation price := (binding_name "price").
 
-Import Qz1879 Qz2d3d Qz2d3c Qz19a3 Qz184e Qz996 Qz198c Qz1c7 Qz3a6 Qzc7a Qz14f7 Qzd6e.
+Import Qz1890 Qz2d58 Qz2d57 Qz19ba Qz1865 Qz9ab Qz19a3 Qz208 Qz3ce Qzc8f Qz150d Qzd83.
 Definition decoded_account_regions bs pl rows n bo arr ts log buf decoded b len :=
 high_account_regions bs pl rows n bo arr ts log buf b len \/decoded_region decoded ts b len.
 
@@ -5496,14 +12914,14 @@ split;[exact G|split].
 [exact(SepH h os fs H Bl Tr Gr item I b len x k A)|exact(Sep h os fs H Bl Tr Gr item I b len x k A)].
 Qed.
 
-Import Qz2cff Qz1873 Qzfd7 Qz2f5 Qzd59 Qz99a Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
+Import Qz2d1a Qz188a Qzff3 Qz257 Qzd6e Qz9af Qzd14 Qz2d4a Qz2d47.
+Import Qz1e33.
+Import Qz2d59.
 Definition receipt_decoded_regions bs pl rows n bo arr ts log buf decoded :=
 include_receipt(decoded_account_regions bs pl rows n bo arr ts log buf decoded)bo arr.
-End Qz2d3f.
+End Qz2d5a.
 
-Module Qz2d40.
+Module Qz2d5b.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5513,33 +12931,33 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qz220b Qz1873.
-Import Qz2cf9 Qz2d22 Qz2d3f Qz2d3c Qz2cf2.
-Import Qz2d3e Qz1822.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qz2226 Qz188a.
+Import Qz2d14 Qz2d3d Qz2d5a Qz2d57 Qz2d0d.
+Import Qz2d59 Qz1839.
 Theorem price_environment_region input ctxt s0 k out p e lower bs pl rows n bo arr ts log buf c dir floor key decoded storage:
 let reg:=sender_regions(receipt_decoded_regions bs pl rows n bo arr ts log buf decoded)key in
 let small:=sender_regions(high_account_regions bs pl rows n bo arr ts log buf)key in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding p ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start output_init out ->reached output_init out admission_binding p ->
 caller_path environment_mark environment_allocation e admission_binding p ->lower<=clock e ->
 FLOOKUP(globals p)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals p)(strlit "journal")=Some(ValWord log) ->
 w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n arr+128<=w2n decoded ->
@@ -5557,7 +12975,7 @@ intros reg small D start U P Out Site Path Cut Bo J SB Bs Arr Dec Code Fl Ts Low
 assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
 assert(High:forall b len,reg b len ->w2n bs<=w2n b)by(intros b len [[[[_ H]|[-> _]]|[-> _]]|[-> _]];lia).
 assert(Own:w2n bs<=w2n(block_key_address bs) ->reg(block_key_address bs)64).
-{ intro H;left;left;left;split;[apply Qzdf9.active_key_region|exact H]. }
+{ intro H;left;left;left;split;[apply Qze0e.active_key_region|exact H]. }
 destruct(price_check_path input ctxt s0 k out p e lower D Out Site Path Cut)
 as(bound & en & z & rv & Edge & Tail & Visit & Run & Time & InFrame & OutFrame & Name & BoundName).
 assert(Se:has_word en(strlit "sender")key)by(unfold has_word;rewrite Name;exact Sender).
@@ -5593,9 +13011,9 @@ rewrite(EditWords _ _ a R A ltac:(lia)),(LookupWords _ _ a R A).
 change(memory(state_frame bound)a=memory p a);rewrite OutFrame;change(memory z a=memory p a).
 rewrite(CheckWords _ _ a R A ltac:(lia) ltac:(lia));exact(f_equal(fun st=>memory st a)InFrame).
 Qed.
-End Qz2d40.
+End Qz2d5b.
 
-Module Qz2d41.
+Module Qz2d5c.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5606,7 +13024,7 @@ Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
 Import panLang.
-Import Qz1d Qz7e Qz1565 Qz1a3 Qz1 Qz1a2 Qz1012 Qzb38 Qz1820 Qz17dc Qz191 Qz4be Qz511 Qz16cd Qzbe8 Qz21fc Qzd2f Qz436 Qz31c Qz60f Qz5f Qzc8d Qz2200 Qz2204 Qz3d Qz17 Qz5 Qz3 Qz437 Qzdb Qz3a1 Qz22 Qz2ff Qz162 Qz46 Qzbe9 Qzbe7.
+Import Qz15 Qz1d0 Qz157b Qz1e3 Qzb Qz1e2 Qz102e Qzb4d Qz1837 Qz17f3 Qz1d1 Qz351 Qz50a Qz16e4 Qzbfd Qz2217 Qzd44 Qz45e Qz30c Qz7ca Qzaf Qzca2 Qz221b Qz221f Qz8b Qz1e Qzf Qzd Qz45f Qz12c Qz3cc Qz26 Qz2ef Qz1a0 Qz96 Qzbfe Qzbfc.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
@@ -5633,9 +13051,9 @@ Proof.
 intros(Fit & Bound) Same;split;[exact Fit|].
 intros p n B C;rewrite(Same 208 (or_introl eq_refl))in B;rewrite(Same 216 (or_intror eq_refl))in C;exact(Bound p n B C).
 Qed.
-End Qz2d41.
+End Qz2d5c.
 
-Module Qz2d42.
+Module Qz2d5d.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5646,13 +13064,13 @@ Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
 Import panLang.
-Import Qz1d Qz7e Qz1565 Qz1a3 Qz1 Qz1a2 Qz1012 Qzb38 Qz1820 Qz17dc Qz191 Qz4be Qz511 Qz16cd Qzbe8 Qz21fc Qzd2f Qz436 Qz31c Qz60f Qz5f Qzc8d Qz2200 Qz2204 Qz3d Qz17 Qz5 Qz3 Qz437 Qzdb Qz3a1 Qz22 Qz2ff Qz162 Qz46 Qzbe9 Qzbe7.
+Import Qz15 Qz1d0 Qz157b Qz1e3 Qzb Qz1e2 Qz102e Qzb4d Qz1837 Qz17f3 Qz1d1 Qz351 Qz50a Qz16e4 Qzbfd Qz2217 Qzd44 Qz45e Qz30c Qz7ca Qzaf Qzca2 Qz221b Qz221f Qz8b Qz1e Qzf Qzd Qz45f Qz12c Qz3cc Qz26 Qz2ef Qz1a0 Qz96 Qzbfe Qzbfc.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 
-Import Qz2d41 Qz39f Qz398 Qz391.
+Import Qz2d5c Qz3ca Qz3c3 Qz3bc.
 Lemma relocated_decoder_keys {F}(s t:state 64 F) decoded top next fp sp P:
 located_keys s decoded P ->heap_ptr_at s top ->arena_pointers t next fp sp ->ordered_arenas next fp sp ->
 w2n top<=w2n next ->(forall a,w2n decoded<=w2n a ->w2n a+8<=w2n top ->memory t a=memory s a) ->
@@ -5678,68 +13096,68 @@ rewrite(proj1 Ap)in H;injection H as <-;rewrite Words by lia;exact Cell.
 - apply(key_band_headers s t decoded h (entry_key_band s decoded h P (proj1 Ap) Fit (conj L Keys))).
 intros d [->| ->];apply Header;lia.
 Qed.
-End Qz2d42.
+End Qz2d5d.
 
-Module Qz2d43.
+Module Qz2d5e.
 Import Base Classical.
 Import words.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panSem.
-Import Qz4b Qz63 Qz5 Qz1.
+Import Qz9b Qzb0 Qzf Qzb.
 Open Scope N_scope.
 Import panLang.
-Import Qz94 Qz49 Qz4a Qz2f9 Qz356 Qz72 Qz17.
-Import Qz3.
-Import Qz357 Qz3c Qz95 Qz105 Qz77.
-Import Qz358 Qz359 Qz7e Qz38b Qz7a Qz30f Qz303 Qz78 Qz304 Qz1d9 Qzc Qz7b.
+Import Qz381 Qzff Qz99 Qz9a Qz2e9 Qz382 Qzed Qz1e.
+Import Qzd.
+Import Qz383 Qz8a Qz100 Qz159 Qzf2.
+Import Qz384 Qz385 Qz1d0 Qz3b6 Qzf5 Qz2ff Qz2f3 Qzf3 Qz2f4 Qz21f Qz6f Qzf6.
 Local Opaque evaluate.
-Import Qz387 Qz8c Qz249.
+Import Qz343 Qzc7 Qz250.
 Import Ast.
-Import Qzd7 Qze6 Qz3b6.
+Import Qz128 Qz137 Qz3de.
 Import lemmas.
-Import Qz3e.
+Import Qz8e.
 Import alist.
 Import panProps.
-Import Qz60 Qz37f Qz386 Qz4d Qz61 Qz2.
+Import Qzb1 Qz3ab Qz3b2 Qz9d Qzb2 Qzc.
 Import asm.
-Import Qz3b7 Qz7f Qz4c Qze5 Qza4.
-Import Qz3b8 Qz3b9.
-Import Qz123 Qz1b Qz7 Qz77 Qz31 Qz29f Qz3ae Qz51 Qz33d.
-Import Qz64 Qz46.
-Import Qzca Qz3bc Qz75 Qz3bb.
+Import Qz3df Qzc4 Qz9c Qz136 Qzd5.
+Import Qz3e0 Qz3e1.
+Import Qz163 Qz22 Qz11 Qzf2 Qz76 Qz2c0 Qz3d6 Qza1 Qz32d.
+Import Qzb4 Qz96.
+Import Qz112 Qz3e4 Qzf0 Qz3e3.
 Import Parameters.
-Import Qz3bd Qz3bf Qz3be Qz3c0 Qz3c1.
-Import Qz3c2.
+Import Qz3e5 Qz3e7 Qz3e6 Qz3e8 Qz3e9.
+Import Qz3ea.
 Local Opaque guest_table.
-Import Qz3c3 Qz3c4 Qz3c5.
-Import Qz3c6.
+Import Qz3eb Qz3ec Qz3ed.
+Import Qz3ee.
 Local Opaque guest_table.
-Import Qz3c7 ProtectedGlobal Qz3c8 Qz37e.
-Import Qz3c9 Qz3cc Qz9a.
-Import Qz3ce Qz3cd Qz3cf Qz3d0 Qz191 Qz342 Qz33c Qz5f.
-Import Qz3d1 Qz42a Qz42d Qz42e.
-Import Qz42f Qz430 Qz3f7 Qz427.
-Import Qz2f4 Qz431 Qz436 Qz435 Qz400 Qz434 Qz432 Qz1d Qz43a Qz22 Qz437.
-Import Qz316 Qz317 Qz318.
-Import Qz43b Qz31f Qz319 Qz31a.
-Import Qz1a3 Qz43d Qz43e Qz440 Qz441 Qz346 Qz327 Qz323 Qz2f7 Qz2f9 Qz2f6 Qz2f5.
-Import Qz442 Qz443 Qz447 Qz444 Qz31c Qz43c.
-Import Qz19d Qz1c5 Qz1c6.
-Import Qz611 Qz60f Qz5ef Qz5f2.
-Import Qz62f Qz865 Qz869 Qz1a2.
-Import Qz162 Qz29d Qzc7e Qz1c7 Qzc81 Qz2ff Qz4be Qz4bf Qzc7d Qz4c Qz4d Qz1 Qz7f Qz2a5 Qzdb Qz195 Qza6.
-Import Qzc82.
-Import Qz1565 Qz3ad.
-Import Qz751.
+Import Qz3ef ProtectedGlobal Qz3f0 Qz3aa.
+Import Qz3f1 Qz3f4 Qzcb.
+Import Qz3f6 Qz3f5 Qz3f7 Qz3f8 Qz1d1 Qz332 Qz32c Qzaf.
+Import Qz3f9 Qz452 Qz455 Qz456.
+Import Qz457 Qz458 Qz41f Qz44f.
+Import Qz248 Qz459 Qz45e Qz45d Qz428 Qz45c Qz45a Qz15 Qz462 Qz26 Qz45f.
+Import Qz306 Qz307 Qz308.
+Import Qz463 Qz30f Qz309 Qz30a.
+Import Qz1e3 Qz465 Qz466 Qz468 Qz469 Qz336 Qz317 Qz313 Qz25e Qz2e9 Qz259 Qz257.
+Import Qz46a Qz46b Qz46f Qz46c Qz30c Qz464.
+Import Qz1dd Qz206 Qz207.
+Import Qz7cc Qz7ca Qz7aa Qz7ad.
+Import Qz7cd Qz87a Qz87e Qz1e2.
+Import Qz1a0 Qz2be Qzc93 Qz208 Qzc96 Qz2ef Qz351 Qz509 Qzc92 Qz9c Qz9d Qzb Qzc4 Qz258 Qz12c Qz1d5 Qzd7.
+Import Qzc97.
+Import Qz157b Qz3d5.
+Import Qz5f6.
 Local Example transaction_environment_observer:
 forallb(excluded_entry environment_mark arena_family)(functions guestAst)=true.
 Proof. vm_compute;reflexivity. Qed.
 
 Theorem environment_allocation_arenas {F}(start e:state 64 F)lower:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->reached Qz1d.entry_call start environment_allocation e ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->reached Qz15.entry_call start environment_allocation e ->
 lower<=clock e ->guest_arenas e.
 Proof.
 intros M B U P At Cut.
@@ -5749,9 +13167,9 @@ eq_refl eq_refl _ _ _ M B U P eq_refl At Cut).
 - destruct tag;reflexivity.
 - intros tag tail;destruct tag;reflexivity.
 Qed.
-End Qz2d43.
+End Qz2d5e.
 
-Module Qz2d44.
+Module Qz2d5f.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -5761,36 +13179,36 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
 
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz1878 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qz220b Qz1873.
-Import Qz2cf9 Qz2d22 Qz2d3f Qz2d3c Qz2cf2.
-Import Qz2d40 Qz2d2f Qz2d2c Qz19a3 Qz1c7 Qz3a6 Qzc7a Qz198c Qz996 Qz189a Qz8c Qz2ce9 Qzfd7 Qz46b Qz2f4 Qz1569 Qz99b.
-Import Qz2d42 Qz2d43 Qz2d3b Qz2204 Qz2d41.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2c1 Qz2be.
+Import Qz18a0 Qz188f Qz5f6 Qz1d5.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qz2226 Qz188a.
+Import Qz2d14 Qz2d3d Qz2d5a Qz2d57 Qz2d0d.
+Import Qz2d5b Qz2d4a Qz2d47 Qz19ba Qz208 Qz3ce Qzc8f Qz19a3 Qz9ab Qz18b1 Qzc7 Qz2d04 Qzff3 Qz342 Qz248 Qz157f Qz9b0.
+Import Qz2d5d Qz2d5e Qz2d56 Qz221f Qz2d5c.
 
 Local Example environment_path_slots:
 first_before(binding_name "price")environment_mark(transaction_after_fresh false)=Some admission_binding /\
 spine_slot environment_mark(strlit "tx")(transaction_after_fresh false)=true.
 Proof. vm_compute;split;reflexivity. Qed.
 
-Import Qz1e18 Qz2d3e Qz1822 Qz184e Qz1875 Qz1823 Qz1819.
-Import Qz1444.
+Import Qz1e33 Qz2d59 Qz1839 Qz1865 Qz188c Qz183a Qz1830.
+Import Qz145a.
 Definition environment_receipt_gap {F}(s:state 64 F)bs pl rows n bo arr:=
 forall tx log buf,active_block_transaction_tables s bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
 active_receipt_gap s bs pl rows n bo arr tx log(BuilderKeyBuffer buf).
@@ -5806,9 +13224,9 @@ rewrite Ts in Ts';injection Ts' as <-.
 destruct(record_groups_agree s h top bs tx _ _ old fresh xs ys _ _ Bl Tr Gr B T G)as(<- & <-).
 exact(Gap h old fresh Bl Tr Gr).
 Qed.
-End Qz2d44.
+End Qz2d5f.
 
-Module Qz2d45.
+Module Qz2d60.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -5818,64 +13236,64 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
-Import Qz751 Qz17dd Qz1853 Qz17e9 Qz19d Qz17e8 Qz17f8 Qz2c8 Qz31f Qz17de Qz1741 Qz1857 Qz461 Qz464 Qz191 Qz1569 Qz17dc Qz17f9 Qzdf8 Qz1425 Qz248.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
+Import Qz5f6 Qz17f4 Qz186a Qz1800 Qz1dd Qz17ff Qz180f Qz2e3 Qz30f Qz17f5 Qz1758 Qz186e Qz489 Qz505 Qz1d1 Qz157f Qz17f3 Qz1810 Qze0d Qz143a Qz24e.
 Import alignment.
-Import Qz1858 Qz46.
-Import Qz100d Qz93e Qz5db Qz5d9 Qz5f9 Qz2f4 Qz70 Qz19f Qz4b Qz63 Qz2f9 Qze6d Qz73d Qz461 Qz4b2 Qz466 Qz2f5 Qz1097 Qz149d Qz39b Qz3fa Qz3fc Qz6a2 Qz400 Qz17f4 Qz14f Qza4 Qz436 Qz7.
-Import Qz17f5 Qz1859 Qz17e7 Qz14f7.
-Import Qz185c Qz185a Qz185b Qz51 Qzdf8 Qz17e8 Qz17dc Qz17dd Qz1857.
-Import Qz464 Qz248 Qz1741 Qz17de Qz17e9 Qz17f9 Qz17f8 Qz2c8 Qz191 Qz634 Qz5da Qz751.
+Import Qz186f Qz96.
+Import Qz1029 Qz953 Qz5d6 Qz5d4 Qz7b4 Qz248 Qzc0 Qz1df Qz9b Qzb0 Qz2e9 Qze82 Qz5dc Qz489 Qz78e Qz785 Qz257 Qz10b3 Qz14b3 Qz3c6 Qz422 Qz424 Qz647 Qz428 Qz180b Qz13b Qzd5 Qz45e Qz11.
+Import Qz180c Qz1870 Qz17fe Qz150d.
+Import Qz1873 Qz1871 Qz1872 Qza1 Qze0d Qz17ff Qz17f3 Qz17f4 Qz186e.
+Import Qz505 Qz24e Qz1758 Qz17f5 Qz1800 Qz1810 Qz180f Qz2e3 Qz1d1 Qz7d2 Qz5d5 Qz5f6.
 Import finite_map alist.
-Import Qz5 Qz3 Qz7e Qz19d Qz2f4 Qz31f Qz320 Qz322 Qz2a3 Qz34e Qz1d Qz1a2 Qz51.
+Import Qzf Qzd Qz1d0 Qz1dd Qz248 Qz30f Qz310 Qz312 Qz2c4 Qz33e Qz15 Qz1e2 Qza1.
 Import asm.
-Import Qz34f Qz469 Qz19d Qz1.
-Import Qz46a Qz46b Qz2c9 Qz195 Qz191.
-Import Qz4d0 Qz4ba Qz194 Qz19b.
-Import Qz4d1 Qz4be.
-Import Qz3e Qzdb Qz2cd Qz63 Qz64 Qz4d2 Qz5f Qz4b Qza6 Qz51 Qz4d4 Qz4bb Qz7f Qz46 Qza4 Qz17 Qz2c7 Qz3a5 Qz196.
+Import Qz33f Qz340 Qz1dd Qzb.
+Import Qz341 Qz342 Qz2e4 Qz1d5 Qz1d1.
+Import Qz34d Qz34f Qz1d4 Qz1db.
+Import Qz350 Qz351.
+Import Qz8e Qz12c Qz352 Qzb0 Qzb4 Qz353 Qzaf Qz9b Qzd7 Qza1 Qz355 Qz4b0 Qzc4 Qz96 Qzd5 Qz1e Qz2e2 Qz348 Qz1d6.
 Import lemmas.
-Import Qz4d5 Qza8 Qzd7.
-Import Qz4d Qz4d6 Qz4da Qz4c Qz70 Qz4d9 Qz399 Qz3a8 Qz3a7.
-Import Qz4db.
-Import Qz4dc.
-Import Qz50e Qz1ad Qz3ac Qz199 Qz321 Qz2a0 Qz356 Qz2a5 Qz357 Qz72.
-Import Qz49 Qz50f Qz390 Qz1b1 Qz71 Qz97 Qza1.
-Import Qz248 Qz2c8 Qz1af Qz1c8 Qz510 Qz1b3 Qz3a2 Qz511 Qz4bf.
-Import Qz512 Qz513 Qz4d2 Qz2b7 Qz2b8 Qz514 Qz4cf Qz3fb Qz4d0.
-Import Qz515 Qz1a3.
-Import Qz516.
-Import Qz8c Qz161 Qz525 Qz5c9 Qz5bb Qz52c Qz5c5 Qz5ce Qz5c7 Qz186 Qz523 Qz526 Qz52b Qz183.
-Import Qz5d2 Qz2f5 Qz2bf Qz562 Qz179 Qz2.
-Import Qz5d3 Qz6f.
-Import Qz5d4.
-Import Qz5c6 Qz5cd.
-Import Qz5df Qz40a Qz3d.
-Import Qz73b Qz5e0 Qz5d1.
+Import Qz4b1 Qzd9 Qz128.
+Import Qz9d Qz4b2 Qz4b6 Qz9c Qzc0 Qz4b5 Qz3c4 Qz3d0 Qz3cf.
+Import Qz4b7.
+Import Qz4b8.
+Import Qz506 Qz1ee Qz3d4 Qz1d9 Qz311 Qz2c1 Qz382 Qz258 Qz383 Qzed.
+Import Qz99 Qz507 Qz3bb Qz1f2 Qzc1 Qzc8 Qzd2.
+Import Qz24e Qz2e3 Qz1f0 Qz209 Qz508 Qz1f4 Qz3cd Qz50a Qz509.
+Import Qz50b Qz50c Qz353 Qz255 Qz256 Qz50d Qz34a Qz423 Qz34d.
+Import Qz50e Qz1e3.
+Import Qz50f.
+Import Qzc7 Qz19f Qz51e Qz5c2 Qz5b4 Qz525 Qz5be Qz5c7 Qz5c0 Qz1c0 Qz51c Qz51f Qz524 Qz1bd.
+Import Qz5cb Qz257 Qz2da Qz55b Qz1b3 Qzc.
+Import Qz5cc Qzbf.
+Import Qz5ce.
+Import Qz5bf Qz5c6.
+Import Qz5cf Qz432 Qz8b.
+Import Qz5d0 Qz5da Qz5ca.
 
 
-Import Qz73c Qz2ff.
-Import Qz73d Qz744.
-Import Qz749 Qz748 Qz39b Qz400 Qz3fa Qz3fc Qz401 Qz74a Qz180.
-Import Qz74b Qz7 Qz1b Qz73f Qze6.
-Import Qz74c Qz436.
-Import Qz19 Qz15f Qz46 Qz1 Qz60.
-Import Qz74d Qz6aa Qz3c Qz305 Qz745.
-Import Qz74e Qz74f Qz100d Qz465 Qz101a Qz100e Qz1017 Qz46b Qz1738 Qz17f5 Qz17e9 Qz1569 Qz17f6 Qz17f7 Qzfe2 Qz3e Qz159.
-Import Qz1565 Qz19b Qz17f8 Qz1741 Qz1d Qz14f7 Qz634 Qz162 Qz10c6 Qzc7e Qz17f9 Qz461.
-Import Qz17fa Qz1858 Qz1859 Qz185a Qz185b Qz1853 Qz751.
-Import Qz17e7 Qz173f Qz173e Qz17dd Qz17e8 Qz17dc Qzdf8.
+Import Qz5db Qz2ef.
+Import Qz5dc Qz5e3.
+Import Qz5e8 Qz5e7 Qz3c6 Qz428 Qz422 Qz424 Qz429 Qz5e9 Qz1ba.
+Import Qz5ea Qz11 Qz22 Qz5de Qz137.
+Import Qz5f0 Qz45e.
+Import Qz20 Qz19d Qz96 Qzb Qzb1.
+Import Qz5f1 Qz5f2 Qz8a Qz2f5 Qz5e4.
+Import Qz5f3 Qz5f4 Qz1029 Qz5cd Qz1036 Qz102a Qz1033 Qz342 Qz174f Qz180c Qz1800 Qz157f Qz180d Qz180e Qzffe Qz8e Qz197.
+Import Qz157b Qz1db Qz180f Qz1758 Qz15 Qz150d Qz7d2 Qz1a0 Qz10e2 Qzc93 Qz1810 Qz489.
+Import Qz1811 Qz186f Qz1870 Qz1871 Qz1872 Qz186a Qz5f6.
+Import Qz17fe Qz1756 Qz1755 Qz17f4 Qz17ff Qz17f3 Qze0d.
 Import extra.
-Import Qz1d Qz7e Qz2f4 Qz431 Qz17 Qz5e2 Qz43a Qz434 Qz432 Qz16cd Qz1012 Qz16ce Qz4be Qz4bf Qz1 Qz5 Qz3 Qz63 Qz4b Qz2f9 Qz8c Qz2ff.
-Import Qz7 Qz5ea Qz5eb Qz891 Qz29d Qzfdc Qz40a Qz78e Qz31f Qz5dc Qz5db Qz316 Qz22 Qz437 Qz19d Qz1a3 Qz51 Qz3a5 Qz31c.
-Import Qz1565 Qz16cf Qz436 Qz400 Qz435.
-Import Qz751 Qz185e Qz1867 Qz1866 Qz1853 Qz162 Qz67b Qz1869 Qz1737 Qz173e Qzdf8 Qz19b Qz17f9 Qz1741 Qz1820 Qz191 Qz248 Qz159 Qz185d Qz5f Qz60f.
-Import Qz1736 Qz1819 Qz1885 Qz1886 Qz1883 Qzb06 Qzb38 Qz1880 Qz188d Qz2f5 Qz17dc.
-Import Qz1a2 Qz188f Qz1892 Qz9d9 Qz1890 Qz17de Qz17e8 Qz5bb Qz6af Qz124a Qz46.
-Import Qz186b Qz185a Qz185c Qz1859 Qz1858 Qz1899 Qz189b Qz100d Qz74a Qz101c Qz93e Qz943 Qz4c Qz18c2.
+Import Qz15 Qz1d0 Qz248 Qz459 Qz1e Qz5ef Qz462 Qz45c Qz45a Qz16e4 Qz102e Qz16e5 Qz351 Qz509 Qzb Qzf Qzd Qzb0 Qz9b Qz2e9 Qzc7 Qz2ef.
+Import Qz11 Qz7a5 Qz7a6 Qz8a6 Qz2be Qzff8 Qz432 Qz633 Qz30f Qz5d7 Qz5d6 Qz306 Qz26 Qz45f Qz1dd Qz1e3 Qza1 Qz348 Qz30c.
+Import Qz157b Qz16e6 Qz45e Qz428 Qz45d.
+Import Qz5f6 Qz1875 Qz187e Qz187d Qz186a Qz1a0 Qz819 Qz1880 Qz174e Qz1755 Qze0d Qz1db Qz1810 Qz1758 Qz1837 Qz1d1 Qz24e Qz197 Qz1874 Qzaf Qz7ca.
+Import Qz174d Qz1830 Qz189c Qz189d Qz189a Qzb1b Qzb4d Qz1897 Qz18a4 Qz257 Qz17f3.
+Import Qz1e2 Qz18a6 Qz18a9 Qz9ee Qz18a7 Qz17f5 Qz17ff Qz5b4 Qz847 Qz125f Qz96.
+Import Qz1882 Qz1871 Qz1873 Qz1870 Qz186f Qz18b0 Qz18b2 Qz1029 Qz5e9 Qz1038 Qz953 Qz958 Qz9c Qz18d9.
 
 (* the al_addrs slots are older words from the al_keys binding to msg_new: the suffix stores only te+96..te+192, and its memcpy/keccak/allocator writes land above the heap at al_keys *)
 Open Scope N_scope.
@@ -5904,7 +13322,7 @@ forallb site_shape listed_sites=true /\
 excludes_site no_mark call_clean listed_cut=true /\fw [] listed_cut=true /\output_tail_floor_check listed_cut=true /\
 excludes_site no_mark clean listed_cut=true /\
 forallb(excluded_entry te_store clean)(functions guestAst)=true /\
-forallb(fun k=>forallb(Qz2f5.entry_ok k sponge_allow)(functions guestAst) &&
+forallb(fun k=>forallb(Qz257.entry_ok k sponge_allow)(functions guestAst) &&
 keeps_key k sponge_allow listed_cut)(map strlit ["keccak_st";"keccak_pad"])=true /\
 keeps_local(strlit "te")listed_cut && nobind(strlit "te")listed_cut=true /\
 filter memcpy_site listed_sites=[copy_site false;copy_site true] /\
@@ -5957,7 +13375,7 @@ repeat rewrite andb_true_iff in T;destruct T as((Nm & Lt) & Vo).
 apply bool_decide_spec in Nm;subst;apply N.ltb_lt in Lt;eexists _,_;split;[reflexivity|auto].
 Qed.
 
-Import Qz1854.
+Import Qz186b.
 Section Slots.
 Context {F:Type}(t:state 64 F)(h te0 st pad x:word 64).
 Hypothesis Mt:mapped t.
@@ -6101,7 +13519,7 @@ assert(On:memcpy_site q=true)by(destruct q;cbn[calls_here]in Here;try contradict
 assert(E:List.In q(filter memcpy_site listed_sites))by(apply filter_In;auto).
 rewrite Copies in E;assert(Hq:exists high,q=copy_site high)by(destruct E as[<-|[<-|[]]];[exists false|exists true];reflexivity).
 destruct Hq as(high & ->).
-assert(Ea:args=Qz17fa.copy_args high)by(destruct high;exact(eq_sym(proj2 Here))).
+assert(Ea:args=Qz1811.copy_args high)by(destruct high;exact(eq_sym(proj2 Here))).
 destruct(writer_returns u v(strlit "memcpy")args b ls rt r(proj1 Mu)ltac:(cbn[fresh_writers map List.In];tauto)Enter Run Flow)as(ret & ->).
 destruct(listed_copy_cursor u high At)as(keys & k & Keys & K & Room).
 pose proof(proj1(writer_site_shape _ _ args In Here)eq_refl)as Sh.
@@ -6183,9 +13601,9 @@ Qed.
 Theorem listed_slot_frame a:caller_path mark_msg msg_node a after_listed_rows t ->memory a x=memory t x.
 Proof. apply listed_slot_frame_at;intros q _;apply slot_store. Qed.
 End Slots.
-End Qz2d45.
+End Qz2d60.
 
-Module Qz2d46.
+Module Qz2d61.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6198,12 +13616,12 @@ Import panLang.
 Import panSem panProps.
 
 Import Ast.
-Import Qz7f Qz5 Qz3 Qz1a3.
+Import Qzc4 Qzf Qzd Qz1e3.
 Open Scope N_scope.
-Import Qzd7 Qz241 Qze6 Qz49 Qz1 Qz191 Qz1a2 Qz19b Qz195 Qz7e Qz243.
+Import Qz128 Qz26f Qz137 Qz99 Qzb Qz1d1 Qz1e2 Qz1db Qz1d5 Qz1d0 Qz270.
 Local Opaque evaluate guest_table.
-Import Qz29f Qz2.
-Import Qz38c Qz194 Qz4c Qzdb Qz1a4 Qz2a0 Qz131 Qz63 Qz3d Qz12 Qz1c8.
+Import Qz2c0 Qzc.
+Import Qz3b7 Qz1d4 Qz9c Qz12c Qz1e4 Qz2c1 Qz171 Qzb0 Qz8b Qz1c Qz209.
 Definition copy_count:prog 64:=Store(increment (strlit "te")(n2w 152))(tx_field 280).
 Definition copy_array:prog 64:=Store(increment (strlit "te")(n2w 144))(tx_field 272).
 Definition enable_copy:exp 64:=Cmp asm.NotEqual (Var Local(strlit "issc"))(Const(n2w 0)).
@@ -6228,10 +13646,10 @@ rewrite (evaluate_eqn (panLang.Return _)) in E;injection E as <- _;reflexivity.
 rewrite Off in E;rewrite (evaluate_eqn Skip) in E;cbn [evaluate_body] in E;rewrite (evaluate_eqn (panLang.Return _)) in E;injection E as <- _;reflexivity.
 Qed.
 
-Import Qz1b Qzd7.
-End Qz2d46.
+Import Qz22 Qz128.
+End Qz2d61.
 
-Module Qz2d47.
+Module Qz2d62.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6244,18 +13662,18 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz7e Qz1d Qz5 Qz3 Qz19d Qz248 Qz3c Qz1.
+Import Qz1d0 Qz15 Qzf Qzd Qz1dd Qz24e Qz8a Qzb.
 Import alignment.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
-Import Qz1820.
-Import Qz1854 Qz17 Qz46 Qz1b Qz191 Qz1a3.
+Import Qz1837.
+Import Qz186b Qz1e Qz96 Qz22 Qz1d1 Qz1e3.
 Import alist.
-Import Qz2d46 Qz38c Qzdb Qz51 Qz1b Qz107c Qz3a1.
+Import Qz2d61 Qz3b7 Qz12c Qza1 Qz22 Qz1098 Qz3cc.
 
 Lemma creation_setcode_test {F}(s t:state 64 F) tx pc ls rt v:
 code s=guest_table ->has_word s(strlit "tx")tx ->gas_cell s tx 0<>panSem.Word(n2w 4) ->
-Qz7e.entry_call s(strlit "tx_is_setcode")[Var Local(strlit "tx")]pc ls rt ->
+Qz1d0.entry_call s(strlit "tx_is_setcode")[Var Local(strlit "tx")]pc ls rt ->
 evaluate(pc,set_locals ls(dec_clock s))=(Some(panSem.Return v),t) ->
 v=ValWord(n2w 0) /\memory t=memory s.
 Proof.
@@ -6271,9 +13689,9 @@ split;[destruct(decide(tag=n2w 4))as[->|];[contradiction|reflexivity]|].
 exact(f_equal fst(read_only_sound (fun _=>false)ltac:(intros f Bad;discriminate Bad)
 (function_body guestFn_tx_is_setcode) eq_refl en t _ C Run)).
 Qed.
-End Qz2d47.
+End Qz2d62.
 
-Module Qz2d48.
+Module Qz2d63.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6286,7 +13704,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1 Qz2d45 Qz2d46 Qz2d47 Qz1247 Qz248 Qz1a2 Qz1738 Qz100d Qz100e Qz17dc Qz191 Qz17 Qz1a3 Qz7e Qz19d Qzdb Qz5 Qz19f Qz1853.
+Import Qzb Qz2d60 Qz2d61 Qz2d62 Qz125c Qz24e Qz1e2 Qz174f Qz1029 Qz102a Qz17f3 Qz1d1 Qz1e Qz1e3 Qz1d0 Qz1dd Qz12c Qzf Qz1df Qz186a.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Definition auth_cut_tail:=before_mark mark_msg after_install.
@@ -6323,9 +13741,9 @@ pose proof(lreach_sub _ _ _ _ Child)as Bad;destruct Bad as[Bad|[]];discriminate 
 - pose proof(lreach_sub _ _ _ _ Later)as Member.
 apply List.forallb_forall with(x:=copy_count)in NoLater;[discriminate NoLater|exact Member].
 Qed.
-End Qz2d48.
+End Qz2d63.
 
-Module Qz2d49.
+Module Qz2d64.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6338,7 +13756,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1 Qz2d45 Qz2d46 Qz191 Qz436 Qz400 Qz17 Qz162 Qz4b Qz46 Qz74a Qz1853 Qz943 Qzdb Qz7e Qz19d Qz5 Qz19f.
+Import Qzb Qz2d60 Qz2d61 Qz1d1 Qz45e Qz428 Qz1e Qz1a0 Qz9b Qz96 Qz5e9 Qz186a Qz958 Qz12c Qz1d0 Qz1dd Qzf Qz1df.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Definition count_neighbor q:=match q with
@@ -6368,9 +13786,9 @@ pose proof(w2n_lt h);split;[lia|left;lia|lia|right;lia].
 rewrite listed_count_writers in InBad;destruct InBad as[<-|[]].
 intros u r z At _ _ _;exact(False_rect _ (No u At)).
 Qed.
-End Qz2d49.
+End Qz2d64.
 
-Module Qz2d4a.
+Module Qz2d65.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6383,10 +13801,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1741 Qz1820 Qz461 Qz436 Qz400 Qz162 Qz4b Qz46 Qz943 Qzb38 Qz1 Qz2d45 Qz2d46 Qz2d47 Qz1247 Qz248 Qz1a2 Qz1738 Qz100d Qz100e Qz17dc Qz191 Qz17 Qz1a3 Qz7e Qz19d Qzdb Qz5 Qz19f Qz1853.
+Import Qz1758 Qz1837 Qz489 Qz45e Qz428 Qz1a0 Qz9b Qz96 Qz958 Qzb4d Qzb Qz2d60 Qz2d61 Qz2d62 Qz125c Qz24e Qz1e2 Qz174f Qz1029 Qz102a Qz17f3 Qz1d1 Qz1e Qz1e3 Qz1d0 Qz1dd Qz12c Qzf Qz1df Qz186a.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
-Import Qz2d48 Qz2d49 Qz74a.
+Import Qz2d63 Qz2d64 Qz5e9.
 Lemma earlier_spine_ok {F} root(start:state 64 F) P early late p q:
 first_before early late p=Some q ->spine_ok root start P late p ->spine_ok root start P early p.
 Proof.
@@ -6433,9 +13851,9 @@ apply(creation_copy_unreachable t M);intros s Way.
 destruct(listed_creation_tag t s h te tx st pad M H Lim Lay Good Te Tx Low Older Room Way)as(Name & Same).
 exists tx;rewrite Same;auto.
 Qed.
-End Qz2d4a.
+End Qz2d65.
 
-Module Qz2d4b.
+Module Qz2d66.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -6448,13 +13866,13 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz7e Qz1d Qz5 Qz3 Qz19d Qz248 Qz3c Qz1.
+Import Qz1d0 Qz15 Qzf Qzd Qz1dd Qz24e Qz8a Qzb.
 Import alignment.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
-Import Qz1820.
-Import Qz1854 Qz17 Qz46 Qz1b Qz191 Qz1a3.
-Import Qz1890 Qz1242 Qzee4 Qz18c2 Qz943 Qz4d Qz2207 Qz751 Qz1a2 Qz2209 Qz750 Qz1dd4 Qz2c8 Qz21f5 Qz659 Qz9de Qz2f5 Qz51.
+Import Qz1837.
+Import Qz186b Qz1e Qz96 Qz22 Qz1d1 Qz1e3.
+Import Qz18a7 Qz1257 Qzef9 Qz18d9 Qz958 Qz9d Qz2222 Qz5f6 Qz1e2 Qz2224 Qz5f5 Qz1def Qz2e3 Qz2210 Qz7f7 Qz9f3 Qz257 Qza1.
 Definition stored_words(e:exp 64):option N:=
 match vsize [] e with Some n=>Some n | None=>value_bound e end.
 Lemma stored_words_bound {F}(s:state 64 F)e v n:good_locals size_good s ->
@@ -6462,7 +13880,7 @@ stored_words e=Some n ->eval s e=Some v ->list.LENGTH(flatten v)<=n.
 Proof.
 intros Good Bound E;unfold stored_words in Bound;destruct(vsize [] e)eqn:Static.
 - injection Bound as <-;rewrite(vsize_sound [] s e v n0 ltac:(intros x sh Bad;discriminate Bad) E Static);lia.
-- rewrite Qzee4.LENGTH_length;exact(value_bound_length s e n v Good Bound E).
+- rewrite Qzef9.LENGTH_length;exact(value_bound_length s e n v Good Bound E).
 Qed.
 Fixpoint bounded_record_prefix(n:nat)(key:mlstring)(limit:N)(mark:prog 64->bool)(p:prog 64)
 :option(prog 64):=match n with O=>Some p|S rest=>match p with Seq put tail=>
@@ -6518,7 +13936,7 @@ assert(No:returning_cell_calls access_count_binding mid a(fun _=>false))by(intro
 pose proof(normal_prefix_word _ _ _ mid a _ _ _ _ C (returning_tree_sound _ _ mid a C No 8) Way (reached_root _ _) Check)as Word.
 change(memory u a=memory s a);rewrite <-(f_equal fst Same:memory cut=memory u),Mem,Word;exact Words.
 Qed.
-Import Qz1855 Qz74a Qz4be Qz2ff Qz17dc Qz162 Qz4b.
+Import Qz186c Qz5e9 Qz351 Qz2ef Qz17f3 Qz1a0 Qz9b.
 Theorem environment_count_after_addresses {F}(s u t:state 64 F)te array n:
 mapped s ->good_locals size_good s ->has_word s(strlit "te")te ->
 w2n te+200<=w2n array ->
@@ -6536,7 +13954,7 @@ assert(Mb:mapped b)by(exact(path_mapped _ _ _ _ Mu(reached_child _ _ _ _ _ _ (re
 rewrite(mapped_address_builder b t array (te+n2w 152)%w Mb Arr ltac:(lia) Build),Mem.
 exact(environment_count_at_address_array s u te M Good Te ltac:(pose proof(w2n_lt array);lia) Path).
 Qed.
-Import Qz9c5 Qzdb.
+Import Qz9da Qz12c.
 Example environment_allocation_sizes:decls_good size_good environment_allocation=true.
 Proof. vm_compute;reflexivity. Qed.
 Theorem initialized_count_after_addresses {F}(e u t:state 64 F)te array n:
@@ -6563,9 +13981,9 @@ pose proof(proj1(reached_good_locals size_good guest_sizes_good _ _ _ _ (proj1 M
 assert(Tb:has_word b(strlit "te")te)by(unfold b,has_word;cbn [set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity).
 unfold gas_cell;rewrite(environment_count_after_addresses b u t te array n(path_mapped _ _ _ _ M At)Gb Tb Room Tail Hu Limit Nal Fit Route);exact Zero.
 Qed.
-End Qz2d4b.
+End Qz2d66.
 
-Module Qz2d4c.
+Module Qz2d67.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6573,15 +13991,15 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem.
-Import Qz3 Qz7f Qz3d Qz29f Qzdb Qz346 Qz4c Qz3e Qz5d3 Qz5d4 Qz5df Qz1a3 Qz5 Qz4ba Qz8c Qz7e Qz1.
+Import Qzd Qzc4 Qz8b Qz2c0 Qz12c Qz336 Qz9c Qz8e Qz5cc Qz5ce Qz5cf Qz1e3 Qzf Qz34f Qzc7 Qz1d0 Qzb.
 Open Scope N_scope.
 
 Import lemmas.
 Import asm.
-Import Qz73b Qz46 Qz163 Qz64 Qz4d Qz63 Qz36.
-Import Qz73c Qz3c Qz1b Qz60 Qz58 Qz159 Qz191 Qz31 Qz465 Qz1a2 Qz194.
+Import Qz5d0 Qz96 Qz1a1 Qzb4 Qz9d Qzb0 Qz79.
+Import Qz5db Qz8a Qz22 Qzb1 Qza8 Qz197 Qz1d1 Qz76 Qz5cd Qz1e2 Qz1d4.
 Import panProps.
-Import Qz745 Qz746 Qz399 Qz391 Qz39f Qz305.
+Import Qz5e4 Qz5e5 Qz3c4 Qz3bc Qz3ca Qz2f5.
 Local Opaque evaluate guest_table.
 Lemma counted_address_row {F}(s t:state 64 F) tx records array tab n j total width tail:
 has_word s(strlit "tx")tx ->has_word s(strlit "al_addrs")array ->has_word s warm_index(n2w j) ->
@@ -6623,9 +14041,9 @@ split.
 rewrite <-word_add_n2w,n2w_w2n;reflexivity.
 - apply(transport_widths(memory s));[exact Widths|intros i B;apply Below,Region;lia].
 Qed.
-End Qz2d4c.
+End Qz2d67.
 
-Module Qz2d4d.
+Module Qz2d68.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6633,16 +14051,16 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem.
-Import Qz3 Qz7f Qz3d Qz29f Qzdb Qz346 Qz4c Qz3e Qz5d3 Qz5d4 Qz5df Qz1a3 Qz5 Qz4ba Qz8c Qz7e Qz1.
+Import Qzd Qzc4 Qz8b Qz2c0 Qz12c Qz336 Qz9c Qz8e Qz5cc Qz5ce Qz5cf Qz1e3 Qzf Qz34f Qzc7 Qz1d0 Qzb.
 Open Scope N_scope.
 
 Import lemmas.
 Import asm.
-Import Qz73b Qz46 Qz163 Qz64 Qz4d Qz63 Qz36.
-Import Qz73c Qz3c Qz1b Qz60 Qz58 Qz191 Qz31 Qz465 Qz1a2 Qz194.
+Import Qz5d0 Qz96 Qz1a1 Qzb4 Qz9d Qzb0 Qz79.
+Import Qz5db Qz8a Qz22 Qzb1 Qza8 Qz1d1 Qz76 Qz5cd Qz1e2 Qz1d4.
 Import panProps.
-Import Qz745 Qz3e.
-Import Qz746 Qz2d4c Qz399 Qz391.
+Import Qz5e4 Qz8e.
+Import Qz5e5 Qz2d67 Qz3c4 Qz3bc.
 Local Opaque evaluate guest_table.
 Theorem counted_address_loop {F} tx records array tab n:forall ws j total(s t:state 64 F),
 has_word s(strlit "tx")tx ->has_word s(strlit "al_addrs")array ->has_word s warm_index(n2w j) ->
@@ -6668,16 +14086,16 @@ destruct(evaluate(address_row_body,dec_clock s)) as[[r|]u] eqn:Row in Run.
 { pose proof(byte_flow_sound address_row_body eq_refl _ _ _ Row) as Ex;destruct r;try discriminate;contradiction. }
 destruct(counted_address_row (dec_clock s) u tx records array tab n j total width tail T A I Count Rows Old Lt Room Widths ltac:(intros;apply Region;lia) Row) as(Nk & Wr).
 destruct(address_row_copies (dec_clock s) u tx records array tab n j T A I Rows Old Lt Room Row) as(Ru & Bu & Iu).
-assert(Tu:has_word u(strlit "tx")tx) by(unfold has_word;rewrite(Qz3e.framed_sound (strlit "tx") address_row_body eq_refl _ _ _ Row Logic.I);exact T).
-assert(Au:has_word u(strlit "al_addrs")array) by(unfold has_word;rewrite(Qz3e.framed_sound (strlit "al_addrs") address_row_body eq_refl _ _ _ Row Logic.I);exact A).
-assert(Nu:has_word u(strlit "nal")(n2w n)) by(unfold has_word;rewrite(Qz3e.framed_sound (strlit "nal") address_row_body eq_refl _ _ _ Row Logic.I);exact Nl).
+assert(Tu:has_word u(strlit "tx")tx) by(unfold has_word;rewrite(Qz8e.framed_sound (strlit "tx") address_row_body eq_refl _ _ _ Row Logic.I);exact T).
+assert(Au:has_word u(strlit "al_addrs")array) by(unfold has_word;rewrite(Qz8e.framed_sound (strlit "al_addrs") address_row_body eq_refl _ _ _ Row Logic.I);exact A).
+assert(Nu:has_word u(strlit "nal")(n2w n)) by(unfold has_word;rewrite(Qz8e.framed_sound (strlit "nal") address_row_body eq_refl _ _ _ Row Logic.I);exact Nl).
 
 replace(total+slots(width::tail)) with((total+width)+slots tail) by(unfold slots;cbn [fold_right];lia).
 apply(IH (j+1)(total+width) u t Tu Au Iu Nu Nk ltac:(lia) Room Ru);[replace(j+1+1) with(j+2) by lia;exact Bu|exact Wr|intros i B;apply Region;lia|exact Run].
 Qed.
-End Qz2d4d.
+End Qz2d68.
 
-Module Qz2d4e.
+Module Qz2d69.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6685,16 +14103,16 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem.
-Import Qz3 Qz7f Qz3d Qz29f Qzdb Qz346 Qz4c Qz3e Qz5d3 Qz5d4 Qz5df Qz1a3 Qz5 Qz4ba Qz8c Qz7e Qz1.
+Import Qzd Qzc4 Qz8b Qz2c0 Qz12c Qz336 Qz9c Qz8e Qz5cc Qz5ce Qz5cf Qz1e3 Qzf Qz34f Qzc7 Qz1d0 Qzb.
 Open Scope N_scope.
 
 Import lemmas.
 Import asm.
-Import Qz73b Qz46 Qz163 Qz64 Qz4d Qz63 Qz36.
-Import Qz73c Qz3c Qz1b Qz60 Qz58 Qz159 Qz191 Qz31 Qz465 Qz1a2 Qz194.
+Import Qz5d0 Qz96 Qz1a1 Qzb4 Qz9d Qzb0 Qz79.
+Import Qz5db Qz8a Qz22 Qzb1 Qza8 Qz197 Qz1d1 Qz76 Qz5cd Qz1e2 Qz1d4.
 Import panProps.
-Import Qz745 Qz746 Qz4be Qz7e Qz159.
-Import Qz74a Qz2d4d Qz399 Qz391 Qz39f.
+Import Qz5e4 Qz5e5 Qz351 Qz1d0 Qz197.
+Import Qz5e9 Qz2d68 Qz3c4 Qz3bc Qz3ca.
 Theorem count_before_key_allocation {F}(s t:state 64 F) tx records array tab n be key ws:
 has_word s(strlit "tx")tx ->has_word s(strlit "al_addrs")array ->has_word s(strlit "nal")(n2w n) ->
 FLOOKUP(globals s)(strlit "be")=Some(ValWord be) ->memory s(be+n2w 32)%w=panSem.Word key ->
@@ -6724,7 +14142,7 @@ apply bind_other;[discriminate|apply bind_other;[discriminate|unfold has_word;re
 apply bind_other;[discriminate|apply bind_same]|exact Len|exact Room|exact Ru|exact First|exact Wu|intros;apply Region;lia|exact E] end.
 Qed.
 
-Import Qz750 Qzc8d Qz5f Qz4b Qz162.
+Import Qz5f5 Qzca2 Qzaf Qz9b Qz1a0.
 Theorem reservation_key_count {F}(s t:state 64 F) tx records array n be key:
 code s=guest_table ->heap_ptr_at s array ->w2n array<=w2n heap_limit ->(n+1)*8<dimword 64 ->
 has_word s(strlit "tx")tx ->has_word s(strlit "nal")(n2w n) ->FLOOKUP(globals s)(strlit "be")=Some(ValWord be) ->
@@ -6757,9 +14175,9 @@ apply(count_before_key_allocation u t tx records array (heap_next array(n2w((n+1
 intros i I;destruct(All i I) as(B & k & Cell & K);split;[exact B|exists k;split;[exact Cell|lia]].
 - rewrite Mem;exact Widths.
 Qed.
-End Qz2d4e.
+End Qz2d69.
 
-Module Qz2d4f.
+Module Qz2d6a.
 Import Base Classical.
 Import words.
 Import finite_map alist.
@@ -6768,51 +14186,51 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz5 Qz3 Qz7e Qz19d Qz2f4 Qz31f Qz320 Qz322 Qz2a3 Qz34e Qz1d Qz1a2 Qz51.
+Import Qzf Qzd Qz1d0 Qz1dd Qz248 Qz30f Qz310 Qz312 Qz2c4 Qz33e Qz15 Qz1e2 Qza1.
 Open Scope N_scope.
 Import asm.
 Import panLang.
-Import Qz34f Qz469 Qz19d Qz1.
-Import Qz46a Qz46b Qz2c9 Qz195 Qz191.
-Import Qz4d0 Qz4ba Qz194 Qz19b.
-Import Qz4d1 Qz4be.
-Import Qz3e Qzdb Qz2cd Qz63 Qz64 Qz4d2 Qz5f Qz4b Qza6 Qz51 Qz4d4 Qz4bb Qz7f Qz46 Qza4 Qz17 Qz2c7 Qz3a5 Qz196.
+Import Qz33f Qz340 Qz1dd Qzb.
+Import Qz341 Qz342 Qz2e4 Qz1d5 Qz1d1.
+Import Qz34d Qz34f Qz1d4 Qz1db.
+Import Qz350 Qz351.
+Import Qz8e Qz12c Qz352 Qzb0 Qzb4 Qz353 Qzaf Qz9b Qzd7 Qza1 Qz355 Qz4b0 Qzc4 Qz96 Qzd5 Qz1e Qz2e2 Qz348 Qz1d6.
 Import Parameters.
 Import lemmas.
-Import Qz4d5 Qza8 Qzd7.
-Import Qz4d Qz4d6 Qz4da Qz4c Qz70 Qz4d9 Qz399 Qz3a8 Qz3a7.
-Import Qz4db.
-Import Qz4dc.
-Import Qz50e Qz1ad Qz3ac Qz199 Qz321 Qz2a0 Qz356 Qz40a Qz2a5 Qz357 Qz72.
-Import Qz49 Qz50f Qz390 Qz1b1 Qz71 Qz97 Qza1.
-Import Qz248 Qz2c8 Qz1af Qz1c8 Qz510 Qz1b3 Qz3a2 Qz511 Qz4bf.
-Import Qz512 Qz513 Qz4d2 Qz2b7 Qz2b8 Qz514 Qz4cf Qz3fb Qz4d0.
-Import Qz515 Qz1a3.
-Import Qz516.
-Import Qz159 Qz8c Qz161 Qz525 Qz5c6 Qz5c9 Qz5cd Qz5bb Qz52c Qz5c5 Qz5ce Qz5c7 Qz186 Qz162 Qz523 Qz526 Qz52b Qz183.
+Import Qz4b1 Qzd9 Qz128.
+Import Qz9d Qz4b2 Qz4b6 Qz9c Qzc0 Qz4b5 Qz3c4 Qz3d0 Qz3cf.
+Import Qz4b7.
+Import Qz4b8.
+Import Qz506 Qz1ee Qz3d4 Qz1d9 Qz311 Qz2c1 Qz382 Qz432 Qz258 Qz383 Qzed.
+Import Qz99 Qz507 Qz3bb Qz1f2 Qzc1 Qzc8 Qzd2.
+Import Qz24e Qz2e3 Qz1f0 Qz209 Qz508 Qz1f4 Qz3cd Qz50a Qz509.
+Import Qz50b Qz50c Qz353 Qz255 Qz256 Qz50d Qz34a Qz423 Qz34d.
+Import Qz50e Qz1e3.
+Import Qz50f.
+Import Qz197 Qzc7 Qz19f Qz51e Qz5bf Qz5c2 Qz5c6 Qz5b4 Qz525 Qz5be Qz5c7 Qz5c0 Qz1c0 Qz1a0 Qz51c Qz51f Qz524 Qz1bd.
 Import alignment.
-Import Qz5d2 Qz2f5 Qz2bf Qz562 Qz179 Qz2.
+Import Qz5cb Qz257 Qz2da Qz55b Qz1b3 Qzc.
 Local Opaque guest_table guestAst evaluate.
-Import Qz5d3 Qz465 Qz6f.
-Import Qz5d4.
-Import Qz5c6 Qz5cd.
-Import Qz5df Qz40a Qz3d.
-Import Qz73b Qz5e0 Qz5d1.
+Import Qz5cc Qz5cd Qzbf.
+Import Qz5ce.
+Import Qz5bf Qz5c6.
+Import Qz5cf Qz432 Qz8b.
+Import Qz5d0 Qz5da Qz5ca.
 
 
-Import Qz73c Qz2ff.
-Import Qz73d Qz744.
-Import Qz749 Qz748 Qz39b Qz400 Qz3fa Qz3fc Qz401 Qz74a Qz180.
-Import Qz74b Qz7 Qz1b Qz73f Qze6.
-Import Qz74c Qz436.
-Import Qz19 Qz15f Qz46 Qz1 Qz60.
+Import Qz5db Qz2ef.
+Import Qz5dc Qz5e3.
+Import Qz5e8 Qz5e7 Qz3c6 Qz428 Qz422 Qz424 Qz429 Qz5e9 Qz1ba.
+Import Qz5ea Qz11 Qz22 Qz5de Qz137.
+Import Qz5f0 Qz45e.
+Import Qz20 Qz19d Qz96 Qzb Qzb1.
 Import asm.
-Import Qz74d Qz6aa Qz3c Qz305.
-Import Qz74e.
-Import Qz74f Qz58.
-Import Qz745 Qz750.
-Import Qz746 Qz73c.
-Import Qz21fd.
+Import Qz5f1 Qz5f2 Qz8a Qz2f5.
+Import Qz5f3.
+Import Qz5f4 Qza8.
+Import Qz5e4 Qz5f5.
+Import Qz5e5 Qz5db.
+Import Qz2218.
 Lemma empty_key_count {F}(s t:state 64 F):
 has_word s(strlit "nal")(n2w 0) ->follows_route address_copy_path address_output_builder s after_listed_rows t ->
 has_word t(strlit "nkeys")(n2w 0).
@@ -6834,9 +14252,9 @@ intros C Hp Fit Nl (q & u & [= <-] & Edge & Path).
 destruct(address_array_reserved s u array 0 C Hp Fit Nl eq_refl Edge) as(_ & _ & _ & _ & _ & Lu).
 apply(empty_key_count u t);[unfold has_word;rewrite Lu,FLOOKUP_UPDATE;exact Nl|exact Path].
 Qed.
-End Qz2d4f.
+End Qz2d6a.
 
-Module Qz2d50.
+Module Qz2d6b.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6846,66 +14264,66 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
-Import Qz751 Qz17dd Qz1853 Qz17e9 Qz19d Qz17e8 Qz17f8 Qz2c8 Qz31f Qz17de Qz1741 Qz1857 Qz461 Qz464 Qz191 Qz1569 Qz17dc Qz17f9 Qzdf8 Qz1425 Qz248.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
+Import Qz5f6 Qz17f4 Qz186a Qz1800 Qz1dd Qz17ff Qz180f Qz2e3 Qz30f Qz17f5 Qz1758 Qz186e Qz489 Qz505 Qz1d1 Qz157f Qz17f3 Qz1810 Qze0d Qz143a Qz24e.
 Import alignment.
-Import Qz1858 Qz46.
-Import Qz100d Qz93e Qz5db Qz5d9 Qz5f9 Qz2f4 Qz70 Qz19f Qz4b Qz63 Qz2f9 Qze6d Qz73d Qz461 Qz4b2 Qz466 Qz2f5 Qz1097 Qz149d Qz39b Qz3fa Qz3fc Qz6a2 Qz400 Qz17f4 Qz14f Qza4 Qz436 Qz7.
-Import Qz17f5 Qz1859 Qz17e7 Qz14f7.
-Import Qz185c Qz185a Qz185b Qz51 Qzdf8 Qz17e8 Qz17dc Qz17dd Qz1857.
-Import Qz464 Qz248 Qz1741 Qz17de Qz17e9 Qz17f9 Qz17f8 Qz2c8 Qz191 Qz634 Qz5da Qz751.
+Import Qz186f Qz96.
+Import Qz1029 Qz953 Qz5d6 Qz5d4 Qz7b4 Qz248 Qzc0 Qz1df Qz9b Qzb0 Qz2e9 Qze82 Qz5dc Qz489 Qz78e Qz785 Qz257 Qz10b3 Qz14b3 Qz3c6 Qz422 Qz424 Qz647 Qz428 Qz180b Qz13b Qzd5 Qz45e Qz11.
+Import Qz180c Qz1870 Qz17fe Qz150d.
+Import Qz1873 Qz1871 Qz1872 Qza1 Qze0d Qz17ff Qz17f3 Qz17f4 Qz186e.
+Import Qz505 Qz24e Qz1758 Qz17f5 Qz1800 Qz1810 Qz180f Qz2e3 Qz1d1 Qz7d2 Qz5d5 Qz5f6.
 Import finite_map alist.
-Import Qz5 Qz3 Qz7e Qz19d Qz2f4 Qz31f Qz320 Qz322 Qz2a3 Qz34e Qz1d Qz1a2 Qz51.
+Import Qzf Qzd Qz1d0 Qz1dd Qz248 Qz30f Qz310 Qz312 Qz2c4 Qz33e Qz15 Qz1e2 Qza1.
 Import asm.
-Import Qz34f Qz469 Qz19d Qz1.
-Import Qz46a Qz46b Qz2c9 Qz195 Qz191.
-Import Qz4d0 Qz4ba Qz194 Qz19b.
-Import Qz4d1 Qz4be.
-Import Qz3e Qzdb Qz2cd Qz63 Qz64 Qz4d2 Qz5f Qz4b Qza6 Qz51 Qz4d4 Qz4bb Qz7f Qz46 Qza4 Qz17 Qz2c7 Qz3a5 Qz196.
+Import Qz33f Qz340 Qz1dd Qzb.
+Import Qz341 Qz342 Qz2e4 Qz1d5 Qz1d1.
+Import Qz34d Qz34f Qz1d4 Qz1db.
+Import Qz350 Qz351.
+Import Qz8e Qz12c Qz352 Qzb0 Qzb4 Qz353 Qzaf Qz9b Qzd7 Qza1 Qz355 Qz4b0 Qzc4 Qz96 Qzd5 Qz1e Qz2e2 Qz348 Qz1d6.
 Import lemmas.
-Import Qz4d5 Qza8 Qzd7.
-Import Qz4d Qz4d6 Qz4da Qz4c Qz70 Qz4d9 Qz399 Qz3a8 Qz3a7.
-Import Qz4db.
-Import Qz4dc.
-Import Qz50e Qz1ad Qz3ac Qz199 Qz321 Qz2a0 Qz356 Qz2a5 Qz357 Qz72.
-Import Qz49 Qz50f Qz390 Qz1b1 Qz71 Qz97 Qza1.
-Import Qz248 Qz2c8 Qz1af Qz1c8 Qz510 Qz1b3 Qz3a2 Qz511 Qz4bf.
-Import Qz512 Qz513 Qz4d2 Qz2b7 Qz2b8 Qz514 Qz4cf Qz3fb Qz4d0.
-Import Qz515 Qz1a3.
-Import Qz516.
-Import Qz8c Qz161 Qz525 Qz5c9 Qz5bb Qz52c Qz5c5 Qz5ce Qz5c7 Qz186 Qz523 Qz526 Qz52b Qz183.
-Import Qz5d2 Qz2f5 Qz2bf Qz562 Qz179 Qz2.
-Import Qz5d3 Qz6f.
-Import Qz5d4.
-Import Qz5c6 Qz5cd.
-Import Qz5df Qz40a Qz3d.
-Import Qz73b Qz5e0 Qz5d1.
+Import Qz4b1 Qzd9 Qz128.
+Import Qz9d Qz4b2 Qz4b6 Qz9c Qzc0 Qz4b5 Qz3c4 Qz3d0 Qz3cf.
+Import Qz4b7.
+Import Qz4b8.
+Import Qz506 Qz1ee Qz3d4 Qz1d9 Qz311 Qz2c1 Qz382 Qz258 Qz383 Qzed.
+Import Qz99 Qz507 Qz3bb Qz1f2 Qzc1 Qzc8 Qzd2.
+Import Qz24e Qz2e3 Qz1f0 Qz209 Qz508 Qz1f4 Qz3cd Qz50a Qz509.
+Import Qz50b Qz50c Qz353 Qz255 Qz256 Qz50d Qz34a Qz423 Qz34d.
+Import Qz50e Qz1e3.
+Import Qz50f.
+Import Qzc7 Qz19f Qz51e Qz5c2 Qz5b4 Qz525 Qz5be Qz5c7 Qz5c0 Qz1c0 Qz51c Qz51f Qz524 Qz1bd.
+Import Qz5cb Qz257 Qz2da Qz55b Qz1b3 Qzc.
+Import Qz5cc Qzbf.
+Import Qz5ce.
+Import Qz5bf Qz5c6.
+Import Qz5cf Qz432 Qz8b.
+Import Qz5d0 Qz5da Qz5ca.
 
 
-Import Qz73c Qz2ff.
-Import Qz73d Qz744.
-Import Qz749 Qz748 Qz39b Qz400 Qz3fa Qz3fc Qz401 Qz74a Qz180.
-Import Qz74b Qz7 Qz1b Qz73f Qze6.
-Import Qz74c Qz436.
-Import Qz19 Qz15f Qz46 Qz1 Qz60.
-Import Qz74d Qz6aa Qz3c Qz305 Qz745.
-Import Qz74e Qz74f Qz100d Qz465 Qz101a Qz100e Qz1017 Qz46b Qz1738 Qz17f5 Qz17e9 Qz1569 Qz17f6 Qz17f7 Qzfe2 Qz3e Qz159.
-Import Qz1565 Qz19b Qz17f8 Qz1741 Qz1d Qz14f7 Qz634 Qz162 Qz10c6 Qzc7e Qz17f9 Qz461.
-Import Qz17fa Qz1858 Qz1859 Qz185a Qz185b Qz1853 Qz751.
-Import Qz17e7 Qz173f Qz173e Qz17dd Qz17e8 Qz17dc Qzdf8.
+Import Qz5db Qz2ef.
+Import Qz5dc Qz5e3.
+Import Qz5e8 Qz5e7 Qz3c6 Qz428 Qz422 Qz424 Qz429 Qz5e9 Qz1ba.
+Import Qz5ea Qz11 Qz22 Qz5de Qz137.
+Import Qz5f0 Qz45e.
+Import Qz20 Qz19d Qz96 Qzb Qzb1.
+Import Qz5f1 Qz5f2 Qz8a Qz2f5 Qz5e4.
+Import Qz5f3 Qz5f4 Qz1029 Qz5cd Qz1036 Qz102a Qz1033 Qz342 Qz174f Qz180c Qz1800 Qz157f Qz180d Qz180e Qzffe Qz8e Qz197.
+Import Qz157b Qz1db Qz180f Qz1758 Qz15 Qz150d Qz7d2 Qz1a0 Qz10e2 Qzc93 Qz1810 Qz489.
+Import Qz1811 Qz186f Qz1870 Qz1871 Qz1872 Qz186a Qz5f6.
+Import Qz17fe Qz1756 Qz1755 Qz17f4 Qz17ff Qz17f3 Qze0d.
 Import extra.
-Import Qz1d Qz7e Qz431 Qz17 Qz5e2 Qz43a Qz432 Qz16cd Qz1012 Qz16ce Qz4bf Qz1 Qz5 Qz3 Qz63 Qz4b Qz2f9 Qz8c Qz2ff.
-Import Qz7 Qz5ea Qz5eb Qz891 Qz29d Qzfdc Qz40a Qz31f Qz5db Qz22 Qz437 Qz19d Qz1a3 Qz51 Qz3a5 Qz31c.
-Import Qz1565 Qz16cf Qz436 Qz400 Qz435.
-Import Qz1867 Qz1866 Qz162 Qz1869 Qz1737 Qz173e Qzdf8 Qz19b Qz17f9 Qz1741 Qz191 Qz248 Qz159 Qz185d Qz60f.
-Import Qz1736 Qz1819 Qz1885 Qz1886 Qz1883 Qzb06 Qz1880 Qz188d Qz17dc.
-Import Qz1892 Qz9d9 Qz1890 Qz17de Qz17e8 Qz5bb Qz6af.
-Import Qz186b Qz185a Qz185c Qz1859 Qz1858 Qz189b Qz100d Qz101c Qz93e Qz4c Qz18c2.
+Import Qz15 Qz1d0 Qz459 Qz1e Qz5ef Qz462 Qz45a Qz16e4 Qz102e Qz16e5 Qz509 Qzb Qzf Qzd Qzb0 Qz9b Qz2e9 Qzc7 Qz2ef.
+Import Qz11 Qz7a5 Qz7a6 Qz8a6 Qz2be Qzff8 Qz432 Qz30f Qz5d6 Qz26 Qz45f Qz1dd Qz1e3 Qza1 Qz348 Qz30c.
+Import Qz157b Qz16e6 Qz45e Qz428 Qz45d.
+Import Qz187e Qz187d Qz1a0 Qz1880 Qz174e Qz1755 Qze0d Qz1db Qz1810 Qz1758 Qz1d1 Qz24e Qz197 Qz1874 Qz7ca.
+Import Qz174d Qz1830 Qz189c Qz189d Qz189a Qzb1b Qz1897 Qz18a4 Qz17f3.
+Import Qz18a9 Qz9ee Qz18a7 Qz17f5 Qz17ff Qz5b4 Qz847.
+Import Qz1882 Qz1871 Qz1873 Qz1870 Qz186f Qz18b2 Qz1029 Qz1038 Qz953 Qz9c Qz18d9.
 
-Import Qz2d4e Qz2d4f Qz2d45 Qz2209 Qz2208 Qz220a Qz2200 Qz73c Qz73b Qz21ff Qz21fe Qz185e Qz5dd Qz5d6 Qz316 Qz31a Qz5dc Qz2f5 Qz750 Qz74a Qz751 Qz4be Qz1820 Qzb38 Qz2f4 Qz5da Qz943 Qz1a2 Qz1853 Qz3d Qz1899 Qz188f Qz62f Qz124a Qz78e Qz67b Qz1877 Qz1818 Qz441 Qz43c Qz5ef Qz5f2 Qz434 Qz869 Qz2204 Qzc8d Qz3a1 Qz5f Qzdb Qz46.
+Import Qz2d69 Qz2d6a Qz2d60 Qz2224 Qz2223 Qz2225 Qz221b Qz5db Qz5d0 Qz221a Qz2219 Qz1875 Qz5d8 Qz5d1 Qz306 Qz30a Qz5d7 Qz257 Qz5f5 Qz5e9 Qz5f6 Qz351 Qz1837 Qzb4d Qz248 Qz5d5 Qz958 Qz1e2 Qz186a Qz8b Qz18b0 Qz18a6 Qz7cd Qz125f Qz633 Qz819 Qz188e Qz182f Qz469 Qz464 Qz7aa Qz7ad Qz45c Qz87e Qz221f Qzca2 Qz3cc Qzaf Qz12c Qz96.
 Open Scope N_scope.
 Fixpoint route_marks_off(ds:list lexical_edge)(mark:prog 64->bool)(p:prog 64):bool:=match ds with
 |[]=>true
@@ -6919,10 +14337,10 @@ spine_slot mark_msg(strlit "al_addrs")after_listed_rows=true /\spine_slot mark_m
 spine_slot(binding_name "al_keys")(strlit "te")address_array_allocation=true /\
 check_marks [] after_listed_rows=true /\writes_other_heap after_listed_rows=true /\
 excludes_site mem_init_mark after_fork_routine after_listed_rows=true /\
-forallb(excluded_entry(binding_name "m")Qz5da.writer_family)(functions guestAst)=true /\
+forallb(excluded_entry(binding_name "m")Qz5d5.writer_family)(functions guestAst)=true /\
 binding_name "m" msg_node=true /\
 keeps_key(strlit "heap_ptr")(fun _=>false)listed_address_loop=true /\
-decls_good store_good Qz1d.entry_call=true /\
+decls_good store_good Qz15.entry_call=true /\
 spine_slot mark_msg(strlit "nkeys")after_listed_rows=true.
 Proof. vm_compute;repeat split;reflexivity. Qed.
 
@@ -6956,8 +14374,8 @@ forallb(excluded_entry array_alloc_mark arena_family)(functions guestAst)=true /
 forallb(excluded_entry array_alloc_mark init_only)(functions guestAst)=true.
 Proof. vm_compute;split;reflexivity. Qed.
 Theorem array_allocation_heap {F}(start u:state 64 F)lower hp:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->reached Qz1d.entry_call start address_array_allocation u ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->reached Qz15.entry_call start address_array_allocation u ->
 lower<=clock u ->heap_ptr_at u hp ->aligned 3 hp /\w2n hp<=w2n heap_limit.
 Proof.
 intros M B U P At Cut Ptr.
@@ -6982,7 +14400,7 @@ destruct(reached_address_table a sn(proj1 M)At)as(cont & bound & [= <-] & Binds 
 change(follows_route (List.repeat seq_second 7)msg_cont bound aa_node sn)in Tail.
 change(child_run(DecCall(strlit "m")One(strlit "msg_new")[]msg_cont)a msg_cont bound)in Binds.
 assert(Fn:FLOOKUP guest_table(strlit "msg_new")=Some([],(function_body guestFn_msg_new,One)))by(vm_compute;reflexivity).
-assert(Diff:forall ls rt,~Qz7e.entry_call a(strlit "msg_new")[]msg_cont ls rt).
+assert(Diff:forall ls rt,~Qz1d0.entry_call a(strlit "msg_new")[]msg_cont ls rt).
 { intros ls rt(vs & _ & Look & _);pose proof(mapped_body _ _ _ _ _ _ _ _ _(proj1 M)Fn Look)as E;vm_compute in E;discriminate. }
 destruct(constructor_tail_effect a bound (strlit "m")(strlit "msg_new")[]msg_cont mv M H Lim eq_refl Diff Binds)
 as(pc & ls & rt & ret & z & (vs & Args & Look & Tick) & Run & -> & Older & top & Top & Grow & Max).
@@ -7001,7 +14419,7 @@ change(w2n heap_limit)with 2952790016 in Lim;change(dimword 64)with 184467440737
 change(heap_ptr_at z top)in Top;unfold heap_ptr_at in Top;rewrite Htab in Top;injection Top as <-.
 pose proof(path_mapped _ _ _ _ M At)as Ms.
 assert(Faa:FLOOKUP guest_table(strlit "htab_new")=Some([(strlit "key_len",One);(strlit "cap",One)],(function_body guestFn_htab_new,One)))by(vm_compute;reflexivity).
-assert(Daa:forall ls rt,~Qz7e.entry_call sn(strlit "htab_new")(constructor_operands 20 32)aa_cont ls rt).
+assert(Daa:forall ls rt,~Qz1d0.entry_call sn(strlit "htab_new")(constructor_operands 20 32)aa_cont ls rt).
 { intros ll rr(vv & _ & L & _);pose proof(mapped_body _ _ _ _ _ _ _ _ _(proj1 Ms)Faa L)as E;vm_compute in E;discriminate. }
 rewrite aa_node_shape in Edge.
 destruct(constructor_tail_effect sn s1 (strlit "aa")(strlit "htab_new")(constructor_operands 20 32)aa_cont tab Ms ltac:(unfold heap_ptr_at;rewrite Gsn;exact Htab) Max eq_refl Daa Edge)
@@ -7011,8 +14429,8 @@ split;[lia|intros x X;rewrite(Old2 x ltac:(lia)),(Low x ltac:(lia));exact(Older 
 Qed.
 
 Example loop_keeps:
-Qz93e.keeps_local(strlit "al_addrs")listed_address_loop=true /\Qz93e.keeps_local(strlit "nal")listed_address_loop=true /\
-forallb(Qz2f5.entry_ok(strlit "heap_ptr")(fun _=>false))(functions guestAst)=true.
+Qz953.keeps_local(strlit "al_addrs")listed_address_loop=true /\Qz953.keeps_local(strlit "nal")listed_address_loop=true /\
+forallb(Qz257.entry_ok(strlit "heap_ptr")(fun _=>false))(functions guestAst)=true.
 Proof. vm_compute;repeat split;reflexivity. Qed.
 
 (* the al_keys binding state: heap at the end of the address array, al_addrs and nal unchanged *)
@@ -7025,7 +14443,7 @@ Proof.
 intros C H Fit Nl Small(q & u1 & [= <-] & Edge & Path).
 destruct(address_array_reserved u u1 array n C H Fit Nl Small Edge)as(A & Room & Limit & _ & G & L).
 destruct loop_keeps as(Ka & Kn & Closed).
-assert(Kloop:Qz2f5.keeps_key(strlit "heap_ptr")(fun _=>false)listed_address_loop=true)by(vm_compute;reflexivity).
+assert(Kloop:Qz257.keeps_key(strlit "heap_ptr")(fun _=>false)listed_address_loop=true)by(vm_compute;reflexivity).
 rewrite address_builder_code in Path.
 destruct Path as(q2 & w1 & [= <-] & E1 & q3 & w2 & [= <-] & E2 & q4 & w3 & [= <-] & E3 & q5 & w4 & [= <-] & E4 & _ & ->).
 inversion E1;subst;match goal with S:?l=(None,_)|- _=>lazymatch l with context[first_address_store]=>
@@ -7063,9 +14481,9 @@ gas_cell u tx 216=panSem.Word(n2w n) /\located_widths u tx).
 (* warming_listed_rows at the msg_new binding, from the located decoded keys at the te_new binding *)
 Theorem environment_listed_rows {F}(start e a:state 64 F) lower mv tx:
 mapped start ->base_addr start=n2w sourceBase ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 good_locals store_good start ->
-reached Qz1d.entry_call start environment_allocation e ->
+reached Qz15.entry_call start environment_allocation e ->
 caller_path mark_msg msg_node a environment_allocation e ->lower<=clock a ->
 heap_ptr_at a mv ->w2n mv<=w2n heap_limit ->
 has_word e(strlit "tx")tx ->located_keys e tx(fun k=>w2n sponge_frontier<=w2n k) ->
@@ -7124,7 +14542,7 @@ pose proof(reached_trans _ _ _ _ _ _ Ru(cut_path_reaches _ _ _ _ _ PUT))as Rt.
 pose proof(path_mapped _ _ _ _ M Rt)as Mt.
 pose proof(initialized_environment_sponge_after start e after_listed_rows t M B Re
 (reached_trans _ _ _ _ _ _(cut_path_reaches _ _ _ _ _ PE)(cut_path_reaches _ _ _ _ _ PUT)))as Lay.
-destruct(reached_good_locals store_good guest_store_good Qz1d.entry_call start after_listed_rows t(proj1 M)Decls Gs Rt)as(Gt & _).
+destruct(reached_good_locals store_good guest_store_good Qz15.entry_call start after_listed_rows t(proj1 M)Decls Gs Rt)as(Gt & _).
 (* the heap at msg_new is above the array *)
 assert(NoInit:forall q st args,reached after_listed_rows t q st ->calls_here q(strlit "mem_init")args ->False).
 { intros q st args R Here;pose proof(excluded_reach _ _ Closed _ _ _ _(proj1 Mt)NoMem R)as Absent.
@@ -7178,9 +14596,9 @@ assert(Fr:memory a slot=memory t slot).
 { apply(listed_slot_frame t stop te0 sponge_state_address sponge_pad_address slot Mt Ht LimS Lay Tet ltac:(lia) ltac:(lia) ltac:(lia) Gt a PTA). }
 rewrite Mid,(Older slot ltac:(lia)),Fr,Mt0;reflexivity.
 Qed.
-End Qz2d50.
+End Qz2d6b.
 
-Module Qz2d51.
+Module Qz2d6c.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -7193,10 +14611,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1741 Qz1820 Qz461 Qz436 Qz400 Qz162 Qz4b Qz46 Qz943 Qzb38 Qz1 Qz2d45 Qz2d46 Qz2d47 Qz1247 Qz248 Qz1a2 Qz1738 Qz100d Qz100e Qz17dc Qz191 Qz17 Qz1a3 Qz7e Qz19d Qzdb Qz5 Qz19f Qz1853.
+Import Qz1758 Qz1837 Qz489 Qz45e Qz428 Qz1a0 Qz9b Qz96 Qz958 Qzb4d Qzb Qz2d60 Qz2d61 Qz2d62 Qz125c Qz24e Qz1e2 Qz174f Qz1029 Qz102a Qz17f3 Qz1d1 Qz1e Qz1e3 Qz1d0 Qz1dd Qz12c Qzf Qz1df Qz186a.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
-Import Qz2d4a Qz2d4b Qz751 Qz2d50 Qz220a Qz2209 Qz1855 Qz750 Qz4be Qz21fe Qz752 Qz185e Qz78e Qz1d Qz60f Qz2ff Qz1853 Qz74a Qzee4 Qz31f Qz5dc Qz5db Qz100d Qz2f4 Qz5d9 Qz5dd Qz2200 Qz5da Qz31c Qz3 Qz319 Qz1ad Qze6d.
+Import Qz2d65 Qz2d66 Qz5f6 Qz2d6b Qz2225 Qz2224 Qz186c Qz5f5 Qz351 Qz2219 Qz5f7 Qz1875 Qz633 Qz15 Qz7ca Qz2ef Qz186a Qz5e9 Qzef9 Qz30f Qz5d7 Qz5d6 Qz1029 Qz248 Qz5d4 Qz5d8 Qz221b Qz5d5 Qz30c Qzd Qz309 Qz1ee Qze82.
 Example count_pointer_slots:
 spine_slot array_mark(strlit "te")environment_tail=true /\
 spine_slot(binding_name "al_keys")(strlit "tx")address_array_allocation=true /\
@@ -7212,7 +14630,7 @@ destruct(cut_binding_edge array_mark address_array_allocation u e (strlit "te") 
 as(pc & ls & rt & val & z & (vs & _ & L & _) & Run & _ & Tail).
 assert(Fn:FLOOKUP guest_table(strlit "te_new")=Some([],(function_body guestFn_te_new,One)))by(vm_compute;reflexivity).
 pose proof(mapped_body e _ _ _ _ _ _ _ _ (proj1 M) Fn L)as ->.
-destruct(Qze6d.new_environment_heap_prefix(set_locals ls(dec_clock e))z val(proj1 M)Run)as(h & Name & -> & _).
+destruct(Qze82.new_environment_heap_prefix(set_locals ls(dec_clock e))z val(proj1 M)Run)as(h & Name & -> & _).
 change(heap_ptr_at e h)in Name;unfold heap_ptr_at in H,Name;rewrite H in Name;injection Name as <-.
 unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ Tail (proj1 count_pointer_slots)).
 cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity.
@@ -7220,9 +14638,9 @@ Qed.
 
 Theorem ordinary_environment_creation_count {F}(start e a:state 64 F)lower tx te:
 mapped start ->base_addr start=n2w sourceBase ->
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
 good_locals size_good e ->good_locals store_good start ->
-reached Qz1d.entry_call start environment_allocation e ->caller_path mark_msg msg_node a environment_allocation e ->
+reached Qz15.entry_call start environment_allocation e ->caller_path mark_msg msg_node a environment_allocation e ->
 lower<=clock a ->has_word e(strlit "tx")tx ->heap_ptr_at e te ->w2n sponge_frontier<=w2n tx ->
 w2n tx+8<=w2n te ->gas_cell e tx 0<>panSem.Word(n2w 4) ->
 (forall u array,caller_path array_mark address_array_allocation u environment_allocation e ->heap_ptr_at u array ->
@@ -7254,7 +14672,7 @@ destruct(listed_entry_state u t array n(proj1 Mu)Hu Limit Nal Fit Route)as(Ht & 
 assert(Tet:has_word t(strlit "te")te)by(unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ PT SlTe);exact Teu).
 destruct count_pointer_slots as(_ & TxS & TeS).
 assert(Txt:has_word t(strlit "tx")tx).
-{ unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ PT TxS),(spine_slot_sound _ _ _ _ _ _ PE Qz220a.environment_tx_slot);exact Tx. }
+{ unfold has_word;rewrite(spine_slot_sound _ _ _ _ _ _ PT TxS),(spine_slot_sound _ _ _ _ _ _ PE Qz2225.environment_tx_slot);exact Tx. }
 assert(Head:gas_cell t tx 0=gas_cell e tx 0).
 { unfold gas_cell;rewrite(proj1 WORD_ADD_0).
 destruct Route as(q & b & [= <-] & Edge & Build).
@@ -7279,9 +14697,9 @@ destruct(runtime_heap_floor after_listed_rows t(w2n stop)(proj1 Mt)NoInit(bindin
 unfold heap_ptr_at in Ha;rewrite Ha in Hha;injection Hha as <-;lia. }
 exact(creation_count_at_message t a _ te tx _ _ Mt Ht EndLim Lay Gt Tet Txt Low Old ltac:(lia) ltac:(rewrite Head;exact Tag) Zero PA).
 Qed.
-End Qz2d51.
+End Qz2d6c.
 
-Module Qz2d52.
+Module Qz2d6d.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -7292,22 +14710,22 @@ Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
 Import panLang.
-Import Qz1d Qz7e Qz1565 Qz1a3 Qz1 Qz1a2 Qz1012 Qzb38 Qz1820 Qz17dc Qz191 Qz4be Qz511 Qz16cd Qzbe8 Qz21fc Qzd2f Qz436 Qz31c Qz60f Qz5f Qzc8d Qz2200 Qz2204 Qz3d Qz17 Qz5 Qz3 Qz437 Qzdb Qz3a1 Qz22 Qz2ff Qz162 Qz46 Qzbe9 Qzbe7.
+Import Qz15 Qz1d0 Qz157b Qz1e3 Qzb Qz1e2 Qz102e Qzb4d Qz1837 Qz17f3 Qz1d1 Qz351 Qz50a Qz16e4 Qzbfd Qz2217 Qzd44 Qz45e Qz30c Qz7ca Qzaf Qzca2 Qz221b Qz221f Qz8b Qz1e Qzf Qzd Qz45f Qz12c Qz3cc Qz26 Qz2ef Qz1a0 Qz96 Qzbfe Qzbfc.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 
-Import Qz2d41 Qz39f Qz398 Qz391.
-Import Qz2d42 Qz220a Qz2d3a Qz2202 Qz2203 Qz745 Qz750 Qz751 Qz21fe Qz2209 Qz752 Qz74c Qz2200 Qz2208 Qz2d43 Qz62f Qz2f4 Qz19b Qz31c Qz198c Qz1c7 Qz2d38 Qz195.
-Import Qz441 Qz43c Qz159 Qz19d Qz4b.
+Import Qz2d5c Qz3ca Qz3c3 Qz3bc.
+Import Qz2d5d Qz2225 Qz2d55 Qz221d Qz221e Qz5e4 Qz5f5 Qz5f6 Qz2219 Qz2224 Qz5f7 Qz5f0 Qz221b Qz2223 Qz2d5e Qz7cd Qz248 Qz1db Qz30c Qz19a3 Qz208 Qz2d53 Qz1d5.
+Import Qz469 Qz464 Qz197 Qz1dd Qz9b.
 Local Example array_arena_exclusions:
 forallb(excluded_entry array_mark arena_family)(functions guestAst)=true /\
 forallb(excluded_entry array_mark init_only)(functions guestAst)=true.
 Proof. vm_compute;split;reflexivity. Qed.
 
 Lemma environment_array_heap_order {F}(start e u:state 64 F)hp array:
-mapped start ->base_addr start=n2w sourceBase ->reached Qz1d.entry_call start environment_allocation e ->
+mapped start ->base_addr start=n2w sourceBase ->reached Qz15.entry_call start environment_allocation e ->
 caller_path array_mark address_array_allocation u environment_allocation e ->
 heap_ptr_at e hp ->heap_ptr_at u array ->w2n hp+200<=w2n array.
 Proof.
@@ -7328,8 +14746,8 @@ rewrite(bind_same _ _ _)in Named;injection Named as <-;exact Order.
 Qed.
 
 Lemma reached_array_ordered {F}(start u:state 64 F)lower:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->reached Qz1d.entry_call start address_array_allocation u ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->reached Qz15.entry_call start address_array_allocation u ->
 lower<=clock u ->guest_arenas u.
 Proof.
 intros M B U P At Cut;destruct array_arena_exclusions as(A & I).
@@ -7340,11 +14758,11 @@ refine(paired_source_arena array_mark start u address_array_allocation lower A I
 Qed.
 
 Theorem allocation_listed_rows {F}(start pre e u:state 64 F) lower tx ts array:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
-reached Qz1d.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
+reached Qz15.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
 located_widths e tx ->decoded_key_band e tx ts ->
 (forall a,w2n tx<=w2n a ->w2n a+8<=w2n ts ->memory e a=memory pre a) ->
 caller_path array_mark address_array_allocation u environment_allocation e ->lower<=clock u ->heap_ptr_at u array ->
@@ -7384,9 +14802,9 @@ split;[apply Bounds;lia|].
 destruct(proj2 Ku records n Rows Field j J)as(key & K & Low & High).
 exists key;split;[exact K|lia].
 Qed.
-End Qz2d52.
+End Qz2d6d.
 
-Module Qz2d53.
+Module Qz2d6e.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -7397,16 +14815,16 @@ Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
 Import panLang.
-Import Qz1d Qz7e Qz1565 Qz1a3 Qz1 Qz1a2 Qz1012 Qzb38 Qz1820 Qz17dc Qz191 Qz4be Qz511 Qz16cd Qzbe8 Qz21fc Qzd2f Qz436 Qz31c Qz60f Qz5f Qzc8d Qz2200 Qz2204 Qz3d Qz17 Qz5 Qz3 Qz437 Qzdb Qz3a1 Qz22 Qz2ff Qz162 Qz46 Qzbe9 Qzbe7.
+Import Qz15 Qz1d0 Qz157b Qz1e3 Qzb Qz1e2 Qz102e Qzb4d Qz1837 Qz17f3 Qz1d1 Qz351 Qz50a Qz16e4 Qzbfd Qz2217 Qzd44 Qz45e Qz30c Qz7ca Qzaf Qzca2 Qz221b Qz221f Qz8b Qz1e Qzf Qzd Qz45f Qz12c Qz3cc Qz26 Qz2ef Qz1a0 Qz96 Qzbfe Qzbfc.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
 
 
-Import Qz2d41 Qz39f Qz398 Qz391.
-Import Qz2d42 Qz220a Qz2d3a Qz2202 Qz2203 Qz745 Qz750 Qz751 Qz21fe Qz2209 Qz752 Qz74c Qz2200 Qz2208 Qz2d43 Qz62f Qz2f4 Qz19b Qz31c Qz198c Qz1c7 Qz2d38 Qz195.
-Import Qz441 Qz43c Qz159 Qz19d Qz4b.
-Import Qz2d52 Qz2d50 Qz2d45 Qz189b Qz1853 Qz15b5 Qz943 Qz2b8.
+Import Qz2d5c Qz3ca Qz3c3 Qz3bc.
+Import Qz2d5d Qz2225 Qz2d55 Qz221d Qz221e Qz5e4 Qz5f5 Qz5f6 Qz2219 Qz2224 Qz5f7 Qz5f0 Qz221b Qz2223 Qz2d5e Qz7cd Qz248 Qz1db Qz30c Qz19a3 Qz208 Qz2d53 Qz1d5.
+Import Qz469 Qz464 Qz197 Qz1dd Qz9b.
+Import Qz2d6d Qz2d6b Qz2d60 Qz18b2 Qz186a Qz15cb Qz958 Qz256.
 
 Lemma declaration_preserves_locals {F} ds(s t:state 64 F):
 evaluate_decls s ds=Some t ->locals t=locals s.
@@ -7427,11 +14845,11 @@ FLOOKUP(globals s)(strlit "be")=Some(ValWord be) /\memory s(be+n2w 32)%w=Word ke
 w2n sponge_frontier<=w2n key /\w2n key+27<=w2n array.
 
 Theorem guarded_allocation_inputs {F}(start pre e a:state 64 F) lower tx ts:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
-reached Qz1d.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
+reached Qz15.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
 located_widths e tx ->decoded_key_band e tx ts ->
 (forall x,w2n tx<=w2n x ->w2n x+8<=w2n ts ->memory e x=memory pre x) ->
 caller_path mark_msg msg_node a environment_allocation e ->lower<=clock a ->
@@ -7451,10 +14869,10 @@ Qed.
 
 Theorem initialized_warming_anchor input ctxt s0 k pre e a lower tx ts mv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
-reached Qz1d.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body pre ->lower<=clock pre ->has_word pre(strlit "tx")tx ->heap_ptr_at pre ts ->
+reached Qz15.entry_call start environment_allocation e ->has_word e(strlit "tx")tx ->
 located_keys e tx(fun key=>w2n sponge_frontier<=w2n key) ->decoded_key_band e tx ts ->
 (forall x,w2n tx<=w2n x ->w2n x+8<=w2n ts ->memory e x=memory pre x) ->
 caller_path mark_msg msg_node a environment_allocation e ->lower<=clock a ->heap_ptr_at a mv ->w2n mv<=w2n heap_limit ->
@@ -7471,9 +14889,9 @@ At Cut Named H Re Te (proj1 Keys) Band Words Path Time u array Ou Hp (Beneficiar
 destruct(environment_listed_rows start e a lower mv tx M B U P (initialized_store_locals input ctxt s0 k D)
 Re Path Time Ha Limit Te Keys Inputs)as(Rows & Count);exact(conj Count Rows).
 Qed.
-End Qz2d53.
+End Qz2d6e.
 
-Module Qz2d54.
+Module Qz2d6f.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -7483,36 +14901,36 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz2d3d Qz2d3c Qz19a3 Qz184e Qz996 Qz198c Qz1c7 Qz3a6 Qzc7a Qz14f7 Qzd6e.
-Import Qz2cff Qz1873 Qzfd7 Qz2f5 Qzd59 Qz99a Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz2d58 Qz2d57 Qz19ba Qz1865 Qz9ab Qz19a3 Qz208 Qz3ce Qzc8f Qz150d Qzd83.
+Import Qz2d1a Qz188a Qzff3 Qz257 Qzd6e Qz9af Qzd14 Qz2d4a Qz2d47.
+Import Qz1e33.
+Import Qz2d59.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f Qz1756.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz1564 Qz154e Qzd6a Qzd62 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz9ff Qz60 Qz162.
+Import Qz157a Qz1564 Qzd7f Qzd77 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qza14 Qzb1 Qz1a0.
 
-Import Qz2d00 Qz173f.
-Import Qz1a2 Qz1565 Qz14f7 Qz996 Qz2a0 Qz8c Qz9b4 Qz60f.
-Import Qz2d3f Qz2d0a Qz2d09 Qz1e18.
+Import Qz2d1b Qz1756.
+Import Qz1e2 Qz157b Qz150d Qz9ab Qz2c1 Qzc7 Qz9c9 Qz7ca.
+Import Qz2d5a Qz2d25 Qz2d24 Qz1e33.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 Local Abbreviation mark:=(binding_name "sender").
@@ -7520,7 +14938,7 @@ Local Abbreviation price := (binding_name "price").
 
 (* The fresh-record call strictly consumes clock. *)
 Lemma fresh_call_strict_clock {F}(en mid:state 64 F):
-evaluate(Qz996.fresh_tx_call,en)=(None,mid) ->clock mid<clock en.
+evaluate(Qz9ab.fresh_tx_call,en)=(None,mid) ->clock mid<clock en.
 Proof.
 intros Fresh.
 pose proof(returned_discard_has_clock _ _ _ _ Fresh)as Positive.
@@ -7532,13 +14950,13 @@ Qed.
 Theorem guarded_price_layout_reach input ctxt s0 k first en m p lower bs pl rows n bo arr ws decoded:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+(forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
+(forall u v r,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
 lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->has_word en(strlit "tx")decoded ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body en ->has_word en(strlit "tx")decoded ->
+evaluate(Qz9ab.fresh_tx_call,en)=(None,m) ->
 caller_path price admission_binding p(transaction_after_fresh false)m ->lower<=clock p ->
 mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
 w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bs<=w2n arr ->
@@ -7560,7 +14978,7 @@ assert(Tm:lower<=clock m)by(pose proof(path_clock_bound _ _ _ _ (cut_path_reache
 assert(Te:lower<=clock en)by(pose proof(evaluate_clock _ _ _ _ Fresh);lia).
 destruct(raised_transaction_cut _ _ _ U P)as(Up & Spair).
 assert(Earlier:lower+1<=clock en)by(pose proof(fresh_call_strict_clock _ _ Fresh);lia).
-assert(Ip:forall iter,lower+1<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter)
+assert(Ip:forall iter,lower+1<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter)
 by(intros iter T R;exact(Input iter ltac:(lia) R)).
 destruct(guarded_transaction_entry start first (lower+1) bo arr pl rows n bs ws en M B Up Spair Seed Body At Earlier)
 as(_ & Inv & Word & Rows).
@@ -7569,7 +14987,7 @@ destruct(ordinary_fresh_invariant_reach start lower bo arr pl rows n bs cells en
 ltac:(exists ws;reflexivity) ltac:(intros c ->;exact Low) Inv)as(Im & Tabs).
 assert(Seen:reached tx_body en(transaction_after_fresh false)m)by(eapply reached_child;[apply reached_root|apply seq_right_run;exact Fresh]).
 pose proof(reached_trans _ _ _ _ _ _ At Seen)as Mid.
-assert(Site:reached Qz1d.entry_call start Qz996.fresh_tx_call en)
+assert(Site:reached Qz15.entry_call start Qz9ab.fresh_tx_call en)
 by(eapply reached_child;[exact At|apply seq_left_run]).
 destruct(ordinary_fresh_receipt_guards start en m lower bs pl rows n bo arr ws M B U P Te Site Fresh (proj2 Inv ws eq_refl) Rows)as(Old & Gap).
 destruct(fresh_transaction_catalog_with_journal start en m false lower bo arr pl rows n bs ws
@@ -7604,9 +15022,9 @@ split;[exact Qsmall|split;[exact Lsmall|split;[exact Htop|split]]].
 apply FreshWords;unfold sourceBase;change(2701132496<=w2n bs)in Sponge;lia.
 - exists storage;exact(conj Order(conj Sl Rt)).
 Qed.
-End Qz2d54.
+End Qz2d6f.
 
-Module Qz2d55.
+Module Qz2d70.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -7616,43 +15034,43 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz1885 Qzc41 Qz1884 Qz1886 Qz2e9 Qzdaa Qza14.
 Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
+Import Qz1895 Qz189f Qz1888 Qz505 Qzcb4 Qz12f2 Qz1029 Qz16b7 Qz7f8 Qz7f7 Qz10bb Qz1d6 Qz2be.
+Import Qz18a0 Qz5f6.
+Import Qz18a1 Qz1485.
 
-Import Qz2cf9 Qz2d22 Qz2d3f Qz2cf2.
-Import Qz2d40 Qz189a Qz8c.
-Import Qz2d42 Qz2d43 Qz2d3b Qz2204 Qz2d41.
-Import Qz1822 Qz1875 Qz1823 Qz1819.
-Import Qz1444.
-Import Qz1879 Qz2d3d Qz2d3c Qz19a3 Qz184e Qz198c Qzc7a.
-Import Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
+Import Qz2d14 Qz2d3d Qz2d5a Qz2d0d.
+Import Qz2d5b Qz18b1 Qzc7.
+Import Qz2d5d Qz2d5e Qz2d56 Qz221f Qz2d5c.
+Import Qz1839 Qz188c Qz183a Qz1830.
+Import Qz145a.
+Import Qz1890 Qz2d58 Qz2d57 Qz19ba Qz1865 Qz19a3 Qzc8f.
+Import Qzd14 Qz2d4a Qz2d47.
+Import Qz1e33.
+Import Qz2d59.
+Import Qz18a4 Qzff3 Qz9b0 Qz342 Qz157f Qz1862.
+Import Qz2d04 Qz2d18 Qz2d1a Qz188a Qz257 Qzd6e Qz9af Qz1837 Qz188f Qz1756.
+Import Qz2d10 Qz2217 Qz1847 Qzd44 Qz1580 Qzd02 Qz2226.
+Import Qzb4d.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qzdaa Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
 Import Parameters.
-Import Qz1564 Qz154e Qzd6a Qzd62 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz9ff Qz60 Qz162.
+Import Qz157a Qz1564 Qzd7f Qzd77 Qz15 Qzf Qzd Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qza14 Qzb1 Qz1a0.
 
-Import Qz2d00 Qz173f.
-Import Qz1a2 Qz1565 Qz14f7 Qz996 Qz2a0 Qz8c Qz9b4 Qz60f.
-Import Qz2d3f Qz2d0a Qz2d09 Qz1e18.
-Import Qz2d44 Qz2d54.
+Import Qz2d1b Qz1756.
+Import Qz1e2 Qz157b Qz150d Qz9ab Qz2c1 Qzc7 Qz9c9 Qz7ca.
+Import Qz2d5a Qz2d25 Qz2d24 Qz1e33.
+Import Qz2d5f Qz2d6f.
 Open Scope N_scope.
 Local Opaque guestAst guest_table.
 
@@ -7665,13 +15083,13 @@ Proof. vm_compute;split;reflexivity. Qed.
 Theorem guarded_environment_layout_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+(forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
+(forall u v r,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
 lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body en ->
+evaluate(Qz9ab.fresh_tx_call,en)=(None,m) ->
 caller_path environment_mark environment_allocation e(transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
 w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
@@ -7689,7 +15107,7 @@ pose proof(declaration_base _ _ _ D)as B.
 assert(Te:lower<=clock en)by(pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));pose proof(evaluate_clock _ _ _ _ Fresh);lia).
 destruct(raised_transaction_cut _ _ _ U P)as(Up & Spair).
 assert(Earlier:lower+1<=clock en)by(pose proof(fresh_call_strict_clock _ _ Fresh);pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));lia).
-assert(Ip:forall iter,lower+1<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter)
+assert(Ip:forall iter,lower+1<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter)
 by(intros iter T R;exact(Input iter ltac:(lia) R)).
 destruct(guarded_decoder_origin start first (lower+1) bo arr pl rows n bs ws M B Up Spair Seed Body en At Earlier Ip)
 as(decoded & recipient & Dec & (Named & Rc & Rng & RF & hp & fp & sp & Ap & _ & Room) & Al & KR).
@@ -7698,10 +15116,10 @@ pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Tail))as Tp.
 destruct(guarded_price_layout_reach input ctxt s0 k first en m p lower bs pl rows n bo arr ws decoded
 D U P Seed Body Input At Named Fresh Head ltac:(lia) Mf Output Low Sponge Bo ltac:(lia))
 as(key & ts & log & buf & dir & floor & Sender & Fit & Q & Fl & Buf & Size & L & C & BoP & J & Qs & Ls & Hts & PriceWords & storage & Above & Empty).
-assert(Rm:reached Qz1d.entry_call start(transaction_after_fresh false)m)
+assert(Rm:reached Qz15.entry_call start(transaction_after_fresh false)m)
 by(eapply reached_child;[exact At|apply seq_right_run;exact Fresh]).
 pose proof(reached_trans _ _ _ _ _ _ Rm (cut_path_reaches _ _ _ _ _ Head))as Rp.
-destruct ProofBatch0116.Qz2ce9.admission_after_output as(Closed & Allowed & Bad).
+destruct Qz2d04.admission_after_output as(Closed & Allowed & Bad).
 destruct(reached_cut _ _ _ Closed _ _ _ _ (proj1 M) Allowed Bad Rp)as(cmd & out & Marked & Ro & Site).
 pose proof(reached_selected alloc_output_mark _ _ _ _ (proj1 M) Ro Marked)as I;destruct block_output_dominates_messages as(_ & _ & _ & Only & _).
 rewrite Only in I;destruct I as[<-|[]].
@@ -7746,13 +15164,13 @@ Qed.
 Theorem guarded_environment_band_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+(forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
+(forall u v r,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
 lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
+reached Qz15.entry_call start tx_body en ->
+evaluate(Qz9ab.fresh_tx_call,en)=(None,m) ->
 caller_path environment_mark environment_allocation e(transaction_after_fresh false)m ->lower<=clock e ->
 mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
 w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
@@ -7765,9 +15183,9 @@ intros D start guard U P Seed Body Input At Fresh Path Time Mf Output Low Sponge
 exact(proj2(proj2(proj2(guarded_environment_layout_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws
 D U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code)))).
 Qed.
-End Qz2d55.
+End Qz2d70.
 
-Module Qz2d56.
+Module Qz2d71.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7777,29 +15195,29 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
 Open Scope N_scope.
 Local Opaque guest_table guestAst.
 Local Abbreviation sysbody:=(function_body guestFn_process_unchecked_system_transaction).
 Local Abbreviation request_body:=(function_body guestFn_process_general_purpose_requests).
-Import Qz183e Qz28a Qz249 Qz2f5 ProtectedGlobal Qz2b8 Qz17e3 Qz173e Qz9c4 Qz63.
+Import Qz1855 Qz2ab Qz250 Qz257 ProtectedGlobal Qz256 Qz17fa Qz1755 Qz9d9 Qzb0.
 Import extra.
-Import Qzfe3 Qz1472 Qz183f Qz51 Qz17 Qz31f Qz464 Qz52 Qz1d Qzfea Qz4b2 Qz461 Qz45f Qz1093.
+Import Qzfff Qz1488 Qz1856 Qza1 Qz1e Qz30f Qz505 Qza2 Qz15 Qz1006 Qz78e Qz489 Qz487 Qz10af.
 
-Import Qz1840 Qzfe4 Qz31a Qz316 Qz5dd Qz78e Qz40a Qz45b Qz46.
-Import Qz1841 Qz10b2 Qz400 Qz436 Qz10b7 Qz10b3 Qz109e.
-Import Qz1740 Qz1845 Qz173f Qz19b Qz10a2 Qz4b8 Qz3a5 Qz249 Qz5f5 Qz2a0.
-Import Qz1846.
-Import Qz1847.
+Import Qz1857 Qz1000 Qz30a Qz306 Qz5d8 Qz633 Qz432 Qz483 Qz96.
+Import Qz1858 Qz10ce Qz428 Qz45e Qz10d3 Qz10cf Qz10ba.
+Import Qz1757 Qz185c Qz1756 Qz1db Qz10be Qz34b Qz348 Qz250 Qz7b0 Qz2c1.
+Import Qz185d.
+Import Qz185e.
 Section Pipeline.
 Context {F:Type}(start:state 64 F)(lower:N)(bo arr pl rows n bs:word 64)(cells:word 64->Prop).
 Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells).
 
 
 End Pipeline.
-End Qz2d56.
+End Qz2d71.
 
-Module Qz2d57.
+Module Qz2d72.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7809,20 +15227,20 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
 Open Scope N_scope.
 Local Opaque guest_table guestAst.
 Local Abbreviation sysbody:=(function_body guestFn_process_unchecked_system_transaction).
 Local Abbreviation request_body:=(function_body guestFn_process_general_purpose_requests).
-Import Qz183e Qz28a Qz249 Qz2f5 ProtectedGlobal Qz2b8 Qz17e3 Qz173e Qz9c4 Qz63.
+Import Qz1855 Qz2ab Qz250 Qz257 ProtectedGlobal Qz256 Qz17fa Qz1755 Qz9d9 Qzb0.
 Import extra.
-Import Qzfe3 Qz1472 Qz183f Qz51 Qz17 Qz31f Qz464 Qz52 Qz1d Qzfea Qz4b2 Qz461 Qz45f Qz1093.
+Import Qzfff Qz1488 Qz1856 Qza1 Qz1e Qz30f Qz505 Qza2 Qz15 Qz1006 Qz78e Qz489 Qz487 Qz10af.
 
-Import Qz1840 Qzfe4 Qz31a Qz316 Qz5dd Qz78e Qz40a Qz45b Qz46.
-Import Qz1841 Qz10b2 Qz400 Qz436 Qz10b7 Qz10b3 Qz109e.
-Import Qz1740 Qz1845 Qz173f Qz19b Qz10a2 Qz4b8 Qz3a5 Qz249 Qz5f5 Qz2a0.
-Import Qz1846.
-Import Qz1848 Qz1847.
+Import Qz1857 Qz1000 Qz30a Qz306 Qz5d8 Qz633 Qz432 Qz483 Qz96.
+Import Qz1858 Qz10ce Qz428 Qz45e Qz10d3 Qz10cf Qz10ba.
+Import Qz1757 Qz185c Qz1756 Qz1db Qz10be Qz34b Qz348 Qz250 Qz7b0 Qz2c1.
+Import Qz185d.
+Import Qz185f Qz185e.
 Section Pipeline.
 Context {F:Type}(start:state 64 F)(lower:N)(bo arr pl rows n bs:word 64)(cells:word 64->Prop).
 Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells).
@@ -7831,9 +15249,9 @@ Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells
 
 
 End Pipeline.
-End Qz2d57.
+End Qz2d72.
 
-Module Qz2d58.
+Module Qz2d73.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7843,22 +15261,22 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
 Open Scope N_scope.
 Local Opaque guest_table guestAst.
 Local Abbreviation sysbody:=(function_body guestFn_process_unchecked_system_transaction).
 Local Abbreviation request_body:=(function_body guestFn_process_general_purpose_requests).
-Import Qz183e Qz28a Qz249 Qz2f5 ProtectedGlobal Qz2b8 Qz17e3 Qz173e Qz9c4 Qz63.
+Import Qz1855 Qz2ab Qz250 Qz257 ProtectedGlobal Qz256 Qz17fa Qz1755 Qz9d9 Qzb0.
 Import extra.
-Import Qzfe3 Qz1472 Qz183f Qz51 Qz17 Qz31f Qz464 Qz52 Qz1d Qzfea Qz4b2 Qz461 Qz45f Qz1093.
+Import Qzfff Qz1488 Qz1856 Qza1 Qz1e Qz30f Qz505 Qza2 Qz15 Qz1006 Qz78e Qz489 Qz487 Qz10af.
 
-Import Qz1840 Qzfe4 Qz31a Qz316 Qz5dd Qz78e Qz40a Qz45b Qz46.
-Import Qz1841 Qz10b2 Qz400 Qz436 Qz10b7 Qz10b3 Qz109e.
-Import Qz1740 Qz1845 Qz173f Qz19b Qz10a2 Qz4b8 Qz3a5 Qz249 Qz5f5 Qz2a0.
-Import Qz1846.
-Import Qz1847.
-Import Qz2d57 Qz184b Qz17f7 Qz1094 Qz1098 Qz1848.
-Import Qz1849.
+Import Qz1857 Qz1000 Qz30a Qz306 Qz5d8 Qz633 Qz432 Qz483 Qz96.
+Import Qz1858 Qz10ce Qz428 Qz45e Qz10d3 Qz10cf Qz10ba.
+Import Qz1757 Qz185c Qz1756 Qz1db Qz10be Qz34b Qz348 Qz250 Qz7b0 Qz2c1.
+Import Qz185d.
+Import Qz185e.
+Import Qz2d72 Qz1862 Qz180e Qz10b0 Qz10b4 Qz185f.
+Import Qz1860.
 Section Pipeline.
 Context {F:Type}(start:state 64 F)(lower:N)(bo arr pl rows n bs:word 64)(cells:word 64->Prop).
 Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells).
@@ -7867,9 +15285,9 @@ Local Abbreviation inv:=(transaction_request_invariant bo arr pl rows n bs cells
 
 
 End Pipeline.
-End Qz2d58.
+End Qz2d73.
 
-Module Qz2d59.
+Module Qz2d74.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -7879,7 +15297,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
+Import Qz15 Qz1d0 Qzf Qzd Qzb Qz1e Qz2ef Qz1e3 Qz45f Qz26 Qz459 Qz1dd Qz7ca Qz953 Qz30c Qz1e2 Qzcfb Qz208 Qzd37 Qzd35 Qz9ab Qz150d Qz1752 Qz1753 Qzd6a Qz12c Qz1a0 Qz9b Qza16 Qz248.
 Open Scope N_scope.
 Local Opaque guest_table guestAst.
 Local Abbreviation sysbody:=(function_body guestFn_process_unchecked_system_transaction).
@@ -7887,12 +15305,12 @@ Local Abbreviation request_body:=(function_body guestFn_process_general_purpose_
 Local Abbreviation catalog:=prior_withdrawal_catalog.
 Local Abbreviation heap_bound s:=(forall hp,heap_ptr_at s hp ->w2n hp<=w2n heap_limit).
 
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Qz173f Qzd95 Qz2c8 Qz248 Qz630.
-Import Qz1740 Qz184e.
-Import Qz18b8.
-Import Qz19a9.
+Import Qz3ce Qza0 Qz150c Qz1754 Qz1488.
+Import Qz157b Qz1755 Qzd83 Qzd7f Qzd77 Qz1564 Qz1d1 Qz250 Qz1db Qz822 Qzb0 Qz24f Qz1d5 Qz348 Qz2c1 Qza14 Qz7b0.
+Import Qz1756 Qzdaa Qz2e3 Qz24e Qz7ce.
+Import Qz1757 Qz1865.
+Import Qz18cf.
+Import Qz19c0.
 
 
 
@@ -7919,9 +15337,9 @@ Local Abbreviation cell s:=(gas_cell s bo 24).
 
 
 End Stages.
-End Qz2d59.
+End Qz2d74.
 
-Module Qz2d5a.
+Module Qz2d75.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7931,16 +15349,16 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qzf Qz46c Qzc7f Qzc79 Qzc80 Qzc87 Qz31 Qz1a3.
-Import Qzc93 Qz7fa Qzbf2 Qz46.
+Import Qz70 Qz34e Qzc94 Qzc8e Qzc95 Qzc9c Qz76 Qz1e3.
+Import Qzca8 Qz6a7 Qzc07 Qz96.
 Theorem decoder_preserves_input_spans {F}(s t:state 64 F)arr n pl hp fp sp rv:
 mapped s ->arena_pointers s hp fp sp ->ordered_arenas hp fp sp ->
 w2n arr+16*n<=w2n hp ->descriptors_below_payload s arr n pl ->
@@ -7957,9 +15375,9 @@ rewrite !Keep by(rewrite frame_slot_offset by lia;lia);auto.
 destruct(decoder_prior_word s t hp fp sp rv (n2w 0) M Ptr Ord ltac:(change(8<=w2n hp);lia) Run)
 as(next & P & O & Fit & _);exists next;auto.
 Qed.
-End Qz2d5a.
+End Qz2d75.
 
-Module Qz2d5b.
+Module Qz2d76.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7969,17 +15387,17 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qzf Qz46c Qzc7f Qzc79 Qzc80 Qzc87 Qz31 Qz1a3.
-Import Qzc93 Qz7fa Qzbf2 Qz46.
-Import Qz2d5a Qz198c Qz51 Qz10 Qzc.
+Import Qz70 Qz34e Qzc94 Qzc8e Qzc95 Qzc9c Qz76 Qz1e3.
+Import Qzca8 Qz6a7 Qzc07 Qz96.
+Import Qz2d75 Qz19a3 Qza1 Qzeb Qz6f.
 Lemma iterator_table_data {F}(s t:state 64 F) arr n pl:memory_globals t=memory_globals s ->
 iterator_table s arr n pl ->iterator_table t arr n pl.
 Proof.
@@ -7988,10 +15406,10 @@ pose proof(f_equal fst E:memory t=memory s)as Mem;pose proof(f_equal snd E:globa
 split;[unfold descriptors_below_payload in *;rewrite Mem;exact Rows|exists hp;split;[unfold heap_ptr_at;rewrite Gl;exact H|]].
 split;[exists h,fp,sp;split;[unfold arena_pointers;rewrite Gl;exact Ptr|exact Ord]|auto].
 Qed.
-End Qz2d5b.
+End Qz2d76.
 
-Module Qz2d5c.
-Import Qz436 Qz4bf.
+Module Qz2d77.
+Import Qz45e Qz509.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8001,43 +15419,43 @@ Import panLang.
 Import panSem panProps.
 Import Parameters SourceSemantics.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
 Import lemmas.
-Import Qzc79 Qzc7a Qzc7c Qz1c7 Qz1c8 Qzc7e Qz4be Qz46c Qz31 Qz31c Qzf Qzc7d Qz2 Qz3a6.
+Import Qzc8e Qzc8f Qzc91 Qz208 Qz209 Qzc93 Qz351 Qz34e Qz76 Qz30c Qz70 Qzc92 Qzc Qz3ce.
 Open Scope N_scope.
-Import Qzc7f Qz4da Qz4bf.
-Import Qzc80 Qzc82 Qz869 Qz39b Qz40a Qz46 Qz65 Qz4b.
-Import Qz29d Qz384 Qz29f.
-Import Qz2a0 Qzc83 Qzc84 Qzc85 Qz2c8 Qz511 Qz248.
-Import Qzc86 Qzc92 Qzc87 Qz805.
-Import Qz1b Qz194 Qz191 Qz321 Qz51 Qz52 Qz4be Qz19b Qz1.
-Import Qz195 Qz2a5 Qz7 Qzc95 Qzc96 Qz400 Qzc94 Qza6 Qz2f9 Qz2ff Qz72.
+Import Qzc94 Qz4b6 Qz509.
+Import Qzc95 Qzc97 Qz87e Qz3c6 Qz432 Qz96 Qzb5 Qz9b.
+Import Qz2be Qz3b0 Qz2c0.
+Import Qz2c1 Qzc98 Qzc99 Qzc9a Qz2e3 Qz50a Qz24e.
+Import Qzc9b Qzca7 Qzc9c Qz6b2.
+Import Qz22 Qz1d4 Qz1d1 Qz311 Qza1 Qza2 Qz351 Qz1db Qzb.
+Import Qz1d5 Qz258 Qz11 Qzcaa Qzcab Qz428 Qzca9 Qzd7 Qz2e9 Qz2ef Qzed.
 Import extra.
-Import Qz2f5 Qz99a Qzc97 Qz1a3 ProtectedGlobal Qzc9a Qz9ed.
-Import Qz60f Qz22 Qz182d Qzbf2.
+Import Qz257 Qz9af Qzcac Qz1e3 ProtectedGlobal Qzcaf Qza02.
+Import Qz7ca Qz26 Qz1844 Qzc07.
 Import SourceSemantics.
-Import Qz1833 Qzc85 Qz4c Qzb51 Qzc6a.
-Import Qz1834 Qzc82 Qz60f Qz611 Qz440 Qz323 Qz2f7 Qzc81 Qzd49 Qz437 Qzd48.
-Import Qzcd3 Qzcd1 Qz39b Qzcd2 Qz4d Qz70 Qz159.
-Import Qzcff Qz9b5 Qzd20 Qz1987 Qz996 Qz19d Qzc6c Qz1a3 Qz3a8.
-Import Qzfd7 Qzce4 Qzcdb Qzce5 Qzce6 Qz516.
-Import Qzc79 Qz10b9 Qz10bb Qz62f.
-Import Qz99b Qz2f4 Qz5da Qz5db Qz316 Qz34b Qz431 Qz9ff.
+Import Qz184a Qzc9a Qz9c Qzb66 Qzc7f.
+Import Qz184b Qzc97 Qz7ca Qz7cc Qz468 Qz313 Qz25e Qzc96 Qzd5e Qz45f Qzd5d.
+Import Qzce8 Qzce6 Qz3c6 Qzce7 Qz9d Qzc0 Qz197.
+Import Qzd14 Qz9ca Qzd35 Qz199e Qz9ab Qz1dd Qzc81 Qz1e3 Qz3d0.
+Import Qzff3 Qzcf9 Qzcf0 Qzcfa Qzcfb Qz50f.
+Import Qzc8e Qz10d5 Qz10d7 Qz7cd.
+Import Qz9b0 Qz248 Qz5d5 Qz5d6 Qz306 Qz33b Qz459 Qza14.
 Local Example loop_after_output:
 (forallb(cut_entry alloc_output_mark installed_tx_loop before_block_output)(functions guestAst)=true /\
-before_cut alloc_output_mark installed_tx_loop before_block_output Qz1d.entry_call=true /\
+before_cut alloc_output_mark installed_tx_loop before_block_output Qz15.entry_call=true /\
 before_cut alloc_output_mark installed_tx_loop before_block_output tx_loop=false /\
-forallb(excluded_entry installed_tx_loop Qz5da.writer_family)(functions guestAst)=true /\
-excludes_site installed_tx_loop Qz5da.writer_family allocate_output=true /\
+forallb(excluded_entry installed_tx_loop Qz5d5.writer_family)(functions guestAst)=true /\
+excludes_site installed_tx_loop Qz5d5.writer_family allocate_output=true /\
 forallb(excluded_entry installed_tx_loop clear_family)(functions guestAst)=true /\excludes_site installed_tx_loop clear_family clear_output=true /\
 installed_tx_loop output_init=false /\installed_tx_loop(Seq clear_output output_tail)=false /\installed_tx_loop tx_loop=true).
 Proof. vm_compute;repeat split;reflexivity. Qed.
 Theorem loop_descriptor_arenas input ctxt s0 k head lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_loop head ->lower<=clock head ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_loop head ->lower<=clock head ->
 exists bs bo hp,FLOOKUP(globals head)(strlit "bs")=Some(ValWord bs) /\FLOOKUP(globals head)(strlit "bo")=Some(ValWord bo) /\
 w2n bs+80<=w2n bo /\w2n bo+88<=w2n hp /\heap_ptr_at head hp /\guest_arenas head.
 Proof.
@@ -8051,10 +15469,10 @@ rewrite Bo in E;injection E as <-.
 exists bs,bo,hp;split;[exact(Stable _ _ Path)|split;[exact Bo|split;[exact Before|split;[exact Gap|split;[exact Hp|]]]]].
 eapply(paired_source_arena installed_tx_loop start head tx_loop lower);try eassumption;try reflexivity.
 Qed.
-End Qz2d5c.
+End Qz2d77.
 
-Module Qz2d5d.
-Import Qz436 Qz4bf.
+Module Qz2d78.
+Import Qz45e Qz509.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8064,34 +15482,34 @@ Import panLang.
 Import panSem panProps.
 Import Parameters SourceSemantics.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
 Import lemmas.
-Import Qzc79 Qzc7a Qzc7c Qz1c7 Qz1c8 Qzc7e Qz4be Qz46c Qz31 Qz31c Qzf Qzc7d Qz2 Qz3a6.
+Import Qzc8e Qzc8f Qzc91 Qz208 Qz209 Qzc93 Qz351 Qz34e Qz76 Qz30c Qz70 Qzc92 Qzc Qz3ce.
 Open Scope N_scope.
-Import Qzc7f Qz4da Qz4bf.
-Import Qzc80 Qzc82 Qz869 Qz39b Qz40a Qz46 Qz65 Qz4b.
-Import Qz29d Qz384 Qz29f.
-Import Qz2a0 Qzc83 Qzc84 Qzc85 Qz2c8 Qz511 Qz248.
-Import Qzc86 Qzc92 Qzc87 Qz805.
-Import Qz1b Qz194 Qz191 Qz321 Qz51 Qz52 Qz4be Qz19b Qz1.
-Import Qz195 Qz2a5 Qz7 Qzc95 Qzc96 Qz400 Qzc94 Qza6 Qz2f9 Qz2ff Qz72.
+Import Qzc94 Qz4b6 Qz509.
+Import Qzc95 Qzc97 Qz87e Qz3c6 Qz432 Qz96 Qzb5 Qz9b.
+Import Qz2be Qz3b0 Qz2c0.
+Import Qz2c1 Qzc98 Qzc99 Qzc9a Qz2e3 Qz50a Qz24e.
+Import Qzc9b Qzca7 Qzc9c Qz6b2.
+Import Qz22 Qz1d4 Qz1d1 Qz311 Qza1 Qza2 Qz351 Qz1db Qzb.
+Import Qz1d5 Qz258 Qz11 Qzcaa Qzcab Qz428 Qzca9 Qzd7 Qz2e9 Qz2ef Qzed.
 Import extra.
-Import Qz2f5 Qz99a Qzc97 Qz1a3 ProtectedGlobal Qzc9a Qz9ed.
-Import Qz60f Qz22 Qz182d Qzbf2.
+Import Qz257 Qz9af Qzcac Qz1e3 ProtectedGlobal Qzcaf Qza02.
+Import Qz7ca Qz26 Qz1844 Qzc07.
 Import SourceSemantics.
-Import Qz1833 Qzc85 Qz4c Qzb51 Qzc6a.
-Import Qz1834 Qzc82 Qz62f Qz60f Qz611 Qz440 Qz323 Qz2f7 Qzc81 Qzd49 Qz437 Qzd48.
-Import Qzcd3 Qzcd1 Qz39b Qzcd2 Qz4d Qz70 Qz159.
-Import Qz516 Qzcff Qz9b5 Qzd20 Qz1987 Qzce6 Qz996 Qz19d Qzc6c Qz1a3 Qz3a8.
-Import Qz1988 Qz1837 Qz1989 Qzce4 Qzcdb Qzce5 Qzd4b Qzcda.
-Import Qz198b Qz198c Qz198d.
-Import Qz198e.
+Import Qz184a Qzc9a Qz9c Qzb66 Qzc7f.
+Import Qz184b Qzc97 Qz7cd Qz7ca Qz7cc Qz468 Qz313 Qz25e Qzc96 Qzd5e Qz45f Qzd5d.
+Import Qzce8 Qzce6 Qz3c6 Qzce7 Qz9d Qzc0 Qz197.
+Import Qz50f Qzd14 Qz9ca Qzd35 Qz199e Qzcfb Qz9ab Qz1dd Qzc81 Qz1e3 Qz3d0.
+Import Qz199f Qz184e Qz19a0 Qzcf9 Qzcf0 Qzcfa Qzd60 Qzcef.
+Import Qz19a2 Qz19a3 Qz19a4.
+Import Qz19a5.
 Theorem transaction_pointer_ordered_bounds input ctxt s0 k t lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->lower<=clock t ->
-reached Qz1d.entry_call start payload_pointer_decl t ->system_call_input_frame start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->lower<=clock t ->
+reached Qz15.entry_call start payload_pointer_decl t ->system_call_input_frame start lower ->
 exists pl arr count bs,FLOOKUP(globals t)(strlit "bs")=Some(ValWord bs) /\w2n pl+136<=w2n bs /\w2n arr+16*w2n count<=w2n bs /\(0<w2n count ->w2n pl+136<=w2n arr) /\installed_input_array start arr(w2n count)pl /\has_word t(strlit "pl")pl /\
 gas_cell t pl 32=Word arr /\has_word t(strlit "ntx")count /\iterator_table t arr(w2n count)pl.
 Proof.
@@ -8103,14 +15521,14 @@ destruct(initialized_history_spans input ctxt s0 k s lower D Prior Saved ltac:(p
 destruct(after_history_transaction_spans start s t pl bs n lower M Base Prior Saved Visit Path Cut Block Front Floor Pl Ntx Count Rows)as(Pl' & N' & C' & R & hp & Ptr & Low & High).
 pose proof R as(Room & arr & cnt & A & L & Bound & Order & Size & Values);rewrite C' in L;injection L as E;change(dimword 64)with 18446744073709551616 in E;rewrite !N.mod_small in E by lia;subst cnt.
 exists pl,arr,(n2w n),bs;rewrite w2n_n2w,N.mod_small by(change(dimword 64)with 18446744073709551616;lia).
-split;[rewrite(proj2(reached_keeps_key _ _ (proj1 Qzc97.block_pointer_after_init) after_history s _ t (path_code _ _ (proj1 M) _ _ Visit) eq_refl (route_reaches _ _ _ _ _ Path)));exact Block|].
+split;[rewrite(proj2(reached_keeps_key _ _ (proj1 Qzcac.block_pointer_after_init) after_history s _ t (path_code _ _ (proj1 M) _ _ Visit) eq_refl (route_reaches _ _ _ _ _ Path)));exact Block|].
 split;[exact Room|split;[exact Size|split;[exact Order|]]].
 split;[exists t,bs;exact(conj Root(conj Pl'(conj N'(conj A(conj Small(conj Front(conj Room(conj Size R))))))))|split;[exact Pl'|split;[exact A|split;[exact N'|]]]].
-split;[exact Values|exists hp;split;[exact Ptr|split;[exact(ProofBatch0078.Qz198e.transaction_pointer_arenas start t lower M Base Prior Saved Root Cut)|lia]]].
+split;[exact Values|exists hp;split;[exact Ptr|split;[exact(ProofBatch0078.Qz19a5.transaction_pointer_arenas start t lower M Base Prior Saved Root Cut)|lia]]].
 Qed.
-End Qz2d5d.
+End Qz2d78.
 
-Module Qz2d5e.
+Module Qz2d79.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8120,20 +15538,20 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qzf Qz46c Qzc7f Qzc79 Qzc80 Qzc87 Qz31 Qz1a3.
-Import Qzc93 Qz7fa Qzbf2 Qz46.
-Import Qz2d5a Qz198c Qz51 Qz10 Qzc.
-Import Qz2d5b.
+Import Qz70 Qz34e Qzc94 Qzc8e Qzc95 Qzc9c Qz76 Qz1e3.
+Import Qzca8 Qz6a7 Qzc07 Qz96.
+Import Qz2d75 Qz19a3 Qza1 Qzeb Qz6f.
+Import Qz2d76.
 Theorem iteration_rows_from_process {F}(start s t:state 64 F)arr n pl:
-mapped start ->reached Qz1d.entry_call start tx_iteration s ->evaluate(tx_iteration,s)=(None,t) ->
+mapped start ->reached Qz15.entry_call start tx_iteration s ->evaluate(tx_iteration,s)=(None,t) ->
 iterator_table s arr n pl ->
 (forall en z ret,reached tx_iteration s tx_body en ->evaluate(tx_body,en)=(Some(panSem.Return ret),z) ->
 iterator_table en arr n pl ->descriptors_below_payload z arr n pl) ->descriptors_below_payload t arr n pl.
@@ -8150,9 +15568,9 @@ assert(Md:mapped d)by(split;[rewrite Code;apply Ms|rewrite Dom;apply Ms]).
 destruct(decoder_preserves_input_spans d dz arr n pl hp fp sp tx Md Ptr Ord Fit Rows D)as(After & next & P & O & Room).
 split;[exact After|exists next;split;[apply P|split;[exists next,fp,sp;auto|split;lia]]].
 Qed.
-End Qz2d5e.
+End Qz2d79.
 
-Module Qz2d5f.
+Module Qz2d7a.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8162,23 +15580,23 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qzf Qz46c Qzc7f Qzc79 Qzc80 Qzc87 Qz31 Qz1a3.
-Import Qz198c Qz31c Qz198e Qz198b Qz2d5b Qz9ff Qz198d Qz516 Qz437 Qz60f Qz22 Qzb97.
+Import Qz70 Qz34e Qzc94 Qzc8e Qzc95 Qzc9c Qz76 Qz1e3.
+Import Qz19a3 Qz30c Qz19a5 Qz19a2 Qz2d76 Qza14 Qz19a4 Qz50f Qz45f Qz7ca Qz26 Qzbac.
 Import SourceSemantics.
-Import Qz2d5c Qz2d5d Qz2d5e Qz2f5 Qzc97 ProtectedGlobal.
-Import Qz1988 Qz29d Qz46 Qz39b Qz436 Qzfd7 Qz1990 Qzd2f Qz1830.
+Import Qz2d77 Qz2d78 Qz2d79 Qz257 Qzcac ProtectedGlobal.
+Import Qz199f Qz2be Qz96 Qz3c6 Qz45e Qzff3 Qz19a7 Qzd44 Qz1847.
 Local Lemma timed_pointer_block input ctxt s0 k init lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->lower<=clock init ->system_call_input_frame start lower ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->lower<=clock init ->system_call_input_frame start lower ->
 exists arr count pl bs,FLOOKUP(globals init)(strlit "bs")=Some(ValWord bs) /\w2n pl+136<=w2n bs /\w2n arr+16*w2n count<=w2n bs /\(0<w2n count ->w2n pl+136<=w2n arr) /\digit_workspace_before start pl /\input_nibble_order start pl /\installed_input_array start arr(w2n count)pl /\has_word init(strlit "ptxs")arr /\has_word init(strlit "ntx")count /\iterator_table init arr(w2n count)pl.
 Proof.
 intros D start Prior Saved Visit Cut Calls.
@@ -8194,14 +15612,14 @@ assert(Addr:eval s(Op Add[loc "pl";panLang.Const(n2w 32)])=Some(ValWord(pl+n2w 3
 pose proof(successful_descriptor_load s _ _ _ _ Addr Cell Read)as -> end.
 exists arr,count,pl,bs;split;[exact Bs|split;[exact PlFit|split;[exact Size|split;[exact Order|split;[exact Digit|split;[exact Nibble|]]]]]];split;[exact Track|];unfold has_word;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;split;[reflexivity|exact(conj Num Table)].
 Qed.
-Import Qz2d29.
+Import Qz2d44.
 Definition iteration_descriptor_ceiling {F}(iter:state 64 F):Prop:=
 forall bs p len,FLOOKUP(globals iter)(strlit "bs")=Some(ValWord bs) ->
 extra.OPT_MMAP(eval iter)decode_args=Some[ValWord p;ValWord len] ->
 w2n p+w2n len+8<=w2n bs.
-End Qz2d5f.
+End Qz2d7a.
 
-Module Qz2d60.
+Module Qz2d7b.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -8211,21 +15629,21 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
+Import Qz208 Qz3ce Qz351 Qz509.
 Import extra.
-Import Qzbf2 Qzb97 Qz7fa Qz3d Qz195.
+Import Qzc07 Qzbac Qz6a7 Qz8b Qz1d5.
 Import asm.
 Import lemmas.
-Import Qz31c Qz2d2b Qz2d29 Qz198c Qzc7c Qz2d2c Qz2d2d Qz436.
+Import Qz30c Qz2d46 Qz2d44 Qz19a3 Qzc91 Qz2d47 Qz2d48 Qz45e.
 
-Import Qz2d2e.
+Import Qz2d49.
 
 Theorem process_recipient_input_range {F}(start en:state 64 F) lower (bs tx:word 64):
-mapped start ->reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->
+mapped start ->reached Qz15.entry_call start tx_body en ->lower<=clock en ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->
 iteration_input_bounded iter /\
 forall p len,extra.OPT_MMAP(eval iter)decode_args=Some[ValWord p;ValWord len] ->
 w2n p+w2n len<=w2n bs) ->
@@ -8249,9 +15667,9 @@ exists key;split;[unfold gas_cell in *;rewrite Mem;exact Cell|split].
 - destruct K as[Zero|Range];[now left|right;lia].
 - intros hp H;unfold heap_ptr_at in H;rewrite G,(proj1 Ptr)in H;injection H as <-;exact Fit.
 Qed.
-End Qz2d60.
+End Qz2d7b.
 
-Module Qz2d61.
+Module Qz2d7c.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8261,39 +15679,39 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
+Import Qz9b Qzc4 Qz12c Qz1a0 Qzf Qzd Qzb Qz1e Qz2ef Qz15 Qz1d0 Qz3d5 Qz1e2 Qzc7 Qz99 Qzaf Qz3d0 Qzbfe Qzb5.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
+Import Qz208 Qz3ce Qz351 Qz509.
+Import Qzc8f Qzc94 Qzc8e Qzc91 Qz150c Qz1e3 Qz70 Qz34e Qza14 Qza0 Qz30c.
+Import Qz7ca Qz1812 Qz1865 Qz1757 Qz1755 Qz1866 Qz1754 Qz150d.
 Import alignment.
-Import Qz19a3 Qzd55 Qzd24 Qz40a Qz2d2e Qz2d2c Qz198c Qz436.
-Import Qz2d2f Qz2d5f Qz2d60 Qz2d29 Qzbf2 Qz46.
+Import Qz19ba Qzd6a Qzd39 Qz432 Qz2d49 Qz2d47 Qz19a3 Qz45e.
+Import Qz2d4a Qz2d7a Qz2d7b Qz2d44 Qzc07 Qz96.
 Import extra.
 Section Guarded.
 Context {F:Type}(start first:state 64 F)(lower:N)(bo arr pl rows n bs ws:word 64).
 Local Abbreviation guard:=(guarded_transaction_state first bo arr pl rows n bs ws).
 Hypothesis M:mapped start.
 Hypothesis B:base_addr start=n2w sourceBase.
-Hypothesis U:unpaired_releases_from Qz1d.entry_call start lower.
-Hypothesis P:saved_pair_words Qz1d.entry_call start lower.
-Hypothesis Seed:forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
-Hypothesis Body:forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
+Hypothesis U:unpaired_releases_from Qz15.entry_call start lower.
+Hypothesis P:saved_pair_words Qz15.entry_call start lower.
+Hypothesis Seed:forall init,reached Qz15.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init.
+Hypothesis Body:forall u v rv,reached Qz15.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
 lower<=clock v ->guard u ->guard v.
 
 
 Theorem guarded_environment_recipient_range en (e:state 64 F) tx ts:
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->
+(forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->
 iteration_input_bounded iter /\iteration_descriptor_ceiling iter) ->
-reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
+reached Qz15.entry_call start tx_body en ->lower<=clock en ->
 has_word en(strlit "tx")tx ->heap_ptr_at en ts ->
 (forall a,w2n tx<=w2n a ->w2n a+8<=w2n ts ->memory e a=memory en a) ->
 exists key,gas_cell e tx 152=panSem.Word key /\
 (key=n2w 0 \/w2n sponge_frontier<=w2n key /\w2n key+20<=w2n bs).
 Proof.
 intros Input At Cut Named Hp Keep.
-assert(Span:forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->
+assert(Span:forall iter,lower<=clock iter ->reached Qz15.entry_call start tx_iteration iter ->
 iteration_input_bounded iter /\forall p len,extra.OPT_MMAP(eval iter)decode_args=Some[ValWord p;ValWord len] ->
 w2n p+w2n len<=w2n bs).
 { intros iter Time Site;destruct(Input iter Time Site)as(Bd & Ceiling);split;[exact Bd|].
@@ -8305,9 +15723,9 @@ specialize(Fit ts Hp);exists key;split;[|exact Range].
 unfold gas_cell in *;rewrite Keep;[exact Cell| |];rewrite frame_slot_offset by(pose proof(w2n_lt ts);lia);lia.
 Qed.
 End Guarded.
-End Qz2d61.
+End Qz2d7c.
 
-Module Qz2d62.
+Module Qz2d7d.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -8333,16 +15751,16 @@ Import option.
 Import panSem.
 Import panProps.
 Import list.
-Import Qz2a0 Qz2210 Qz21ed Qzfd7 Qz2f5 Qz516 Qz437 Qz2212 Qz19ac Qz21f4 Qz436 Qz22 Qz31c Qz99a Qzd57 Qz220e Qz17 Qz2ff Qz60f Qz7e Qz10dc Qz1a3 Qz1d Qz6b7 Qz162 Qz1a2.
+Import Qz2c1 Qz222b Qz2208 Qzff3 Qz257 Qz50f Qz45f Qz222d Qz19c3 Qz220f Qz45e Qz26 Qz30c Qz9af Qzd6c Qz2229 Qz1e Qz2ef Qz7ca Qz1d0 Qz10f8 Qz1e3 Qz15 Qz84f Qz1a0 Qz1e2.
 Open Scope N_scope.
-Import Qz5.
+Import Qzf.
 Local Opaque evaluate guest_table guestAst.
 
-Import Qzc7f Qz19a8.
+Import Qzc94 Qz19bf.
 Theorem entry_beneficiary_geometry input ctxt s0 k lower en:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start tx_body en ->lower<=clock en ->
+unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached Qz15.entry_call start tx_body en ->lower<=clock en ->
 exists be bo key,(returning_environment_word start lower ->system_environment_word start lower ->memory en(be+n2w 32)%w=Word key) /\w2n sponge_frontier<=w2n key /\w2n key+27<=w2n bo /\
 w2n(be+n2w 32)%w+8<=w2n bo /\forall q t,reached tx_body en q t ->
 FLOOKUP(globals t)(strlit "be")=Some(ValWord be) /\FLOOKUP(globals t)(strlit "bo")=Some(ValWord bo) /\
@@ -8362,7 +15780,7 @@ pose proof(path_clock_bound _ _ _ _ ToB)as Tb.
 destruct(environment_locations_cut input ctxt s0 k lower D U Pv before Rbefore ltac:(lia))as(be & hp & Be & Hp & Room & Digit & Loc).
 pose proof(proj1 Loc)as Sponge.
 destruct location_keys_checked as(CSk & CJ & CBs & CNib & CWs).
-assert(KeepAt:forall key allowed q t,forallb(Qz2f5.entry_ok key allowed)(functions guestAst)=true ->
+assert(KeepAt:forall key allowed q t,forallb(Qz257.entry_ok key allowed)(functions guestAst)=true ->
 keeps_key key allowed exec_call=true ->reached first_system_site b q t ->FLOOKUP(globals t)key=FLOOKUP(globals before)key).
 { intros key allowed q t Cl K R;exact(proj2(reached_keeps_key _ _ Cl _ _ _ _ (proj1(path_mapped _ _ _ _ M Rbefore)) K (reached_trans _ _ _ _ _ _ ToB R))). }
 pose proof(path_mapped _ _ _ _ M Rbefore)as Mb;pose proof(path_mapped _ _ _ _ M Rb)as Mfs.
@@ -8399,9 +15817,9 @@ split;[intros bs N|split;[intros sk N|intros log N]].
 - rewrite(KeepAt _ _ _ _ CSk (eq_refl:keeps_key sk_key after_init_name exec_call=true) R)in N;exact(Skey sk N).
 - rewrite(KeepAt _ _ _ _ CJ (eq_refl:keeps_key(strlit "journal")after_init_name exec_call=true) R)in N;exact(Jr log N).
 Qed.
-End Qz2d62.
+End Qz2d7d.
 
-Module Qz2d63.
+Module Qz2d7e.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8409,9 +15827,9 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import Ast.
-Import Qz1561 Qz154e Qz1551 Qzd6b Qzd77 Qz9fd Qz993 Qz994 Qzd66 Qzd64 Qzd63 Qzc30 Qz6b0 Qz6b5 Qz9ec Qzdb Qz1 Qz50 Qz183 Qz5 Qz3 Qz7e Qz19d Qz17 Qz1d Qz162 Qz66d Qz67b.
-Import Qz1577 Qz9b7 Qzcfa Qz2a0 Qz6b3 Qz992 Qz6b1 Qzd76 Qz1444 Qzd65 Qzd75 Qzd82 Qz889 Qz39b Qz1562 Qz1560 Qzd6a Qzd60 Qz9f7 Qzc2d Qz4b Qz46.
-Import Qzd62.
+Import Qz1577 Qz1564 Qz1567 Qzd80 Qzd8c Qza12 Qz9a8 Qz9a9 Qzd7b Qzd79 Qzd78 Qzc45 Qz848 Qz84d Qza01 Qz12c Qzb Qza0 Qz1bd Qzf Qzd Qz1d0 Qz1dd Qz1e Qz15 Qz1a0 Qz80b Qz819.
+Import Qz158d Qz9cc Qzd0f Qz2c1 Qz84b Qz9a7 Qz849 Qzd8b Qz145a Qzd7a Qzd8a Qzd97 Qz89e Qz3c6 Qz1578 Qz1576 Qzd7f Qzd75 Qza0c Qzc42 Qz9b Qz96.
+Import Qzd77.
 Import Base Classical.
 Import words.
 Import string.
@@ -8421,10 +15839,10 @@ Import panSem.
 Import finite_map.
 Import Ast.
 Import lemmas.
-Import Qzd6a Qzd63 Qzd64 Qzd66 Qz9fd Qzd6c Qz889 Qzc30 Qz6b5 Qz162 Qz9fa Qz9f7 Qz67b Qzd60 Qz972 Qz973 Qzd54 Qzd5c Qz3 Qz1 Qz7e Qzefd Qz17 Qzdb Qz6b0 Qz22 Qz2ff Qz19b Qz7f Qz4b.
-Import Qz9ff.
-Import Qza15.
-Import Qz60f Qzb33 Qz46 Qzb34 Qzb1e.
+Import Qzd7f Qzd78 Qzd79 Qzd7b Qza12 Qzd81 Qz89e Qzc45 Qz84d Qz1a0 Qza0f Qza0c Qz819 Qzd75 Qz987 Qz988 Qzd69 Qzd71 Qzd Qzb Qz1d0 Qzf12 Qz1e Qz12c Qz848 Qz26 Qz2ef Qz1db Qzc4 Qz9b.
+Import Qza14.
+Import Qza2a.
+Import Qz7ca Qzb48 Qz96 Qzb49 Qzb33.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8433,38 +15851,38 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz5 Qz3 Qz7e Qz19d Qz191 Qz5f9 Qz2f5 Qz5da Qz5fa Qz5f8 Qz634 Qz630 Qz5f5 Qz3a5 Qz4b8 Qz1 Qz40a Qz5d9 Qz5db ProtectedGlobal Qz6b7 Qz5f6 Qz2f4.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz257 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qzb Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
 Import Parameters.
-Import Qz99a Qz99b Qz99c Qz46c Qz5f2 Qz9b3 Qz8c Qz1a2 Qz7 Qz51 Qz7f Qz17.
-Import Qz1a3 Qz516 Qz46b Qz9b4 Qz9bf Qz9c8 Qz4da Qz4d9 Qz4bf Qz4be Qz1d Qz19b Qz162 Qz4b Qz31f Qz316.
+Import Qz9af Qz9b0 Qz9b1 Qz34e Qz7ad Qz9c8 Qzc7 Qz1e2 Qz11 Qza1 Qzc4 Qz1e.
+Import Qz1e3 Qz50f Qz342 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz15 Qz1db Qz1a0 Qz9b Qz30f Qz306.
 Import SourceSemantics.
-Import Qz2ff Qz22 Qz43a Qz9cc Qz6b5 Qz6af Qz6b1 Qz6b0 Qz183 Qz655 Qz46 Qz431 Qz1d Qz973.
-Import Qz9b5 Qz9c3 Qz681.
-Import Qz9c4.
+Import Qz2ef Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz96 Qz459 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Import Qz9d9.
 Import lemmas.
-Import Qz437 Qzdb Qz1 Qz63 Qz7f Qz46 Qz9e6 Qz9e5.
-Import Qz9ed Qz9e4 Qz46b Qz99b Qz9e2 Qz46c Qz792 Qza00 Qz384 Qz9a8 Qz431 Qz2ff Qz1a2 Qz194 Qz51.
-Import Qza09 Qza0a Qza0b Qza02.
-Import Qzb18 Qzb19.
-Import Qzb35 Qzb1a.
-Import Qzb36 Qzb37 Qzb51 Qzb93 Qzbd0 Qzb52 Qzb90 Qzb8f Qz7fa Qza14 Qz436.
-Import Qzbd1 Qzbd4.
-Import Qz31c Qzc6d Qzc76 Qzc77.
-Import Qzc78 Qzca2 Qzca3 Qzc98 Qz2a0.
-Import Qzca4 Qzcaa Qzca8 Qzcab Qz5ea Qz8c.
-Import Qzcce Qzccf Qzc9a Qzc86 Qzc83 Qz248 Qz2c8 Qz511 Qz516 Qzc6c Qz5f Qz2f5.
-Import Qzcd0 Qz1c7 Qza01.
-Import Qzcd3 Qzcd2 Qz29d Qzcd6 Qzcdb.
-Import Qzcdc Qzd24 Qzd25 Qzd26 Qzd27 Qzd28.
-Import Qzd4a Qzd48 Qzd46 Qzd4b.
-Import Qzd5c Qzd5d Qzce4 Qzce6 Qzce5 Qz50.
-Import Qzc2f.
-Import Qzd5e Qzced Qzcda Qzd5f Qzd54 Qzd57.
-Import Qzd61.
-Import Qzd62.
-Import Qzd63 Qzc30 Qz9fd Qz9ec Qzd6c Qz67d Qz9fc Qz67b Qz66d Qz4b.
+Import Qz45f Qz12c Qzb Qzb0 Qzc4 Qz96 Qz9fb Qz9fa.
+Import Qza02 Qz9f9 Qz342 Qz9b0 Qz9f7 Qz34e Qz637 Qza15 Qz3b0 Qz9bd Qz459 Qz2ef Qz1e2 Qz1d4 Qza1.
+Import Qza1e Qza1f Qza20 Qza17.
+Import Qzb2d Qzb2e.
+Import Qzb4a Qzb2f.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7 Qza29 Qz45e.
+Import Qzbe6 Qzbe9.
+Import Qz30c Qzc82 Qzc8b Qzc8c.
+Import Qzc8d Qzcb7 Qzcb8 Qzcad Qz2c1.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5 Qzc7.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qz50f Qzc81 Qzaf Qz257.
+Import Qzce5 Qz208 Qza16.
+Import Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d.
+Import Qzd5f Qzd5d Qzd5b Qzd60.
+Import Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qza0.
+Import Qzc44.
+Import Qzd73 Qzd02 Qzcef Qzd74 Qzd69 Qzd6c.
+Import Qzd76.
+Import Qzd77.
+Import Qzd78 Qzc45 Qza12 Qza01 Qzd81 Qz81b Qza11 Qz819 Qz80b Qz9b.
 Import alignment.
-Import Qz1736 Qz19a4 Qz1dd8 Qz973 Qzd6c Qzd6a.
+Import Qz174d Qz19bb Qz1df3 Qz988 Qzd81 Qzd7f.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -8495,9 +15913,9 @@ unfold heap_ptr_at in H,Hh;rewrite H in Hh;injection Hh as <-;lia.
 Qed.
 
 (* the reader at an actual admission setter entry: its field table is away from the environment record *)
-End Qz2d63.
+End Qz2d7e.
 
-Module Qz2d64.
+Module Qz2d7f.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -8507,27 +15925,27 @@ Import string.
 Import lemmas.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
+Import Qz174d Qz1578 Qz155b Qz1559 Qz14ff Qz14d4 Qz1564 Qz1508 Qze78 Qzd2e Qzd22 Qz9f8 Qz45e Qz26 Qz7ca Qz1e Qz15 Qzf Qz1d0 Qz1dd Qz1e3 Qz1a0 Qzc42 Qzc45 Qzd7b Qz145a Qz84b Qzd78 Qz89e Qz848 Qzd79 Qz84d Qzd75 Qza12 Qz819 Qza01 Qzd77 Qzd7f Qz96 Qz12c Qz1bd Qza0 Qzb Qz9b Qz2ef Qz9cc Qz3c6.
 Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz2d3d Qz2d3c Qz19a3 Qz184e Qz996 Qz198c Qz1c7 Qz3a6 Qzc7a Qz14f7 Qzd6e.
-Import Qz2cff Qz1873 Qzfd7 Qz2f5 Qzd59 Qz99a Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
+Import Qz1813 Qz182c Qz182d Qz102e Qz1818 Qz1500 Qz7a5 Qz45f Qz182e Qz182f Qzdfc Qze0d Qz80b Qzd.
+Import Qz30c Qz1830 Qza1.
+Import Qz174e Qzbfc Qz1836 Qz1831 Qz1837 Qz1d1 Qz3d5 Qz157b Qzaf Qz13fc Qz156d Qzb0 ProtectedGlobal Qz258 Qz1e2 Qz1758 Qz50f.
+Import Qz183b Qzbfe Qz1835 Qz16e3 Qzbfd Qz10b0 Qz183a Qz1839 Qzb5 Qz9c Qzc93 Qz180e Qz17f3 Qz33f.
+Import Qz183c Qz183d Qz1756 Qz1755 Qz1864 Qzd39 Qzd6a.
+Import Qz188b Qz188c Qz1883 Qz1887 Qzb4d Qz2e3 Qz1dc Qz24e.
+Import Qz1890 Qz2d58 Qz2d57 Qz19ba Qz1865 Qz9ab Qz19a3 Qz208 Qz3ce Qzc8f Qz150d Qzd83.
+Import Qz2d1a Qz188a Qzff3 Qz257 Qzd6e Qz9af Qzd14 Qz2d4a Qz2d47.
+Import Qz1e33.
+Import Qz2d59.
 Import Base Classical.
 Import words.
 Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import Qz19a3 Qz3a6 Qz19a4 Qz184f Qz17fb Qz14f7 Qz1565 Qz67b Qz9fd Qzdb Qz162 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz60f Qz1a2 Qzc7a Qz1c7 Qz50 Qz4b Qz173d Qz173e.
-Import Qz19a5 Qzce4 Qzd5e Qzcdb Qz184e Qz9ec Qzc2f Qz1822 Qz19b Qz1596 Qz5 Qz3.
-Import Qz19a6 Qz10dc Qz19a7 Qzd6e Qzcff Qz996 Qz173c Qzd20 Qz17e3 Qz511 Qz4be Qz112e Qz9b4 Qz1740 Qz1d Qz248 Qz31c Qz8c Qz684 Qza01.
+Import Qz19ba Qz3ce Qz19bb Qz1866 Qz1812 Qz150d Qz157b Qz819 Qza12 Qz12c Qz1a0 Qz1d0 Qz1dd Qz1e Qz2ef Qz1e3 Qz7ca Qz1e2 Qzc8f Qz208 Qza0 Qz9b Qz1754 Qz1755.
+Import Qz19bc Qzcf9 Qzd73 Qzcf0 Qz1865 Qza01 Qzc44 Qz1839 Qz1db Qz15ac Qzf Qzd.
+Import Qz19bd Qz10f8 Qz19be Qzd83 Qzd14 Qz9ab Qz1753 Qzd35 Qz17fa Qz50a Qz351 Qz114a Qz9c9 Qz1757 Qz15 Qz24e Qz30c Qzc7 Qz822 Qza16.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8535,9 +15953,9 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import Ast.
-Import Qz1561 Qz154e Qz1551 Qzd6b Qzd77 Qz9fd Qz993 Qz994 Qzd66 Qzd64 Qzd63 Qzc30 Qz6b0 Qz6b5 Qz9ec Qzdb Qz1 Qz50 Qz183 Qz5 Qz3 Qz7e Qz19d Qz17 Qz1d Qz162 Qz66d Qz67b.
-Import Qz1577 Qz9b7 Qzcfa Qz2a0 Qz6b3 Qz992 Qz6b1 Qzd76 Qz1444 Qzd65 Qzd75 Qzd82 Qz889 Qz39b Qz1562 Qz1560 Qzd6a Qzd60 Qz9f7 Qzc2d Qz4b Qz46.
-Import Qzd62.
+Import Qz1577 Qz1564 Qz1567 Qzd80 Qzd8c Qza12 Qz9a8 Qz9a9 Qzd7b Qzd79 Qzd78 Qzc45 Qz848 Qz84d Qza01 Qz12c Qzb Qza0 Qz1bd Qzf Qzd Qz1d0 Qz1dd Qz1e Qz15 Qz1a0 Qz80b Qz819.
+Import Qz158d Qz9cc Qzd0f Qz2c1 Qz84b Qz9a7 Qz849 Qzd8b Qz145a Qzd7a Qzd8a Qzd97 Qz89e Qz3c6 Qz1578 Qz1576 Qzd7f Qzd75 Qza0c Qzc42 Qz9b Qz96.
+Import Qzd77.
 Import Base Classical.
 Import words.
 Import string.
@@ -8547,10 +15965,10 @@ Import panSem.
 Import finite_map.
 Import Ast.
 Import lemmas.
-Import Qzd6a Qzd63 Qzd64 Qzd66 Qz9fd Qzd6c Qz889 Qzc30 Qz6b5 Qz162 Qz9fa Qz9f7 Qz67b Qzd60 Qz972 Qz973 Qzd54 Qzd5c Qz3 Qz1 Qz7e Qzefd Qz17 Qzdb Qz6b0 Qz22 Qz2ff Qz19b Qz7f Qz4b.
-Import Qz9ff.
-Import Qza15.
-Import Qz60f Qzb33 Qz46 Qzb34 Qzb1e.
+Import Qzd7f Qzd78 Qzd79 Qzd7b Qza12 Qzd81 Qz89e Qzc45 Qz84d Qz1a0 Qza0f Qza0c Qz819 Qzd75 Qz987 Qz988 Qzd69 Qzd71 Qzd Qzb Qz1d0 Qzf12 Qz1e Qz12c Qz848 Qz26 Qz2ef Qz1db Qzc4 Qz9b.
+Import Qza14.
+Import Qza2a.
+Import Qz7ca Qzb48 Qz96 Qzb49 Qzb33.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8559,39 +15977,39 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz5 Qz3 Qz7e Qz19d Qz191 Qz5f9 Qz2f5 Qz5da Qz5fa Qz5f8 Qz634 Qz630 Qz5f5 Qz3a5 Qz4b8 Qz1 Qz40a Qz5d9 Qz5db ProtectedGlobal Qz6b7 Qz5f6 Qz2f4.
+Import Qzf Qzd Qz1d0 Qz1dd Qz1d1 Qz7b4 Qz257 Qz5d5 Qz7b5 Qz7b3 Qz7d2 Qz7ce Qz7b0 Qz348 Qz34b Qzb Qz432 Qz5d4 Qz5d6 ProtectedGlobal Qz84f Qz7b1 Qz248.
 Import Parameters.
-Import Qz99a Qz99b Qz99c Qz46c Qz5f2 Qz9b3 Qz8c Qz1a2 Qz7 Qz51 Qz7f Qz17.
-Import Qz1a3 Qz516 Qz46b Qz9b4 Qz9bf Qz9c8 Qz4da Qz4d9 Qz4bf Qz4be Qz1d Qz19b Qz162 Qz4b Qz31f Qz316.
+Import Qz9af Qz9b0 Qz9b1 Qz34e Qz7ad Qz9c8 Qzc7 Qz1e2 Qz11 Qza1 Qzc4 Qz1e.
+Import Qz1e3 Qz50f Qz342 Qz9c9 Qz9d4 Qz9dd Qz4b6 Qz4b5 Qz509 Qz351 Qz15 Qz1db Qz1a0 Qz9b Qz30f Qz306.
 Import SourceSemantics.
-Import Qz2ff Qz22 Qz43a Qz9cc Qz6b5 Qz6af Qz6b1 Qz6b0 Qz183 Qz655 Qz46 Qz431 Qz1d Qz973.
-Import Qz9b5 Qz9c3 Qz681.
-Import Qz9c4.
+Import Qz2ef Qz26 Qz462 Qz9e1 Qz84d Qz847 Qz849 Qz848 Qz1bd Qz7f3 Qz96 Qz459 Qz15 Qz988.
+Import Qz9ca Qz9d8 Qz81f.
+Import Qz9d9.
 Import lemmas.
-Import Qz437 Qzdb Qz1 Qz63 Qz7f Qz46 Qz9e6 Qz9e5.
-Import Qz9ed Qz9e4 Qz46b Qz99b Qz9e2 Qz46c Qz792 Qza00 Qz384 Qz9a8 Qz431 Qz2ff Qz1a2 Qz194 Qz51.
-Import Qza09 Qza0a Qza0b Qza02.
-Import Qzb18 Qzb19.
-Import Qzb35 Qzb1a.
-Import Qzb36 Qzb37 Qzb51 Qzb93 Qzbd0 Qzb52 Qzb90 Qzb8f Qz7fa Qza14 Qz436.
-Import Qzbd1 Qzbd4.
-Import Qz31c Qzc6d Qzc76 Qzc77.
-Import Qzc78 Qzca2 Qzca3 Qzc98 Qz2a0.
-Import Qzca4 Qzcaa Qzca8 Qzcab Qz5ea Qz8c.
-Import Qzcce Qzccf Qzc9a Qzc86 Qzc83 Qz248 Qz2c8 Qz511 Qz516 Qzc6c Qz5f Qz2f5.
-Import Qzcd0 Qz1c7 Qza01.
-Import Qzcd3 Qzcd2 Qz29d Qzcd6 Qzcdb.
-Import Qzcdc Qzd24 Qzd25 Qzd26 Qzd27 Qzd28.
-Import Qzd4a Qzd48 Qzd46 Qzd4b.
-Import Qzd5c Qzd5d Qzce4 Qzce6 Qzce5 Qz50.
-Import Qzc2f.
-Import Qzd5e Qzced Qzcda Qzd5f Qzd54 Qzd57.
-Import Qzd61.
-Import Qzd62.
-Import Qzd63 Qzc30 Qz9fd Qz9ec Qzd6c Qz67d Qz9fc Qz67b Qz66d Qz4b.
+Import Qz45f Qz12c Qzb Qzb0 Qzc4 Qz96 Qz9fb Qz9fa.
+Import Qza02 Qz9f9 Qz342 Qz9b0 Qz9f7 Qz34e Qz637 Qza15 Qz3b0 Qz9bd Qz459 Qz2ef Qz1e2 Qz1d4 Qza1.
+Import Qza1e Qza1f Qza20 Qza17.
+Import Qzb2d Qzb2e.
+Import Qzb4a Qzb2f.
+Import Qzb4b Qzb4c Qzb66 Qzba8 Qzbe5 Qzb67 Qzba5 Qzba4 Qz6a7 Qza29 Qz45e.
+Import Qzbe6 Qzbe9.
+Import Qz30c Qzc82 Qzc8b Qzc8c.
+Import Qzc8d Qzcb7 Qzcb8 Qzcad Qz2c1.
+Import Qzcb9 Qzcbf Qzcbd Qzcc0 Qz7a5 Qzc7.
+Import Qzce3 Qzce4 Qzcaf Qzc9b Qzc98 Qz24e Qz2e3 Qz50a Qz50f Qzc81 Qzaf Qz257.
+Import Qzce5 Qz208 Qza16.
+Import Qzce8 Qzce7 Qz2be Qzceb Qzcf0.
+Import Qzcf1 Qzd39 Qzd3a Qzd3b Qzd3c Qzd3d.
+Import Qzd5f Qzd5d Qzd5b Qzd60.
+Import Qzd71 Qzd72 Qzcf9 Qzcfb Qzcfa Qza0.
+Import Qzc44.
+Import Qzd73 Qzd02 Qzcef Qzd74 Qzd69 Qzd6c.
+Import Qzd76.
+Import Qzd77.
+Import Qzd78 Qzc45 Qza12 Qza01 Qzd81 Qz81b Qza11 Qz819 Qz80b Qz9b.
 Import alignment.
-Import Qz1736 Qz1dd8 Qz973 Qzd6c Qzd6a.
-Import Qz2d3f Qz19a9 Qz2d63 Qz19a4 Qz184e Qz184f.
+Import Qz174d Qz1df3 Qz988 Qzd81 Qzd7f.
+Import Qz2d5a Qz19c0 Qz2d7e Qz19bb Qz1865 Qz1866.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Local Abbreviation mark:=(binding_name "sender").
@@ -8600,10 +16018,10 @@ Local Abbreviation price := (binding_name "price").
 (* the fresh-call step: block rows avoid the gap before state_fresh_tx (block_environment_rows), and
    the new transaction rows are built at or above ts, past bo *)
 Theorem fresh_tables_avoid_gap {F}(start pre m:state 64 F) lower bs pl rows n bo arr c:
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->lower<=clock pre ->
-reached Qz1d.entry_call start Qz996.fresh_tx_call pre ->
-evaluate(Qz996.fresh_tx_call,pre)=(None,m) ->
+mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz15.entry_call start lower ->
+saved_pair_words Qz15.entry_call start lower ->lower<=clock pre ->
+reached Qz15.entry_call start Qz9ab.fresh_tx_call pre ->
+evaluate(Qz9ab.fresh_tx_call,pre)=(None,m) ->
 prior_withdrawal_catalog pre bo arr pl rows n bs c ->block_environment_rows pre bs bo ->
 w2n(block_key_address bs)<=w2n bo ->w2n bo<=w2n arr ->
 forall tx log buf,active_block_transaction_tables m bs pl rows n bo arr tx log(BuilderKeyBuffer buf) ->
@@ -8620,4340 +16038,4 @@ Qed.
 (* guarded_price_layout with the gap added to the seeded region set: the mark layout at the price
    binding is over the receipt regions plus environment_gap, which the admission traversal carries
    to every setter entry, where layout_field_away applies *)
-End Qz2d64.
-
-Module Qz2d65.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import panLang.
-Import extra.
-Import Qz29d Qz17dc Qz154e Qz1 Qz437 Qz751 Qz436 Qz22 Qz31c Qzd57 Qz191 Qz17 Qz1736 Qz188a Qz2cf9 Qz2cf2 Qz1870 Qz1819 Qz188d Qz1873 Qz1562 Qz60f Qz7e Qz50 Qz2d22 Qz1a3 Qz67b Qz220b Qz1d Qz9ec Qz1a2.
-Open Scope N_scope.
-Import Qz5.
-Local Opaque evaluate guest_table guestAst.
-
-Theorem price_environment_gap_regions input ctxt s0 k out p e lower bs pl rows n bo arr ts log buf c dir floor key storage (reg:word 64->N->Prop):
-let small:=sender_regions(high_account_regions bs pl rows n bo arr ts log buf)key in
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start output_init out ->reached output_init out admission_binding p ->
-caller_path environment_mark environment_allocation e admission_binding p ->lower<=clock e ->
-FLOOKUP(globals p)(strlit "bo")=Some(ValWord bo) ->FLOOKUP(globals p)(strlit "journal")=Some(ValWord log) ->
-w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->
-w2n(block_key_address bs)+64<=w2n arr+128 ->w2n arr+128<=floor ->w2n arr+128<=w2n ts ->
-w2n c+8<=w2n bs ->w2n buf+64<=w2n ts ->w2n bs+80<=w2n key ->has_word p(strlit "sender")key ->
-(forall b len,reg b len ->w2n bs<=w2n b) ->
-(w2n bs<=w2n(block_key_address bs) ->reg(block_key_address bs)64) ->
-query_owned reg key ->ordinary_mark_layout bs pl rows n bo arr ts log buf reg p ->
-query_owned small key ->ordinary_mark_layout bs pl rows n bo arr ts log buf small p ->
-withdrawal_scan_catalog p bs pl rows n bo arr ts log buf c dir floor ->
-w2n ts+72<=w2n storage ->storage_root_cells ts storage p ->
-ordinary_mark_layout bs pl rows n bo arr ts log buf reg e /\
-forall b len a,reg b len ->contained_word b len a ->w2n bs<=w2n a ->(w2n bo<=w2n a \/w2n log+journal_bytes<=w2n a) ->
-w2n(block_key_address bs)+52<=w2n a ->memory e a=memory p a.
-Proof.
-intros small D start U P Out Site Path Cut Bo J SB Bs Arr Code Fl Ts Low Buf Fit Sender High Own Q L Qs Ls C Order Empty.
-assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
-destruct(price_check_path input ctxt s0 k out p e lower D Out Site Path Cut)
-as(bound & en & z & rv & Edge & Tail & Visit & Run & Time & InFrame & OutFrame & Name & BoundName).
-assert(Se:has_word en(strlit "sender")key)by(unfold has_word;rewrite Name;exact Sender).
-assert(Le:ordinary_mark_layout bs pl rows n bo arr ts log buf reg en)
-by(change(ordinary_mark_layout bs pl rows n bo arr ts log buf reg(state_frame en));rewrite InFrame;exact L).
-assert(Lse:ordinary_mark_layout bs pl rows n bo arr ts log buf small en)
-by(change(ordinary_mark_layout bs pl rows n bo arr ts log buf small(state_frame en));rewrite InFrame;exact Ls).
-pose proof(withdrawal_scan_catalog_frame p en _ _ _ _ _ _ _ _ _ _ _ _ InFrame C)as Ce.
-destruct(returning_check_regions input ctxt s0 k out en z lower key rv bs pl rows n bo arr ts log buf c dir floor reg D U P Out Visit Run Time Se SB
-ltac:(lia) Low Buf Code Ts High Own Q Le Ce)as(Lz & Cz & CheckWords).
-assert(Ee:storage_root_cells ts storage en)by(change(storage_root_cells ts storage(state_frame en));rewrite InFrame;exact Empty).
-destruct(ordinary_check_storage input ctxt s0 k out en z lower bs pl rows n bo arr ts log buf c dir floor key storage rv D U P Out Visit Run Time SB
-ltac:(lia) Code Fl Ts Buf Low Fit Qs Se Lse Ce Order Ee)as(_ & _ & Ez).
-assert(Lb:ordinary_mark_layout bs pl rows n bo arr ts log buf reg bound)
-by(change(ordinary_mark_layout bs pl rows n bo arr ts log buf reg(state_frame bound));rewrite OutFrame;exact Lz).
-assert(Eb:storage_root_cells ts storage bound)by(change(storage_root_cells ts storage(state_frame bound));rewrite OutFrame;exact Ez).
-pose proof(withdrawal_scan_catalog_frame z bound _ _ _ _ _ _ _ _ _ _ _ _ OutFrame Cz)as Cb.
-pose proof(reached_child _ _ _ _ _ _ Site Edge)as Rb.
-assert(Sb:has_word bound(strlit "sender")key)by(unfold has_word;rewrite BoundName;exact Sender).
-destruct(second_account_regions input ctxt s0 k out bound e lower key D U P Out Rb Tail Cut Sb)
-as(q & Seen & End & Sq & Second).
-destruct(Second bs pl rows n bo arr ts log buf c dir floor reg SB ltac:(lia) Low Buf ltac:(lia) High Q Lb Cb)as(Lq & Cq & LookupWords & Saved).
-pose proof(reached_trans _ _ _ _ _ _ (reached_child _ _ _ _ _ _ (reached_root admission_binding p) Edge) Seen)as Rq.
-destruct(price_journal_and_key start p lower bo M (declaration_base _ _ _ D) U P (reached_trans _ _ _ _ _ _ Out Site)
-ltac:(pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));lia) Bo)as(sk & log0 & _ & _ & Names).
-destruct(Names _ _ (reached_root admission_binding p))as(J0 & _);rewrite J in J0;injection J0 as <-.
-set(watch:=fun v:state 64 HostMemory.HostMemory=>forall b len a,reg b len ->contained_word b len a ->
-w2n bs<=w2n a ->(w2n bo<=w2n a \/w2n log+journal_bytes<=w2n a) ->memory v a=memory q a).
-destruct(ordinary_edits_regions watch input ctxt s0 k out p q e lower bs pl rows n bo arr ts log buf c dir floor key storage reg
-D U P Out Site Rq End Cut Bo (proj1(Names _ _ Rq)) SB ltac:(lia) Arr Fl Ts Low Buf ltac:(lia) Fit Q Sq Order High
-ltac:(intros u v Eq W b len a R A Lo Outside;rewrite Eq;exact(W _ _ _ R A Lo Outside))
-ltac:(intros balance u v r R Jv Name0 Live RunE TimeE Journal Keep W b len a Reg A Lo Outside;
-rewrite(Keep _ _ a Reg A ltac:(destruct Outside;lia));exact(W _ _ _ Reg A Lo Outside))
-ltac:(intros u v r R RunE Keep W b len a Reg A Lo Outside;rewrite(Keep a Lo);exact(W _ _ _ Reg A Lo Outside))
-(conj Lq(conj Cq(Saved storage ltac:(lia) Order Eb))) ltac:(intros ? ? ? ? ? ? ?;reflexivity))as((LeNd & _ & _) & EditWords).
-split;[exact LeNd|].
-intros b len a R A Lo Outside Hi.
-rewrite(EditWords _ _ a R A Lo Outside),(LookupWords _ _ a R A).
-change(memory(state_frame bound)a=memory p a);rewrite OutFrame;change(memory z a=memory p a).
-rewrite(CheckWords _ _ a R A ltac:(lia) ltac:(lia));exact(f_equal(fun st=>memory st a)InFrame).
-Qed.
-End Qz2d65.
-
-Module Qz2d66.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz19a3 Qz2d62 Qz2d64 Qz2d65 Qz2d53 Qz19ac Qz2210 Qz19a9 Qz184d Qz19b Qz220a Qz1819 Qz2d3f Qz2d2f Qz2d44 Qz1870 Qz19a4 Qz996 Qz2ce9 Qz7e Qz19d Qz1d Qz1 Qz5 Qz3 Qz1e18 Qz17 Qz2ff Qz1a3 Qz22 Qz437 Qz751 Qz1820 Qz191 Qz17dc Qzfd7 Qz9ec Qzdf9 Qz67b Qz156a Qz750 Qzfdc Qz220d Qz31f Qz4b Qz162 Qz1565 Qz1a2 Qz60f Qz436 Qzd8a Qz1c7 Qz2209 Qz2d61 Qzced Qzd57 Qzd6a.
-Import Qz31c Qz198c Qz220f Qz34f Qz99b Qz29d Qz46b Qz1879.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Local Example price_before_environment: first_before(binding_name "price")environment_mark(transaction_after_fresh false)=Some admission_binding.
-Proof. vm_compute;reflexivity. Qed.
-
-Import Qz2d05 Qz1822 Qz9fd Qz1736 Qz1444 Qz184f.
-Import List.
-
-Lemma mark_block_rows {F}(s:state 64 F) bs pl rows n bo arr ts log buf reg:
-ordinary_mark_layout bs pl rows n bo arr ts log buf reg s ->
-represented_rows s bs (fun xs=>forall r,List.In r xs ->apart_from reg r).
-Proof.
-intros ((h & old & fresh & Ptr & A & Cap & Bs & Ts & B & T & Bl & Tr & ND & Gr & Bounds) & Fit & Apart) hp xs Bind Ready.
-assert(Eq:xs=old).
-{ apply(bound_instance_list_unique s hp h bs _ xs old Bind Bl Ready).
-intros r I;exact(proj1(proj1 Gr r(in_or_app _ _ _ (or_introl I)))). }
-subst xs;intros r I;exact(Apart h old fresh Ptr Bl Tr Gr r(in_or_app _ _ _ (or_introl I))).
-Qed.
-
-Definition beneficiary_position {F}(s:state 64 F)(bs bo:word 64):=
-forall env,FLOOKUP(globals s)(strlit "be")=Some(ValWord env) ->
-let a:=(env+n2w 32)%w in w2n a+8<=w2n bo /\w2n(block_key_address bs)+64<=w2n a /\
-forall log,FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->w2n log+journal_bytes<=w2n a.
-End Qz2d66.
-
-Module Qz2d67.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
-Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
-Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-
-Import Qz2cf9 Qz2d22 Qz2d3f Qz2cf2.
-Import Qz2d40 Qz189a Qz8c.
-Import Qz2d42 Qz2d43 Qz2d3b Qz2204 Qz2d41.
-Import Qz2d44 Qz2d2e.
-Import Qz2d51 Qz2d53 Qz2d50 Qz2d52 Qz2d45 Qz2209 Qzee4 Qz943 Qz1853 Qz15b5.
-Import Qz1822 Qz1875 Qz1823 Qz1819.
-Import Qz1444.
-Import Qz1879 Qz2d3d Qz2d3c Qz19a3 Qz184e Qz198c Qzc7a.
-Import Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Parameters.
-Import Qz1564 Qz154e Qzd6a Qzd62 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz9ff Qz60 Qz162.
-
-Import Qz2d00 Qz173f.
-Import Qz1a2 Qz1565 Qz14f7 Qz996 Qz2a0 Qz8c Qz9b4 Qz60f.
-Import Qz2d3f Qz2d0a Qz2d09 Qz1e18.
-Import Qz2d44 Qz2d54.
-Import Qz2d55.
-Open Scope N_scope.
-Local Opaque guestAst guest_table.
-
-(* Creation tag and count at the message without the current transaction's return. *)
-Theorem guarded_creation_environment_tag_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
-lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)m ->lower<=clock e ->
-mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
-w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
-forall decoded,has_word e(strlit "tx")decoded ->gas_cell e decoded 152=Word(n2w 0) ->gas_cell e decoded 0<>Word(n2w 4).
-Proof.
-intros D start guard U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code decoded Name Zero Tag.
-destruct(guarded_environment_band_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws
-D U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code)
-as(_ & tx & top & FirstName & Local & _ & _ & Keep & _ & Size & _).
-unfold has_word in Name,Local;rewrite Name in Local;injection Local as <-.
-assert(F0:w2n(decoded+n2w 0)%w=w2n decoded+0)by(apply frame_slot_offset;pose proof(w2n_lt top);lia).
-assert(F152:w2n(decoded+n2w 152)%w=w2n decoded+152)by(apply frame_slot_offset;pose proof(w2n_lt top);lia).
-unfold gas_cell in Zero,Tag;rewrite Keep in Zero,Tag by lia.
-refine(creation_recipient_excludes_setcode start en lower decoded _ At _ Input FirstName Zero Tag).
-- exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-- pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));pose proof(evaluate_clock _ _ _ _ Fresh);lia.
-Qed.
-
-Theorem guarded_creation_count_at_message_reach input ctxt s0 k first en m e a lower bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
-lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter) ->
-reached Qz1d.entry_call start tx_body en ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)m ->lower<=clock e ->
-mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
-w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
-caller_path mark_msg msg_node a environment_allocation e ->lower<=clock a ->
-(forall decoded,has_word e(strlit "tx")decoded ->gas_cell e decoded 152=Word(n2w 0)) ->
-exists te,heap_ptr_at e te /\w2n sponge_frontier<=w2n te /\has_word a(strlit "te")te /\(forall mv,heap_ptr_at a mv ->w2n te+200<=w2n mv) /\gas_cell a te 152=Word(n2w 0).
-Proof.
-intros D start guard U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code Way Ta Null.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(declaration_base _ _ _ D)as B.
-assert(Rm:reached Qz1d.entry_call start(transaction_after_fresh false)m)
-by(eapply reached_child;[exact At|apply seq_right_run;exact Fresh]).
-pose proof(reached_trans _ _ _ _ _ _ Rm(cut_path_reaches _ _ _ _ _ Path))as Re.
-destruct(guarded_environment_band_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws
-D U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code)
-as((tx & key & te & Tx & _ & Floor & Hp & Room & _)&decoded & top & Named & Te & Htop & _ & Words & Keys & Band).
-unfold has_word in Te;rewrite Tx in Te;injection Te as <-.
-assert(Different:gas_cell e tx 0<>panSem.Word(n2w 4)).
-{ exact(guarded_creation_environment_tag_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws
-D U P Seed Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code tx Tx(Null tx Tx)). }
-assert(Gs:good_locals size_good start)by(change(gl_map size_good(locals s0));rewrite(declaration_preserves_locals _ _ _ D);apply gl_empty).
-pose proof(proj1(reached_good_locals size_good guest_sizes_good Qz1d.entry_call start environment_allocation e (proj1 M) eq_refl Gs Re))as Ge.
-exists te;split;[exact Hp|split;[lia|]].
-apply(ordinary_environment_creation_count start e a lower tx te M B U P Ge (initialized_store_locals input ctxt s0 k D) Re Way Ta Tx Hp Floor ltac:(lia) Different).
-intros u array Ou H;destruct(split_caller_path _ _ _ _ _ _ _ Way (proj1 lr_checks))as(u' & First & Rest).
-pose proof(caller_path_deterministic _ _ u' u _ _ First Ou)as ->.
-assert(Tu:lower<=clock u)by(pose proof(path_clock_bound _ _ _ _(cut_path_reaches _ _ _ _ _ Rest));lia).
-destruct(allocation_listed_rows start en e u lower tx top array M B U P Input At ltac:(pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));pose proof(evaluate_clock _ _ _ _ Fresh);lia) Named Htop Re Tx (proj1 Keys) Band Words Ou Tu H)
-as(_ & _ & naddr & Naddr & Size & _);exists naddr;auto.
-Qed.
-End Qz2d67.
-
-Module Qz2d68.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
-Open Scope N_scope.
-Local Opaque guestAst guest_table.
-
-
-Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
-Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz2a0 Qz29d.
-Import Qz1889 Qz751 Qz195.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz2f4 Qz1569 Qz14f7 Qz19b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz996 Qz1565 Qz1820 Qz1878 Qz173e.
-Import Qz2d00 Qz2d01 Qz156a Qzced.
-Import Qz2d02 Qz1740 Qz173f Qz3a5 Qz249 Qz1991 Qz1837 Qzd5e Qzce6 Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qzb38 Qz2d03.
-Import Qz189a.
-Import Qz2d44 Qz19a3 Qz2d2f Qz2d3b Qz198c Qzc7a Qz3a6 Qz1c7 Qz2204 Qz2d41.
-
-Import Qz19a8 Qz2d56 Qz2d58 Qz2d57 Qz184b.
-Import Qz1e18 Qz18b8 Qz2d59.
-Import Qz1fea.
-Import Qz2d5f Qz2d61.
-Import Qz2d05 Qz184f Qz19a9 Qz2d66.
-Import Qz2d06.
-Definition ordinary_environment_at_message {F}(start site:state 64 F)bo arr pl rows n bs c:=
-warmed_catalog_range start site bo arr pl rows n bs c(block_key_address bs) /\beneficiary_position site bs bo.
-End Qz2d68.
-
-Module Qz2d69.
-Import Qz18ad.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1e1f Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
-Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
-Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878.
-Import Qz2d00 Qz2d01.
-Import Qz2d02 Qz1740 Qz173f Qz1991 Qz1837 Qzd5e Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qz2d03.
-Import Qz189a.
-Import Qz1823 Qz1852 Qz1fea Qz13e5 Qzd57.
-Import Qz2d04 Qz184f Qz2d05.
-Import Qz2d06 Qzdc9.
-Import Qz2d08 Qz1fe9 Qzf0b.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qz46 Qz183 Qz9b7 Qz39b.
-
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Parameters.
-Import Qz1564 Qz996 Qz1a2 Qz9ff Qz60 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f.
-
-Import Qz187d Qz2d10 Qz2d11 Qz1880.
-Import Qz2d1b Qz1883 Qz2cf2.
-Import Qz2d0a Qz2d09.
-Import Qz189b Qz1817 Qz1551 Qzde7 Qzd6a Qzd62 Qz154e Qz436 Qz162 Qz630 Qz1d Qz7e Qz19b Qz3a5 Qz249 Qz1a3 Qz5f Qz31c Qz60f Qz13e7 Qz1 Qz5 Qz3 Qz17 Qz22 Qz19d Qz2ff.
-Import Qz13e5 Qz1e1f.
-Import Qz751 Qz1853 Qz189a Qz4b.
-Import Qz18ad Qz1822 Qzd77 Qzd6b.
-Import Qzdc9 Qzdb.
-Import Qz1fe9.
-Import Qz1fea Qz1852.
-Import Qz2d1c Qz2d1d Qz2d1e.
-Import Qz2d1f Qz1ad2.
-Import Qz173e Qz14f7 Qzd5c.
-Import words.
-Import asm.
-Import Qz3 Qz5 Qz7e Qzc93 Qz1c7 Qz10 Qzc Qz51 Qzfd7 Qz2f4 Qz2ff Qz17 Qz5f Qz62f Qz60f Qz5da Qz29d Qz46 Qz99b Qz1a2 Qz1a3 Qz1d.
-Import alignment.
-Import Qz19aa Qzc7f Qzc79 Qz9ff Qz6e2 Qzf Qz31c Qz2f5.
-Import Qzc7a Qzc7c Qz4be Qz46c Qz3a6.
-Import Qz248 Qz46b Qz2775 Qz181c Qz181b Qz2c8 Qz249 Qz31f.
-Import Qz173f Qz1565 Qz996 Qz19b Qz191 Qz4da Qz1a2.
-
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz1a2 Qz8c Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
-Import Qz1c7 Qz3a6 Qz4be Qz4bf.
-Import Qzc7a Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz60f Qz17fb Qz184e Qz1740 Qz173e Qz184f Qz173d Qz14f7.
-Import Qz2d20 Qz2d21 Qz2776 Qz19a3 Qz2d0a.
-Open Scope N_scope.
-
-(* Shared producer at an arbitrary reached invoke_message site: the warming catalog (protected=bo), the journal bound
-   and the warm links, all for the guard's (bo,arr). *)
-Theorem guarded_invocation_site input ctxt s0 k b(first:state 64 HostMemory.HostMemory)lower bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let inv:=transaction_request_invariant bo arr pl rows n bs(fun c=>c=ws)(F:=HostMemory.HostMemory) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start beacon_call_site b ->lower<=clock b ->has_word b(strlit "pl")pl ->
-mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
-encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->88<=w2n bo ->w2n bo<=w2n arr ->
-(forall init,reached Qz1d.entry_call start(Seq tx_loop tx_loop_tail)init ->guarded_transaction_state first bo arr pl rows n bs ws init) ->
-(forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
-lower<=clock v ->guarded_transaction_state first bo arr pl rows n bs ws u ->guarded_transaction_state first bo arr pl rows n bs ws v) ->
-(forall pre mid e a mv,reached Qz1d.entry_call start tx_body pre ->inv pre ->evaluate(Qz996.fresh_tx_call,pre)=(None,mid) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->lower<=clock e ->
-caller_path mark_msg msg_node a environment_allocation e ->caller_path mark_msg msg_node a(transaction_after_fresh false)mid ->
-lower<=clock a ->heap_ptr_at a mv ->w2n mv<=w2n heap_limit ->warming_anchor_inputs a /\environment_recipient_seed e) ->
-(forall pre mid e,reached Qz1d.entry_call start tx_body pre ->inv pre ->evaluate(Qz996.fresh_tx_call,pre)=(None,mid) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->lower<=clock e ->
-environment_protects_interval e bs pl rows n bo arr bo /\environment_recipient_seed e /\environment_input_recipient e bs /\creation_count_source e lower) ->
-forall sc,reached Qz1d.entry_call start invoke_message sc ->lower<=clock sc ->
-warmed_catalog_range start sc bo arr pl rows n bs ws bo /\
-(forall log,FLOOKUP(globals sc)(strlit "journal")=Some(ValWord log) ->w2n log+journal_bytes<=w2n arr+128) /\
-(forall msg,has_word sc(strlit "m")msg ->warm_link_at sc msg 152 /\warm_link_at sc msg 160).
-Proof.
-intros D start inv U P Beacon TimeB Name Mf Catalog Receipt Seed Low BoLo BoArr Init Body Warm EnvS sc Site TimeS.
-assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
-pose proof(declaration_base _ _ _ D)as B.
-destruct(invoke_site_origin start sc M Site)as(en & mid & Ren & Fresh & Path).
-pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path))as Tsm.
-pose proof(evaluate_clock _ _ _ _ Fresh)as Tme.
-destruct(guarded_transaction_entry start first lower bo arr pl rows n bs ws en M B U P Init Body Ren ltac:(lia))as(Men & Ien & Word & Rows).
-destruct(ordinary_fresh_invariant_reach start lower bo arr pl rows n bs(fun c=>c=ws)en mid M B U P Ren Fresh ltac:(lia)
-(ex_intro _ ws eq_refl)ltac:(intros c0 ->;exact Low)Ien)as(Im & Tables).
-destruct(ordinary_prefix_layout_links_reach input ctxt s0 k b first lower bs pl rows n bo arr ws(fun c=>c=ws)D U P Beacon TimeB Name
-Mf Catalog Receipt Seed(ex_intro _ ws eq_refl)ltac:(intros c0 ->;exact Low)Warm en mid sc Ren Ien(conj Word Rows)Fresh Path TimeS Im Tables)
-as(Lk & _ & _ & e & PathE & TimeE & _ & _ & _ & _ & Cat).
-destruct(EnvS en mid e Ren Ien Fresh PathE TimeE)as(Prot & RS & IR & Cnt).
-split;[exact(Cat bo BoLo BoArr(conj Prot(conj RS IR))Cnt ws eq_refl)|split;[|exact Lk]].
-intros log Js;exact(guarded_journal_bound_at en mid sc bo arr pl rows n bs(fun c=>c=ws)ws log(proj1 Men)Ien eq_refl Fresh Path Js).
-Qed.
-End Qz2d69.
-
-Module Qz2d6a.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
-Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
-Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-
-Import Qz2cf9 Qz2d22 Qz2d3f Qz2cf2.
-Import Qz2d40 Qz189a Qz8c.
-Import Qz2d42 Qz2d43 Qz2d3b Qz2204 Qz2d41.
-Import Qz2d44 Qz2d2e.
-Import Qz2d51 Qz2d53 Qz2d50 Qz2d52 Qz2d45 Qz2209 Qzee4 Qz943 Qz1853 Qz15b5.
-Import Qz1822 Qz1875 Qz1823 Qz1819.
-Import Qz1444.
-Import Qz1879 Qz2d3d Qz2d3c Qz19a3 Qz184e Qz198c Qzc7a.
-Import Qzcff Qz2d2f Qz2d2c.
-Import Qz1e18.
-Import Qz2d3e.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878 Qz173f.
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Parameters.
-Import Qz1564 Qz154e Qzd6a Qzd62 Qz1d Qz5 Qz3 Qz7e Qz19d Qz17 Qz2ff Qz1a3 Qz9ff Qz60 Qz162.
-
-
-Import Qz1a2 Qz1565 Qz14f7 Qz996 Qz2a0 Qz8c Qz9b4 Qz60f.
-Import Qz2d3f Qz2d0a Qz2d09.
-
-
-Import Qz2d00 Qz2d01 Qz156a Qzced.
-Import Qz2d02 Qz1740 Qz173f Qz3a5 Qz249 Qz1991 Qz1837 Qzd5e Qzce6 Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qzb38 Qz2d03.
-Import Qz189a.
-Import Qz2d44 Qz19a3 Qz2d2f Qz2d3b Qz198c Qzc7a Qz3a6 Qz1c7 Qz2204 Qz2d41.
-Import Qz19a8 Qz2d56 Qz2d58 Qz2d57 Qz184b.
-Import Qz1e18 Qz18b8 Qz2d59.
-Import Qz1fea.
-Import Qz2d5f Qz2d61.
-Import Qz2d05 Qz184f Qz19a9 Qz2d66.
-Import Qz2d06.
-Import Qz2d67 Qz2d55 Qz2d68 Qz2d54.
-Open Scope N_scope.
-Local Opaque guestAst guest_table.
-
-(* The environment seeds at every environment allocation of a guarded transaction, without its return. *)
-Theorem guarded_environment_seeds input ctxt s0 k(first:state 64 HostMemory.HostMemory)lower bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let guard:=guarded_transaction_state first bo arr pl rows n bs ws in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-(forall init,reached Qz1d.entry_call start(Seq tx_loop tx_loop_tail)init ->guard init) ->
-(forall u v r,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return r),v) ->
-lower+1<=clock v ->guard u ->guard v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter /\iteration_descriptor_ceiling iter) ->
-mapped first ->encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->
-w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n bo<=w2n arr ->w2n(block_key_address bs)+64<=w2n arr+128 ->
-forall en m e,reached Qz1d.entry_call start tx_body en ->
-evaluate(Qz996.fresh_tx_call,en)=(None,m) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)m ->lower<=clock e ->
-environment_receipt_gap e bs pl rows n bo arr /\environment_recipient_seed e /\environment_input_recipient e bs /\creation_count_source e lower.
-Proof.
-intros D start guard U P Init Body Spans Mf Output Low Sponge Bo Arr Code en m e At Fresh Path Time.
-assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
-pose proof(declaration_base _ _ _ D)as B.
-assert(Input:forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter)
-by(intros iter T0 R0;exact(proj1(Spans iter T0 R0))).
-destruct(guarded_environment_layout_reach input ctxt s0 k first en m e lower bs pl rows n bo arr ws
-D U P Init Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code)
-as(Gap & RowsE & Kept & RecipientSeed & tx & ts & Name & Ne & H & Ts & Keep & _).
-destruct(raised_transaction_cut _ _ _ U P)as(Up & Spair).
-assert(Earlier:lower+1<=clock en)
-by(pose proof(fresh_call_strict_clock _ _ Fresh);pose proof(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Path));lia).
-destruct(guarded_environment_recipient_range start first (lower+1) bo arr pl rows n bs ws M B Up Spair Init Body en e tx ts
-(fun iter Time0 At0=>Spans iter ltac:(lia) At0) At Earlier Name H Keep)as(key & Cell & Range).
-split;[exact Gap|split;[exact RecipientSeed|split;[exists tx,key;auto|]]].
-intro a;exact(guarded_creation_count_at_message_reach input ctxt s0 k first en m e a lower bs pl rows n bo arr ws
-D U P Init Body Input At Fresh Path Time Mf Output Low Sponge Bo Arr Code).
-Qed.
-End Qz2d6a.
-
-Module Qz2d6b.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1596 Qz14f7 Qzd5c Qzd46 Qz1d Qzce4 Qzcdb Qz19b Qzce6 Qz1113 Qz9bc Qz9be Qzd05 Qzced Qzcef Qz99a Qz2f5 Qz17 Qz22 Qz19d Qz7e Qz5 Qz3 Qz2ff Qz50 Qz1a3 Qz1 Qz437 Qz60f Qz436 Qz9ec Qzd57 Qzdb.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Import Qz112e Qz1306 Qz12ec Qzea6.
-Theorem timed_beacon_witness_catalog input ctxt s0 k b sys lower:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start beacon_call_site b ->reached beacon_call_site b(function_body guestFn_process_unchecked_system_transaction)sys ->
-lower<=clock sys ->unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-exists bo arr pl rows n bs cell,FLOOKUP(globals b)(strlit "ws")=Some(ValWord cell) /\has_word b(strlit "pl")pl /\
-w2n sponge_frontier<=w2n cell /\w2n cell+8<=w2n bs /\prior_withdrawal_catalog b bo arr pl rows n bs cell.
-Proof.
-intros D start At Body Cut U P;pose proof(reached_trans _ _ _ _ _ _ At Body)as Sys.
-destruct(first_beacon_catalog input ctxt s0 k sys lower D Sys Cut U P)
-as(b' & first & bo & arr & pl & rows & n & bs & At' & FirstBody & Same & Which & J & W & Index &
-hp & directory & parts & keybuf & Dir & Floor & Range & Key & Views & Block & Buffer & KeyReg & Cell).
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(unique_beacon_call_state start b b'(proj1 M)At At')as <-.
-destruct(initialized_ordered_replay_block input ctxt s0 k sys lower D Sys Cut U P)
-as(b0 & top & ws & lo & hi & base0 & r & Site & _ & H & Layout & O).
-pose proof(unique_beacon_call_state start b b0(proj1 M)At Site)as <-.
-pose proof Layout as(_ & _ & Front & Early & _ & Ws & _ & Base & _).
-destruct W as(Pl & B & Lo & PlEnd & Rlo & Rend & Row & Count).
-rewrite B in Base;injection Base as <-.
-pose proof O as(Before & _).
-pose proof(reached_trans _ _ _ _ _ _ At FirstBody)as First.
-assert(Bfirst:FLOOKUP(globals first)(strlit "bs")=Some(ValWord bs))
-by(change(FLOOKUP(globals(state_frame first))(strlit "bs")=Some(ValWord bs));rewrite Same;exact B).
-destruct(initialized_system_key_address input ctxt s0 k first _ first D First(reached_root _ _))as(owner & Owner & Sk).
-rewrite Bfirst in Owner;injection Owner as <-.
-assert(KeyEnd:w2n(block_key_address bs)+64<=w2n arr+128).
-{ pose proof J as(h0 & key & log & _ & tab & _ & K & _ & _ & _ & LoLog & JEnd & OEnd & _).
-rewrite Sk in K;injection K as <-;lia. }
-exists bo,arr,pl,rows,n,bs,ws;split;[exact Ws|split;[exact Pl|split;[lia|split;[exact Before|]]]].
-apply(prior_withdrawal_catalog_frame first b bo arr pl rows n bs ws (path_mapped _ _ _ _ M First)(eq_sym Same)).
-split.
-- split;[exact Bfirst|split;[exact Lo|split;[exact PlEnd|split;[exact Rlo|split;[exact Rend|]]]]].
-change(gas_cell(state_frame first)pl 48=Word rows /\gas_cell(state_frame first)pl 56=Word n).
-rewrite Same;exact(conj Row Count).
-- split;[exists(n2w 0);exact J|split;[exact Index|]].
-exists hp,directory,parts,(fun _=>False),(fun _ _ _ _=>False),keybuf,(w2n arr+128).
-split;[exact Dir|split;[exact Views|split;[exact Floor|split;[lia|split;[exact Key|]]]]].
-exact(conj KeyEnd(conj Block(conj(Cell ws ltac:(lia) Before)(conj Buffer KeyReg)))).
-Qed.
-End Qz2d6b.
-
-Module Qz2d6c.
-Import Qz50.
-Import Qz248.
-Import Qz191.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import extra.
-Import string.
-Import mlstring.
-Import asm.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Parameters SourceSemantics.
-Import Qz516 Qz19a6 Qz220c Qz1876 Qz511 Qz2f5 Qzc7f Qz10dc Qz1c7 Qz4be Qz1d Qz17 Qz5 Qz3 Qz7e Qz31c Qz60f Qz2ff Qzfd7 Qz1a3 Qz51 Qz19b.
-Import alignment.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-Import Qzce4 Qzce6 Qzce5 Qz1877 Qz19d Qz52.
-Definition history_tail_effect(p:prog 64):=before_loop_effect p &&negb(early_system p).
-Fixpoint history_tail_check(p:prog 64):bool:=if block_tx_spine p then true else match p with
-|Dec _ _ _ q=>history_tail_check q
-|Seq a b=>(read_only no_reads a ||history_tail_effect a) && history_tail_check b
-|_=>false end.
-Example history_tail_checked:history_tail_check after_history=true.
-Proof. vm_compute;reflexivity. Qed.
-Lemma history_tail_effects {F} root(start fin:state 64 F) target p s (P:state 64 F->Prop):
-(forall a b,memory_globals a=memory_globals b ->P a ->P b) ->
-(forall a u v,history_tail_effect a=true ->reached root start a u ->evaluate(a,u)=(None,v) ->clock fin<=clock v ->P u ->P v) ->
-caller_path block_tx_spine target fin p s ->history_tail_check p=true ->code s=guest_table ->
-reached root start p s ->clock fin<=clock s /\(P s ->P fin).
-Proof.
-intros Same Effect Way;induction Way;intros Check Code Root.
-- split;auto using N.le_refl.
-- cbn [history_tail_check]in Check;rewrite H in Check.
-destruct(IHWay Check Code (reached_child _ _ _ _ _ _ Root (dec_run _ _ _ _ _ _ H0 H1)))as(Time & Keep).
-split;[exact Time|intro Init;apply Keep;exact(Same s (set_var k v s) eq_refl Init)].
-- cbn [history_tail_check]in Check;rewrite H in Check;apply andb_true_iff in Check as(Left & Tail).
-destruct(IHWay Tail (eq_trans(evaluate_code_invariant _ _ _ _ H0)Code) (reached_child _ _ _ _ _ _ Root (seq_right_run _ _ _ _ H0)))as(Time & Keep).
-split;[eapply N.le_trans;[exact Time|exact(evaluate_clock _ _ _ _ H0)]|intro Init;apply Keep].
-apply orb_true_iff in Left as[Read|Allowed].
-+ eapply Same;[symmetry;exact(read_only_sound _ (@no_reads_sound F) _ Read _ _ _ Code H0)|exact Init].
-+ eapply Effect;[exact Allowed|eapply reached_child;[exact Root|apply seq_left_run]|exact H0|exact Time|exact Init].
-- cbn [history_tail_check]in Check;rewrite H in Check;discriminate Check.
-Qed.
-
-Local Lemma open_declaration {F} mark target (u s:state 64 F)k sh e q:
-mark(Dec k sh e q)=false ->caller_path mark target u (Dec k sh e q)s ->
-exists v,eval s e=Some v /\sh=shape_of v /\caller_path mark target u q(set_var k v s).
-Proof. intros No Path;inversion Path;subst;try congruence;eauto. Qed.
-Theorem before_loop_system_returns input ctxt s0 k initial lower bo off:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->base_addr start=n2w sourceBase ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->reached Qz1d.entry_call start (Seq tx_loop tx_loop_tail)initial ->
-lower<=clock initial ->off+8<=88 ->
-exists b bret h hret,reached Qz1d.entry_call start first_system_site b /\
-follows_route systems_to_loop first_system_site b (Seq tx_loop tx_loop_tail)initial /\
-evaluate(beacon_call,b)=(None,bret) /\reached first_system_site b history_call_site h /\
-state_frame h=state_frame bret /\clock h<=clock bret /\evaluate(history_call,h)=(None,hret) /\clock initial<=clock hret /\
-(FLOOKUP(globals b)(strlit "bo")=Some(ValWord bo) ->memory initial(bo+n2w off)%w=memory hret(bo+n2w off)%w).
-Proof.
-intros D start M B U P Site Time Small.
-destruct(systems_before_loop start initial M Site)as(b & At & Path);pose proof(proj1(path_mapped _ _ _ _ M At))as C.
-pose proof(lexical_prefix _ _ _ _ _ b initial systems_loop_route (proj1 system_effects_checked) C Path)as Way.
-change(caller_path block_tx_spine (Seq tx_loop tx_loop_tail)initial (Seq beacon_call after_beacon)b)in Way.
-destruct(after_seq_path block_tx_spine _ initial b beacon_call after_beacon eq_refl Way)as(bret & Beacon & Next).
-pose proof(proj1 history_prefix_shape)as Shape;rewrite Shape in Next.
-destruct(open_declaration block_tx_spine _ initial bret (strlit "lasth") One history_hash_init (Seq choose_history_hash history_call_site) eq_refl Next)as(val & Arg & Valid & More).
-destruct(after_seq_path block_tx_spine _ initial _ choose_history_hash history_call_site eq_refl More)as(h & Hash & History).
-change(caller_path block_tx_spine (Seq tx_loop tx_loop_tail)initial (Seq history_call after_history)h)in History.
-destruct(after_seq_path block_tx_spine _ initial h history_call after_history eq_refl History)as(hret & Run & Tail).
-assert(Rb:reached first_system_site b after_beacon bret)by(eapply reached_child;[apply reached_root|exact(seq_right_run _ _ _ _ Beacon)]).
-assert(Rh:reached first_system_site b history_call_site h).
-{ rewrite Shape in Rb;eapply reached_child;[eapply reached_child;[exact Rb|apply dec_run; eassumption]|apply seq_right_run;exact Hash]. }
-assert(Rt:reached first_system_site b after_history hret)by(eapply reached_child;[exact Rh|apply seq_right_run;exact Run]).
-assert(Cut:clock initial<=clock hret)by(exact(path_clock_bound _ _ _ _ (cut_path_reaches _ _ _ _ _ Tail))).
-exists b,bret,h,hret;split;[exact At|split;[exact Path|split;[exact Beacon|split;[exact Rh|split;[|split;[|split;[exact Run|split;[exact Cut|]]]]]]]].
-- exact(read_only_observation (fun x:state 64 HostMemory.HostMemory=>x) no_reads ltac:(intros f Bad;discriminate Bad) _ (proj2(proj2 history_prefix_shape)) (set_var(strlit "lasth")val bret) h None (eq_trans(evaluate_code_invariant _ _ _ _ Beacon) C) Hash).
-- exact(evaluate_clock _ _ _ _ Hash).
-- intros Bo;set(addr:=(bo+n2w off)%w).
-assert(Same:forall (s t:state 64 HostMemory.HostMemory),memory_globals s=memory_globals t ->memory s addr=memory hret addr ->memory t addr=memory hret addr).
-{ intros s t E Old;rewrite <-(f_equal fst E:memory s=memory t);exact Old. }
-refine(proj2(history_tail_effects _ b initial _ _ _ (fun s=>memory s addr=memory hret addr) Same _ Tail history_tail_checked (path_code _ _ C _ _ Rt) Rt)eq_refl).
-intros p s t Mark R Step ClockBound Old;rewrite <-Old;apply andb_true_iff in Mark as[Class No];apply negb_true_iff in No.
-assert(Name:FLOOKUP(globals s)(strlit "bo")=Some(ValWord bo))by(rewrite(proj2(reached_keeps_key _ _ (proj1 block_output_name_checked) _ _ _ _ C (eq_refl:keeps_key(strlit "bo")outside_block_callers first_system_site=true) R));exact Bo).
-pose proof(reached_trans _ _ _ _ _ _ At R)as Visit;pose proof(evaluate_clock _ _ _ _ Step)as T.
-destruct(classify_loop_effect p Class)as[->|[->|Bad]];[| |congruence].
-+ eapply block_fresh_preserves_record;[exact M|exact B|exact U|exact P|exact Visit|lia|exact Name|exact Small|exact Step].
-+ exact(history_ancestor_preserves_block input ctxt s0 k s t lower bo off D M B U P Visit ltac:(lia) Name Small Step).
-Qed.
-End Qz2d6c.
-
-Module Qz2d6d.
-Import Qzdb.
-Import Base Classical.
-Import panLang.
-Import panSem panProps.
-Import ffi.
-Import Ast.
-Import finite_map.
-Import string.
-Import mlstring.
-Import words.
-Import SourceSemantics Parameters.
-Import Qzec9 Qz947 Qz2c4 Qz2f0 Qz437 Qz34e Qz2a3 Qz1c6 Qz1c5.
-Import Qz13be Qz1100 Qzf Qzf43 Qz703.
-Import Qz13d3 Qz121a Qz1965 Qz1b1c Qz1219 Qzef9 Qz62f Qz5f Qz13b3 Qz6d1 Qz13c1 Qz73e Qz390 Qz469 Qzedb Qz2e4 Qzeab Qz46c Qz4d.
-Import Qz1b1d Qzc Qz10 Qzd8c Qzed0 Qz2f1 Qz51 Qzd8e Qz8c Qz490.
-Import Qz467 Qz466 Qz45f Qz464 Qz52 Qz31c Qz461 Qz1919.
-Import Qz1f5b.
-Import Qz1.
-Import Qz1c4a Qz2b9 Qzeed Qz4c Qz46 Qz45b Qz2b2 Qzd8a Qz100d Qz946 Qz1a3 Qz968 Qz940 Qz150.
-Import Qz1c4b Qz1b80 Qz16ba Qz4b3 Qz2f5 Qz352 Qz2b7 Qz1247.
-Import Qz1b24 Qz46a Qz1a2 Qz1c49 Qz1ec8.
-Import Qz2da.
-Import Qzf53.
-Import Qzdb Qz3 Qz2cb Qze5 Qz7f Qz1b89 Qz60f Qz2ee Qz1c48 Qz1ecd Qz19d Qz7e Qz50 Qz322 Qz350 Qz5 Qz1d Qz13b2 Qz949 Qz468 Qz1ece.
-Import Qz1b29 Qz1b28 Qz463 Qz4b5 Qz38f Qz4ab Qz13ae Qz13af Qz6de Qz1b2a Qze59 Qz4c6 Qz17 Qz22 Qz2ff Qz31f Qz13b7.
-Import Qzd8b Qzecc Qz1c9e.
-Import Qz1b33 Qz4ac.
-Import Base.
-Import SourceSemantics.
-Import Qz1aa9 Qz3 Qz1eb6 Qz1 Qz436 Qz22 Qz1eb9 Qz1ebb Qz1ebf Qzd57 Qz17 Qz946 Qzdfe Qz944 Qz2ff Qz60f Qz945 Qz117b Qz19d Qz31f Qz7e Qz461 Qz1a3 Qz5 Qz1181 Qz1d Qz9ec Qz6b7 Qz1a2 Qz1ec3.
-Import Qz1aa4 Qz1ec7 Qzdb Qze5 Qz2e4 Qzd8a Qz2ee Qz1ec8 Qz1b33 Qz1c1 Qz12c7 Qz4ac Qz1ec9 Qz9b7 Qz51.
-Import Parameters.
-Import extra.
-Import Qz12b5 Qz1177 Qzdf8.
-Import Qz1ecd Qz1b2a Qz13b7.
-Import Qz1c8b Qz1ecf Qz6c9 Qz6c8 Qz6c7 Qz12c7 Qz2b7 Qz6c4 Qz6c3 Qz6c6 Qz6c2 Qz64 Qz437.
-
-Import Qz1ed0.
-Import Qz1fed Qz949 Qz948.
-Import Qz945 Qz1c47 Qz1b36 Qz1b32 Qz16c4 Qz2cb Qz468 Qz16b3 Qz944 Qzfcc Qz942 Qz2f4 Qz13b2 Qz1b35 Qz60f Qz865 Qz322 Qz350 Qz4ac Qz463.
-Import Qz50 Qz946.
-Import Qz13ae Qz100d.
-Import Qz1b6c Qz1c49 Qz1c44 Qz467 Qz13af Qz46 Qz1b33 Qzd8a Qz17.
-Import Qz1b24 Qz2da Qz2b2 Qz93e Qz4c Qz9ff Qzc.
-Import Qz466 Qz461 Qz51 Qz2ee Qz4e0 Qz1d Qz7e Qz19d Qz5 Qz3 Qz31f Qz1a3 Qz45b Qz45f Qz4b3 Qz1b80 Qz1b89 Qze5 Qz2f5 Qz352.
-Import Qz7f Qzecc Qzdb Qz1c9d.
-Import Qz1fef Qz1ff6.
-Import Qz16ba.
-Import list.
-Import Qz1b6e Qz4b3 Qz13a5 Qz13ab Qz16ae Qz1b6f Qz1b70 Qz1b71 Qz1b72 Qz1b74 Qz1b79 Qz1b7f Qz16c4 Qz16b3 Qz1698 Qz1242 Qz1247 Qzfcc SiteEm.
-Import Qz1b80 Qz1fef Qz1ff0 Qz1ff1 Qz1ff2 Qz1ff3 Qz1ff4.
-Import Qz1b89.
-Import Qz1c48 Qz1c4a Qz1ff7 Qz1ff5 Qz1b33 Qz1ed0 Qz13b2 Qz13af.
-Import Qz1b1d.
-Import Qz351 Qz1b6c Qz1197 Qzec9 Qz11a9.
-
-Import Qz9e0 Qz9e1 Qz322 Qz9d3 Qz94f Qz2a0 Qz8c.
-
-Import Qz45a Qz457 Qz3c Qzf01.
-Import Qzf38 Qzf3a Qzf1e Qzf23 Qzf36 Qzf3f Qzf2b Qzd6c.
-Import Qzf42.
-Import Qz11aa Qz11a8 Qzedc.
-Import Qz11ab Qz11ad.
-Import Qz11af.
-Import Qz11b0.
-
-Import Qz1b26 Qz946 Qz1100.
-Import Qz1c67 Qz1c68.
-Import Qz1c6b.
-Import Qz3 Qz5 Qz1 Qz2bf Qz2a5 Qz2b8 Qz90 Qz9df Qzd89 Qz39b Qze5 Qzd8a Qzd8d Qz2a3 Qz1c5 Qz7e Qz50.
-Import Qzdef Qzd6b Qzd77 Qzde9 Qz17 Qz2f5 ProtectedGlobal Qz2b7 Qz162 Qz4b Qz1a3.
-Import Qze5f Qz2d9.
-Import Qz7f Qz1a8 Qz4fa Qzed3 Qz4f4 Qz4eb Qzdb Qz46.
-Import Qzed4 Qzed6 Qzdff Qz1a2 Qz461 Qz31f Qzdf8 Qzdfe Qz45b Qz2ff Qz106 Qze2.
-Import Qzed7 Qzed8 Qz2df Qz2b2 Qz1bf Qzed2 Qz10 Qzc Qz45f Qz51.
-Import Qzede Qzedf Qzedb Qzedd.
-Import Qzef8.
-Import Qzf05 Qzf00.
-Import Qzf08 Qzf41 Qzf40.
-Import Qz1218 Qz4c Qz2da Qz352 Qzd8c Qzef9 Qz950 Qz4ab Qz2e4.
-Import Qz1219 Qz13c4 Qz250 Qz1c2 Qz64.
-Import Qz13c5 Qz13c7 Qz13be.
-Import Qz13cd Qz13cc Qz13ce Qz13cb Qz2cd Qz13a3 Qzed0 Qz2cb Qz13cf Qz13d1.
-Import Qz13d2 Qz13d3 Qz13d6 Qz13c1 Qzf43 Qz1d Qz19d Qz437 Qzf Qz22 Qz2c4 Qz5f.
-Import Qz13ea Qz13eb.
-Import Qz96c Qz96e Qz1b67 Qz44e Qz703 Qz1c6 Qz463 Qz1b68 Qz13b7 Qz1223 Qz62f Qz2e3 Qz251 Qz71c Qz70c Qz704 Qz850 Qz84d Qz2e2 Qz1c1 Qz2d4 Qz2c1 Qz869 Qz865 Qz70d.
-Import Qz1c5a Qz2ce Qz4ea Qz1b66 Qz2db.
-Import Qz1c5b Qz1c5c Qz1be7 Qz2f0 Qz1c5d Qz1c5f Qz1c60 Qz1bde Qz1c61 Qz1c64.
-Import Qz1c58 Qz1bd8 Qz13ff Qz1403.
-Import Qz1c66 Qz1bf5 Qz113c.
-Import Qzf44 Qz31c.
-Import Qz1fcc Qz190c Qz1ff8 Qz1fd5 Qz1c6a.
-Import Qz1905.
-Import Qz1ff9.
-Import Qz1ffa Qz1fe0 Qz1fe1 Qz1f46 Qz1ffb.
-Import Qz1b2a Qz60f Qz1b25 Qz1c69 Qz1c59.
-Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
-Import Ast GasLimit.
-Import Submission.
-Import Qz1fcb Qz1fc4 Qz13bf Qz13be Qz865 Qz1100 Qz850 Qz1ed0 Qz1ecd Qz1ecf Qz1fd6 Qz1fd7 Qz463 Qz1fd8 Qz1fd4 Qz13d3 Qz1b68 Qz1fd3 Qze8 Qz81 Qz82 Qze9 Qz12f3 Qz12f6 Qz12dd Qzcdb Qz869.
-Import Qz1ffc.
-Import Qz1fed Qz1ffd Qz1fec.
-
-Import Qz1c8b Qz9e0 Qz1b29 Qz1b26 Qz6c9 Qz12c7 Qz1b2a Qz1d Qz17 Qz3 Qz5 Qz7e Qz46 Qz437 Qz22 Qz1 Qzdb Qz1a3 Qz50 Qz2ee Qz4b5 Qz4c6 Qz6c2 Qz6c6 Qz6c5 Qz6c4 Qz6c0 Qz1c8a Qz1c86 Qz5e8 Qz4c8 Qz5e7 Qz31f Qz5e9 Qz4ad Qz1b25 Qz1c6a Qz13b7 Qz1c6b Qz60f Qz38f Qz2b7 Qz19d Qz6c3 Qz6c7 Qz6c8 Qz2f5 Qz352 Qz1c69 Qz1c59.
-Import Qzd8a Qz51 Qz1fcd Qz190c Qz190e Qz7f Qz1c5 Qz1c2 Qz251 Qz1bf Qz250 Qz1403 Qz13d2 Qz13ce Qz2a3 Qzc Qz10 Qze5 Qz2cb Qz5f Qz90.
-Import Qz1fcf Qz1fce Qz1f46.
-
-Import Relations.
-Import Qzfb1 Qz1c00 Qzf43 Qz1fce Qz60f Qz865 Qz31c Qz13c1 Qzf44 Qz1c6 Qz1c5 Qz1 Qzd8a Qz46 Qz843 Qz2c1 Qz251 Qz2cd Qz1a3 Qz2ff Qz1fd5 Qzdb Qzf Qz2c4 Qz2f0 Qz1fcf Qz2e1 Qz2ca Qz2a3.
-Import Qz1ffa.
-Import Qz1b66 Qz1b67 Qz463 Qz1100 Qz13bf Qz96b Qz96c Qz2e3.
-Import panSem.
-Import Qz83a Qz843 Qz96c Qz96b Qz13a3 Qz5f Qz6d1 Qz4ac Qzedb Qz1219 Qze5 Qz46 Qzdb Qz2cd Qz4c Qz50.
-Import Qz13cf Qzef9.
-Import lemmas.
-Import Qz3 Qz5 Qz1 Qza Qz19 Qz17 Qz25 Qz26 Qz1b Qz7 Qz9 Qz4 Qz18.
-Import asm.
-Import Qz73 Qz32 Qz1f Qz20 Qz23 Qz34 Qz30 Qz72.
-Import Qz8d Qz7b Qzd6 Qzcf Qzce Qzc Qz10 Qz7d.
-Import Qz49 Qz63 Qz58 Qz7f Qz4c.
-Import Qz4d Qz64.
-Import Qzd8.
-Import Qzd9.
-
-Import Qzda.
-Import Qzdb Qz46 Qz4a Qz5f Qza6 Qze4 Qz3e Qz6f.
-Import alignment.
-
-
-Import Qz151 Qz352.
-Import Qz44a Qz44f Qz323 Qz2b7 Qz19e.
-Import Qz34d.
-
-Import Qz47a Qz1207 Qzedb Qz11f6 Qz11d3 Qzd8a Qze5f.
-Import Qz1208 Qz1203 Qzef8 Qz1202 Qz1209 Qzf3a Qz454 Qz2c1 Qz1c5 Qz250.
-Import Qz2be Qz455 Qzed6 Qz131 Qzdff Qzed7 Qz45f Qz3c Qz159 Qz11f8 Qz460.
-Import Qz11f1.
-Import Qz95e Qz485 Qz487 Qz47f Qz120b Qz324.
-Import Qz489 Qz2b8 Qz2bc Qz120c.
-Import Qz1acb Qz1216 Qz1ac7 Qz1ac8 Qz1211 Qz120d Qz1aca Qz1ac9 Qz1709 Qz47c Qz481.
-Import Qz1197 Qz1acd.
-Import Qz1ad0 Qz1ad4 Qz1ad5 Qzed4 Qz1706.
-
-Import Qz47d.
-Import Qz11a8 Qz60f.
-Import Qzc Qz10 Qz3 Qz5 Qz4f3 Qz4f8 Qz7f Qz7.
-Import Qz1 Qz17 Qzdb Qzda Qz152 Qze5 Qz2cd Qz94b Qz508.
-Import Qz3fb Qz180 Qz4d Qz4c Qz64 Qz1b Qz3e.
-Import Qz95d Qz253 Qz25a Qz49 Qz8c Qz58 Qz254.
-Import Qz96d Qz259 Qz2c8 Qz52 Qz507 Qz2b0 Qz2e4 Qz19b Qz1c8 Qz63 Qz249 Qz4d0 Qz321 Qzdf2 Qz1a2.
-Import Qzdf3.
-Import Qzdf4 Qzd97 Qzd96 Qz19d Qz2ff Qz1a3 Qz5f Qz843 Qzd91 Qz153 Qz22 Qz46 Qz2b4 Qz4b7 Qz2b2 Qzdf1 Qz1d Qz2f0 Qz7e.
-Import Qzdf5 Qzdf0.
-Import Qz4aa Qzdf7 Qzdc7 Qzdbf Qz162 Qz4ab.
-Import Qz2a5 Qz150 Qzef7 Qzeba Qzef9 Qzdea Qzdf8 Qzeff Qzf4f Qzf50 Qzf1e Qzefc Qzf0a Qzdc8 Qzf52 Qz2f5 ProtectedGlobal Qz9fd Qz9f7 Qz9fa Qze1d.
-Import Qzf5f Qzf23 Qzf5e Qzf62 Qz2b9.
-Import Qzf63 Qzd8e.
-Import Qzf61 Qzf60 Qzf42.
-Import Qzf66.
-Import Qz50 Qz51.
-Import Qzf6a Qz971 Qz473.
-Import Qzf68 Qzf54 Qz255 Qz191 Qz248 Qzf65.
-Import Qzf6b Qz2bf Qzf6c Qzf6e Qz31f Qz461.
-Import Qzf70 Qzf88.
-Import Qzf89 Qzf94.
-Import Qzf97 Qzf95.
-Import Qzf99.
-
-Import Qzf9f.
-Import Qz1b67 Qz113c.
-Import Qz1f55 Qz1c6a Qzf43.
-Import Qz1403.
-Import Qz1b68 Qz1b66 Qz13cd.
-Import finite_map alist.
-Import Qz5 Qz3 Qz7e Qz19d Qz1.
-Import Qz315.
-Import Qz3e.
-Import Qz316.
-Import Qz324 Qz1ad.
-Import Qz325 Qz319.
-Import Qz326 Qz1d.
-Import Qz346 Qz347 Qz348.
-Import Qz349 Qz31f Qz323.
-Import Qz34b Qz196 Qz2e Qz3c Qzdb.
-Import Qzd7 Qze5 Qz353 Qz1a2.
-Import Qz354 Qz2b9 Qz51 Qz2f0.
-Import Qz17 Qz355 Qz449 Qz2b2.
-Import Qz34d.
-Import Qz151 Qz150 Qz2b8 Qz2b7 Qz19e.
-Import Qz44b Qz44d.
-Import Qz44e Qz450 Qz44f Qz44a.
-Import Qz34e Qz431 Qz1a3 Qz1c6 Qz1c5 Qz2f3.
-Import Qz451 Qz2ff.
-Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import Qze9 Qz1d Qz5f Qzf9 Qz230 Qz237 Qz23a Qz23e Qz23c.
-Import Qz240 Qz23f Qz1c7 Qz241 Qz243 Qz233 Qz235.
-Import Qz244 Qz245 Qz278 Qz279.
-Import Qz27a Qz27f.
-Import Qz293 Qz292 Qz294 Qz28f Qz28a.
-Import Qz295 Qz296.
-Import Qz28c Qz28b Qzfd Qz27c Qz1a2.
-Import Qzce Qz2a4 Qz1bb Qz264 Qz277.
-Import Qz1c6 Qz1c5 Qz2b5 Qz2bb Qzdb Qz7d Qzf Qz6f.
-Import Qz2c0.
-Import Qz2c1 Qz2cd.
-Import Qz2c9 Qz2d3 Qz2e1 Qz2dc.
-Import Qz2e3 Qzd2 Qzfe Qz14b Qzbc.
-Import Qz462 Qz451 Qz2f2.
-Import Qz463 Qz13d2.
-Import Qz1c69.
-Import Qz1f56.
-Import Qz31f Qz19d Qz31a Qz440 Qz43e Qz6d9 Qz4c1 Qz38f Qz2f6 ProtectedGlobal Qz31d Qz4ac Qz444 Qz447 Qz351 Qz2f4.
-Import Qz2b8 Qz1a3 Qz31c Qz6da Qz43b Qz441 Qz942 Qzee8.
-Import Qz4b Qz63 Qz5 Qz1.
-Import Qz94 Qz49 Qz4a Qz2f9 Qz356 Qz72 Qz17.
-Import Qz3.
-Import Qz357 Qz3c Qz95 Qz105 Qz77.
-Import Qz358 Qz359 Qz7e Qz38b Qz7a Qz30f Qz303 Qz78 Qz304 Qz1d9 Qzc Qz7b.
-Import Qz387 Qz8c Qz249.
-Import Qzd7 Qze6 Qz3b6.
-Import alist.
-Import panProps.
-Import Qz37f Qz386 Qz61 Qz2.
-Import Qz3b7.
-Import Qz3b8 Qz3b9.
-Import Qz77 Qz31 Qz3ae Qz33d.
-
-Import Qzca Qz3bc Qz75 Qz3bb.
-Import Qz3bd Qz3bf Qz3be Qz3c0 Qz3c1.
-Import Qz3c2.
-Import Qz3c4 Qz3c5.
-Import Qz3c6.
-Import Qz3c7 Qz3c8 Qz37e.
-Import Qz3c9 Qz3cc Qz9a.
-Import Qz3ce Qz3cd Qz3cf Qz3d0 Qz342 Qz33c.
-Import Qz3d1 Qz42a Qz42d Qz42e.
-Import Qz42f Qz430 Qz3f7 Qz427.
-Import Qz435 Qz434 Qz432.
-Import Qz317 Qz318.
-
-Import Qz346 Qz327 Qz323 Qz2f7.
-Import Qz443 Qz447 Qz43c.
-Import Qz1c6.
-Import Qz611 Qz5ef.
-Import Qz612 Qz62e Qz448.
-
-
-
-Import Qzd8 Qz14e Qz58 Qz199.
-Import Qz19a Qz122.
-Import MessageFields Qz4a.
-Import Qz258 Qz172.
-Import Qz2a7.
-
-
-Import Qz2f8.
-
-
-Import Qz10dd.
-Import Qz112d.
-Import Qz10de.
-Import Qz38f.
-Import Qz1143 Qz34f.
-Import Qza3 Qz3c Qz4c Qz4d.
-Import Qz1a5 Qz1a9 Qz1bd Qz1a7.
-Import Qz170 Qz18a Qz11.
-Import Qz113a Qz1221.
-Import Qz1c0.
-Import Qz1c1.
-Import Qz1c2 Qz1c4.
-Import Qz451.
-
-
-
-Import Qz1f56 Qz1ffe Qz457.
-Import Qz11ab.
-Import Qz1b68 Qz1bd7.
-Import Qz1c56 Qz1bea Qz1be3 Qz1be6 Qz1be8.
-Import Qz1bfd Qz1bf5 Qz113c.
-Import Qz1c03.
-Import Qz1c00 Qzfad.
-Import Qz13ec Qz13fa Qz484 Qz481 Qz1401.
-Import Qz1fff Qz1bd8 Qz1c58 Qz1c6a Qz1c69.
-
-Import Qz2000 Qz45a Qz1be7.
-Import Qz18f9 Qz18fa.
-Import Qz13fd Qz18fd.
-Import Qzedc Qz13fb Qz18fe Qz1901 Qz1902.
-
-Import Qz1911 Qz1b90 Qz1793.
-Import Qz1beb Qz1b91 Qz1b19 Qz13d2 Qz1b09 Qz1b08 Qz13a3 Qz1b10 Qz13d6 Qz13ce Qz1b0a.
-Import Qzf00.
-Import Qzf02 Qz50d Qz509 Qz718 Qz50b Qzf03 Qz50e.
-Import Qz710 Qz711 Qz71a.
-Import Qzf06 Qzf07.
-Import Qz1bec Qzf08 Qzf2b Qz1403.
-Import Qz1c68 Qz1c59 Qz62f Qz13c1.
-Import Qz2002 Qz2003 Qz13ff.
-Import BBJump Qz2005 Qz1402.
-Import BBSwap Qz2007.
-Import Qz2008 Qz2009 Qz1fce Qz190e.
-Import Qz200a Qz200b.
-Import Qz200c BBPc.
-Import Qz200d Qz200e Qz1bbf.
-Import Qz200f Qz2010 Qz2011 Qz2012 Qz1c96 Qz1414 Qz1c6b Qz1c08 Qz1c11.
-Import BBCopy Qz2069.
-Import Qz12dd Qz65a Qz13ac.
-
-Import Qze00 Qz17b8 Qz466.
-Import Qz195d.
-Import Qz1733 Qz17b7 Qz17ba Qz17bb Qz191f Qz13e8 Qz260.
-Import Qz195c Qz196c Qz196b Qz177c Qz153 Qzd7e Qzdbc Qz195f Qz196d Qz196e.
-Import Qz1c27 Qz1247.
-Import Qz1c2a Qz1c28 Qz1c29 Qz16dc.
-
-
-
-Import Qz456 Qz455 Qzf3f Qzf3a Qz454 Qz25f Qz1b Qz44c Qz453 Qz2c3 Qzf40.
-Import Qz1775 Qzf41.
-Import Qz321 Qz34d Qz458 Qzfc.
-Import Qz18a4 Qz18a9 Qzf0b.
-Import Qz1969 Qz2020 Qz195b Qz12c7 Qz1912 Qz195a Qz1958 Qz1957 Qz1965.
-Import Qz1964 Qz1b3a Qz202a Qz202b Qz1960 Qz1709 Qz945.
-Import Qz1b3b Qz1b3f.
-Import Qz195e Qz13cd Qz17b9 Qz1233.
-Import Qz16b2 Qz13cc.
-
-Import Qz202d Qz1ea0 Qz202c Qz1959 Qz347 Qz1c2b.
-
-
-Import Qz1e9e Qz1ea1 Qz1c81 Qz1c80 Qz151 Qz44f Qz47f Qz487 Qz2bc Qz485 Qz120d Qzd9 Qzef9 Qz324 Qz29f Qz1197.
-Import Qz96 Qz52 Qz72.
-Import Qz1e9f Qz201d Qz1c51.
-Import Qz1242 Qz1647 Qz5dc Qz43b Qz2f4 Qz78e Qzc77 Qz40a Qz1677 Qz3a5 Qz2b7.
-Import Qz3 Qz5 Qz1 Qz2bf Qz2a5 Qz2b8 Qz90 Qz9df Qzd89 Qz39b Qz101b Qze5.
-Import Qz46 Qzdb Qzd8a Qzd8d Qz251 Qz2a3 Qz1bf Qz1c5 Qz7e Qz50 Qzdef Qzd6b.
-Import Qzd77 Qzde9 Qz17 Qz2f5 ProtectedGlobal Qz162 Qz4b Qz1a3 Qze5f Qzed2 Qz2df Qz2b2.
-Import Qz2d9 Qzc Qz10 Qz7f Qz1a8 Qz4fa Qz45b Qzed3 Qz4f4 Qz4eb.
-Import Qzed4 Qzed6 Qzdff Qz1a2 Qz461 Qz31f Qzdf8 Qzdfe Qz2ff Qz106 Qze2 Qz19d.
-Import Qzed7 Qzed8 Qz45f Qz51 Qzede Qzedf Qzedb Qzedd Qz464 Qzef5 Qzef4 PlacedSites.
-Import Qzfc4 Qzfc5 Qzfc6 Qz4f8 Qzf21 Qz4ac Qz64 Qz152 Qz2e4 Qzfd0 RunInvCont Qzfc7.
-Import Qz944 Qzfc9 SiteEm Qzfbb Qzfba Qzfa6 Qzfac Qzf95 Qzfb8.
-Import Qzfb9 Qzf9e Qzfcc Qzfd1 Qzfd2 Qzfce Qz441 Qz440 Qz444 Qzee9 Qz942 Qzfd3.
-Import Qz943 HandlerFam3 Qzfd4 CoreSites2 Qzfa0 Qzfc0 Qzee1 Qzee5 Qzee4 Qz941 CoreSites3.
-Import Qz100a Qz1a4 Qza4 Qz1be Qz100b Qz5f Qz63 Qz2f9 Qz100c Qz93e Qz4bf Qz100d.
-Import Qzfb2 Qzfb1 Qz11f Qzfa8 Qz1a6 Qzf9c Qze4 Qzf9b Qz100e Qz1016 Qz1017 Qz1018.
-Import Qz101a Qz3fe Qz3fc Qz3fa Qz7 Qzfbc Qz1015 Qz49 Qz2a0 Qz101c Qz8d9 Qz123d.
-Import Qz123e Qz123f Qz1240 Qz1241 Qz1037 Qz5f5 Qz14b3 Qz5d9 Qz5da Qz316 Qz1d Qz5db.
-Import Qz31a Qz5dd Qz1673 Qz166d Qz166e Qz1671 Qze75 Qz4d1 Qz1006 Qz1674 Qz6ba.
-Import Qz975 Qz6ca Qz972 Qz973 Qz79b Qz123 Qzfd7 Qz29d Qz9dc Qzfd8.
-Import Qzd0e Qzfda Qzfdb Qz977 Qz6c5 Qz159 Qz9de Qzd0f Qz5fa Qz436.
-Import Qz46b Qz22 Qz31c Qz320 Qz99a Qz97e Qz431 Qz442 Qz6c0 Qz2f0 Qz400 Qz655.
-Import Qz654 Qz5f7 Qz5ed Qz4b8 Qz4cb Qz5f8 Qz631 Qz3a4 Qz9e3 Qzd13 Qz5f9.
-Import Qzfdd Qz60f Qz5d6 Qz4c1 Qz63b Qz630 Qz9b3 Qz632 Qz349 Qz5f2.
-Import Qz633 Qz659 Qz3ac Qz46c Qz46a Qzd6c Qz638 Qz954 Qz6b8 Qz5f3 Qz634 Qz652.
-Import Qzfed Qzfec Qzfee Qz19e Qz8c Qz5d2 Qz6a2 Qzd10 Qzaea Qzfd9.
-Import Qzfeb Qzfde Qz196 Qzd7 Qza8 Qz126 Qz131 Qz197 Qz48 Qz3e Qz150 Qz3c3.
-Import Qz198 Qz2b9 Qz4ab Qz4ad Qz2cb Qz352 Qz93f Qz9b0 Qzee0 Qz940 Qzee6.
-Import Qzee7 Qz6d1 Qz43e Qz2f6 Qzeea Qzeeb Qzeee Qzeef Qz2b4 Qzfa3 Qzd91 Qz2a8.
-Import Qz337 Qzfa4 Qzfcd Qzfef Qzff5 Qzff6 LowCells Qzff7 Qzff8 Qzffb Qzffc Qzdc8.
-Import Qz843 Qzffd Qzffe Qzfff Qz4d6 Qz1000 Qz1004 Qz437 Qz4da.
-Import Qz4d9 Qz1675 Qz1676 Qz1001 Qz1003 Qzd86 Qz4d5 Qz1002 Qz1672 Qz1670 Qz996.
-Import Qzcda Qzd63 Qzd6a Qzd64 Qzd62 Qz9ec Qz1502 Qz684 Qzc2c Qz1569 Qz9ff Qza12.
-Import Qz1568 Qz1134 Qz9b7 Qz1521 Qz14f3 Qz14d5 Qzced Qz99b Qz6b7 Qzcef Qz147d Qzd56.
-Import Qz1567 Qz1557 Qzae9 Qz1471 Qz1566 Qz154e Qz1543 Qz1545 Qz14e9 Qz14e7 Qz14be Qz151c.
-Import Qz14f2 Qzde3 Qz993 Qzde5 Qzcfa Qz146f Qz1544 Qze63 Qzd66 Qz67b Qzd82 Qz889.
-Import Qz6b5 Qz6b0 Qzc30 Qzea7 Qzf31 Qz1560 Qz9fd Qz183 Qz66d Qz159b Qza15 Qzb33.
-Import Qzb34 Qzb1e Qz191 Qz5f6 Qz99c Qz516 Qz9b4 Qz9bf Qz9c8 Qz4be Qz19b Qz43a.
-Import Qz9cc Qz6af Qz6b1 Qz9b5 Qz9c3 Qz681 Qz9c4 Qz9e6 Qz9e5 Qz9ed Qz9e4.
-Import Qz9e2 Qz792 Qza00 Qz384 Qz9a8 Qz194 Qza01 Qza09 Qza0a Qza0b Qza14 Qza02.
-Import Qzb18 Qzb19 Qzb35 Qzb1a Qzb36 Qzb37 Qzb51 Qzb93 Qzbd0 Qzb52 Qzb90 Qzb8f.
-Import Qz7fa Qzbd1 Qzbd4 Qzc6d Qzc76 Qzc78 Qzca2 Qzca3 Qzc98 Qzc6c Qzca4 Qzcaa.
-Import Qzca8 Qzcab Qz5ea Qzcce Qzccf Qzc9a Qzc86 Qzc83 Qz248 Qz2c8 Qz511 Qzcd0.
-Import Qz1c7 Qzcd3 Qzcd2 Qzcd6 Qzcdb Qzcdc Qzd24 Qzd25 Qzd26 Qzd27 Qzd28 Qzd4a.
-Import Qzd48 Qzd46 Qzd4b Qzd5c Qzd5d Qzce4 Qzce6 Qzce5 Qzc2f Qzd5e Qzd5f Qzd54.
-Import Qzd57 Qzc2d Qzd60 Qz5c4 Qz9f7 Qz66e Qz9fc Qzd65 Qzd75 Qz6b3 Qzde6 Qz43d.
-Import Qz319 Qz1ad Qzd0d Qzd19 Qzd18 Qzde7 Qzea5 Qz891 Qzea6 Qz60 Qz159c Qz156a.
-Import Qz159d Qze61.
-Import Qz1688.
-Import words alignment.
-Import Qzff1 Qz167b Qz167e Qz167d Qz1689 Qz168a.
-Import Qz168b Qz167f Qz1243 Qz168d Qz1690 Qz168e Qz1691.
-Import Qzc97 Qz1694 Qz1680 Qz1681 Qz1682 Qz1683.
-Import Qzeed Qz1679 Qz1678 Qz167a Qz4b7 Qz1684 Qz71 Qz72 Qzeba Qz62f Qz167c.
-Import Qz94 Qz4a Qz356 Qz357 Qz3c Qz95 Qz105 Qz77 Qz358 Qz359.
-Import Qz38b Qz7a Qz30f Qz303 Qz78 Qz304 Qz1d9 Qz7b Qz387 Qz249 Qze6.
-Import Qz3b6 Qz37f Qz386 Qz4d Qz61 Qz2 Qz3b7 Qz4c Qz3b8 Qz3b9.
-Import Qz1b Qz31 Qz29f Qz3bb Qz3ae Qz33d Qzca Qz3bc Qz75 Qz3bd Qz3bf.
-Import Qz3be Qz3c0 Qz3c1 Qz3c2 Qz3c4 Qz3c5 Qz3c6 Qz3c7 Qz3c8 Qz37e Qz3c9 Qz3cc.
-Import Qz9a Qz3ce Qz3cd Qz3cf Qz3d0 Qz342 Qz33c Qz3d1 Qz42a Qz42d Qz42e.
-Import Qz42f Qz430 Qz3f7 Qz427 Qz435 Qz434 Qz432 Qz317 Qz318 Qz346 Qz327 Qz323.
-Import Qz2f7 Qz443 Qz447 Qz43c Qz1c6 Qz611 Qz5ef Qz612 Qz62e Qz448.
-Import Qzef1 Qz474 Qz354 Qzff0 Qzdf2 Qzff3 Qzff4 Qz1685 Qz1686 Qz9d3 Qz1005 Qz1687.
-Import Qz44e Qz322 Qz34e Qz34f Qz469 Qz2c9 Qz195 Qz4d0 Qz4ba Qz2cd Qz4d2.
-Import Qza6 Qz4d4 Qz4bb Qz2c7 Qz199 Qz70 Qz399 Qz3a8 Qz3a7 Qz4db Qz4dc Qz9ba.
-Import Qz9be Qz9c0 Qz9bc Qz9b6 Qz9c1 Qz743 Qz315 Qz65a Qz321 Qzd87 Qzdcf.
-Import Qz1695 Qz169b.
-Import Qz168f Qzb30 Qzb2d Qz1692 Qz1693 Qz1698 Qz169a Qz1699 Qz4 Qz1697 Qz1244.
-Import Qz5eb Qz1ce Qz8 Qz3af Qz401.
-Import Qz169d Qz169c.
-Import Parameters SourceSemantics.
-Import option.
-Import Qz13a6 Qz1245 Qz1246 Qz1247 Qzcb4 Qzcb2 Qz2fd Qzcb5 Qzcb0 Qzcb1 Qz1a0 Qz19f.
-Import Qz1c8 Qz3b2 Qz40 Qz3f Qzcad Qz52 Qz13 Qzcb3 Qz0 Qz32 Qz91 Qz7c.
-Import Qz2fe Qz4e8 Qzcae Qzcaf Qz35 Qz36.
-Import Qz12f8 Qza20 Qza21 Qz9cc Qz5ea Qz1244 Qz99a Qz5eb Qz169c Qz169e.
-Import Qz890 Qz15d Qz63a Qz63c Qz63d Qz650 Qz651 Qz64b Qz5c5 Qz161.
-Import Qz186 Qz17c Qz653 Qz525 Qz5e0 Qz5c6 Qz562 Qz656 Qz657 Qz5d0 Qz658 Qz52c.
-Import Qz5ce Qz65e Qz65d Qz65f Qz664 Qz665 Qz67d Qz67a Qz67e.
-Import Qz15c Qz67f Qz157 Qz538 Qz15a Qz53e Qz577 Qz59c Qz560 Qz54c Qz598 Qz535.
-Import Qz680 Qz69c Qz69a Qz68e Qz696 Qz69d Qz5d1 Qz685 Qz69e Qz682 Qz6ae.
-Import Qz6ad Qz6b2 Qz6b4 Qz9c9 Qz9ca Qz9cb Qz9b2 Qz9cd Qza1f.
-Import Qz169f Qz16a1 Qzca8.
-Import Qzca7 Qzcea Qzce9 Qz16a0.
-Import Qz16ac Qz16ab.
-Import Qz16aa Qz31b Qz31d Qz31e Qz45 Qz16a8 LinRel Qz16a7 Qz16a2 Qz16a3 Qz16a4 LinDom.
-Import Qz385 Qzd0 Qz16a9.
-Import Qz16ad Qz16b1 Qz16c4 Qz16c3 Qz1698.
-Import ZArith.
-Import Qz124f Qz13a5 Qz16ae Qz16af Qz16b0 Qz16b5 Qz16b4 Qz16b9 Qz16bb Qz1250 Qz16b3 Qz16b7.
-Import Qz945 Qz50b Qz5e5 Qz976 Qz16bf Qz16be RmdEffect ShaEffect.
-Import Qz16c5.
-Import Qz16d9 Qzccb Qz169c Qz169f Qz16a1 Qzca8 Qz1680.
-Import Qz3ff Qz16c6 Qz16c9 Qzbe7 Qzca5 Qz16cb Qz5e2 Qz16cd Qz1012 Qz16ce Qzfdc.
-Import Qz10b9 Qz16cf Qz16d0 Qz16d3 Qzcb7 Qzccc Qz16d4 Qz16d5 Qzcca Qz16d6 Qz16d7.
-Import Qz16d8 Qzcb6 Qz13ac Qz13a9 Qz13aa Qz13ab Qz13a8 Qzcbe Qz16da.
-Import Qz16db Qz16dc Qz16dd Qz16de Qz16df Qz16e0 Qz16e1 Qz16e3 Qz16e4 Qz16e5.
-Import Qz1245 Qz1242 Qz1240 Qz1018 Qz93e Qz100d Qz101c Qzff5.
-Import Qz186 Qz184 Qz9f8 Qz15e Qz181 Qz17c Qz162 Qz183 Qz17f Qz170 Qz157 Qz15c Qzdb.
-Import Qz5f7 Qz5ed Qz2a5 Qz2f4 Qz2b8 Qz942.
-Import Classical.
-
-Import Qzdd6 Qz1686.
-
-Import Qz400 Qz401.
-Import Qz16f4.
-Import Qz16ef Qz16ee Qz6b5.
-Import Qz1704 Qz16ff Qz16f5 Qzf0a Qz3a5 Qz16f2 Qzdfe Qz6b7 Qzd57.
-Import Qz1705 Qz170d Qzf1d Qz170e Qz170f Qz16f3 Qzf80 Qzf11 Qz16ea Qzf16.
-Import Qz1710 Qz16f8 Qz16f7 Qz16f6 Qz16e4 Qzd62 Qzded.
-Import Qz1711 Qz15f3 Qz15f2 Qz1626 Qz465 Qz161c Qz161a Qz1621 Qz15f0 Qz161f Qz1614.
-Import Qz16f0.
-Import Qzd6b Qzd68 Qzd64 Qzd63 Qzdea.
-Import Qzf0b Qzefa.
-Import Qz1714.
-Import Qz15d4 Qz684 Qz6ae Qzd6c.
-Import Qzddf Qz15fb Qz15fc Qz1605 Qzd59 Qz99a Qz15b9 Qz1604 Qz15c4 Qz15db.
-Import Qz1717.
-Import Qzf78 Qzf7a Qz1227 Qzf76.
-Import Qz1719 Qz1618.
-Import Qz171b.
-Import Qzc30 Qze55 Qze58.
-Import Qz171d.
-Import Qz1718 Qz15fe Qz1617 Qze20.
-
-
-Import Qz1721 Qz171f Qzd66.
-Import Qz1722.
-Import Qz1723 Qz171c Qz161d.
-Import Qz1615 Qz1612 Qz1623.
-Import Qz1727 Qz1728.
-Import Qz171a Qz171e Qz679.
-Import Qz172a Qzdd9 Qz164f.
-Import Qz172b Qz172d Qz1418 Qzdd7.
-Import Qz1720 Qzdee Qze15.
-Import Qz172e Qz1729 Qz1725 Qz1724 Qz15e6.
-Import Qz6b1 Qz6b0 Qz681 Qz889 Qz6b2.
-Import Qz1730 Qz1715 Qz1716 Qz1713 Qz11fa.
-Import Qz172f Qz1640 Qz1622 Qz1639 Qz1731 Qz1684 Qz1712 Qz260.
-Import Qz1733 Qz17b7 Qz17b6 Qz1735 Qz17ba.
-Import Qzdff Qze00.
-Import Qzde9.
-Import Qzed4 Qz4f4.
-Import Qz1009.
-Import Qzed3 Qz17bb.
-
-
-
-Import Qz172.
-Import Qz11 Qz11ef Qz95d Qz8f.
-Import Qz11f2 Qz1a7 Qz120f Qz18a.
-Import Qz613.
-
-Import Qz1c7e.
-Import Qz1210 Qz1c82 Qz2030 Qz1918.
-Import SiteEm Qzfd1 Qzfce Qz441 Qzfd3 PlacedSites Qzef5 HandlerFam3 Qzef4 Qzfd4 Qzfc5 CoreSites2 Qzfa0 Qzfc0 Qzee1 Qzee5 Qzee4 Qz1be Qzfc6 Qzfc7 Qz944 Qz4bf Qzfb2 Qzfb1 Qz11f Qzfa8 Qz1a6 Qz1a8 Qz106 Qz464 Qzfba Qzfbb Qzfb8 Qzfb9 Qzf9c Qze4 Qze2 Qzf9b Qzfa6 Qz941 Qz1016 Qz1017 Qz1018 Qz101a Qz3fe Qz3fc Qz3fa Qz101b Qzfbc Qz1015 Qz1a4 Qz100b Qz100c Qzfd2 Qzfcc CoreSites3 Qz2a0 Qz100a Qz8d9 Qz123d Qz123e Qz123f Qz93e Qz943 Qz1240 Qz1242 Qz124f Qz1243 Qz1244 Qz13a5.
-Import Qz16ae Qz16af Qz1245 Qz16a2 Qz16a3 Qz16a4 LinDom LinRel Qz16a7 Qz3ac Qzcb0 Qz16b0.
-Import Qz202f Qz16b1.
-Import Qz195c Qz2019.
-
-
-Import Qz2033 Qz2034 Qz2035 Qz2036.
-Import Qz201e Qz2037 Qz2038 Qz1c2b.
-Import Qz2039 Qz203a Qz47e.
-Import Qz2f9 Qz203b Qz203d Qz1ae6.
-Import Qz203e Qz202e.
-Import Qz320 Qz46b.
-Import Qzf44.
-Import Qzf45.
-Import Qzf48 Qze5e.
-
-Import Qz65a Qz659 Qz5f7.
-
-Import Qz442.
-
-
-
-Import Qz203f Qz13c6 Qzdf8 Qz1a6d.
-Import Qz1e86 Qz1e87 Qz1e89 Qz1ecb Qz1e3b Qz2040.
-Import Qz2043.
-Import Qz2044 Qz2046 Qz201d.
-Import Qz13a1 Qzf46 Qz13a2.
-Import Qz2dc Qz84e.
-
-
-Import Qzf39.
-Import Qz60 Qz457 Qz250 Qz45a Qz47c.
-
-Import Qz459 Qz25f Qz456.
-Import Qz480 Qz45.
-Import Qz481.
-Import Qz482 Qz484 Qz48c.
-Import Qz960.
-Import Qz2047 Qz1a6f Qz961 Qz19.
-Import Qz1247 Qz16f1 Qz2048 Qz94b Qz16db Qz7.
-Import Qz204a.
-Import Qz9ff.
-
-Import Qz440 Qz444 Qzee9 Qz942 Qz436 Qz703.
-Import Qz466 Qz1097 Qz45f Qz12c7.
-Import Qz139f Qz940 Qz454.
-Import Qz13a4 Qzf4a Qzf49 Qz13ac.
-Import Qz453 Qz452.
-Import Qzf4e.
-
-
-Import Qz504 Qz502 Qz4eb.
-Import Qz4f8 Qz4f2 Qz4ed Qzed9 Qzeda Qz4f3 Qz4f1 Qz4f0.
-Import Qz35 Qz36.
-
-Import Qz1e9e Qz1c51 Qz1e9f Qz1ea0 Qz100d Qz1c81 Qz100e Qz1c80 Qz101c Qz151 Qz44f Qz2be Qz47f Qz487 Qz2bc Qz485 Qz120d Qzd9 Qzed7 Qz324 Qz29f Qz1197.
-Import Qzefc Qz1709 Qz1963 Qzf4b Qz1aca Qz479 Qze1d Qz9fd Qzdeb.
-Import Qz1425 Qzf31.
-Import Qz1217 Qz113c.
-Import Qz117c Qz319 Qz43b Qz2f4 Qz434 Qz43c Qz43a Qz431.
-Import Qz1ea2 Qz1ea1 Qz201a Qz206a.
-Import Qz204e Qz206b.
-Import Qz869.
-Import Qz60f Qz94a Qz850 Qz1100 Qz865 Qz1a3 Qzf43 Qzf47 Qzf4c Qz455 Qzf4d Qzf3f Qzf3a Qz4d1 Qz516 Qz5f2 Qz349 Qz4be Qz31c Qz44b Qzd8a Qz355.
-Import Qz863 Qz2f7 Qz13ad Qz13bd Qz63b Qz13b3 Qzec9 Qz947 Qz34b Qz93b Qz13b2 Qzd8c.
-Import Qz1c53 Qz1b68.
-Import Qzedb.
-Import Qz2b3 Qz2b0 Qz29a Qz2a7.
-Import Qz2b4.
-
-Import Qz967 Qz6d1.
-
-Import Qz1af1.
-Import Qz2ad Qz963 Qz964.
-Import Qz2ae Qz1af2 Qzd90 Qz72 Qz966 Qz962.
-
-
-Import Qz2c2 Qz2bf Qz2bb.
-Import Qz125 Qz124 Qz1c2 Qz90.
-Import Qz2cc Qz2ca Qz1c5 Qz251 Qz2c9.
-Import Qz2b5 Qz152.
-Import Qz2cf.
-Import Qz2d0.
-Import Qz2d1 Qz2d2 Qz2d3 Qz2c0 Qz2c1.
-Import Qz2a5 ProtectedGlobal Qz1c1 Qz2d5 Qz2d8 Qz2d4.
-Import Qz2d9 Qz2da.
-Import Qz2e3 Qz2de.
-Import Qz2e5 Qz2ef Qz2ed Qz2ee Qz2df Qz1bf Qz51.
-Import Qz2f1 Qz2f3.
-Import Qz2a3 Qz322 Qz34e Qz1c8 Qz19d Qz1d.
-Import Qz22.
-Import Qz2f5 Qz352 Qz2b8 Qz2b7 Qz461 Qz31f Qz45b.
-Import Qz463 Qz467 Qz350 Qz34f Qz462 Qz451.
-Import Qz468 Qz93c Qz4ae.
-Import Qzda Qz4ab Qz2b2 Qz2f0 Qz952.
-Import Qz1abd Qz2af Qz2a6.
-Import Qz1af4 Qz5f.
-Import Qz1af3 Qz1af5 Qz1af6 Qz1ac6 Qz1aea Qz843.
-Import Qz1af7 Qz1aff Qz1ade Qz968 Qz965 Qz1afd Qz1adc Qz1ada Qz39b Qz10a8.
-Import Qz1b00 Qz1b02 Qz1b03.
-
-Import Qzf1e Qzf1f Qzf22.
-Import Qzf61 Qzf23.
-Import Qz1218 Qz13c2 Qz13c3.
-Import Qz13c9 Qz13ca Qz13c8 Qz13bf Qz13c7.
-Import Qz13cb Qz2db Qz2ce Qz4ea Qz2cb.
-Import Qz950 Qz1c6.
-Import Qz1b08 Qz13d2 Qz13cc.
-Import Qz2031 Qz4ac Qz96c Qz96b.
-Import Qz34c Qz196 Qz1a2.
-Import Qz34d.
-Import Qz44c.
-Import Qz204d Qz2032 Qz2049 Qz44d Qz13c1 Qz2c4 Qzd91.
-Import Qz13be Qz2e4.
-Import Qz1f55 Qz1b69 Qz1c54 Qz1b67 Qz13cd Qz2cd Qz44e Qz13a3 Qz1219 Qzef9 Qz13ce.
-Import Qz206c Qz200d Qz437 Qz202c.
-Import Qz206d.
-Import Qzd7 Qza8 Qz63 Qz1f Qz153 Qz3e.
-Import Qz18 Qz131.
-Import Qz155 Qz14e Qzd8.
-Import Qz156 Qz3d.
-
-
-Import Qz169.
-Import Qz158 Qz7b Qzf Qzc Qz10 Qz6f.
-Import Qz16a Qz7e Qz16b.
-
-Import Qz150.
-Import Qz579 Qz578 Qz535.
-Import Qz162 Qz5cf Qz4b Qz170 Qz17f Qz15f Qza4 Qz4c Qz4d Qz7f Qz1 Qz8c Qze5 Qz17e Qz93 Qz183 Qz67b Qzdb Qz64 Qz46 Qz15b Qz49 Qz3c Qz5 Qz3 Qz328 Qz16e9 Qz1ac1 Qz15a Qz157.
-Import Qz17b Qz15e Qz644 Qz181 Qz1b Qz989.
-Import Qz645 Qz519 Qz5ab Qz51b Qz16e7 Qz16e6 Qz1ab2 Qz16e8 Qz17d Qz182 Qz1ab9 Qz51c Qz159 Qz56b Qz17c Qz17 Qz15c Qz5a3 Qz59b Qz189 Qz176 Qz179 Qz554 Qz50 Qz1ac2 Qz53b Qz154 Qz16f Qz1ac0.
-Import Qz1ac5 Qz1ac4 Qz5d1 Qz40a Qz1ab3 Qz161 Qz1ab6 Qz1ac3 Qz544 Qz65e Qz660 Qz2ff Qz1abc Qz1ab4 Qz1abb.
-Import SourceAllocation.
-Import Qz1aeb.
-Import Qz1aef.
-Import Qz1af0 Qz1ac5 Qz1b0e.
-Import Qz657.
-
-
-
-Import Qz4f1.
-Import Qz13e8 Qzed8.
-
-Import Qzf61.
-Import Qzfae Qz13c8 Qz13bf.
-Import Qz13c9 Qzed3 Qzeda Qzf20 Qzed9 Qz4f8 Qz4f4 Qzf21.
-Import Qz1a8 Qz4fa.
-
-
-Import Qz19b7.
-Import Qz11fa.
-Import Qz1b91.
-
-Import Qz1c16.
-Import Qz71.
-Import Qz1c22 Qz1c19 Qz13e9 Qz2f9 Qz1853 Qz1c21 Qz1c18 Qz1b2b Qzfb8 Qz1250 Qz1c03 Qz45.
-Import Qz4e9 Qz1c0a.
-Import Qz1c26 Qz1793.
-Import Qz1c31 Qz1c36.
-
-Import Qzdff Qz1c35 Qz253 Qz1b92.
-
-
-Import Qz1c15 Qzfc9 Qz1be Qz1569 Qz1bb9 Qzed6 Qz1a4 Qz1918 Qzf95.
-Import Qz1c39.
-Import Qz1c3c.
-
-
-Import Qz1c3d Qze7a Qz1c3e.
-
-Import Qz1be5.
-Import Qz1d64.
-Import Qz1bd6 Qz13ff Qzf30.
-
-Import Qzf24.
-Import Qz11a9 Qzedc.
-Import Qz11aa.
-Import Qz458 Qz9df.
-Import Qz206e.
-Import Qz206f Qz2070 Qz200f Qz206d.
-Import Qz1bbd.
-Import Qz944.
-Import Qz100e Qz8cb Qz1ca4 Qz392.
-
-Import Qz4f0 Qzd8 Qze4 Qz4ed Qz4d.
-Import Qzf1e Qzf04.
-Import Qz11f8 Qz11f6.
-Import Qz1c32 Qz47e Qz2d7 Qz4ab Qz6de.
-Import Qz1c42 Qz1140.
-Import Qzf5e Qzf23.
-Import Qz11d3 Qz1908 Qze5f.
-Import Qz1c2d Qz1c45 Qzdc8.
-Import Qzf56.
-Import Qzf54 Qzf59.
-Import Qzf5a.
-Import Qz1afd Qz1af6 Qz1957.
-
-Import Qz1b1c Qz1b69 Qz44b.
-
-Import Qz1b1d Qz1b25 Qz4ac Qzee9 Qz440 Qz444 Qz117c Qz322.
-Import Qz1b6b.
-Import Qz1b6a Qz449 Qz2b9.
-
-Import Qz1b24.
-Import Qzef7 Qz4b7 Qz2b4 Qzeba Qz4ea Qz39b Qz64 Qz2b2 Qz950 Qzede Qzd91.
-
-Import Qzd8e Qzf5b Qzee0 Qza8 Qz198 Qz49.
-
-Import Qzf53.
-Import Qz9b0.
-
-Import Qz259 Qz25a Qz354 Qz355 Qz353 MessageFields.
-
-
-Import Qz1c46 Qz1c4b Qz13af Qzeed Qz1b00 Qz1b8e Qz13ae.
-Import Qz1c4c Qz1b33 Qz2ee Qz1b8f Qz1425.
-Import Qzf68 Qz96d Qz2b0.
-Import Qzd8a.
-
-Import Qz1ab6 Qz1aec Qz1ab4 Qz1ac6 Qz1ac4 Qz16e7.
-Import Qz1b14 Qz1b16 Qz13ec Qz13ea Qz1b13 Qz1b06 Qzedb Qz4eb.
-Import Qz1b17 Qz1b18 Qz13ee Qz1402 Qz2df Qz2d9 Qzed0 Qz2da.
-Import Qz13d4 Qz13c4 Qz1218 Qz1219.
-Import Qz13cb Qz13be Qz843.
-
-Import Qz1b0f.
-Import Qz1b1a Qz13d6.
-Import Qz1c3f Qz1b09 Qz1b10 Qz1b03 Qz1b0a Qz1b12.
-Import Qz13a3.
-Import Qz1c4d Qz1c9c.
-Import Qz1c9e Qz16ba Qzecc Qz1965.
-
-
-
-
-Import Qz1c3a Qz484 Qz481 Qz482 Qz483 Qz256 Qz123d Qzd95.
-Import Qz1c38 Qz1f24 Qz1c37 Qz95d Qz1b.
-Import Qz13cc Qzf43.
-Import Qz1b90 Qz1c30.
-Import Qz1c9b Qz1c99 Qz946 Qz1c41.
-
-Import Qz1ca1 Qz1ca0 Qz1919.
-Import Qz971 Qz461 Qz96b.
-Import Qz2c4.
-Import Qz1c52 Qz150 Qz250 Qz1ad0 Qzf0a Qz1217 Qz1af8.
-Import Qz1b68 Qz1c54 Qz1208 Qz13ce Qz1b08.
-Import Qz1bec Qz13cd Qz1b66 Qz1b19 Qz1403.
-Import Qz1bed Qz1bd8 Qz1bd7.
-Import Qz1b67 Qz1c40 Qz13d2 Qz1c4e.
-Import Qz1bf6 Qz1bea Qz1be8 Qz1c6.
-Import Qz1c55 Qz1b9f Qz1be6 Qzf0b Qz1a51 Qz1be3.
-Import Qz1bfe Qz1bae.
-Import Qz1c57 Qz1c56.
-Import Qz1bff Qz1bfd Qz1c59 Qz62f.
-Import Qz1c09 Qz1c08 Qz1c6b.
-Import Qz1c0b Qz1bbf.
-Import Qz1c12.
-Import Qz1c11.
-Import Qz1c72.
-Import Qz1c98 Qz1c97 Qz1c96.
-Import Qz1c24 Qz1c23 Qz1c17 Qz1c14 Qz100d.
-Import Qz1ca3.
-
-Import Qz455.
-Import Qz1c2 Qz459 Qz45a Qz457 Qz454 Qz3c.
-
-Import Qz45b.
-Import Qz2b8 Qz19e Qz2b7 Qz44e.
-Import Qz45c Qz451 Qz1c5 Qz90 Qz1bf.
-Import Qz45d Qz45e.
-
-Import Qz45f.
-Import Qz460.
-Import Qz46f.
-Import Qz470.
-Import Qz471 Qz472.
-Import Qz473 Qz475.
-Import Qz2cd Qz2c1.
-Import Qz2d4 Qz2bf Qzd9 Qz152 Qz2ce Qz2cb Qz2e4 Qze5.
-Import Qz479 Qzda.
-Import Qz47b Qz47c Qz2be Qz2bc Qz44a.
-Import Qz47d.
-Import Qz47f.
-Import Qz488 Qz352 Qz2f1.
-Import Qz2a5 Qz489 Qz48a Qz2d0 Qz2d6 Qz192 Qz2cf Qz2e3 Qz2c2.
-
-
-Import Qz1c9f Qz1c9a Qz1c3b Qz131 Qz2f0 Qzdf8.
-Import Qz48b.
-Import Qz1197 Qzef9.
-Import Qz254 Qz24e Qz24b Qz24d Qz24a Qzc Qz10 Qz11 Qzce Qz7d Qzd6 Qzfd.
-Import Qz255 Qz1c8.
-
-Import Qz1ca5 Qz1c13.
-Import Qz688.
-
-Import Qz1f26 Qz1f25 Qz11a8 Qz1f27 Qz1ca6.
-Import Qz1ca8 Qz1ca7 Qz1ca9.
-Import Qz1caa Qz1cad Qz1cae Qz1cac Qz1cab.
-Import Qz1caf.
-Import Qz1f28 Qz1cb0.
-Import Qz993 Qz52c.
-Import Qz5c5 Qz525 Qz5ce Qz64b Qz649.
-Import Qz17c Qz972 Qz4c Qz5c9 Qz5cd Qz186 Qz562.
-Import Qz684 Qz3a7 Qz163 Qz5c7.
-Import Qz994 Qz67d Qz66d Qz974.
-Import Qz4d2 Qz9b6 Qz9b8 Qz4d1.
-Import Qz67a.
-Import Qz159 Qzcfd Qzae8 Qz464 Qz17e Qzae6 Qz4d0 Qz196 Qza12.
-Import Qzcfe Qz9f2 Qza4.
-Import Qzd0a Qzd04.
-Import Qze6d Qzb06.
-Import Qze6e.
-Import Qzde7 Qzdf9 Qze6f.
-Import Qze70.
-Import Qz113c Qz351 Qz4ca.
-Import Qzf17 Qzf73 Qzded Qz161.
-Import Qze51.
-
-Import Qzf80 Qze1d.
-Import Qz1153 Qz1154.
-Import Qz1155.
-Import Qze58 Qzefa Qzefd Qzf76 Qzf81 Qzf78 Qze55.
-Import Qz1158.
-Import Qz1159.
-Import Qz1184.
-Import Qzd62.
-Import Qzd6b Qzdea.
-Import Qz319 Qz1ad Qz1182 Qz43d Qz1171 Qz1181 Qzd75 Qzde6 Qzd0d Qzd19.
-
-Import Qzcec Qz9b7 Qzd18 Qz9e3 Qz942 Qz890 Qzc97 Qzaea.
-Import Qz186e.
-Import Qz6b3.
-Import Qzd63.
-Import Qza15.
-Import Qz60f Qzb33 Qzb34 Qzb1e.
-Import Qz5 Qz3 Qz7e Qz19d Qz191 Qz5f9 Qz5da Qz5fa Qz5f8 Qz634 Qz630 Qz5f5 Qz3a5 Qz4b8 Qz40a Qz5d9 Qz5db ProtectedGlobal Qz6b7 Qz5f6 Qz2f4.
-Import Qz99a Qz99c Qz5f2 Qz9b3 Qz7 Qz17.
-Import Qz1a3 Qz9b4 Qz9bf Qz9c8 Qz4da Qz4d9 Qz4bf Qz4be Qz19b Qz162 Qz4b Qz31f Qz316.
-Import Qz22 Qz43a Qz9cc Qz6b5 Qz6af Qz6b1 Qz6b0 Qz183 Qz655 Qz1d Qz973.
-Import Qz9b5 Qz9c3 Qz681.
-Import Qz9c4.
-Import Qz437 Qzdb Qz1 Qz63 Qz7f Qz46 Qz9e6 Qz9e5.
-Import Qz9ed Qz9e4 Qz46b Qz99b Qz9e2 Qz46c Qz792 Qza00 Qz384 Qz9a8 Qz431 Qz2ff Qz1a2 Qz194 Qz51.
-Import Qza09 Qza0a Qza0b Qza02.
-Import Qzb18 Qzb19.
-Import Qzb35 Qzb1a.
-Import Qzb36 Qzb37 Qzb51 Qzb93 Qzbd0 Qzb52 Qzb90 Qzb8f Qz7fa Qza14 Qz436.
-Import Qzbd1 Qzbd4.
-Import Qz31c Qzc6d Qzc76 Qzc77.
-Import Qzc78 Qzca2 Qzca3 Qzc98 Qz2a0.
-Import Qzca4 Qzcaa Qzca8 Qzcab Qz5ea Qz8c.
-Import Qzcce Qzccf Qzc9a Qzc86 Qzc83 Qz248 Qz2c8 Qz511 Qz516 Qzc6c Qz5f Qz2f5.
-Import Qzcd0 Qz1c7 Qza01.
-Import Qzcd3 Qzcd2 Qz29d Qzcd6 Qzcdb.
-Import Qzcdc Qzd24 Qzd25 Qzd26 Qzd27 Qzd28.
-Import Qzd4a Qzd48 Qzd46 Qzd4b.
-Import Qzd5c Qzd5d Qzce4 Qzce6 Qzce5 Qz50.
-Import Qz9ec Qzc2f.
-Import Qzd5e Qz9fd Qzced Qzcda Qzd5f Qzd54 Qzd57.
-Import Qzc2d Qz889 Qzd60 Qz5c4 Qz9f7.
-Import Qzd61 Qzd64 Qzd66.
-Import Qzd67 Qzd68 Qzc30 Qzd6a.
-Import Qzd77.
-Import Qz67b Qzd6c Qz9fa Qzd78.
-Import Qzde9.
-Import Ast HostMemory.
-Import Qz185f Qz1176 Qzc2c Qz1181.
-Import Qzf6b Qz2bf Qzf6c Qzf6e.
-Import Qze1e Qze48 Qzf73 Qze55 Qzd68 Qz4ab.
-Import Qzf77 Qzefa Qze49 Qz9fa.
-Import Qze20 Qzf79.
-Import Qze58 Qzf7a Qzf78 Qzf12 Qzf11 Qzf13.
-Import Qzf80.
-
-
-
-
-Import Qz1aa4.
-Import Qz994.
-Import Qz66e Qz9fc.
-Import Qzd64 Qzd63 Qzd65 Qz993.
-Import Qzd6a Qzd75.
-Import Qzd82.
-Import Qzded Qzd66.
-
-Import Qzdfb.
-Import Qzf0d.
-
-Import Qzefd.
-Import Qze90.
-Import Qzde6 Qz1ad Qz9b7 Qzd18.
-Import Qzde7.
-Import Qze64 Qzdfa Qzcfa.
-Import Qze91 Qzde8 Qzdfe Qzcf9 Qzce2 Qzced Qze66 Qzdf9.
-
-Import Qzea8 Qzea9 Qzeb6.
-Import Qzeb8 Qzefc Qzf0a Qz115c Qz115d Qzeff Qz114d Qzf19 Qz115e Qzf16.
-Import Qz9ec Qz115b.
-Import Qze93.
-
-Import Qz116d.
-Import Qz118a Qz1189 Qz118e.
-Import Qz1190 Qz1191 Qz1161.
-Import Qz1192 Qz115f Qz1194.
-Import Qze14.
-Import Qzd78 Qz1958 Qz1957 Qzc30 Qzd6b Qz889 Qz16e9 Qz9fd Qz9f7 Qz15f0.
-Import Qz1162 Qz1164 Qz1163 Qz1168 Qze1d.
-Import Qz1170 Qz116f Qz1153 Qz1195 Qz116a Qz1169 Qz1a51 Qz1aa5 Qz1aa6.
-Import Qzf81.
-
-Import Qz52 Qz3e Qz39b Qz15d Qz3a7 Qz5f7 Qz70.
-Import Qz1c8 Qz634 Qz63a Qz5f5 Qz638 Qz60f Qz5f2.
-Import Qz63c Qz63b Qz5f6.
-Import Qz63d Qz650 Qz651 Qz64b Qz5c4 Qz161 Qz186 Qz17c.
-Import Qz652 Qz654 Qz653.
-Import Qz655 Qz525.
-Import Qz5c6 Qz5c5 Qz562.
-Import Qz656.
-Import Qz5d0.
-Import Qz658 Qz52c Qz5ce.
-Import Qz65e Qz65d.
-Import Qz65f Qz664.
-Import Qz665 Qz67d Qz67a.
-Import Qz67e Qz15c Qz66d.
-Import Qz67f Qz157 Qz538 Qz15a Qz53e Qz577 Qz59c Qz560 Qz54c Qz598 Qz535.
-Import Qz680 Qz681 Qz69c Qz69a Qz68e Qz696.
-Import Qz69d Qz684 Qz5d1 Qz685 Qz69e.
-Import Qz6af Qz183.
-Import Qz6b0.
-Import Qz6b1 Qz6ad Qz6ae.
-Import Qz6b2 Qz6b3 Qz6b4 Qz657.
-Import Qz6b5 Qz682.
-Import Qz9c9 Qz9ca.
-Import Qz9cb Qz248 Qz2c8 Qz9b2 Qz321.
-Import Qz9cd Qz9e5 Qz99a Qz4da.
-Import Qz9e6 Qzc17.
-Import Qzce8 Qz9bc Qz5d6 Qz9c0.
-Import Qzce9.
-Import Qzcea Qz890 Qz9e3 Qzceb Qzaea.
-
-
-Import Qzcec Qz1171.
-Import Qz11a0 Qz1aac Qz1aad Qz1aab Qz1aaa Qz1aa7 Qz1aa8 Qz1aa9 Qzdea Qz116e Qz116c.
-
-Import Qze92 Qzdfc Qzd0d Qzd19 Qzea3 Qz6de Qz4c6 Qz67b.
-Import Qz1183 Qzd6c Qz1158 Qz1157 Qz1155 Qzf17.
-Import Qz1159 Qz115a Qz1185 Qz1188.
-Import Qz1aae Qz1aa3 Qz1aaf Qzf76.
-Import Qz13bb.
-Import Qz159 Qz79b Qz5d2 Qz3ac.
-Import Qz954 Qz510 Qz195 Qz60 Qz2a0.
-Import Qz9ee Qzcde Qzcdf Qzc6c.
-Import Qzb06.
-Import Qz1d Qzeb4.
-Import Qz191 Qz50.
-Import Qz1ab1 Qz1ab0 Qzeb5 Qza12 Qzae9 Qz186f Qz946.
-
-Import Qz2a5 Qz38f Qz2a3 Qz51 Qzc Qz10.
-Import Qz72 Qz977 Qz119c Qz356 Qz119b.
-Import Qz43d Qz43c Qz4cb Qz3a5.
-Import Qz2b7.
-Import Qz319.
-Import Qz31a Qz31b Qz31c Qz31d Qz31e.
-Import Qz31f Qz316 Qz317 Qz318 Qz2f4.
-Import Qz162 Qz5d4 Qz5d5 Qz5e0 Qz5dd Qz5df Qz5d3.
-Import Qz5e2 Qz436 Qz435 Qz43a.
-Import Qz74c Qz1a2 Qz40a Qz400 Qz5dc Qz5db.
-Import Qz78e Qz9cc.
-Import Qza02 Qz384 Qz19f.
-Import Qz5da Qz5d9 Qz43b Qza0a.
-Import Qz1b91 Qz1b17 Qz1b19 Qz1b92.
-Import Qz1793 Qz1b90 Qz1b08 Qz1af6 Qzf0b Qzde9.
-Import Qz4b Qz2f9 Qz1853 Qz1c13.
-Import Qz100e Qz1c12.
-Import Qz1c0a Qzf95 Qz1bb9 Qz1c0b Qz1a3 Qz45.
-
-Import Qz2f5 Qz13d4 Qz13c4 Qz13d5 Qzf05 Qzf08 Qz250.
-Import Qz1caf Qz1cb0 Qz1cad.
-Import Qz1c15 Qz13d6 Qz1b10 Qz1c9a.
-Import Qz390 Qz119d Qzc77 Qz1cb1.
-
-Import Qzf31 Qzf33.
-Import Qz12f8 Qz1bd5 Qz437 Qz22 Qz5ea Qz5eb Qz169f.
-Import Qz1bdd Qz464 Qz4ef Qz1b Qz25a Qz1a5 Qz1be0 Qz1bdf.
-Import Qz13d1 Qzed6 Qzdff Qz1be4.
-Import Qz1be6 Qz1be9 Qz18fe Qz45e.
-Import Qz461.
-Import Qz1bea Qz1bd9.
-Import Qzeda Qz4f8 Qz2b8 ProtectedGlobal.
-Import Qz1bda Qz1bdb Qz4fa Qz484.
-Import Qz7f Qz126 Qz707 Qz124 Qz1c5 Qz1c2 Qz251 Qza8.
-Import Qz1bde Qz63 Qz4e9 Qzf07 Qz125.
-Import Qz3c.
-Import Qz82e.
-Import Qz410 Qz1bdc Qz1a8.
-Import Qz1bd4 Qzf32 Qz1bf5 Qz1bd6 Qz1be5 Qz466.
-Import Qz1bf6 Qz1bf7 Qz1bf8 Qz1bf4 Qz1bf1 Qz1bf3 Qz1b14 Qz1bed Qz13cb Qz13e9 Qz13e8 Qz13fd Qz13ff Qzef8.
-Import Qz1bff Qz1c03 Qz1c07 Qz1c08 Qz1bbd.
-Import Qz5 Qz3 Qz1 Qzb Qzf96 Qz46 Qzdb Qze5 Qz17 Qz11e Qz11f Qz113c Qzedb Qz843 Qz2d4 Qz5f Qzef9 Qz2b2 Qz49 Qz64 Qz1a6 Qz4c Qzd8a.
-Import Qz1403 Qz13d2 Qz13cd Qz13cc Qz13be Qz13ce Qz1219 Qz2cb.
-Import Qz1197 Qza4 Qz2cd.
-Import Qz1404 Qzfbe Qz1412 Qzfbd Qz7e Qz19d Qz2ff Qzd91 Qz4d Qz2e4 Qzda Qz152.
-Import Qz1c00 Qz1c01.
-Import Qz1c02 Qz1918 Qz12b5.
-Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
-Import Qz81 Qz82 Qze8 Qz2f3 Qz8cd Qz10d5 Qz103b Qz861 Qz93a Qz81a Qze9 Qz860 Qz82a Qz823.
-Import Qz139e Qz12f3 Qz12f6 Qz12dd.
-Import Qz1b94.
-
-
-
-
-Import Qz1bae.
-
-Import Qz1bb6.
-Import Qz1bb8 Qz1bbb Qzf95 Qzf9f Qz1bba.
-Import Qz1bbc Qz1bbf.
-Import Qz1bc0 Qz1bc1.
-Import Qz1bb1 Qz1bc2.
-Import Qz50e Qzed8 Qzedd Qzedf.
-Import Qz1a4.
-Import Qz1bc3 Qz1bc4 Qz1bbe Qz1bbd Qz11aa Qz11a8.
-Import Qz1bc5 Qz1015 Qz106 Qze2 Qz1bc6 Qz1bc9 Qz18fe Qz472 Qz1401 Qzfbe Qz1412 Qzf97 Qzfad.
-Import Qz100e.
-Import Qz1c09 Qz1c0c Qz1bcd Qz1bcb.
-Import Qz1bb9 Qz1c0a Qz1c03 Qz45 Qz1bd0.
-
-Import Qz9f2.
-Import Qz1915.
-Import Qz1bac Qz1bff Qz1bfe.
-Import Qz1c0b.
-Import Qz1c0d Qz50b Qz1c0e Qz1c0f Qz1c10 Qz1c11.
-
-Import Qz1bec Qz1911.
-
-
-Import Qz1afc Qz1ade Qz1adc.
-Import Qz357.
-Import Qz1b04 Qz1af0 Qz1ab6 Qz16e9.
-Import Qzd8.
-Import Qz95b Qz1b05.
-Import Qz14c7.
-Import Qz1adb Qz172 Qz1b07 Qz1b02.
-
-Import Qzdd9 Qzddf.
-
-
-
-Import Qz1b15 Qz11fc Qz1ac6 Qz1aec.
-Import Qz151.
-Import Qz1af6 Qz1afd.
-
-Import Qz1a51.
-
-
-Import Qzeed Qz1425.
-Import Qz1b1b Qz1b24 Qzd8b.
-Import Qz1793.
-Import Qz1b30 Qz1b2f.
-Import Qz1b0e.
-Import Qz15ba.
-Import Qz170 Qz107.
-Import Qz15d Qz15f Qz15b Qz93.
-Import Qz15e Qz17b Qz17f.
-
-Import Qz181 Qz17d.
-Import Qz157.
-Import Qz182.
-Import Qz184 Qz185.
-
-Import Qz517.
-Import Qz518 Qz16f.
-
-Import Qz526 Qz5c8.
-Import Qz15c Qz1ab2 Qz16e7.
-Import Qz1ab3 Qz16e6 Qz580.
-Import Qz1cb4 Qz1ab4.
-Import Qz520 Qz51e Qz16e Qz524 Qz523 Qz16d.
-Import Qz52b Qz16c.
-Import Qz15a Qz533 Qz51c.
-Import Qz9fb Qz9f9.
-Import Qz9fe Qzdee Qz599 Qze04.
-Import Qzd7b Qz543 Qz564 Qz538 Qze05 Qze06 Qze07 Qz9f8 Qze09 Qz544 Qz328 Qze0f Qz53e.
-Import Qze10 Qze17 Qze0a.
-Import Qze18.
-Import Qze19 Qze1a.
-
-Import Qze3d Qze39 Qze3c.
-Import Qze44 Qze1f.
-Import Qz98d.
-Import Qze4c.
-Import Qze50 Qze4d.
-Import Qz657 Qz356.
-Import Qz1caf Qz1cb0.
-Import Qzf2c Qzf2d Qzf2f Qz4c4.
-Import Qzf30 Qz13fc.
-Import Qz13cb Qz13d2 Qz13be.
-Import Qz1bb5 Qz1b9c Qz1bd5 Qz169f Qz978.
-
-Import Qz1c55 Qz1be2.
-Import Qz1bed Qz1b14 Qz1bd9 Qz1209 Qz45e.
-Import Qz1be6 Qz13a3 Qz1be3.
-Import Qz16a0 Qz12f8 Qz891 Qzd2f.
-Import Qz13fd Qz13e9 Qz13fb Qzed7 Qz13e8 Qz1917 Qzede Qz1918.
-Import Qz191a.
-Import Qz1bf6 Qz1b17 Qz1b08 Qz1b0f Qz1b06 Qz1b0a.
-Import Qz19b7 Qz1bf9 Qz1a1e.
-Import Qz1cd4.
-Import Qz1c5e.
-
-
-
-
-Import Qz9d5 Qzd8f Qz62f.
-
-Import Qz968 Qz965 Qz13ae Qz13af Qz13b0.
-
-Import Qz1cd6 Qz1b8f Qz1b09 Qz1b00 Qz1c46 Qz1b12 Qz1b03.
-Import Qz1b33 Qz1b1a.
-Import Qz1b10 Qz1b19 Qz13ce.
-Import Qz1100 Qz13d3 Qz1b66.
-Import Qz1c99 Qz1b90 Qz1c41.
-Import Qzcf3.
-Import Qza15 Qzb33 Qzb34 Qzb1e.
-
-
-
-
-
-Import Qz9c3 Qz9c4.
-
-Import Qzb18 Qzb19 Qzb35 Qzb1a.
-Import Qzbd1 Qzbd4 Qzc6d Qzc76 Qzc78 Qzca2.
-Import Qzca3 Qzc98 Qzc6c.
-Import Qzcd3 Qzcd2 Qz29d Qzcd6.
-Import Qzcdc Qzd24 Qzd25 Qzd26 Qzd27 Qzd28 Qzd4a Qzd48 Qzd46 Qzd4b Qzd5c Qzd5d.
-Import Qzd5e Qzcda Qzd5f.
-Import Qzd54.
-Import Qzd75 Qzd82.
-Import Qze64 Qzdfa Qzcfa.
-
-Import Qz115d Qz114d.
-Import Qz115e Qz115b Qz1161 Qz1157.
-Import Qz116c Qz116e Qz118a Qz1189 Qz118e Qz1190 Qz1191.
-Import Qz4f3 Qz508 Qz3fb.
-Import Qz180 Qz95d Qz253 Qz58.
-Import Qz254 Qz96d Qz259 Qz507 Qz2b0 Qzdf2.
-Import Qzdf3 Qzdf4 Qzd97 Qzd96.
-Import Qzdf5 Qzdf0 Qz4aa Qzdf7 Qzdc7 Qzdbf.
-Import Qzf50 Qzf52 Qzf5f.
-Import Qzf5e Qzf62 Qzf63 Qzf61 Qzf60.
-Import Qzf68 Qzf6a.
-
-Import Qzf91 Qzf92.
-Import Qz11a7 Qz11b3 Qz11b0 Qz11b8 Qz11bd.
-
-
-Import Qz11bf Qz11a3.
-
-
-Import Qzf71 Qz970.
-Import Qzf72.
-
-
-Import Qzf8d.
-Import Qzf8f.
-Import Qzf90 Qzf8e.
-Import Qzf93.
-Import Qz11c1.
-Import Qz109f Qz11d1 Qz11c0.
-
-Import Qz1cdb Qz11d2.
-
-Import Qz13bb.
-
-Import Qzf41 Qz1cdc.
-Import Qz1d44.
-Import Qz1ca0 Qz1d45.
-Import Qz1d46 Qz1d49.
-Import Qz1d4a Qz1d4b Qz1d42 Qzf54.
-Import Qz1d4c Qz1d50.
-Import Qz1d53 Qz11be Qz1d39.
-Import Qz1d58.
-Import Qz1d59 Qz2ce.
-Import Qz1b68 Qz1d5a.
-Import Qz1d5b Qz11ab.
-
-Import Qz1d5c.
-Import Qz1d5d Qz45a Qz2c4 Qz457.
-Import Qz1d69.
-
-Import Qz1cd2 Qz1cd3 Qz1cd5.
-
-Import Qz2f8.
-
-Import Qz1159 Qz1158.
-Import Qz1cb3 Qz1aa9 Qz1cb2.
-Import Qz126 Qz4e9.
-
-Import Qz1203 Qz1ccf.
-
-Import Qz11f7.
-Import Qz1cd1 Qz11f8 Qz1cd0 Qz1c9a Qz1cad.
-Import Qzf38 Qzf36.
-Import Qz1acf Qz1207 Qz1205 Qz11d3 Qz1206 Qzf3a Qzf3f.
-Import Qz1ad0.
-Import Qz13d6 Qz11da.
-Import Qz1aa7.
-Import Qzf73.
-
-Import Qzf74 Qzf0f.
-Import Qzf83 Qzf84 Qzf75.
-Import Qzf85.
-Import Qz116d Qz1170.
-Import Qz1192 Qz11b4 Qz1156 Qz1155 Qz115a Qz11ba.
-Import Qz11bc.
-Import Qz18a.
-Import Qzf81 Qz11bb.
-Import Qz1cb1 Qz1403 Qz1197 Qz113c Qz13cd Qz13cc.
-
-
-Import Qz154 Qzdec Qzdeb.
-Import Qze49 Qze1e Qze48.
-Import Qzefe.
-Import Qz1643 Qz1639 Qz15e6 Qz1642.
-Import Qz1622 Qz1640 Qz1626 Qz15f4.
-Import Qz1623 Qz17af Qz163a Qz161e.
-
-
-
-
-Import Qz93c Qz93d.
-Import Qz945.
-Import Qz63b.
-Import Qz1f28 Qz1d6b Qz170e Qz1f29 Qz1cb5 Qz1a70 Qz1569.
-Import Qz31d Qz43f Qz2f6.
-Import Qz441.
-
-Import Qz443 Qz5ef Qz5f1 Qz5ee Qz60b Qz60e Qz347 Qz60d Qz60a.
-Import Qz72 Qz71 Qz8 Qz4.
-Import Qza Qz433 Qz9 Qz1b0.
-Import Qz440.
-
-Import Qzeae.
-Import Qz460.
-
-Import Qzeaf.
-Import Qzf6b.
-Import ReachReturning Qzf87.
-
-
-Import Qzf1b.
-Import Qz2072 Qz1f2a Qz1d6a.
-Import Qzf86.
-Import Qzed4.
-Import Qzf6d Qze00 Qzdff.
-
-Import Qzd95.
-Import Qz1be Qzdf1 Qzf1f Qz94e.
-
-Import Qzf6f.
-Import Qza5 Qz2be.
-Import Qz2bb.
-Import ReachKey Qzf94 Qzf89 Qzf88 Qzf6e Qz2bf.
-Import Qz5e2 Qz6c5 Qz31e Qz5e3.
-Import Qz43b Qz43c.
-Import Qz975 Qz1b1 Qza1.
-Import Qz976 Qz5e4.
-Import Qz977 Qz97b Qz97f Qz65c.
-
-Import Qz980.
-Import Qz4f8 Qz487.
-Import Qz94b Qz1a8.
-Import Qz94c Qz249 Qz473.
-Import Qz94d.
-Import Qz971 Qz255.
-
-
-Import Qz160 Qz7d.
-Import Qz2076 Qzf69 Qz1a5 Qzf70.
-
-
-Import Qze14 Qz51f.
-Import Qzefb Qze57 Qze5e.
-
-
-Import Qz2078 Qz2077 Qz2075 Qz2074 Qz1919 Qz1f24 Qzf6c.
-Import Qzf43 Qzf Qzf4f Qzf25 Qzed6 Qzf4e.
-
-Import Qz1b96 Qz1b99 Qz1b9a Qz1b98 Qz455 Qzf4d Qz34d.
-
-Import Qz1b9f Qz1702.
-Import Qz1ba6 Qz1ba9 Qz1703 Qz1baa.
-
-
-
-Import Qz2081 Qz207f Qz207e Qz207d BBCall Qz207a Qz2079 Qz2082 Qz1b9b Qz1bb7 Qz1bb2 Qz1bb0 Qz1bab Qz1ba0 Qz1baf Qz1b97 Qz947.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Import Qz2c6d.
-
-
-
-
-Import Qz5f8 Qz630 Qz4b8 Qz5f6.
-Import Qz99b Qz99c Qz9b3 Qz7.
-Import Qz9bf Qz9c8 Qz4d9.
-Import Qz43a Qz9cc Qz6b1 Qz655 Qz973.
-Import Qz9e6.
-Import Qz9ed Qz9e4 Qz9e2 Qz792 Qza00 Qz384 Qz9a8.
-Import Qza01 Qza09 Qza0a Qza0b Qza14 Qza02.
-Import Qzb36 Qzb37 Qzb51 Qzb93 Qzbd0 Qzb52 Qzb90 Qzb8f Qz7fa.
-Import Qzca4 Qzcaa Qzca8 Qzcab Qz5ea.
-Import Qzcce Qzccf Qzc9a Qzc86 Qzc83 Qz248 Qz511.
-Import Qzcd0 Qz1c7.
-Import Qzc2f.
-
-
-
-Import Qze62 Qze65.
-
-
-Import Qze8a.
-
-
-
-
-Import Qz11 Qz25a.
-
-Import Qz1563 Qz156f Qzc2c Qz1551.
-Import Qz156d.
-Import Qz1760 Qz1762 Qz1772.
-Import Qz1773.
-Import Qz1774.
-Import Qzd89 Qz12cf.
-Import Qzc31 Qz1247 Qzed0.
-
-
-
-
-
-Import Qze67 Qze61 Qze68.
-Import Qze71 Qze75 Qz5f5 Qz5fa.
-
-Import Qzebb Qze8e.
-
-
-
-
-
-
-Import Qz1113 Qzaea Qz5d6.
-Import Qze83 Qze95 Qz903 Qze88.
-
-Import Qzf17 Qzf18 Qzf19.
-
-
-
-Import Qzea7.
-Import Qze99.
-Import Qz114e Qz114c Qzeff Qze9b.
-Import Qz114f Qz1150 Qz1151 Qz1152.
-Import Qzebf Qzebe.
-Import Qzec1 Qzec3.
-Import Qz1144.
-Import Qz1134.
-Import Qzdfd.
-
-
-Import Qzde6 Qz43d Qz31a Qzd0d Qzd19 Qz9e3 Qzd18.
-
-Import Qz5c5 Qz525 Qz5ce Qz64b Qz649.
-Import Qz17c Qz5cd Qz562.
-Import Qz3a7 Qz163.
-Import Qz974.
-Import Qz9b8.
-Import Qzae8.
-Import Qze6f.
-
-Import Qzdfc.
-Import Qze90.
-Import Qzea3.
-
-Import Qzea9 Qzeb6.
-Import Qzeb7.
-
-Import Qzded Qz994.
-
-Import Qze92 Qzdfe Qze93 Qzdf9.
-Import Qze9a Qze9c Qze9e Qzea0 Qze81.
-Import Qz349 Qz9d7 Qz638 Qz2f7 Qz865 Qz93b Qz63c Qz5f7 Qz9db.
-Import Qz9dc Qz653 Qz9dd.
-Import Qz9d3 Qz9de Qz3a4 Qz4ce Qz659.
-Import Qzd85 Qz9e1.
-Import Qzd0f.
-Import Qzdcd Qzdce Qzd8c Qz1c5.
-Import Qz9d2.
-Import Qzb02 Qz998.
-Import Qzdd0.
-Import Qzdd1 Qzc7 Qzca.
-
-Import Qz49.
-Import Qza12.
-Import Qzbd.
-Import Qz14f Qz17e.
-Import Qze82 Qz1a6.
-Import Qz52c Qz5c9 Qz5c7.
-Import Qze84.
-Import Qze96.
-Import Qze98.
-Import Qz125 Qz124 Qz1c2 Qz1bf Qz251 Qz90 Qzc.
-Import Qz2cc Qz2c1.
-Import Qz150 Qz2b5.
-Import Qz1c6 Qz2d1 Qz2d2 Qz2d3 Qz2c0.
-Import Qz2d5 Qz2d8 Qz2d4.
-Import Qz2d9 Qz2da Qz2db.
-Import Qz2de.
-Import Qz2e5 Qz2ed.
-Import Qz350.
-
-Import Qz463 Qz467 Qz462 Qz451.
-Import Qz490.
-Import Qz4ae.
-
-
-
-
-Import Qz19f.
-
-
-
-
-Import Qz6c0.
-
-Import Qz6c7 Qz6c8.
-
-
-
-
-
-
-Import Qze9d.
-
-
-
-Import Qz186.
-Import Qz5dd Qz78e Qzc77 Qz40a.
-Import Qz17c4.
-Import Qz17c8.
-Import Qze8f Qze77 Qzdd5 Qze7f.
-Import Qzf16.
-
-
-
-Import Qz1133 Qze91 Qze94 Qzea1 Qzea8 Qz115c Qzeb8 Qz11d8 Qzec4 Qzec5 Qz1145 Qzec0 Qzea2 Qz1148 Qz17c5 Qz17c9 Qzeb9 Qz1146 Qz1149 Qzec6.
-Import Qz17ca.
-Import Qz2c6f Qz2c6e.
-
-
-
-Import Qz13b2 Qz869.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Import Qz17cc Qz17c3.
-
-
-
-Import Qz516.
-
-Import Qz9b5.
-
-
-
-Import Qzcdb.
-
-Import Qzced.
-
-
-
-Import Qze60 Qz995 Qz9c0 Qz9be Qzd05 Qz684.
-Import Qzae6 Qzcf9.
-Import Qzde7 Qze66.
-Import Qze69 Qze6b Qze6c Qze70.
-Import Qze74.
-Import Qze8d.
-
-
-Import Qzd67.
-
-
-
-
-Import Qz9d4.
-
-Import Qzcef.
-Import Qz17d1.
-
-Import Qz996.
-
-Import Qzce2.
-Import Qzd61.
-
-
-
-
-
-Import Qzcff.
-
-
-Import Qzd69 Qz1443.
-Import Qz17d5 Qz17d6.
-
-
-Import Qz99a.
-
-Import Qz9e5.
-Import Qzce4 Qzce6 Qzce5.
-Import Qz9b6.
-
-Import Qz17d4 Qz17d3.
-
-
-Import Qz320 Qz34e.
-Import Qz34f.
-Import Qz46a Qz46b Qz195.
-Import Qz4d0 Qz194.
-Import Qz4ba.
-Import Qz316 Qz317.
-Import Qz318 Qz319.
-Import Qz17d9 Qz17da Qz2c6b.
-
-Import Qz2084 Qz2083.
-Import Qzdc8 Qz2c9.
-Import Qz17d2 Qzd86 Qzdcb.
-Import Qz9c1 Qz1fea Qzd77.
-Import Qz1e1f Qz18a8 Qz1558.
-
-
-Import Qz1fe2.
-
-Import Qz1fe5.
-Import Qz1fe8 Qz1fed Qz2c72 Qz1dae Qz1ea3 Qz1b28.
-Import Qz743 Qz1fe7 Qz1fe4.
-Import Qze8b.
-Import Qzf51 Qz18bb Qz153.
-
-Import Qz1fec Qzf42.
-Import Qz2c73.
-
-
-Import Qz2c75.
-Import Qz2c74.
-Import Qz6c1 Qz2cb.
-Import Qz13b1 Qzee3 Qz4eb.
-Import Qz1b26 Qz1b27 Qz1b29 Qz11e4 Qz1b2a Qze59 Qz6c2 Qz6bb Qzee2.
-Import Qz46d Qz4b1 Qz4b4 Qz4af Qz4c.
-Import Qzda Qz4c1.
-Import Qz4ad Qz4c2.
-Import Qz4c7.
-
-Import Qz5e9 Qz6b7 Qz6b8 Qz6ba Qz2f0 Qz5eb.
-Import Qz6cb.
-Import Qzd8d Qz984.
-Import Qze80 Qzafd.
-Import Qz6c9 Qz6ce Qz6cf Qz6d0 Qz6cd.
-Import Qz6d8 Qz6d1 Qz6dd.
-Import Qz4ff.
-Import Qz2ac Qz1ad.
-Import Qzeaa Qzdca.
-Import Qz334 Qz9d6 Qzeab Qzd14 Qzeac Qz2c8.
-Import Qzde8 Qz73e.
-Import Qzec8 Qz6d7 Qz469.
-Import Qzef7 Qzd91 Qz4b7 Qzeba.
-Import Qz1219.
-Import Qz1965 Qz1147 Qz6db Qz6da Qz4ac Qz43e Qz444.
-Import Qz1b25 Qz1b1d Qz1fcf Qz1ffd Qz121a Qz1b1c Qz10.
-
-Import Qzefc Qz19a1 Qz1ad1 Qzf1c Qzf1d Qzef9 Qz25b Qzedb Qz17cb Qz174b.
-Import Qzf1e.
-Import Qz2b4 Qz2a6.
-Import Qz2b9 Qz2ec.
-Import Qz2ee Qz1c1 Qz2f1 Qz2e3.
-Import Qz4dd Qz4e0 Qz264 Qz2df.
-Import Qz4df.
-Import Qzece Qzaef Qzecd Qzecc.
-Import Qzecf Qzf64 Qzf65 Qz2ef.
-Import Qz2c6c Qzf66 Qzf23 Qz1ace.
-Import Qz2b8 Qz4b2.
-
-
-
-Import Qz18bf Qz1e22 Qz4b5 Qzdcc Qz6c3 Qz4bd Qz352 Qz2b7 Qz1e1e Qz1e21 Qzebd Qz4ab Qz2e4 Qz437 Qz1957 Qze01 Qz18a4 Qz18a9 Qz1e17 Qz1e19 Qz18be Qz1822 Qz9e0 Qz9df Qze89 Qzde9 Qze7d Qzebc Qz390 Qze7c Qzd8e Qz322 Qz38f Qz2a3 Qz4b9 Qz22 Qz60f Qz1e18.
-Import Qz18c7 Qz1e27.
-Import Qz1e20.
-Import Qz1e26 Qz1e29 Qz18d3 Qz1830 Qz1502 Qz9b7 Qz1e2a Qz9ec Qz18e6 Qz1e2b Qze9f Qz1e2c Qz18ca Qz6de Qz4c9 Qz4c8 Qz5e7 Qz5e8.
-Import Qz1e2d Qz1e35 Qz1e40 Qz1da2 Qz1e36 Qz1e38 Qz1e33 Qzeb0 Qz6cc Qz1e30 Qz1e2f Qz1e2e Qz1e32 Qz1e39 Qz5e6 Qz18c8.
-
-Import Qzf2e Qz461 Qz466.
-Import Qz18c0 Qz4b3 Qz52 Qz12c7.
-
-
-Import Qz1435 Qzd64 Qzd63 Qz889 Qz6b3 Qz6b0 Qz6b5 Qzd76 Qzd6a Qz992.
-Import Qz151c Qz14f2 Qz1441.
-
-Import Qz15c5 Qz15c8 Qz15bd Qz15c9 Qz143e Qz1599.
-Import Qz6ac Qz15bc Qz6ae.
-Import Qz1d8c Qz15cc.
-Import Qz1d8e Qz482 Qz484 Qze7a.
-Import Qz6c4.
-Import Qz1da6 Qz1d8d Qz481.
-Import Qz1da7.
-Import Qz1c8 Qz464.
-Import Qz1dab.
-Import Qz1dac Qz9ff.
-Import Qz1dc8 Qz1f5c Qz946 Qz1779.
-
-Import Qz4d1 Qz4be.
-Import Qz2cd Qz64 Qz4d2 Qz5f Qza6 Qz4d4 Qz4bb Qz2c7.
-Import Qz4d5 Qz4da Qze6 Qz321.
-Import Qzdcf Qz942 Qzfec.
-Import Qzffd Qzee5 Qz2b2.
-Import Qz31f Qz7f Qz944 Qz45f Qz9b4.
-Import Qz972 Qz18c5 Qzcfd Qzcfe Qz993 Qz46c Qz5f2 Qz9d9 Qze6e ProtectedGlobal Qz2a5.
-Import Qz431 Qz196 Qz3a5 Qz152 Qz18c6 Qz4c6 Qzdd4 Qzdd3 Qz9ba Qzce9 Qz4c0 Qz4c5 Qz3e Qz4bf Qz4d Qz468 Qzdd2 Qzd8a.
-Import Qz1000 Qz1feb Qz2c70 Qzfff Qzd87 Qzd88 Qz34b Qz4d6 Qzdc9.
-Import Qz1e41.
-Import Qz6c6.
-Import Qz1e6c Qz1dd0 Qz1dd1 Qz1c93 Qz1e42 Qz1967.
-Import Qz1dc9 Qz1dca Qzdf8.
-Import Qz195d Qz100d.
-Import Qz1e45 Qz2c76 Qz1dc7 Qza4 Qz1da9 Qz1d8f Qzd62.
-Import Qz2c77 Qz2c79 Qz1e43 Qz1e44.
-Import Qz1d91 Qzd60 Qz1d90 Qz45b Qze7e Qz866.
-Import Qz51 Qz177a Qz1250 Qz2a0 Qzfb8 Qz17c2.
-Import Qze58.
-Import Qz1ded.
-Import Qz1722 Qz1715.
-Import Qz1733 Qz177d Qz177c Qz1614 Qz1612 Qz16f4 Qz260 Qzd57.
-Import Qzd66.
-Import Qz15f0 Qzf0a Qz843 Qze5.
-Import Qzc2d Qz2f9 Qz29f Qza8 Qz17dc Qz17e7 Qz14f7 Qz159 Qz681 Qz2f4 Qz17de Qz17e9 Qz17e8 Qz17f9 Qz17f5 Qz436 Qz46 Qz93e Qzd7 Qz5db Qz5d9 Qz5da Qz31c Qz465 Qz400 Qz191 Qz63 Qz1290 Qzc30 Qz5f9 Qz3c Qz5d4 Qz1565 Qz1b Qz60 Qz6af Qz67a Qz19b Qz70 Qz634 Qz1a2 Qz173e Qz5d3 Qz1850 Qz1852 Qz199 Qz12b9.
-Import Qz1853 Qz8c Qz680 Qz161 Qz143a Qz1ad2.
-Import Qz1e46 Qz177e Qz1e47 Qz1e48 Qz11fa Qze55.
-Import Qz17c7 Qze51 Qz13e7.
-Import Qz15c6 Qz15c4 Qzf0b Qzd6b Qz1554 Qz15bb Qzd68 Qz15c7 Qz154e.
-
-Import Qz18ae Qz175c Qz18e9 Qz1759.
-Import Qz14f3 Qz18e8 Qz1756 Qz18b4 Qz18b5 Qz1e49 Qz1757.
-Import Qz1e4a Qz1e4b Qz1e4c.
-Import Qz15be Qzd65 Qz14e8 Qz14e7 Qz14f1 Qz14be Qz14ef Qz1514 Qz14d5 Qz1430 Qz1429 Qz15bf Qz2f5 Qz19d Qz2ff.
-Import Qz15c0 Qz15c3.
-Import Qz15c1 Qz1427.
-Import Qz1921.
-Import Qz9fd Qzd6c Qzd78 Qz9f7 Qz14ec Qz9fc Qz1444 Qzdea Qz66e Qz67b Qz162 Qz7e Qzdb Qz4b Qz183 Qz1a3 Qz50 Qz17 Qz1d Qz5 Qz3 Qz1 Qz39b.
-Import Qz15fe Qze20 Qzefd Qz15ee Qz171a Qz67c Qz67d Qz5c4 Qz9fa Qzf76.
-Import Qz189d.
-Import Qz1922.
-
-Import Qz15ce Qz15d3 Qz66d Qz67e.
-Import Qz18ac Qz1553.
-Import Qz1e4d Qz1923 Qze1d Qz679 Qze15.
-Import Qz1e4e Qz1e4f.
-Import Qz19b8 Qz19b6 Qz154f.
-Import Qz1e50 Qz1e51 Qz17c6 Qzefa.
-Import Qz18b7 Qz1e5b.
-Import pan_commonProps.
-Import Qz9ec Qz14f7 Qzd5c Qzd46.
-Import Qzd6a Qzd62 Qz14f2 Qz151c Qz14f4 Qz1443 Qzd5f Qzd64 Qz1433 Qz1441 Qzcda.
-Import Qz1552.
-Import Qzdeb Qzdec Qzdee Qz1494.
-Import Qz14e8 Qzd57 Qzdd9 Qz1550.
-Import Qz154f.
-Import Qz1554 Qz1756.
-Import Qzd78.
-
-
-
-
-Import Qz1553.
-Import Qz1a00 Qz19ff Qz166c Qz19e2 Qz15c Qz19d0.
-Import Qz1a01 Qz1759 Qz154e Qz14f1 Qz14f3 Qzd63 Qz1967.
-Import Qz6b1.
-
-
-Import Qz1dd1 Qz1dcf Qz1e43 Qz1d8f Qz1dd0 Qz1dce Qz1dc8 Qz974 Qz5c9 Qz5c7 Qz12 Qz1a62 Qz654 Qz98d.
-Import Qz1a0e.
-Import Qzefa Qz1a0c.
-
-
-Import Qz9fa Qzd77.
-Import Qz1e46 Qz19b6.
-
-Import Qz1e50 Qz1e61 Qz1ed9 Qze89.
-Import Qzefc.
-Import Qz1e5c.
-Import Qz1ee0.
-Import Qz1ee1 Qz1edf Qz1f5c Qz1779.
-Import Qz2c78 Qz2c7b Qz1ee6 Qz1738 Qz1de6 Qz2c79.
-
-Import Qz2c7e Qz2c7d Qz2c7c.
-
-
-Import Qzf0a Qz843.
-Import Qz18bf Qz18c0 Qz18b7 Qz175c Qz18be Qz1599 Qz4c6 Qz4c8 Qz4c5 Qz18c2 Qz12c7 Qz945 Qz17bd Qz13e7 Qz390 Qz5e7 Qz5e8.
-Import Qz5e6 Qz18c3.
-Import Qz18c4 Qz18c7 Qz18c9.
-Import Qz18bb Qzd68.
-Import Qze6.
-Import Qz191 Qz1c92.
-Import Qz3a6 ProtectedGlobal Qz3a5 Qz248 Qz82e Qzd95.
-Import Qz2a5 Qz1014.
-Import Qz18ca.
-Import Qz95b Qza18 Qza4 Qz14f Qz3c.
-Import Qz10a5 Qz2a0.
-Import Qz13dc.
-Import Qz13dd Qz39b Qz10a8.
-Import Qz13de Qzfe6.
-Import Qz141a Qz10a9 Qz638.
-Import Qz141b Qz4c Qz7f.
-Import Qzfe4 Qz684.
-Import Qz63c Qz15f.
-Import Qz141d Qz630.
-Import Qz141e Qz1422.
-
-Import Qz1423 Qz68d.
-Import Qz1424.
-Import Qz1428 Qz1421 Qz141c.
-Import Qz1429 Qz1426.
-Import Qz69c Qz142a Qz142f.
-Import Qz1430.
-Import Qz1432 Qz14bd.
-
-Import Qz14bf Qz149d.
-Import Qz14c0 Qz14af Qz14c1.
-Import Qz14c2 Qz14c4 Qz14c3 Qz14cb.
-Import Qz14d0 Qz14d3 Qz14d7 Qz14de Qz1427 Qz13e5.
-Import Qz14df Qz14b4 Qz14b9 Qz1425 Qz14b8.
-Import Qz14e3 Qz14d1.
-Import Qz14e4 Qz14e5 Qz17e.
-Import Qz14e6 Qz14be Qz14d5 Qz1431.
-Import Qz1968 Qz19b8 Qz18b4 Qz18cc.
-Import Qz14e7 Qz1e42 Qz1444.
-Import Qz1edb Qz1e5d Qz14e9.
-Import Qzd6b Qz6b5 Qz6b3 Qzc30 Qzd6c Qzd66 Qz889.
-Import Qz11fa Qzdea Qzf0b.
-Import Qz1e47 Qz1758 Qz1915 Qz1ad2 Qz1eda.
-Import Qz9c4 Qz994 Qz67a Qz679.
-Import Qz9ed.
-Import Qz9ef Qz9f0 Qz9ee Qz66d Qz66e.
-Import Qz9f1.
-Import Qz9f3 Qz9f5.
-Import Qz9f6 Qz69e.
-Import Qz17c Qz161 Qz67d Qz186 Qz183.
-
-Import Qz9fc.
-Import Qz9f2 Qz6b0 Qz681.
-
-Import Qz1ede Qz1edd Qz1e44.
-Import Qz1da5 Qz1d8e Qz1da6 Qz1da7 Qz1d8d Qz6c4 Qz6af Qz1da8 Qz1da9 Qz1d90 Qz464 Qz16e9 Qz17f5 Qz437.
-Import Qz1daa Qz1dad Qz1d91 Qz1dac.
-Import Qz1dae Qz1dc3 Qz1853 Qzc2d Qz9fd Qz67b Qz680 Qz9f7.
-Import Qz1dc5 Qz1dc6 Qz1dc7 Qz1dc9 Qz1dca Qz52 Qz4b3 Qz50 Qzdf8.
-Import Qz1dcb Qz6c3 Qz4c9 Qz6c6 Qz2f5 Qz352 Qz5c4 Qz2bf Qz4c7.
-Import Qz1dcc Qz17c7 Qze1d Qz177a Qzd60.
-Import Qz1dcd Qz1de7 Qz1de8 Qz1de9 Qz1def.
-Import Qz1e0e Qz1e07 Qz1e08 Qz1e0a Qz5dd.
-Import Qz1e0c.
-Import Qz8c Qz1ad Qz3ac Qz2f9 Qz7 Qz4bf Qz1804.
-Import Qz10f1 Qz4be Qz16d2.
-Import Qz180a Qz1801 Qz16c9 Qz46c Qz320 Qz46b Qzcb0 Qz194.
-Import Qz16d4 Qz8bb Qz16c8.
-Import Qz180d Qz16c6.
-Import Qz180f Qz1810 Qz1015.
-Import Qz1811 Qz1812.
-Import Qz180b Qz180c.
-Import Qz1e0f Qz1e10 Qz1813 Qz16d7 Qz16d0 Qz180e Qz5ea Qz5eb Qz5f7 Qz16c7 Qz3ff Qzee6 Qz1250 Qz1918 Qz484 Qz482.
-Import Qz117c Qz5 Qz3 Qz7e Qz19d Qz31f Qz1a3 Qz4b Qz2b7 Qz2ff Qz16e4 Qz1c84 Qz5e4 Qz100d Qz1680 Qz1a2 Qz1c8d Qz1c8a Qz1c8e Qz162 Qz46 Qz1247 Qz1 Qzdb.
-Import Qz1c81 Qz1c80 Qzfb8 Qz100e Qz3b6 Qz16b1 Qz17 Qz1686 Qze5 Qz16e1 Qz168c Qz1c91 Qz1c7b Qz3e Qz4d Qz316 Qz13a5 Qz101c Qz63.
-Import Qz634 Qz93e Qz5d9 Qz5f9 Qz5da Qz5db Qz40a Qz126e Qz2f4 Qz431 Qz1c93.
-Import Qz434 Qz5e2 Qz1d Qz43a Qz436 Qz22 Qz435 Qz400 Qz5dc Qz78e.
-Import Qz466 Qz1233 Qz195d Qz51 Qz45b Qz45f Qz1e03 Qz1e04 Qz1df0 Qz1df1 Qz93f Qz2b8.
-Import Qz1e12 Qz1e11 Qz1e05 Qz1e06.
-
-Import Qz1dfb Qzee6 Qz1dff Qz1e02 Qz1dfe Qz3b0 Qz1df7 Qz1df9 Qz1c8f Qz1c78 Qz1c77 Qz1c8c.
-Import Qz177a Qzfb8 Qze1d Qz866.
-Import Qzefd Qz657 Qz17c2 Qzd78 Qz9fa.
-Import Qz19f7 Qzd66 Qz183 Qz1627 Qze7e.
-Import Qz431 Qz1233.
-
-Import Qz29d Qz99a Qz6b7 Qz634.
-Import Qz1e0c Qz1da5 Qz1da6 Qz1e44 Qz1e61 Qz1e60 Qz1d91 Qz1de8 Qz6c4 Qz1e66 Qzdf9 Qzd57 Qzd59 Qz437 Qz9ec Qzced Qz5da Qzdfe Qzd62.
-Import Qz1e67.
-Import Qzca7 Qz5eb Qz9e6 Qz9e2 Qz46c.
-Import Qz1bf.
-Import Qz1017 Qz126e Qz93e Qz100e Qz100d Qz101c.
-Import Qz1dc8 Qz10c6 Qz1de4 Qz195d.
-Import Qz1de5 Qz3c Qz486 Qz30c Qz16db.
-Import Qz5f2 Qz1dac Qz1deb Qz320 Qz46b Qz1738 Qz1dea.
-Import Qz1250.
-Import Qz1ee0 Qz1dec Qz17c7 Qz1a0e Qz1a0c.
-Import Qzd6c Qzd6b Qz889 Qz6b0 Qzd64 Qzd63 Qzd68.
-Import Qz1ee3 Qzca8 Qz9ed Qz9e5 Qz5ea Qz99b Qz1db0.
-Import Qz1ee5 Qz1ee2 Qz1e03 Qz1dcd Qz1b65 Qz1247 Qz1eda Qzf0a Qz843 Qz19b6.
-Import Qz1d90 Qz6af Qz9fd Qzd60 Qz9f7 Qz5c4.
-Import Qzd65.
-Import Qz1ede Qzdea.
-Import Qz5e6 Qz1853 Qz13e7 Qz17f5 Qz17e Qz191.
-Import Qz82e Qz465 Qz387 Qz6f.
-Import Qze6.
-Import Qz3e Qz16d1 Qzd95.
-Import Qz2a0 Qz2f9 Qz199 Qz66d.
-Import Qz2500 Qz1c92 Qz1c93.
-Import Qz1e5c Qz1e4f.
-Import Qz1ee1 Qz2c7f.
-Import Qz2c80 Qz1dce Qz1758.
-Import Qz6cd Qz973 Qz974 Qz97f Qz19b Qz1c8 Qz97b Qz97e Qz983 Qz6de Qz97c.
-Import Qzd0c Qzeb2 Qzeb1 Qzeb0 Qzeb3.
-Import Qz249 Qzae9 Qz684 Qza12.
-Import Qz18ca Qz5f Qz2ac Qz4ff Qz6cf Qz484 Qz482 Qz481 Qz63 Qz17 Qz466 Qzf0b Qz18be Qz1599 Qz67b Qz18b7 Qz175c Qz18b4 Qzc2d Qzc30 Qz46 Qz2b7 Qz2ff Qz22 Qz6cc.
-Import Qz4c9 Qz18d4 Qz464 Qz50 Qz18c0 Qzdf8 Qz18e4 Qz954 Qz17bd Qz1a2.
-Import Qz9b7 Qz45f Qz972 Qz18c5.
-Import Qz18e5.
-Import Qz468 Qz350 Qz463 Qz467 Qz461 Qz45b Qz7e Qz19d Qz31f Qz2f5 Qz352 Qz39b Qz2ee Qz944.
-Import Qz5 Qz1 Qz4a.
-Import Qz51 Qz52 Qz3.
-Import ProtectedGlobal.
-Import Qz1b Qz150 Qze5 Qz49 Qz4d Qzdb.
-Import Qz2c81 Qz18e6 Qz1ee4 Qz945 Qz2a5.
-Import Qz31a Qz1840 Qz316 Qz5dc Qz78e Qz5dd Qz5db Qz40a Qz5d9.
-Import Qz31c Qz1d Qz5e3 Qz43b Qz43c Qz1ad Qz319 Qz2f4 Qz12c7 Qz9ff Qz1a3 Qz4b Qz162.
-Import Qz1ee6 Qz1de6.
-Import HostMemory.
-Import Qz1bd2 Qz1bd1 Qz1bcf Qz1c6 Qz2c4 Qzf44 Qzfc9 Qz944 Qz100a.
-Import Qz1bd3 Qz45f Qzedb Qz10c9.
-Import Qz3a3.
-Import Qz25 Qz1b Qz3e Qz4c Qza5 Qz6f Qz3c Qz60 Qz49 Qza8 Qz131 Qz2a0.
-Import Qz3f8 Qz26 Qz387 Qz6.
-Import Qz3f9 Qz14f Qz19f Qz29f.
-Import Qz29a Qz29c Qz29b Qz2a5 Qza3 Qz7f Qz4d.
-
-Import Qz3fd.
-Import Qz3fe Qz3ff Qz3b2 Qz3af Qz3b0 Qza6 Qz17e.
-
-
-Import Qz1bd4 Qz4ef Qz3ac Qz1ad Qz2f9 Qz50e Qzfb9 Qz16ac Qz100e Qz1bce.
-
-
-Import Qzfb8.
-
-Import Qz72 Qz3ce Qz4f8.
-Import Qzed7 Qz1197 Qz1c0a Qz1be5 Qz1bbd Qz1c12 Qz1403 Qz13ce Qzf95 Qz113c Qz1bb9 Qzed6 Qz1c0b Qz4e9 Qz1c03 Qz45.
-Import Qzf17 Qz115f.
-Import Qz1155.
-Import Qz483.
-Import Qz16a0.
-
-Import Qz18cb Qz1757.
-Import Qz1e51.
-Import Qz1edf Qz19b8.
-
-Import Qz18ea Qz1e24 Qz18be Qz1599 Qz18b4.
-Import Qz2c83 Qz2c82 Qz1e25 Qzefd Qz1e61 Qz1553 Qz18ac Qz1441 Qz19b6 Qz1a0c.
-Import Qz1d91 Qz1e44 Qz1853.
-Import Qzf0b.
-Import Qz599 Qz9fa Qz9f8.
-Import Qzda0 Qzd9b Qze0f Qzd6c Qze15 Qze1d Qze14 Qzd78 Qzda9 Qz849.
-Import Qze54 Qzdec Qzdeb Qzdea.
-Import Qz2c84 Qze55 Qzf0a Qz843 Qz1ad2 Qz1bf9 Qz18bb Qze5.
-
-Import Qz1736 Qz1545 Qz1543 Qz14be Qz154e Qz14f2 Qze63 Qzc2d Qzc30 Qzd66 Qz6b3 Qzd63 Qz6b0 Qzd64 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz183 Qz50.
-Import Qz14e8 Qz14e7 Qz151b Qz14d5 Qz13e7 Qz151c Qz1557.
-Import Qz1823 Qz1822 Qz14f4 Qz9f7.
-Import Qz17fc Qz1513 Qz156a Qz1521 Qz157b Qzcfd Qzae8 Qzae6 Qz1562.
-Import Qz994 Qz66d.
-Import Qz1871 Qz1873 Qz1872 Qz161.
-Import Qz1882 Qz1881 Qz1880 Qzd65 Qzf76 Qz1444 Qz6b1 Qz889.
-Import Qz680 Qz98f Qz69b.
-Import Qz679 Qz67c.
-Import Qz990.
-
-Import Qz69e Qz52c Qz681.
-
-
-Import Qz992 Qz684.
-Import Qz1e5d Qz1eda Qz14e9 Qz1edc Qzefa.
-Import Qz1edd Qz1edb.
-Import Qz1ee5.
-Import Qz1ede.
-Import Qz1d6b.
-Import Qz1153 Qz1160.
-Import Qz9f2.
-Import Qz1e47 Qz2c85 Qz1d73 Qz1154 Qzdf9.
-Import Qz2c86 Qz2c87 Qz993.
-Import Qz1161.
-Import Qz5ea Qz1dcd Qz1de7 Qz1de8 Qz1de9 Qz1def.
-Import Qz1e5e Qz18e4 Qz954 Qz1918 Qzee6 Qz31a.
-Import Qz1e5f.
-Import Qz442 Qza4.
-Import Qzfdb Qz109e Qzfe2 ProtectedGlobal Qz5fa.
-Import Qz1e0d Qz1e0c Qze7e Qz866 Qz8c Qz659.
-Import Qz1df1 Qz1e12 Qz1da7 Qz1da6 Qz1c93 Qz100d Qz6c4 Qz1dac.
-
-
-Import Qzd0f Qzfd9 Qz400 Qz638.
-Import Qzfda Qz10a1 Qzfe3 Qz435 Qz4b8.
-Import Qzc7e Qz10c0 Qz10a2 Qz10a3 Qz10eb.
-
-
-Import Qz1ee4 Qz18ca.
-Import Qzcea Qzce9 Qz9be Qz9bc Qz5d6 Qz9bf Qzc97.
-Import Qz890.
-Import Qzd18 Qz1ee6 Qzcec.
-Import Qz1ee7.
-Import Qz5e3 Qz5e5.
-Import Qz5e2.
-Import Qz6a3 Qz6a2 Qz3fa Qz3fc Qz7 Qz481 Qz482.
-
-
-Import Qz6de Qz4d6 Qzd14 Qz4c6 Qz46.
-Import Qz6ba Qz322 Qz4c9 Qz6cf Qz484.
-
-Import Qz46c Qz46b Qz320 Qz3a5 Qz4cb Qz63 Qz1 Qz99b Qz5f5.
-Import Qz1d92 Qz10b5 Qzd13 Qzd10 Qz2f0 Qz65a Qz10b4 Qz10a4 Qz19b Qzfdf.
-Import Qz977 Qzfd8 Qz2c8.
-
-
-Import Qz1e13.
-Import Qz440 Qz6da Qz4ac Qz2f6 Qz38f Qz43b Qz441 Qz444.
-Import Qz6db Qz6d1 Qz6d8 Qz9e0.
-Import Qz1da2 Qz18e6.
-Import Qz1da3 Qz6ca.
-Import Qzd0e Qz4ce Qz5db Qz5d9.
-
-Import Qz634 Qz5f9 Qz62f.
-Import Qz4b3 Qz52 Qz464 Qz2b7 Qz466 Qz461 Qz51 Qz2b8 Qz4c1.
-Import Qz5eb Qz5ec Qz43e Qz6b5 Qz46a Qz196.
-Import Qz6b6.
-Import Qz6bf Qz4c8.
-Import Qzdb Qz5da Qz6b7 Qz2a3 Qzd0c Qzafd Qz9e2 Qz99a Qzaea Qz6c0 Qz5e9 Qz6b8 Qz4d1.
-Import Qz9c3 Qz9b8.
-Import Qzea5 Qz12ff Qz12f9 Qzc31 Qz9ae Qzc77 Qz31c Qz40a Qz9e4 Qz3 Qz431 Qz2ff Qz436 Qz891 Qzc61 Qzea7.
-Import Qz6cb.
-Import Qz5f2 Qzb19 Qz191 Qzd15 Qz2f4.
-Import Qz18d0.
-Import Qz975 Qz9b7 Qz2f5 Qz97b Qz6c5 Qz437 Qz22 Qz39b Qz17 Qz6cc Qz9e3 Qz60f Qz13b9 Qz19d Qz63b Qz31f Qz7e Qz1a3 Qz5 Qz162 Qz45b Qz1d Qz1a2 Qzd0d Qzd17 Qz13ba Qz4b Qzd19.
-Import Qz1e14 Qz13bb Qz97c Qz983 Qz97e Qz5f.
-Import Qz1e15.
-
-Import Qze5.
-Import Qz2c88 Qz97e.
-Import Qz1e16 Qz1ee8.
-Import Qz18e7 Qz18ea Qz18ec Qz18ac Qz67e Qzd6b Qzd68 Qzd62 Qzd0f Qzc30 Qz6b0 Qz6b5 Qz889 Qz46 Qz67b Qz183.
-Import Qz18c8 Qz18c5 Qz654 Qz320 Qz6b8.
-Import Qz1c1 Qz2ee Qz96e Qz180.
-
-Import Qz2c86 Qz18ed Qz973 Qz972.
-Import Qz18d3 Qz9b7 Qz466 Qz461 Qz464 Qz52 Qz50 Qz45f Qz45b Qz4b3 Qz17 Qz1d Qz19d Qz2ff Qzde9 Qz162 Qz18a4 Qzf0b Qz13e7 Qz1 Qz5 Qz3 Qz63 Qz18e6 Qz18e4 Qz954 Qz18ca Qz945 Qz2a5 ProtectedGlobal Qz482 Qz12c7.
-Import Qz2c8a Qz2c89.
-Import Qz2c8b Qz18d4.
-Import Qz18c0.
-Import Qz1e68.
-Import Qzee8 Qz4b Qz337 Qz7f Qz431 Qz48 Qz49 Qz2a8 Qz2f4 Qz976 Qz93f.
-Import Qz7e Qz1a3 Qz31f Qz942 Qz2f5 Qzdb Qz3e Qz2b8 Qz1a2 Qz2f9 Qz2b7.
-Import Qz2c8c Qz2c8d Qz1de6 Qz1c13 Qzfb8.
-Import Qz51 Qz3c Qz1b Qz30c Qz1853 Qz9ff Qz1250.
-Import Classical_Prop FunctionalExtensionality PropExtensionality.
-
-Import Qz2c8e Qz2c91 Qz482 Qz1edf Qz1d9a Qz2c8c Qz1a2 Qz1250.
-
-
-Import Qz973 Qz972 Qz5cd Qz5c5 Qz5c4 Qz562 Qz5c7 Qz186 Qz5c9 Qz5bb Qz2f4 Qz866 Qz4c1 Qz1c1 Qz51 Qz2b7 Qz45b.
-Import Qz2c92 Qz2c86 Qzf76 Qz974 Qz1ad2 Qz2c84.
-Import Qz6c4 Qz12b5 Qz1918 Qze85.
-Import Qz100d.
-Import Qz18b7 Qz175c Qz18b4.
-Import Qz2c79 Qz1ede Qz1758.
-Import Qz1dc9 Qz1de6.
-Import Qz2c78 Qz1de5.
-Import Qz46c.
-Import Qz2c93 Qz1dca Qz1dc7 Qz18c0 Qz9ff.
-
-Import Qz2500.
-Import Qz1a6f Qz48c Qz44f Qz13c6 Qzdf8 Qz1c8.
-Import Qz2bf Qz489 Qz2b8 ProtectedGlobal Qz2a5 Qz7f.
-Import Qz1a6d Qz684 Qzefc Qz114d Qz14f Qza4 Qzf4b Qz183 Qz4d.
-Import Qz7 Qz3fc Qz3fa Qz6a3 Qz400 Qz6a2 Qz3fe Qz39b Qz17ab Qz9fd Qz9f7 Qzdea Qze1d Qze55 Qz843.
-Import Qz96.
-Import Qz13e7.
-Import Qz2501 Qz1e8d Qz1853.
-Import Qz1d Qz3 Qz5 Qz7e Qz19d Qz1a3 Qz17 Qze5 Qzf4e Qz1e85 Qz1e86 Qz93e Qz60 Qz8c Qz82e Qz65a.
-Import Qz1a71.
-Import Qz1e87 Qz1e89 Qz1e8a Qzde9 Qz50 Qzdb Qz324 Qz1 Qz2ff Qz4b Qz162 Qz46 Qz1e88.
-Import Parameters.
-
-Import Qzde7 Qzde8.
-Import Qz2c94 Qz1e8b.
-Import Qz63b.
-Import Qz2c8b Qz2c8a.
-Import Qz1757 Qz18a1 Qz18a4 Qz18a5.
-Import Qz18b1 Qz18af Qz18ae Qz18ef Qz18ea Qz18a9 Qz18f0 Qz18f1 Qz18f2 Qz18ad Qz67e.
-Import Qz18f3 Qz65a Qz18f4 Qzd70 Qzde9.
-Import Qz1e77.
-Import Qz1922 Qz1642.
-Import Qz1a65 Qz2c82.
-Import Qz14a5 Qz1444 Qz13e7 Qz1441.
-Import Qz151c Qz1544.
-Import Qz18cb Qz175c Qzf0b Qzd6b Qzd6c Qzd62 Qzd68 Qz1545 Qz1543 Qz1759.
-Import Qzdea Qzd66 Qz151a Qz13e6 Qz1753 Qz2ff.
-Import Qz11fa Qz1553 Qz18b4 Qz1758.
-Import Qz18b6 Qz18b5 Qzd78.
-Import Qz18cc Qz1e23 Qz18ac Qzefd.
-Import Qz2c84 Qz2c95 Qz1e24 Qzf76.
-Import Qz2c86.
-Import Qz2c85.
-Import Qzd83.
-Import Qz2c96 Qz2c92.
-Import Qz17 Qz183 Qz161 Qz68b Qz19d Qz123 Qz3 Qz5 Qz689 Qz159 Qz1 Qzdb.
-Import Qz7e Qz1d Qz1a3 Qz6aa Qz465 Qz461 Qz50 Qz3e Qz8c.
-Import Qzd84 Qz684 Qz131 Qzdd5 Qz191 Qz4be.
-Import Qz682 Qzd57 Qz46 Qz4d.
-Import Qz45 Qzdd6.
-Import Qzdd7 Qz3c.
-Import Qzc2c Qz15f Qz14f Qzddc Qz162 Qz93 Qz17e Qzdd8.
-
-Import Qzdd9 Qzddd Qz196.
-Import Qzdde Qz9b4.
-Import Qz18f8 Qz18bb.
-Import Qz1a64 Qze55 Qze1d Qz15ee.
-Import Qzddf Qz1e76.
-Import Qz2c97 Qz1e72.
-Import SiteEm Qzfd1 Qzfce Qz441 Qz440 Qz444 Qzee9 Qz2f4 Qz942 Qzfd3 PlacedSites Qzef5 Qz943 HandlerFam3 Qzef4 Qzfd4 Qz2f5 Qzfc5 CoreSites2 Qzfa0 Qzfc0 Qzee1 Qzee5 Qzee4 Qz1be Qzfc6 Qzfc7 Qz944 Qz45b Qz4b Qz5f Qz63 Qz2f9 Qz93e Qz4bf Qz100d Qzfb2 Qzfb1 Qz11f Qzfa8 Qz7f Qz1a6 Qz1a8 Qz106 Qz464 Qzfba Qzfbb Qzfb8 Qzfb9 Qz1a2 Qz51 Qzf9c Qze4 Qze2 Qzf9b Qzfa6 Qz152 Qz2e4 Qz941 Qz64 Qz100e Qz1016 Qz1017 Qz1018 Qz101a Qz3fe Qz3fc Qz3fa Qz7 Qz39b Qz101b Qzfbc Qz1015 Qz1a4 Qza4 Qz100b Qz100c Qzfd2 Qzfcc CoreSites3 Qz49 Qz2a0 Qz100a Qz2b8.
-Import Qz18ed.
-Import Qz466.
-Import Qz4b3.
-Import Qz2c89 Qz18d4 Qz18c0 Qz9ff.
-Import list rich_list.
-Import Qz124f Qz1242 Qz196 Qz976 Qz5e5 Qz50b.
-Import Qz2c8a Qz2c8b Qz2c89.
-Import Qz2c8d.
-
-Import Qz1250.
-Import Qz1e5e Qz1d92 Qz18e4 Qz954 Qze7e Qz484 Qz1918 Qz45b Qzee6 Qz31a Qz40a.
-Import Qz1c87 Qz1e6f Qz1e73 Qz4c1 Qz866.
-Import Qz1e8c Qz1e86 Qz1e8d.
-Import Qz31f.
-Import Qz4c7.
-Import Qz6c4 Qz6c1 Qz6c0 Qz3d0.
-Import Qz1c7b Qz16ac.
-Import Qz2f4 Qz436 Qz1d.
-Import Qz431 Qz435 Qz400 Qz437 Qz0 Qz5e2 Qz434.
-Import Qz441 Qz62f Qz60f Qz5f Qz5f2 Qz5da Qz43c.
-Import Qz1e8f Qz1c85 Qz1e8e.
-Import Qz2a0 Qz3 Qz1 Qz46 Qz191 Qzc43 Qz17 Qz63 Qz2ff Qz58 Qz50 Qz19d Qz7e Qz684 Qz1a3 Qz162 Qz1a2 Qz8c Qz2b7 Qz4b.
-Import Qz5.
-Import Qz117e.
-Import Qz2a5 Qz2f9 Qz3e.
-Import Qz2c9a Qzde9.
-Import Qz1e74 Qz2c99.
-
-Import Qz2c9b Qz2c9c Qz2c98 Qz1dc9 Qz2c93 Qz101c.
-Import Qz2c78 Qz1de5 Qz1247.
-Import Qz2c9d Qz2c9e Qz2c8f Qz2c90 Qz2c91.
-Import FunctionalExtensionality PropExtensionality.
-Import Qz2c8f.
-
-Import Qz1fe6 Qz6d2 Qz38f Qz17cc Qz18be.
-Import Qz2f0 Qz2c9 Qz73e Qz9d5 Qz9c1 Qz60f Qz5f Qz2f7 Qz9d6 Qz9df Qz4b9 Qz2ec Qz4b7 Qz2b2 Qz4d0 Qz6d7 Qz2a3 Qz196 Qz4ba Qz2ee.
-Import Qze5 Qz2b4.
-Import Qzfdd Qzd06.
-Import Qzea5 Qz891.
-Import Qz1fe7 Qz9e0 Qzd18.
-Import Qzce7 Qzce4 Qzcdb Qzcd2.
-Import Qzce5 Qzce6.
-Import Qz9f6 Qzcef.
-Import Qzd24.
-Import Qzd55 Qzd5b.
-Import Qz7f.
-Import Qza4 Qz3b1 Qz3b5 Qza17 Qz3ac Qz3ab Qz63 Qz2a6 Qz195 Qz60.
-Import Qza18 Qza19 Qza1c Qz3c Qz1b.
-Import Qzd4c Qzb24 Qz2a0 Qzd01 Qz9f3 Qzcf6.
-Import Qzd4d Qzd50 Qzd1e Qzd23 Qz9bd Qzd09 Qzcf4 Qz2ff Qzd53.
-Import Qz4d1 Qz9b7 Qz9ee Qzcdf.
-Import Qzae8 Qz9c3 Qzcee.
-Import Qz9b6 Qz9d3.
-Import Qzcf2 Qz9f2.
-Import Qzd5c Qzd54 Qzcf3 Qzd63 Qzd64 Qzd6b.
-Import Qz2c9f Qz1e44.
-
-Import Qz1e65 Qz1db0 Qzced Qz9e2 Qz9e5 Qz31f Qz5db Qz5d9 Qz1ba7 Qz1ba8 Qz437 Qz22.
-Import Qz6b5 Qz9ec.
-Import Qz29d Qz3 Qz2f5 Qz46b Qz99a Qzd57 Qz99b Qz17 Qz19d Qz7e Qz9b3 Qz40a Qz5f2 Qzd58 Qz46c Qz1a3 Qz5 Qz1d Qzd56 Qz6b7 Qz634 Qz9b4 Qz1a2 Qz8c Qz4b.
-Import Qz1e68 Qz18f8 Qz18a4 Qz1e8c Qz1e73 Qzd68 Qz18f3 Qz19b6 Qz19b8 Qz1757 Qz1a64 Qz67e Qzd6c Qz39b.
-Import Qz1e66 Qz1502 Qzd59 Qz1ee6.
-
-Import Qz1fec.
-Import Qz2c74.
-
-Import Qz2c77.
-Import Qz1873 Qzd70 Qz161 Qzd6a Qz889 Qz6b0 Qz6b1 Qzd66 Qz183 Qz9fd Qzc2d Qzde9 Qz162 Qz46 Qz6b3 Qzdb Qz1 Qz50.
-Import Qz2c7c Qz1000 Qzdc8 Qz2c70.
-Import Qz2c7e Qz2c7d.
-Import Qz2ca0 Qz18ad.
-
-Import Qz2ca5 Qz2ce5 Qz2cae Qz2ca3 Qz2ca4.
-Import Qz2ce6 Qz2ce8 Qz2ce7.
-Open Scope N_scope.
-
-
-(* SetDelegationSiteRd with LogArr read from the floors4 scan: no delegation residual; bb51 consumes the shared warming package. *)
-Theorem set_delegation_of_rd2 input ctxt s0 k lower:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start(lower+1) ->saved_pair_words Qz1d.entry_call start(lower+1) ->
-invoke_helper_named_s6(strlit "set_delegation")start(lower+1).
-Proof.
-intros D start U P p s child msg bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR Rp Prep Ts Act Fr K Lp Sc Recip en V E site args Here.
-intros s1 body ls rt r t1 At P1 Enter Run Flow.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
-assert(AtP:reached Qz1d.entry_call start preparation p)by exact(reached_trans _ _ _ _ _ _ Rp(preparation_is_reached p)).
-pose proof(path_mapped _ _ _ _ M AtP)as Mp.
-pose proof(reached_trans _ _ _ _ _ _ AtP V)as Ren.
-pose proof(path_mapped _ _ _ _ M Ren)as Men.
-pose proof(path_mapped _ _ _ _ Men At)as Ms1.
-assert(Fn:FLOOKUP guest_table(strlit "set_delegation")=Some([],(deleg_body,One)))by(vm_compute;reflexivity).
-pose proof Enter as(vs & Args & Look & Tick).
-pose proof(mapped_body _ _ _ _ _ _ _ _ _(proj1 Ms1)Fn Look)as Shape;subst body.
-assert(Rcall:reached depth_prepare en deleg_body(set_locals ls(dec_clock s1))).
-{ eapply reached_child;[exact At|];destruct site;cbn[calls_here]in Here;try contradiction;destruct Here as[-> ->];eauto using called_run,bound_run. }
-set(call:=set_locals ls(dec_clock s1))in *.
-assert(Same:memory_globals call=memory_globals p)by exact(eq_trans(delegation_reached_memory en call(proj1 Men)Rcall)E).
-pose proof(path_mapped _ _ _ _ Men Rcall)as Mc.
-assert(DomC:memaddrs call=memaddrs p)by(rewrite(proj2 Mc),(proj2 Mp);reflexivity).
-assert(BeC:be call=be p)by(rewrite(reached_be _ _ _ _(reached_trans _ _ _ _ _ _ Ren Rcall)),(reached_be _ _ _ _ AtP);reflexivity).
-destruct Sc as(bs & pl & rows & n & bo & arr & tx & log & buf & ws & dir & floor & packet & stop & fence & first & owns & S & Ix & B88 & Pk & Cover & Opk & BsA & ArrF & Jp & StP & RdP & JbP).
-assert(Own:owns fence(w2n first-w2n fence))by exact(Cover fence(w2n first-w2n fence)(or_intror(conj eq_refl eq_refl))).
-assert(BsO:owns bs 80)by(apply Cover;left;left;left;auto).
-assert(TxO:owns tx 72)by(apply Cover;left;right;auto).
-pose proof(registered_scan_same_data p call _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ owns Mp(f_equal fst Same)(f_equal snd Same)DomC BeC Own(conj S Ix))as ScanC.
-assert(ActC:FLOOKUP(globals call)(strlit "ev")=Some(ValWord child))by(rewrite(f_equal snd Same:globals call=globals p);exact Act).
-assert(Rd:eval call authorization_msg=Some(ValWord msg)).
-{ apply(frame_slot_read call child 112 msg ActC(scalar_frame_access call child 112 Mc Fr ltac:(lia)eq_refl)).
-unfold gas_cell;rewrite(f_equal fst Same:memory call=memory p);exact K. }
-pose proof(evaluate_clock _ _ _ _ Prep)as Tps.
-assert(RecC:ordinary_recipient_cells call msg bs).
-{ destruct(Recip bs pl rows n bo arr tx log buf ws dir floor packet(w2n stop-w2n packet)fence first owns S)as(ptr & L & Hh & A & B).
-exists ptr;unfold gas_cell in *;rewrite(f_equal fst Same:memory call=memory p);auto. }
-assert(Kind:exists raised ret,r=preparation_outcome raised ret).
-{ destruct r as[[| | | |v|tag v|event]|];try contradiction;[exists false,v;reflexivity|cbn[finish_or_error]in Flow;subst tag;exists true,v;reflexivity]. }
-destruct Kind as(raised & ret & ->).
-destruct(authorization_loop_cut call t1 raised ret bs pl rows n bo arr tx log buf ws dir floor packet(w2n stop-w2n packet)msg fence first owns
-Mc ScanC Own Rd RecC Run)as(written & second & stop2 & head & last & te & ben & auths & count & r2 & CutBody).
-pose proof CutBody as(H & Base & Order & St & New & Sg & Fg & Site & Ev & Good & Clock & End & _ & _ & _ & _ & Wh & Sh & _).
-assert(Pcall:prep_links call bsR plR rowsR nR boR arrR txR logR(BuilderKeyBuffer bufR)msg fenceR firstR child).
-{ apply(prep_links_move s1 call _ _ _ _ _ _ _ _ _ _ _ _ _ Fr eq_refl eq_refl eq_refl(fun a _ _=>eq_refl)P1). }
-pose proof St as(hh & aa & Hh & Alh & Limh & _).
-pose proof(prep_links_written call head bsR plR rowsR nR boR arrR txR logR(BuilderKeyBuffer bufR)msg fenceR firstR child written hh Pcall Fg H Hh Alh Limh Fr)as Phead.
-assert(T1:clock s<=clock t1)by exact(reached_subrun_clock _ _ _ _ _ _ _ _(reached_trans _ _ _ _ _ _ V Rcall)Prep Run).
-assert(Rhead:reached Qz1d.entry_call start authorizations_loop head)by exact(reached_trans _ _ _ _ _ _(reached_trans _ _ _ _ _ _ Ren Rcall)Site).
-destruct(authorization_catalog_at_loop_head call head bs pl rows n bo arr tx log buf ws dir floor packet stop msg fence first written stop2 owns
-Mc(proj1 ScanC)(proj2 ScanC)B88 H Fg(proj1 New)(proj1(proj2 New))(proj2(proj1(proj2(proj2 New)))))as(Directory & _ & Lookup & IndexCover).
-pose proof(authorization_layout_initial written second bs pl rows n bo arr tx log buf ws dir floor packet stop msg fence first owns head stop2 Base
-(authorization_tables_initial head written second stop2 Base Order St New)(proj1 New)Directory Lookup IndexCover)as InitialLayout.
-set(watch:=fun a:word 64=>a=(child+n2w 112)%w \/a=(child+n2w 168)%w \/a=(child+n2w 176)%w \/a=(msg+n2w 152)%w \/a=(msg+n2w 160)%w).
-assert(Outside:forall a,watch a ->w2n a+8<=w2n written \/w2n heap_limit<=w2n a).
-{ pose proof(proj1 Pcall)as(hpR & _ & _ & _ & HR & _ & _ & _ & _ & _ & MsgR & TopR & _).
-assert(Ew:hpR=written)by(pose proof H as Hc;unfold heap_ptr_at in HR,Hc;rewrite HR in Hc;injection Hc as ->;reflexivity);subst hpR.
-pose proof(proj1 Fr)as Lw;change(w2n heap_limit<=w2n child)in Lw;pose proof(proj1(proj2 Fr))as Up;change(w2n child+280<=2965299200)in Up.
-intros a[->|[->|[->|[->| ->]]]].
-1-3:right;rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia.
-all:left;rewrite frame_slot_offset by(pose proof(w2n_lt written);lia);lia. }
-destruct(deleg_attempt_floors input ctxt s0 k call D(reached_trans _ _ _ _ _ _ Ren Rcall))as(st & bsF & wsF & Vst & FromSt & Room & Sp & Keys).
-assert(Pre:owns(n2w 88)(w2n bs+80-88))by exact(Cover _ _(message_prefix_region bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first)).
-assert(BsW:w2n bs<=w2n written).
-{ pose proof(proj1(proj1 ScanC))as(hw & _ & _ & _ & Hw & _ & _ & W1 & W2 & W3 & W4 & W5 & _).
-pose proof(warm_heap_unique _ hw written Hw H)as Ew;subst hw;lia. }
-assert(Jcall:FLOOKUP(globals call)(strlit "journal")=Some(ValWord log))by(rewrite(f_equal snd Same:globals call=globals p);exact Jp).
-assert(Scall:storage_before call tx fence).
-{ apply(carried_storage_before p call tx fence StP DomC);[rewrite(f_equal snd Same:globals call=globals p);reflexivity|intros a _ _;exact(f_equal(fun m=>m a)(f_equal fst Same))]. }
-pose proof JbP as LogArr.
-pose proof(proj1(proj1 ScanC))as(hc9 & os9 & fs9 & wr9 & Hc9 & Alc9 & Limc9 & BsTx9 & TxF9 & FM9 & MF9 & FH9 & Gbs9 & Gts9 & _ & _ & _ & _ & _ & Bounds9).
-destruct(tail_transaction_floor input ctxt s0 k st deleg_body call bs tx D Vst FromSt Gbs9 Gts9 BsTx9)as(log0 & KL9 & LT9 & Jst9).
-assert(KeepJ:forall key p0 u0,fixed_journal_global key ->reached initialized_attempt_tail st p0 u0 ->FLOOKUP(globals u0)key=FLOOKUP(globals st)key).
-{ intros key0 p0 u0[Stable All]R0;exact(proj2(reached_keeps_key _ _ All _ _ _ _(path_code _ _(proj1 M)_ _ Vst)Stable R0)). }
-destruct journal_globals_fixed as(JournalK & CapacityK).
-pose proof(KeepJ _ _ _ JournalK FromSt)as Kc9;rewrite Jcall,Jst9 in Kc9;injection Kc9 as E09;subst log0.
-assert(BsH9:w2n bs<=w2n heap_limit)by lia.
-pose proof(block_key_above_record bs BsH9)as KLo.
-destruct(initialized_tail_journal start st M(declaration_base _ _ _ D)Vst)as(buf09 & actual9 & stop09 & (Gj9 & _ & Cap9 & _) & _).
-assert(JNames:forall hs,lreach authorizations_loop head valid_authority_body hs ->forall p0 u,reached valid_authority_body hs p0 u ->creation_journal_names u log).
-{ intros hs LexH p0 u R0.
-pose proof(reached_trans _ _ _ _ _ _(reached_trans _ _ _ _ _ _(reached_trans _ _ _ _ _ _ FromSt Site)(lreach_reached _ _ _ _ LexH))R0)as Full.
-unfold creation_journal_names;rewrite(KeepJ _ _ _ JournalK Full),(KeepJ _ _ _ CapacityK Full);repeat split;auto. }
-pose proof(warm_heap_unique _ hc9 written Hc9 H)as Ehc9;subst hc9.
-assert(OwnKb:owns(block_key_address bs)64).
-{ apply Cover;unfold message_table_regions,add_interval,plus_tx_record,withdrawal_block_regions,journal_output_regions,request_output_regions,system_key_region;left;left;right;right;right;left;left;left;split;reflexivity. }
-assert(OwnLog:owns log journal_bytes).
-{ apply Cover;unfold message_table_regions,add_interval,plus_tx_record,withdrawal_block_regions,journal_output_regions,request_output_regions,system_key_region;left;left;right;right;right;left;right;split;reflexivity. }
-destruct(Bounds9 _ _ OwnKb)as(_ & _ & KW).
-destruct(Bounds9 _ _ OwnLog)as(_ & _ & JWl).
-assert(KHi:w2n(block_key_address bs)+64<=w2n tx)by lia.
-assert(KeyArr:w2n(block_key_address bs)+64<=w2n arr+128)by lia.
-assert(JLo:w2n bs+80<=w2n log)by lia.
-pose proof LT9 as JHi;pose proof LogArr as JArr.
-assert(Lay:opened_child_layout p child).
-{ destruct(preparation_returned_open start p(proj1 M)AtP)as(o0 & ls0 & rt0 & child0 & t0 & m0 & Ro & Enter0 & Run0 & Ep & _).
-pose proof(evaluate_clock _ _ _ _ Prep)as Cp;change(clock s<=clock p)in Cp.
-rewrite Ep in Cp;change(clock s<=clock t0)in Cp.
-destruct(opened_root_layout input ctxt s0 k o0 ls0 rt0 t0 child0 lower D U P Ro Enter0 Run0 ltac:(lia))as(_ & Lay0).
-pose proof Lay0 as(_ & Ev0 & _).
-pose proof Act as Act0;unfold active_child in Act0;rewrite Ep in Act0;change(FLOOKUP(globals t0)(strlit "ev")=Some(ValWord child))in Act0.
-rewrite Ev0 in Act0;injection Act0 as E0;subst child0;rewrite Ep;exact Lay0. }
-destruct(initialized_block_nibble input ctxt s0 k st D Vst)as(bs0 & nib & Gb & Gn & RoomN).
-pose proof(path_mapped _ _ _ _ M Vst)as Mst.
-assert(Bs0:bs0=bsF).
-{ pose proof(proj1(Keys initialized_attempt_tail st ltac:(constructor)))as Kb;rewrite Gb in Kb;injection Kb as E0;exact E0. }
-subst bs0.
-assert(Stable:keeps_key nibble_key after_mpt_calls initialized_attempt_tail=true)by(vm_compute;reflexivity).
-assert(NibK:forall p0 u,reached initialized_attempt_tail st p0 u ->FLOOKUP(globals u)nibble_key=Some(ValWord nib)).
-{ intros p0 u R0;rewrite(proj2(reached_keeps_key _ _(proj1 nibble_key_checked)_ _ _ _(proj1 Mst)Stable R0));exact Gn. }
-assert(BsH:w2n bsF<=w2n heap_limit).
-{ pose proof(proj1(Keys _ _(reached_trans _ _ _ _ _ _ FromSt Site)))as Kh.
-pose proof(proj1(proj1 Sg))as(hq & os0 & fs0 & ws0 & Hq & Alq & Limq & BsTx & TxF & FM & MF & FH & Gbs & _).
-rewrite Gbs in Kh;injection Kh as Eb;rewrite<-Eb;lia. }
-pose proof(path_mapped _ _ _ _ M Rhead)as Mh.
-set(J:=fun u:state 64 HostMemory.HostMemory=>(authorization_layout written second bs pl rows n bo arr tx log buf ws dir floor packet stop msg fence first owns u(fun _ _=>False) /\
-(registered_scan_tables u bs pl rows n bo arr tx log buf ws dir floor packet(w2n stop-w2n packet)msg fence first owns /\index_message_separation u msg) /\
-authorization_tables u written second /\forall a,watch a ->memory u a=memory head a) /\
-prep_links u bsR plR rowsR nR boR arrR txR logR(BuilderKeyBuffer bufR)msg fenceR firstR child /\storage_before u tx fence /\tx_rows_ready u tx).
-assert(SameJ:forall x y,mapped x ->memory_globals y=memory_globals x ->memaddrs y=memaddrs x ->be y=be x ->J x ->J y).
-{ intros x y Mx Eq Dm Bm Jx.
-assert(Eo:(fun(b:word 64)(len:N)=>owns b len \/False)=owns).
-{ apply functional_extensionality_dep;intro b;apply functional_extensionality_dep;intro len;apply propositional_extensionality;tauto. }
-assert(Rx:runtime_tables_owning x bs tx msg fence first(fun b len=>owns b len \/(fun(_:word 64)(_:N)=>False)b len)).
-{ cbv beta;rewrite Eo;exact(proj1(proj1(proj1(proj2(proj1 Jx))))). }
-exact(proj1(@joint_same_data_rd _(fun _ _=>False)head x y child written second bs pl rows n bo arr tx log buf ws dir floor packet stop msg fence first owns(fun _ _=>False)
-bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR Mx Pre ltac:(lia)Eq Dm Bm(conj Jx Rx))). }
-assert(ActAll:forall q u,reached authorizations_loop head q u ->active_child u child).
-{ intros q u Rq;pose proof(proj2(reached_keeps_key _ _(proj1 active_writer_table)_ call _ _(proj1 Mc)delegation_keeps_active(reached_trans _ _ _ _ _ _ Site Rq)))as G0.
-unfold active_child;rewrite G0;exact ActC. }
-assert(Shead:storage_before head tx fence).
-{ apply(carried_storage_before call head tx fence Scall(proj1(proj2 Fg))).
-- pose proof(proj1(proj1 Sg))as(hH & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & GtsH & _);rewrite GtsH,Gts9;reflexivity.
-- intros cS LoS HiS;apply(proj2(proj2(proj2(proj2 Fg))));left;lia. }
-assert(Rcall2:tx_rows_ready call tx)by exact(tx_rows_ready_same p call tx RdP(f_equal fst Same)(f_equal snd Same)DomC BeC).
-assert(Rhead2:tx_rows_ready head tx).
-{ pose proof Fg as(_ & DomH & BeH & (hp0 & top0 & Hp0 & Ht0 & Le0) & KeepH).
-pose proof(warm_heap_unique _ hp0 written Hp0 H)as E0;subst hp0.
-apply(tx_rows_ready_low call head tx written top0 Rcall2 H Ht0 Le0 DomH BeH ltac:(lia)).
-intros a Ha;apply KeepH;left;exact Ha. }
-assert(Jhead:J head).
-{ exact(conj(conj InitialLayout(conj Sg(conj(authorization_tables_initial head written second stop2 Base Order St New)(fun _ _=>eq_refl))))(conj Phead(conj Shead Rhead2))). }
-pose proof St as(hh0 & aa0 & Hh0 & Alh0 & Limh0 & _).
-assert(SubA:forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first)packet stop b len ->owns b len).
-{ intros b len[A|(-> & ->)];[exact(Cover b len A)|exact Opk]. }
-assert(Jlast:J last).
-{ refine(run_authorization_site head last r2 J(lower+1)Mh Ev Good ltac:(lia)SameJ _ Jhead).
-intros s2 o2 t2 Lex2 Run2 Flow2 Cut2 Js2.
-exact(selection_site_joint_rd input ctxt s0 k head en p call child written second bs pl rows n bo arr tx log buf ws dir floor packet stop msg fence first owns bsR plR rowsR nR boR arrR txR logR bufR fenceR firstR st bsF wsF nib log hh0(lower+1)
-D Rhead Vst(reached_trans _ _ _ _ _ _ FromSt Site)Ren E Lay(reached_trans _ _ _ _ _ _ Rcall Site)(proj1 Mc)Site U P Room RoomN Sp BsH
-(fun p0 u0 R0=>conj(proj1(Keys p0 u0 R0))(conj(proj2(Keys p0 u0 R0))(NibK p0 u0 R0)))ActAll SubA Fr BsO TxO Own Pre BsA ArrF BsW ltac:(lia)
-OwnKb KLo KHi KeyArr KW OwnLog JLo JHi JArr JWl JNames Wh Sh ltac:(intros Ews;rewrite Ews in Order;lia)ltac:(lia)Hh0 ltac:(lia)Outside
-s2 o2 t2 Lex2 Run2 Flow2 Cut2 Js2). }
-destruct Jlast as(_ & Plast & _).
-exact(prep_links_move last t1 _ _ _ _ _ _ _ _ _ _ _ _ _ Fr(f_equal(@globals _ _)End)(f_equal(@memaddrs _ _)End)(f_equal(@be _ _)End)
-(fun a _ _=>f_equal(fun m=>m a)(f_equal(@memory _ _)End))Plast).
-Qed.
-End Qz2d6d.
-
-Module Qz2d6e.
-Import Qz18ad.
-Import Base Classical.
-Import words alignment.
-Import finite_map.
-Import panSem panProps.
-Import mlstring.
-Import string.
-Import lemmas.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1e1f Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz154e Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qz22 Qz60f Qz17 Qz1d Qz5 Qz7e Qz19d Qz1a3 Qz162 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qzd62 Qzd6a Qz46 Qzdb Qz183 Qz50 Qz1 Qz4b Qz2ff Qz9b7 Qz39b.
-Import panLang.
-Import Qz17fc Qz1815 Qz1816 Qz1012 Qz1801 Qz14ea Qz5ea Qz437 Qz1817 Qz1818 Qzde7 Qzdf8 Qz66d Qz3.
-Import Qz31c Qz1819 Qz51.
-Import Qz1737 Qzbe7 Qz181f Qz181a Qz1820 Qz191 Qz3ad Qz1565 Qz5f Qz13e7 Qz1557 Qz63 ProtectedGlobal Qz2a5 Qz1a2 Qz1741 Qz516.
-Import Qz1824 Qzbe9 Qz181e Qz16cc Qzbe8 Qz1094 Qz1823 Qz1822 Qz65 Qz4c Qzc7e Qz17f7 Qz17dc Qz34f.
-Import Qz1825 Qz1826 Qz173f Qz173e Qz184d Qzd24 Qzd55.
-Import Qz1874 Qz1875 Qz186c Qz1870 Qzb38 Qz2c8 Qz19c Qz248.
-Import Qz1879 Qz186e Qzc2c Qz186d Qz186f Qz2f9 Qzd95 Qz9ff.
-Import extra.
-Import Qz187e Qz1888 Qz1871 Qz464 Qzc9f Qz12dd Qz100d Qz16a0 Qz65a Qz659 Qz109f Qz196 Qz29d.
-Import Qz1889 Qz751.
-Import Qz188a Qz146f.
-Import Qz188d Qzfd7 Qz99b Qz46b Qz1569 Qz184b.
-Import Qz2ce9 Qz2cfd Qz2cff Qz1873 Qz2f5 Qzd59 Qz99a Qz1820 Qz1878.
-Import Qz2d00 Qz2d01.
-Import Qz2d02 Qz1740 Qz173f Qz1991 Qz1837 Qzd5e Qzcdb Qz184e.
-Import Qz189b Qz1853 Qz1866 Qz1867 Qz185d.
-Import Qz188e Qz1883 Qz1819 Qz2d03.
-Import Qz189a.
-Import Qz1823 Qz1852 Qz1fea Qz13e5 Qzd57.
-Import Qz2d04 Qz184f Qz2d05.
-Import Qz2d06 Qzdc9.
-Import Qz2d08 Qz1fe9 Qzf0b.
-Import Qz1736 Qz1562 Qz1545 Qz1543 Qz14e9 Qz14be Qz14f2 Qze63 Qzd19 Qzd0d Qz9e3 Qz436 Qzc2d Qzc30 Qzd66 Qz1444 Qz6b3 Qzd63 Qz889 Qz6b0 Qzd64 Qz6b5 Qzd60 Qz9fd Qz67b Qz9ec Qz46 Qz183 Qz9b7 Qz39b.
-
-Import Qz2cf5 Qz21fc Qz1830 Qzd2f Qz156a Qzced Qz220b.
-Import Qzb38.
-Import Qz1d Qz7e Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1a3 Qz437 Qz22 Qz431 Qz19d Qz60f Qz93e Qz31c Qz1a2 Qzce6 Qz1c7 Qzd22 Qzd20 Qz996 Qz14f7 Qz173b Qz173c Qzd55 Qzdb Qz162 Qz4b Qza01 Qz2f4.
-Import Qz3a6 Qz50 Qz14f6 Qz173d Qz1472.
-Import Qz1565 Qz173e Qzd6e Qzd6a Qzd62 Qz154e Qz191 Qz249 Qz19b Qzd95 Qz684 Qz63 Qz242 Qz195 Qz3a5 Qz2a0 Qz9ff Qz5f5.
-Import Parameters.
-Import Qz1564 Qz996 Qz1a2 Qz9ff Qz60 Qz2a0.
-Import Qz1565.
-Import Qz2d00 Qz173f.
-
-Import Qz187d Qz2d10 Qz2d11 Qz1880.
-Import Qz2d1b Qz1883 Qz2cf2.
-Import Qz2d0a Qz2d09.
-Import Qz189b Qz1817 Qz1551 Qzde7 Qzd6a Qzd62 Qz154e Qz436 Qz162 Qz630 Qz1d Qz7e Qz19b Qz3a5 Qz249 Qz1a3 Qz5f Qz31c Qz60f Qz13e7 Qz1 Qz5 Qz3 Qz17 Qz22 Qz19d Qz2ff.
-Import Qz13e5 Qz1e1f.
-Import Qz751 Qz1853 Qz189a Qz4b.
-Import Qz18ad Qz1822 Qzd77 Qzd6b.
-Import Qzdc9 Qzdb.
-Import Qz1fe9.
-Import Qz1fea Qz1852.
-Import Qz2d1c Qz2d1d Qz2d1e.
-Import Qz2d1f Qz1ad2.
-Import Qz173e Qz14f7 Qzd5c.
-Import words.
-Import asm.
-Import Qz3 Qz5 Qz7e Qzc93 Qz1c7 Qz10 Qzc Qz51 Qzfd7 Qz2f4 Qz2ff Qz17 Qz5f Qz62f Qz60f Qz5da Qz29d Qz46 Qz99b Qz1a2 Qz1a3 Qz1d.
-Import alignment.
-Import Qz19aa Qzc7f Qzc79 Qz9ff Qz6e2 Qzf Qz31c Qz2f5.
-Import Qzc7a Qzc7c Qz4be Qz46c Qz3a6.
-Import Qz248 Qz46b Qz2775 Qz181c Qz181b Qz2c8 Qz249 Qz31f.
-Import Qz173f Qz1565 Qz996 Qz19b Qz191 Qz4da Qz1a2.
-
-Import Qz4b Qz7f Qzdb Qz162 Qz5 Qz3 Qz1 Qz17 Qz2ff Qz1d Qz7e Qz3ad Qz49 Qz5f Qz3a8 Qzbe9 Qz65.
-Import Qz4be Qz4bf.
-Import Qzc7f Qzc79 Qzc7c Qz14f6 Qz1a3 Qzf Qz46c Qz9ff Qz50 Qz31c.
-Import Qz17fb Qz1740 Qz173e Qz173d.
-Import Qz2d20 Qz2d21 Qz2776.
-Import Qz188d Qz220b.
-Import Qz2cf9 Qz2d22 Qz2cf2.
-Import Qz2d40 Qz2ce9 Qz46b Qz2f4 Qz1569 Qz99b.
-Import Qz2d42 Qz2d43.
-Import Qz2d2e.
-Import Qz2d51 Qz2d53 Qz2d50 Qz2d52 Qz2d45 Qz2209 Qzee4 Qz943 Qz1853 Qz15b5.
-Import Qz1822 Qz1875 Qz1823 Qz1819.
-Import Qz1444.
-Import Qz1879 Qz2d3d Qz2d3c Qz184e Qzd6e.
-Import Qz2cff Qz1873 Qzfd7 Qz2f5 Qzd59 Qz99a Qzcff Qz2d2c.
-
-Import Qz2d3e.
-Import Qz1a2 Qz1565 Qz14f7 Qz996 Qz2a0 Qz8c Qz9b4 Qz60f.
-Import Qz2d3f Qz2d0a Qz2d09.
-
-
-Import Qz189a.
-Import Qz2d44 Qz19a3 Qz2d2f Qz2d3b Qz198c Qzc7a Qz3a6 Qz1c7 Qz2204 Qz2d41.
-Import Qz19a8 Qz2d56 Qz2d58 Qz2d57 Qz184b.
-Import Qz1e18 Qz18b8 Qz2d59.
-Import Qz1fea.
-Import Qz2d5f Qz2d61.
-Import Qz2d05 Qz184f Qz19a9 Qz2d66.
-Import Qz2d06.
-Import Qz2d67 Qz2d55 Qz2d68 Qz2d54.
-Import Qz2d69 Qz2d6a.
-Open Scope N_scope.
-Local Opaque guestAst guest_table.
-
-(* guarded_invocation_site with the environment seeds discharged. *)
-Theorem guarded_invocation_site_closed input ctxt s0 k b(first:state 64 HostMemory.HostMemory)lower bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let inv:=transaction_request_invariant bo arr pl rows n bs(fun c=>c=ws)(F:=HostMemory.HostMemory) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-reached Qz1d.entry_call start beacon_call_site b ->lower<=clock b ->has_word b(strlit "pl")pl ->
-mapped first ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->receipt_catalog_seed start first bs pl rows n bo arr ->
-encoded_descriptor_seed start first bo arr ->w2n ws+8<=w2n bs ->88<=w2n bo ->w2n bo<=w2n arr ->
-w2n sponge_frontier<=w2n bs ->w2n bs+80<=w2n bo ->w2n(block_key_address bs)+64<=w2n arr+128 ->
-(forall init,reached Qz1d.entry_call start(Seq tx_loop tx_loop_tail)init ->guarded_transaction_state first bo arr pl rows n bs ws init) ->
-(forall u v rv,reached Qz1d.entry_call start tx_body u ->evaluate(tx_body,u)=(Some(panSem.Return rv),v) ->
-lower<=clock v ->guarded_transaction_state first bo arr pl rows n bs ws u ->guarded_transaction_state first bo arr pl rows n bs ws v) ->
-(forall iter,lower<=clock iter ->reached Qz1d.entry_call start tx_iteration iter ->iteration_input_bounded iter /\iteration_descriptor_ceiling iter) ->
-(forall pre mid e a mv,reached Qz1d.entry_call start tx_body pre ->inv pre ->evaluate(Qz996.fresh_tx_call,pre)=(None,mid) ->
-caller_path environment_mark environment_allocation e(transaction_after_fresh false)mid ->lower<=clock e ->
-caller_path mark_msg msg_node a environment_allocation e ->caller_path mark_msg msg_node a(transaction_after_fresh false)mid ->
-lower<=clock a ->heap_ptr_at a mv ->w2n mv<=w2n heap_limit ->warming_anchor_inputs a /\environment_recipient_seed e) ->
-forall sc,reached Qz1d.entry_call start invoke_message sc ->lower<=clock sc ->
-warmed_catalog_range start sc bo arr pl rows n bs ws bo /\
-(forall log,FLOOKUP(globals sc)(strlit "journal")=Some(ValWord log) ->w2n log+journal_bytes<=w2n arr+128) /\
-(forall msg,has_word sc(strlit "m")msg ->warm_link_at sc msg 152 /\warm_link_at sc msg 160).
-Proof.
-intros D start inv U P Beacon TimeB Name Mf Catalog Receipt Seed Low BoLo BoArr Sponge BsBo Code Init Body Spans Warm.
-apply(guarded_invocation_site input ctxt s0 k b first lower bs pl rows n bo arr ws D U P Beacon TimeB Name Mf Catalog Receipt Seed Low BoLo BoArr Init Body Warm).
-intros pre mid e Rpre _ Fresh Path Time.
-exact(guarded_environment_seeds input ctxt s0 k first lower bs pl rows n bo arr ws D U P Init
-(fun u v r Ru Ev Tv Gu=>Body u v r Ru Ev ltac:(lia) Gu)Spans Mf Seed Low Sponge BsBo BoArr Code pre mid e Rpre Fresh Path Time).
-Qed.
-End Qz2d6e.
-
-Module Qz2d6f.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1596 Qz14f7 Qzd5c Qzd46 Qz1d Qzce4 Qzcdb Qz19b Qzce6 Qz1113 Qz9bc Qz9be Qzd05 Qzced Qzcef Qz99a Qz2f5 Qz17 Qz22 Qz19d Qz7e Qz5 Qz3 Qz2ff Qz50 Qz1a3 Qz1 Qz437 Qz60f Qz436 Qz9ec Qzd57 Qzdb.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Import Qz112e Qz1306 Qz1827 Qz1837 Qz31c Qz46 Qz17e3 Qz1830.
-Local Abbreviation body:=(function_body guestFn_process_unchecked_system_transaction).
-Import Qz1821 Qz183b Qz17f7 Qz10c0 Qzc7e Qzd24 Qzc2f Qzd5e.
-Import Qz183d Qz184a Qz1849 Qz10a8 Qzd4b Qz14f7 Qz184b.
-Definition receipt_vector_seed {F}(first:state 64 F)bs pl rows n bo arr ws:=
-exists rcs count logs logdata stable data,
-output_fields first bo(w2n data+128)[(80,count);(72,stable);(56,arr);(40,logs);(32,rcs);(64,n2w 0)] /\
-installed_builder_regions first(w2n data+128) /\w2n bo+88<=w2n rcs /\
-w2n rcs+w2n count*16+16<=w2n logs /\w2n logs+24<=w2n logdata /\w2n logdata+128<=w2n arr /\
-w2n arr+128<=w2n stable /\w2n stable+24<=w2n data /\
-vector_words first logs logdata 0 16 /\vector_words first stable data 0 16 /\
-vector_catalog_geometry first logs bs pl rows n bo arr (fun c=>c=ws).
-Theorem first_receipt_vector_geometry input ctxt s0 k sys lower b first bs pl rows n bo arr ws:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz1d.entry_call start body sys ->lower<=clock sys ->unpaired_releases_from Qz1d.entry_call start lower ->
-saved_pair_words Qz1d.entry_call start lower ->reached Qz1d.entry_call start beacon_call_site b ->
-state_frame first=state_frame b ->prior_withdrawal_catalog first bo arr pl rows n bs ws ->
-receipt_vector_seed first bs pl rows n bo arr ws.
-Proof.
-intros D start Sys Cut U P At Frame C.
-assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
-destruct(initialized_beacon_receipt_vectors input ctxt s0 k sys lower D Sys Cut U P)
-as(b' & out & rcs & req & count & logs & logdata & stable & data & At' & _ & Space & Size &
-Head & End & Stable & Data & Fields & Installed & Lw & Sw).
-assert(b'=b)by(exact(unique_beacon_call_state start b' b (proj1 M) At' At));subst b'.
-assert(F:output_fields first out(w2n data+128)[(80,count);(72,stable);(56,req);(40,logs);(32,rcs);(64,n2w 0)]).
-{ change(output_fields(state_frame first) out(w2n data+128)[(80,count);(72,stable);(56,req);(40,logs);(32,rcs);(64,n2w 0)]);rewrite Frame;exact Fields. }
-assert(I:installed_builder_regions first(w2n data+128)).
-{ change(installed_builder_regions(state_frame first)(w2n data+128));rewrite Frame;exact Installed. }
-assert(L:vector_words first logs logdata 0 16).
-{ change(vector_words(state_frame first) logs logdata 0 16);rewrite Frame;exact Lw. }
-assert(S:vector_words first stable data 0 16).
-{ change(vector_words(state_frame first) stable data 0 16);rewrite Frame;exact Sw. }
-pose proof C as(_ & (idx & h & key & log & hdr & tab & _ & _ & _ & _ & _ & _ & _ & _ & (Bo & _ & _ & F0) & _) & _).
-rewrite(proj1 F)in Bo;injection Bo as <-.
-destruct(F0 56 arr(or_introl eq_refl))as(_ & _ & Arr).
-destruct(proj2(proj2(proj2 F)) 56 req ltac:(cbn;tauto))as(_ & _ & Req).
-rewrite Req in Arr;injection Arr as <-.
-destruct(initialized_receipt_catalog_seed input ctxt s0 k sys lower b first bs pl rows n out req ws D Sys Cut U P At Frame C)
-as(pub & rr & cnt & _ & _ & _ & Bs & _ & _ & Miss).
-destruct(proj1(proj2(proj2 F)))as(hp & H & Fit & Hi).
-exists rcs,count,logs,logdata,stable,data.
-refine(conj F(conj I(conj Space(conj Size(conj Head(conj End(conj Stable(conj Data(conj L(conj S _)))))))))).
-apply(raw_receipt_vector_geometry first hp bs pl rows n out req (fun c=>c=ws) logs logdata 0 16 H Hi ltac:(vm_compute;reflexivity) ltac:(lia) L);
-try lia;try exact L.
-- intros c ->;exact C.
-- intros dst Lo _;apply Miss;lia.
-Qed.
-End Qz2d6f.
-
-Module Qz2d70.
-Import Base.
-Import panSem.
-Import Qzdb Qz1fe9 Qz50 Qz179f.
-Lemma message_sender_same_frame {F}(s t:state 64 F)bs tx msg fence first:
-state_frame t=state_frame s ->message_sender_region s bs tx msg fence first ->message_sender_region t bs tx msg fence first.
-Proof.
-intros Frame (sender & regions & Cell & Query & Tables);exists sender,regions;split.
-- exact(eq_trans(f_equal(fun z=>gas_cell z msg 16)Frame)Cell).
-- exact(conj Query(runtime_tables_frame s t bs tx msg fence first regions Frame Tables)).
-Qed.
-End Qz2d70.
-
-Module Qz2d71.
-Import Base Classical.
-Import words.
-Import panSem.
-Import Qzde9 Qzdc9 Qzdb Qz46.
-Open Scope N_scope.
-Definition environment_word (msg te a:word 64):=
-a=(msg+n2w 8)%w \/a=(te+n2w 152)%w \/a=(msg+n2w 104)%w.
-
-Lemma empty_environment_frame {F}(s t:state 64 F)msg te:
-empty_message s msg te ->
-(forall a,environment_word msg te a ->memory t a=memory s a) ->
-empty_message t msg te.
-Proof.
-intros(Cap & Gap & Link & Zero) Keep;split;[exact Cap|split;[exact Gap|split]];
-unfold gas_cell in *;rewrite Keep;auto;unfold environment_word;auto.
-Qed.
-
-Lemma creation_packet_environment {F}(site route:state 64 F)ls msg te packet stop:
-(gas_cell site msg 24=Word(n2w 0) ->empty_message site msg te) ->
-table_heap_frame (set_locals ls(dec_clock site))route packet stop ->w2n msg+176<=w2n packet ->
-gas_cell route msg 24=Word(n2w 0) ->empty_message route msg te.
-Proof.
-intros Source Frame Room Zero.
-assert(Older:forall a,w2n a+8<=w2n packet ->memory route a=memory site a)
-by(exact(table_older_words _ _ _ _ Frame)).
-assert(Bound:w2n msg+176<dimword 64)by(pose proof(w2n_lt packet);lia).
-unfold gas_cell in Zero;rewrite Older in Zero by(rewrite frame_slot_offset by lia;lia).
-pose proof(Source Zero)as E;pose proof E as(_ & Gap & _).
-apply(empty_environment_frame site route msg te E);intros a [->|[->| ->]];apply Older;rewrite frame_slot_offset by lia;lia.
-Qed.
-
-Lemma environment_word_bounds {F}(s:state 64 F)msg te a:
-empty_message s msg te ->environment_word msg te a ->
-w2n te<=w2n a /\w2n a+8<=w2n msg+176.
-Proof.
-intros(Cap & Gap & _) [->|[->| ->]];change(w2n msg+176<=2952790016)in Cap;
-rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia.
-Qed.
-
-Definition empty_creation {F}(s:state 64 F)msg te:=
-empty_message s msg te /\gas_cell s msg 104=Word(n2w 0).
-
-Lemma empty_creation_frame {F}(s t:state 64 F)msg te:
-empty_creation s msg te ->
-(forall a,environment_word msg te a ->memory t a=memory s a) ->empty_creation t msg te.
-Proof.
-intros(E & Code) Keep;split;[exact(empty_environment_frame s t msg te E Keep)|].
-unfold gas_cell;rewrite(Keep _ (or_intror(or_intror eq_refl)));exact Code.
-Qed.
-End Qz2d71.
-
-Module Qz2d72.
-Import Base Classical.
-Import words alignment.
-Import panSem.
-Import Qz1853 Qz1852 Qzd77 Qz1444 Qz9fd Qzc2d Qz162 Qzdb Qz46 Qz67e Qz67b Qzde9 Qzf0b Qz18bb Qzd68 Qz1 Qz4b.
-Open Scope N_scope.
-
-Definition creation_key_at_route {F}(s:state 64 F)bs tx msg fence first owns :=
-exists key (extra:word 64->N->Prop),gas_cell s msg 32=Word key /\
-runtime_tables_owning s bs tx msg fence first (fun b len=>owns b len \/extra b len) /\
-owned_query 20 (fun b len=>owns b len \/extra b len) key.
-
-Theorem reserve_creation_key {F}(s t:state 64 F)bs tx msg fence first packet stop owns:
-88<=w2n msg ->cold_message_rows s bs tx fence ->created_warm_key_range s msg msg ->
-message_tables_owning s bs tx msg fence first owns ->table_heap_frame s t packet stop ->
-w2n packet+24<=w2n stop ->creation_key_at_route t bs tx msg fence first(add_interval owns packet stop).
-Proof.
-intros Low (cold & added & Cb & Ct & Cready) (_ & key & lo & hi & hp & warm & Cell & H & _ & _ & Lo & Size & End & Query & Cw & Separated)
-Tables Frame Growth.
-destruct Tables as(h & os & fs & ws & P & Al & Max & Bl & Tx & Fence & After & Bound & Bs & Ts & B & T & W & Group & ND & Bounds).
-pose proof(eq_trans(eq_sym H)P)as E;injection E as <-.
-assert(Cold:os=cold).
-{ apply(bound_instance_list_unique s hp fence bs _ _ _ B Cb).
-- intros r I;exact(proj1(proj1 Group r(in_or_app _ _ _(or_introl(in_or_app _ _ _(or_introl I)))))).
-- intros r I;exact(Cready r(in_or_app _ _ _(or_introl I))). }
-assert(Added:fs=added).
-{ apply(bound_instance_list_unique s hp fence tx _ _ _ T Ct).
-- intros r I;exact(proj1(proj1 Group r(in_or_app _ _ _(or_introl(in_or_app _ _ _(or_intror I)))))).
-- intros r I;exact(Cready r(in_or_app _ _ _(or_intror I))). }
-assert(Warm:ws=warm).
-{ apply(bound_instance_list_unique s hp hp msg _ _ _ W Cw).
-- intros r I;exact(proj1(proj1 Group r(in_or_app _ _ _(or_intror I)))).
-- intros r I;exact(proj1(Separated r I)). }
-subst cold added warm.
-set(extra:=fun (b:word 64)(len:N)=>b=lo /\len=w2n hi-w2n lo).
-set(wide:=fun b len=>owns b len \/extra b len).
-assert(Full:message_tables_owning s bs tx msg fence first wide).
-{ exists hp,os,fs,ws;do 13(split;[assumption|]);split;[|split;[exact ND|]].
-- split;[|exact(proj2 Group)];intros r I;destruct(proj1 Group r I)as(R & A);split;[exact R|].
-intros b len d size [O|(-> & ->)] Seg;[exact(A b len d size O Seg)|].
-apply in_app_or in I as[C|G];[pose proof(instance_span s fence r d size (Cready r C) Seg);unfold segment_apart;lia|exact(proj2(Separated r G)d size Seg)].
-- intros b len [O|(-> & ->)];[exact(Bounds b len O)|];lia. }
-destruct Frame as[H0 H1 Al1 Span BG TG Dom Byte Keep].
-pose proof(eq_trans(eq_sym P)H0)as E;injection E as <-.
-pose proof(reserve_message_buffer s t bs tx msg fence first hp stop wide Full H0 H1 Al1 ltac:(lia) BG TG Dom Byte Keep)as G.
-set(final:=fun b len=>add_interval owns hp stop b len \/extra b len).
-exists key,extra;split.
-- unfold gas_cell in *;rewrite Keep;[exact Cell|rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia].
-- split.
-+ apply(runtime_table_restriction t bs tx msg fence first (add_interval wide hp stop) final);[unfold final,add_interval,wide;tauto|now apply seed_owned_runtime_tables].
-+ destruct Query as(Fit & Words);split;[exact Fit|intros a Q;destruct(Words a Q)as(b & len & R & C);exists b,len;exact(conj(or_intror R)C)].
-Qed.
-
-
-Import finite_map.
-Import extra.
-Import string.
-Import mlstring.
-Import panLang.
-Import Ast.
-Import Qz514 Qz18ed Qz34b Qz7e Qz19d Qz3 Qz5 Qz2f9 Qz1793 Qz2ff.
-Definition creation_deploy_operand {F}(s:state 64 F)bs tx msg fence first owns :=
-deployable_key_region s bs tx msg fence first owns /\
-forall key,has_word s(strlit "addr")key ->gas_cell s msg 32=Word key.
-
-Lemma deployable_key_at_entry {F}(s:state 64 F)bs tx msg fence first owns ls rt:
-code s=guest_table ->has_word s(strlit "msg")msg ->creation_key_at_route s bs tx msg fence first owns ->
-Qz7e.entry_call s(strlit "account_deployable")deploy_arguments (function_body guestFn_account_deployable)ls rt ->
-creation_deploy_operand (set_locals ls(dec_clock s)) bs tx msg fence first owns.
-Proof.
-intros C Msg (key & extra & Cell & Rows & Query)(vs & Args & Look & Tick).
-assert(Fn:FLOOKUP guest_table(strlit "account_deployable")=Some([(strlit "addr",One)],(function_body guestFn_account_deployable,One)))by(vm_compute;reflexivity).
-rewrite C in Look.
-destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Look)as(w & -> & Local & _).
-change(extra.OPT_MMAP(eval s)[panLang.Load One(increment(strlit "msg")(n2w 32))]=Some[ValWord w])in Args.
-cbn[extra.OPT_MMAP]in Args;destruct(eval s(panLang.Load One(increment(strlit "msg")(n2w 32))))as[v|]eqn:Read;
-[injection Args as ->|discriminate Args].
-destruct(frame_operand_cell s (strlit "msg")32 w Read)as(ptr & Named & Value).
-unfold has_word in Msg,Named;rewrite Msg in Named;injection Named as <-;rewrite Cell in Value;injection Value as <-.
-split.
-2:{ intros actual K;change(FLOOKUP ls(strlit "addr")=Some(ValWord actual))in K;rewrite Local in K;injection K as <-;exact Cell. }
-exists key,extra;split;[exact Local|split;[|exact Query]].
-pose proof Rows as(h & os & fs & ws & Hp & Al & Max & _).
-exact(reserved_tables_across_older_frame s (set_locals ls(dec_clock s)) bs tx msg fence first h h _
-Rows Hp Hp Al (conj(N.le_refl _)Max) eq_refl eq_refl eq_refl eq_refl (fun a _=>eq_refl)).
-Qed.
-
-
-Theorem creation_key_from_wrapper {F}(site route:state 64 F) ls ptr bs tx msg fence first packet stop owns:
-code route=guest_table ->owns bs 80 ->cold_message_rows site bs tx fence ->
-message_tables_owning site bs tx msg fence first owns ->
-gas_cell site msg 24=Word ptr ->(ptr=n2w 0 ->created_warm_key_range site msg msg) ->
-table_heap_frame (set_locals ls(dec_clock site)) route packet stop ->w2n msg+176<=w2n packet ->
-w2n packet+24<=w2n stop ->has_word route(strlit "msg")msg ->gas_cell route msg 24=Word(n2w 0) ->
-forall loc rt,Qz7e.entry_call route(strlit "account_deployable")deploy_arguments (function_body guestFn_account_deployable)loc rt ->
-creation_deploy_operand (set_locals loc(dec_clock route)) bs tx msg fence first(add_interval owns packet stop).
-Proof.
-intros C Bs Cold Tables Target Key Frame Room Span Named Zero loc rt Enter.
-assert(SiteFrame:table_heap_frame site route packet stop)by(destruct Frame;constructor;assumption).
-unfold gas_cell in Zero;rewrite(table_older_words _ _ _ _ SiteFrame)in Zero by(rewrite frame_slot_offset by(pose proof(w2n_lt packet);lia);lia).
-unfold gas_cell in Target;rewrite Target in Zero;injection Zero as Eq.
-pose proof Tables as(h & os & fs & ws & _ & _ & _ & Bl & Tx & Mt & _ & _ & _ & _ & _ & _ & _ & _ & _ & Fits).
-pose proof(Fits bs 80 Bs).
-exact(deployable_key_at_entry route bs tx msg fence first _ loc rt C Named
-(reserve_creation_key site route bs tx msg fence first packet stop owns ltac:(lia) Cold (Key Eq) Tables SiteFrame Span) Enter).
-Qed.
-
-Import Qz18ad Qz18b1.
-
-
-
-Import Qz50 Qz51.
-Lemma creation_key_data {F}(s t:state 64 F)bs tx msg fence first owns:
-memory_globals t=memory_globals s ->memaddrs t=memaddrs s ->be t=be s ->
-creation_key_at_route s bs tx msg fence first owns ->creation_key_at_route t bs tx msg fence first owns.
-Proof.
-intros Data Dom Byte(key & extra & Field & Gr & Query).
-pose proof(f_equal fst Data:memory t=memory s)as Mem;pose proof(f_equal snd Data:globals t=globals s)as Gl.
-pose proof Gr as(h & os & fs & ws & H & A & Max & _).
-exists key,extra;split;[unfold gas_cell;rewrite Mem;exact Field|split;[|exact Query]].
-refine(reserved_tables_across_older_frame s t bs tx msg fence first h h _ Gr H _ A (conj(N.le_refl _)Max) _ _ Dom Byte _).
-- unfold heap_ptr_at;now rewrite Gl.
-- now rewrite Gl.
-- now rewrite Gl.
-- intros;now rewrite Mem.
-Qed.
-Definition creation_process_seed {F}(s:state 64 F)bs tx msg fence first owns:=
-creation_cold_rows s tx fence /\creation_key_at_route s bs tx msg fence first owns.
-Lemma creation_process_seed_frame {F}(s t:state 64 F)bs tx msg fence first owns:
-state_frame t=state_frame s ->creation_process_seed s bs tx msg fence first owns ->creation_process_seed t bs tx msg fence first owns.
-Proof.
-intros E (S & K);split;[change(creation_cold_rows (state_frame t)tx fence);now rewrite E|].
-exact(creation_key_data s t bs tx msg fence first owns (f_equal (@memory_globals F)E)
-(f_equal (@memaddrs 64 F)E)(f_equal (@be 64 F)E) K).
-Qed.
-
-Import Qz2d71 Qzdc9.
-Lemma creation_packet_seed {F}(site route:state 64 F)ls ptr msg te packet stop:
-gas_cell site msg 24=Word ptr ->(ptr=n2w 0 ->created_warm_key_range site msg msg) ->
-(gas_cell site msg 24=Word(n2w 0) ->empty_message site msg te) ->
-table_heap_frame (set_locals ls(dec_clock site))route packet stop ->w2n msg+176<=w2n packet ->
-gas_cell route msg 24=Word(n2w 0) ->empty_creation route msg te.
-Proof.
-intros Target Range Empty Frame Room Zero;split;[exact(creation_packet_environment site route ls msg te packet stop Empty Frame Room Zero)|].
-assert(Older:forall i,i<=168 ->gas_cell route msg i=gas_cell site msg i).
-{ intros i Bound;unfold gas_cell;apply(table_older_words _ _ _ _ Frame);rewrite frame_slot_offset by(pose proof(w2n_lt packet);lia);lia. }
-rewrite Older in Zero by lia;rewrite Target in Zero;injection Zero as E.
-rewrite Older by lia;exact(proj1(Range E)).
-Qed.
-End Qz2d72.
-
-Module Qz2d73.
-Import Base Classical.
-Import words alignment.
-Import panSem.
-Import Qz1853 Qzdb Qz46 Qzde9.
-Open Scope N_scope.
-
-Definition creation_placement {F}(s:state 64 F)msg :=
-forall key,gas_cell s msg 32=Word key ->aligned 3 key=true /\w2n msg+176<=w2n key.
-
-Lemma creation_placement_keep {F}(s t:state 64 F)msg:
-gas_cell t msg 32=gas_cell s msg 32 ->
-creation_placement s msg ->creation_placement t msg.
-Proof. intros Eq Before key At;apply Before;now rewrite <-Eq. Qed.
-
-Lemma creation_placement_at_route {F}(site route:state 64 F)ls ptr msg packet stop:
-gas_cell site msg 24=Word ptr ->(ptr=n2w 0 ->created_warm_key_range site msg msg) ->
-table_heap_frame (set_locals ls(dec_clock site))route packet stop ->w2n msg+176<=w2n packet ->
-gas_cell route msg 24=Word(n2w 0) ->creation_placement route msg.
-Proof.
-intros Target Range Frame Room Zero.
-assert(Older:forall i,i<=168 ->gas_cell route msg i=gas_cell site msg i).
-{ intros i Bound;unfold gas_cell;apply(table_older_words _ _ _ _ Frame);rewrite frame_slot_offset by(pose proof(w2n_lt packet);lia);lia. }
-rewrite Older in Zero by lia;rewrite Target in Zero;injection Zero as E.
-destruct(Range E)as(_ & k & lo & hi & hp & warm & Cell & H & Al & Floor & _).
-apply(creation_placement_keep site route msg (Older 32 ltac:(lia))).
-intros key At;rewrite Cell in At;injection At as <-;auto.
-Qed.
-End Qz2d73.
-
-Module Qz2d74.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Qz2026 Qz4d0 Qz7e Qz461 Qz50 Qz45f Qz45b Qz19d Qzd8a Qz17 Qz1d Qz1a3 Qz3 Qz5 Qz1 Qz2ff.
-Open Scope N_scope.
-Definition child_value:exp 64:=Var Local(strlit "child").
-Definition deposit_test:=match creation_child_tail with Seq(If g _ _) _=>g|_=>Const(n2w 0)end.
-Definition set_ev(e:exp 64):=Assign Global(strlit "ev")e.
-Definition restore_snapshot:=discard_call(strlit "state_restore")[Var Local(strlit "snapshot")].
-Example deposit_tail_shape:creation_child_tail=
-Seq(If deposit_test
-(Dec(strlit "parent")One(Var Global(strlit "ev"))
-(Seq(set_ev child_value)
-(Dec(strlit "err")One(Const(n2w 0))
-(Seq deposit_catch_call(Seq(set_ev(Var Local(strlit "parent")))(panLang.Return child_value))))))panLang.Skip)
-(Seq restore_snapshot(panLang.Return child_value)).
-Proof. reflexivity. Qed.
-
-Local Opaque evaluate creation_child_tail deposit_catch_call.
-Section Scope.
-Context {F:Type}(root:prog 64)(start:state 64 F).
-Definition scoped_phrase (before after:state 64 F->Prop)(p:prog 64):=forall s r t,
-reached root start p s ->before s ->evaluate(p,s)=(r,t) ->launch_flow r ->after t.
-Lemma scoped_seq A B C p q:scoped_phrase A B p ->(forall s,B s ->C s) ->scoped_phrase B C q ->scoped_phrase A C(Seq p q).
-Proof.
-intros Left Done Right s r t At Live E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E.
-assert(L:reached root start p s)by(eapply reached_child;[exact At|apply seq_left_run]).
-destruct(evaluate(p,s))as[[out|]u]eqn:P in E.
-- injection E as <- <-;apply Done;exact(Left s _ u L Live P Flow).
-- exact(Right u r t(reached_child _ _ _ _ _ _ At(seq_right_run p q s u P))(Left s _ u L Live P I)E Flow).
-Qed.
-Lemma scoped_decl (A B C:state 64 F->Prop)k sh e q:
-(forall s v,A s ->eval s e=Some v ->B(set_var k v s)) ->
-(forall s t,state_frame t=state_frame s ->C s ->C t) ->
-scoped_phrase B C q ->scoped_phrase A C(Dec k sh e q).
-Proof.
-intros Push Pop Run s r t At Live E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-destruct(eval s e)as[v|]eqn:V;[|injection E as <- <-;contradiction].
-destruct(bool_decide _)eqn:Sh;[apply bool_decide_spec in Sh|injection E as <- <-;contradiction].
-lazymatch type of E with context[evaluate(q,?st)]=>set(en:=st)in E end.
-destruct(evaluate(q,en))as[o u]eqn:Q in E;injection E as <- <-.
-eapply(Pop u);[reflexivity|];exact(Run _ _ u(reached_child _ _ _ _ _ _ At(dec_run k sh e q s v V Sh))(Push s v Live V)Q Flow).
-Qed.
-Lemma scoped_if A B g p q:scoped_phrase A B p ->scoped_phrase A B q ->scoped_phrase A B(If g p q).
-Proof.
-intros L R s r t At Live E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-destruct(eval s g)as[[[w]| |]|]eqn:G;try solve[injection E as <- <-;contradiction].
-pose proof(branch_run g p q s w G)as Path;destruct(negb _)in Path,E;
-[exact(L s r t(reached_child _ _ _ _ _ _ At Path)Live E Flow)|exact(R s r t(reached_child _ _ _ _ _ _ At Path)Live E Flow)].
-Qed.
-Lemma scoped_set_ev (A B:state 64 F->Prop)e:
-(forall s v,reached root start(set_ev e)s ->A s ->eval s e=Some v ->B(set_global(strlit "ev")v s)) ->
-scoped_phrase A B(set_ev e).
-Proof.
-intros Apply s r t At Live E Flow;unfold set_ev in E;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-destruct(eval s e)as[v|]eqn:V;[|injection E as <- <-;contradiction].
-destruct(is_valid_value _ _ _ _);injection E as <- <-;[exact(Apply s v At Live V)|contradiction].
-Qed.
-
-Context (P:state 64 F->Prop)(frame message:word 64).
-Let named(s:state 64 F):=P s /\has_word s(strlit "child")frame /\has_word s(strlit "msg")message.
-Let active(s:state 64 F):=P s /\active_child s frame.
-Hypothesis M:mapped start.
-Hypothesis same:forall s t,state_frame t=state_frame s ->P s ->P t.
-Hypothesis ev_write:forall s v,mapped s ->P s ->P(set_global(strlit "ev")v s).
-Let before_finish(s:state 64 F):=active s /\has_word s(strlit "msg")message.
-Hypothesis catch:forall s r t,reached root start deposit_catch_call s ->active s ->has_word s(strlit "msg")message ->
-evaluate(deposit_catch_call,s)=(r,t) ->launch_flow r ->active t.
-Hypothesis restore:preserves_phrase root start P restore_snapshot.
-
-Lemma return_child_keeps_P:preserves_phrase root start P(panLang.Return child_value).
-Proof.
-intros s r t At Ps E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-repeat match type of E with context[match ?x with _=>_ end]=>destruct x end;injection E as _ <-;
-match goal with |-P ?st=>exact(same s st eq_refl Ps)end.
-Qed.
-Theorem placed_creation_tail:scoped_phrase named P creation_child_tail.
-Proof.
-rewrite deposit_tail_shape;apply(scoped_seq named P P);[|auto|apply(scoped_seq P P P);[exact restore|auto|exact return_child_keeps_P]].
-apply scoped_if.
-- apply(scoped_decl named named P);[|exact same|].
-+ intros s v (Ps & Name & Msg) _;split;[exact(same s (set_var(strlit "parent")v s)eq_refl Ps)|].
-split;unfold has_word in *;cbn[set_var locals set_locals];rewrite FLOOKUP_UPDATE;assumption.
-+ apply(scoped_seq named before_finish P);[|intros s A;exact(proj1(proj1 A))|].
-* apply scoped_set_ev;intros s v At (Ps & Name & Msg) E;change(FLOOKUP(locals s)(strlit "child")=Some v)in E.
-unfold has_word in Name;rewrite Name in E;injection E as <-.
-split;[|exact Msg];split;[apply ev_write;[exact(path_mapped _ _ _ _ M At)|exact Ps]|].
-unfold active_child;cbn[set_global globals set_globals];rewrite FLOOKUP_UPDATE;reflexivity.
-* apply(scoped_decl before_finish before_finish P);[|exact same|].
-{ intros s v ((Ps & Ev) & Msg) _;split;[exact(conj(same s (set_var(strlit "err")v s)eq_refl Ps)Ev)|].
-unfold has_word;cbn[set_var locals set_locals];rewrite FLOOKUP_UPDATE;exact Msg. }
-apply(scoped_seq before_finish active P);[intros s r t At (A & Msg) E Flow;exact(catch s r t At A Msg E Flow)|intros s A;exact(proj1 A)|].
-apply(scoped_seq active P P);[|auto|exact return_child_keeps_P].
-apply scoped_set_ev;intros s v At (Ps & _) _;exact(ev_write s v(path_mapped _ _ _ _ M At)Ps).
-- intros s r t At (Ps & _) E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;injection E as _ <-;exact Ps.
-Qed.
-End Scope.
-End Qz2d74.
-
-Module Qz2d75.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Qz2026 Qz2d74 Qz1741 Qz191 Qzd95 Qz4d0 Qz4d1 Qz6d7 Qz4b9 Qzc43 Qz630 Qz18c0 Qz466 Qz461 Qz51 Qz50 Qz464 Qz17 Qz1d Qz2ff Qz1a3 Qz7e Qz19d Qz31f Qz45f Qz460 Qz45b Qze5 Qz2f0 Qz162 Qz4b Qzde9 Qz5 Qz3 Qz1 Qz1a2 Qz9ff Qz196 Qza1 Qz3a3 Qz3a5 Qz63 Qz2a3.
-Import Qzd70 Qz18ad Qz1686 Qz34b Qz1853 Qz18c1 Qz2f9 Qz46 Qzdb.
-
-Open Scope N_scope.
-Local Opaque evaluate guest_table.
-Definition after_creation_clear:=Seq(discard_call(strlit "mark_account_created")[Var Local(strlit "target")])
-(Seq(discard_call(strlit "increment_nonce")[Var Local(strlit "target")])create_route).
-Local Abbreviation clear:= (discard_call(strlit "destroy_storage")[Var Local(strlit "target")]).
-Local Abbreviation target_exp:=(panLang.Load One(Op asm.Add[Var Local(strlit "msg");Const(n2w 32)])).
-Local Abbreviation target_decl:=(Dec(strlit "target")One target_exp(Seq clear after_creation_clear)).
-Lemma bind_prefix_step {F} mark target (u s:state 64 F) key sh f args b:
-mark(DecCall key sh f args b)=false ->caller_path mark target u (DecCall key sh f args b)s ->
-exists pc ls rt v mid,Qz7e.entry_call s f args pc ls rt /\
-evaluate(pc,set_locals ls(dec_clock s))=(Some(panSem.Return v),mid) /\
-child_run (DecCall key sh f args b)s b(set_var key v(set_locals(locals s)mid)) /\
-caller_path mark target u b(set_var key v(set_locals(locals s)mid)).
-Proof. intros Off Path;inversion Path;subst;try congruence;eauto 10 using continuation_run. Qed.
-
-Lemma dec_prefix_value {F} mark target (u s:state 64 F) key sh e b:
-mark(Dec key sh e b)=false ->caller_path mark target u (Dec key sh e b)s ->
-exists v,eval s e=Some v /\sh=shape_of v /\caller_path mark target u b(set_var key v s).
-Proof. intros Off Path;inversion Path;subst;try congruence;eauto 6. Qed.
-
-Theorem cleared_creation_prefix {F}(en site:state 64 F)msg tx fence:
-mapped en ->has_word en(strlit "msg")msg ->storage_before en tx fence ->
-caller_path (child_binding(strlit "process_message"))create_route site creation_body en ->
-exists z,reached creation_body en after_creation_clear z /\
-caller_path (child_binding(strlit "process_message"))create_route site after_creation_clear z /\
-memory_globals z=memory_globals en /\memaddrs z=memaddrs en /\be z=be en /\
-forall key,gas_cell en msg 32=Word key ->has_word z(strlit "target")key.
-Proof.
-intros M Msg Storage Path;set(mk:=child_binding(strlit "process_message"))in *.
-destruct(bind_prefix_step mk create_route site en (strlit "snapshot") One (strlit "state_snapshot") [] target_decl eq_refl Path)
-as(p & ls & rt & value & mid & (vs & Args & Look & Tick) & Snap & Step & DecPath).
-set(d:=set_var(strlit "snapshot")value(set_locals(locals en)mid))in *.
-assert(Rd:reached creation_body en target_decl d)by(exact(reached_child _ _ _ _ _ _ (reached_root _ _) Step)).
-rewrite(proj1 M)in Look.
-pose proof(arithmetic_reader_sound 10(strlit "state_snapshot")eq_refl vs p ls rt Look (set_locals ls(dec_clock en))mid _ (proj1 M)Snap)as Data.
-destruct(evaluate_invariants _ _ _ _ Snap)as(D & _ & B & _).
-assert(Md:mapped d)by(exact(path_mapped _ _ _ _ M Rd)).
-assert(DecStep:exists v,eval d target_exp=Some v /\One=shape_of v /\caller_path mk create_route site (Seq clear after_creation_clear)(set_var(strlit "target")v d)).
-{ exact(dec_prefix_value _ _ _ _ _ _ _ _ eq_refl DecPath). }
-destruct DecStep as(v & Read & Sh & SeqPath).
-assert(Word:exists w,v=ValWord w).
-{ exact(shaped_one v(eq_sym Sh)). }
-destruct Word as(w & ->);set(caller:=set_var(strlit "target")(ValWord w)d)in *.
-assert(Rc:reached creation_body en (Seq clear after_creation_clear)caller)
-by(eapply reached_child;[exact Rd|eapply dec_run;[exact Read|reflexivity]]).
-destruct(Qz1853.path_seq_r _ _ mk create_route site _ _ caller Rc SeqPath eq_refl)as(z & Clear & Rest & Rz).
-destruct(plain_call_none caller z _ _ Clear)as(pc & env & sh & v & fin & (argv & Actual & Lookup & Ck) & Execute & Shape & ->).
-assert(Fn:FLOOKUP guest_table(strlit "destroy_storage")=Some([(strlit "addr",One)],(function_body guestFn_destroy_storage,One)))by(vm_compute;reflexivity).
-pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 Md) Fn Lookup)as ->.
-assert(Empty:storage_before (set_locals env(dec_clock caller))tx fence).
-{ refine(carried_storage_before en _ tx fence Storage D _ _).
-- rewrite(f_equal snd Data:globals mid=globals en);reflexivity.
-- intros a _ _;exact(f_equal(fun x=>fst x a)Data). }
-pose proof(destroy_storage_empty_frame (set_locals env(dec_clock caller)) fin v Md (storage_before_empty _ tx fence Empty) Execute)as Clean.
-destruct(evaluate_invariants _ _ _ _ Execute)as(D1 & _ & B1 & _).
-exists(set_locals(locals caller)fin);split;[exact Rz|split;[exact Rest|split;[exact(eq_trans Clean Data)|split;[exact(eq_trans D1 D)|split;[exact(eq_trans B1 B)|]]]]].
-intros key Cell;assert(Nd:has_word d(strlit "msg")msg)by(unfold d,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact Msg).
-destruct(frame_operand_cell d (strlit "msg")32 w Read)as(ptr & Named & ReadCell).
-unfold has_word in Nd,Named;rewrite Nd in Named;injection Named as <-.
-change(gas_cell mid msg 32=Word w)in ReadCell;unfold gas_cell in ReadCell;rewrite(f_equal fst Data:memory mid=memory en)in ReadCell;change(gas_cell en msg 32=Word w)in ReadCell;rewrite Cell in ReadCell;injection ReadCell as <-.
-unfold caller,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity.
-Qed.
-End Qz2d75.
-
-Module Qz2d76.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem.
-Import Ast.
-Import Qz18b1 Qz18ef Qz18b0 Qz18af Qz18ea Qz18a4 Qzf0b Qz18bb Qz18a9 Qzd6b Qz67b Qz889 Qz6b0 Qz9fd Qz6b3 Qzd66 Qz8c Qz993 Qz2a0 Qz183 Qz63 Qz18ed Qz3 Qz5 Qz1d Qz17 Qz2ff Qz50 Qz19d Qz1 Qzd62 Qzd68 Qzdb Qz46 Qz162.
-Open Scope N_scope.
-Local Abbreviation body:=(function_body guestFn_mark_account_created).
-Local Abbreviation spec:=(Build_record_table 56 20 24 8).
-Theorem created_mark_registered {F}(s t:state 64 F)bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns ret:
-let regular:=add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first)packet stop in
-let reg:=fun st=>registered_heap st bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet)in
-(forall b len,regular b len ->owns b len) ->mapped s ->reg s ->
-deployable_key_region s bs tx msg fence first owns ->evaluate(body,s)=(Some(panSem.Return ret),t) ->
-(creation_cold_rows s tx fence ->creation_cold_rows t tx fence) /\reg t /\forall b len a,owns b len ->contained_word b len a ->memory t a=memory s a.
-Proof.
-intros regular reg Base M (Tables & Cat)(key & extra & Local & Group & Query)Run.
-set(wide:=fun b len=>owns b len \/extra b len).
-pose proof Group as(h & old & fresh & warm & Hp & _ & _ & _ & _ & _ & _ & _ & _ & Ts & _ & Tx & _).
-assert(Member:List.In spec tx_rows)by(cbn[tx_rows List.In];tauto).
-destruct(row_binding_member s tx _ fresh spec Tx Member)as(pre & stored & post & Rows & (Slot & _)).
-change(evaluate(Seq(mark_read_call 56 "addr")(panLang.Return(Const(n2w 0))),s)=(Some(panSem.Return ret),t))in Run.
-destruct(returning_sequence (mark_read_call 56 "addr")(panLang.Return(Const(n2w 0)))s t ret eq_refl Run)as(mid & Mark & Tail);apply return_zero_state in Tail;subst t.
-destruct(returning_mark_read s mid 56 "addr" tx (table_address stored)key(proj1 M)Ts Slot Local Mark)
-as(en & fin & value & Dst & K & V & Entry & E & Exit).
-assert(Me:mapped en)by(change(mapped(state_frame en));rewrite Entry;exact M).
-assert(Cell:gas_cell en tx 56=Word(table_address stored)).
-{ change(gas_cell(state_frame en)tx 56=Word(table_address stored));rewrite Entry;exact(proj2 Slot). }
-destruct(registered_transaction_owned_set_mode false en fin bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop
-spec (table_address stored) key (n2w 1)value wide (fun b len R=>or_introl(Base b len R)) Me
-(registered_message_frame s en _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Entry(conj Group Cat))
-Member ltac:(cbn;tauto)Cell(proj1 Query)(proj2 Query)Dst K V E)as((Gr & Catalog) & Words).
-split.
-{ intro Old.
-assert(Seed:creation_cold_rows en tx fence).
-{ change(creation_cold_rows(state_frame en)tx fence);now rewrite Entry. }
-assert(G:runtime_tables_owning en bs tx msg fence first wide).
-{ exact(proj1(registered_message_frame s en _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Entry(conj Group Cat))). }
-assert(Preserve:forall off,off<=64 ->gas_cell fin tx off=gas_cell en tx off).
-{ intros off Hi;unfold gas_cell;apply(Words tx 72);[left;apply Base;left;left;right;auto|].
-pose proof G as(h0 & os & fs & ws0 & _ & _ & _ & _ & Fit & _).
-unfold contained_word;rewrite frame_slot_offset by(pose proof(w2n_lt fence);lia);lia. }
-change(creation_cold_rows(state_frame mid)tx fence);rewrite Exit;split.
-- exact(creation_set_keeps_storage en fin bs tx msg fence first wide false spec (table_address stored)
-key (n2w 1)value G Member ltac:(discriminate) Cell Me Dst K V E (proj1 Seed) (Preserve 32 ltac:(lia))).
--
-exact(creation_set_keeps_account en fin bs tx msg fence first wide false spec (table_address stored)
-key (n2w 1)value G Member ltac:(discriminate) Cell Me Dst K V E (proj2 Seed) (Preserve 16 ltac:(lia))). }
-split.
-- apply(registered_message_frame fin (empty_locals mid) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Exit).
-exact(conj(runtime_table_restriction fin bs tx msg fence first wide owns(fun b len R=>or_introl R)Gr)Catalog).
-- intros b len a R W.
-exact(eq_trans(f_equal(fun z=>memory z a)Exit)(eq_trans(Words b len a(or_introl R)W)(f_equal(fun z=>memory z a)Entry))).
-Qed.
-End Qz2d76.
-
-Module Qz2d77.
-Import Qzdb Qz1853.
-Import Base Classical.
-Import words.
-Import extra.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Qz2d75 Qz18ad Qz2026 Qz2d74 Qz1741 Qz191 Qzd95 Qz4d0 Qz4d1 Qz6d7 Qz4b9 Qzc43 Qz630 Qz18c0 Qz466 Qz461 Qz51 Qz50 Qz464 Qz17 Qz1d Qz2ff Qz1a3 Qz7e Qz19d Qz31f Qz45f Qz460 Qz45b Qze5 Qz2f0 Qz162 Qz4b Qzde9 Qz5 Qz3 Qz1 Qz1a2 Qz9ff Qz196 Qza1 Qz3a3 Qz3a5 Qz63 Qz2a3.
-Open Scope N_scope.
-Local Example creation_message_site:prefix_target(child_binding(strlit "process_message"))[strlit "msg"]creation_body=
-Some(DecCall(strlit "child")One(strlit "process_message")[Var Local(strlit "msg")]creation_child_tail).
-Proof. reflexivity. Qed.
-Lemma finish_message_entry {F}(s:state 64 F) p ls rt msg:
-code s=guest_table ->has_word s(strlit "msg")msg ->
-Qz7e.entry_call s(strlit "create_finish")[Var Local(strlit "msg");Var Local(strlit "child")]p ls rt ->
-has_word(set_locals ls(dec_clock s))(strlit "msg")msg.
-Proof.
-intros C Msg (vs & V & L & _).
-cbn[extra.OPT_MMAP eval]in V;rewrite Msg in V;destruct(FLOOKUP(locals s)(strlit "child"))as[kid|]in V;[injection V as <-|discriminate V].
-assert(Fn:FLOOKUP guest_table(strlit "create_finish")=Some([(strlit "msg",One);(strlit "child",One)],(function_body guestFn_create_finish,One)))by(vm_compute;reflexivity).
-unfold lookup_code in L;rewrite C,Fn in L;destruct(_&&_)%bool in L;[injection L as <- <- <-;reflexivity|discriminate L].
-Qed.
-Section Return.
-Context {F:Type}(entry last:state 64 F)(v:panSem.v 64)(P:state 64 F->Prop).
-Local Abbreviation root:=creation_body.
-Hypotheses (M:mapped entry)(Run:evaluate(root,entry)=(Some(panSem.Return v),last)).
-Hypothesis same:forall s t,state_frame t=state_frame s ->P s ->P t.
-Hypothesis move:forall s t,mapped s ->memory_globals t=memory_globals s ->memaddrs t=memaddrs s ->be t=be s ->P s ->P t.
-Hypothesis ev_write:forall s val,mapped s ->P s ->P(set_global(strlit "ev")val s).
-Hypothesis empty:global_word entry(strlit "evm_empty").
-Hypothesis heap:forall s,P s ->exists h,heap_ptr_at s h /\alignment.aligned 3 h /\w2n h<=w2n heap_limit.
-Hypothesis transfer:forall s t h,mapped s ->table_heap_frame s t h h ->
-FLOOKUP(globals t)(strlit "bal_accounts")=FLOOKUP(globals s)(strlit "bal_accounts") ->
-FLOOKUP(globals t)(strlit "bal_idx_accts")=FLOOKUP(globals s)(strlit "bal_idx_accts") ->P s ->P t.
-Hypothesis restore:forall q args,calls_here q(strlit "state_restore")args ->preserves_invocation root entry P q(strlit "state_restore")args.
-Hypothesis finish:forall q args s p ls rt r z child msg,has_word entry(strlit "msg")msg ->has_word(set_locals ls(dec_clock s))(strlit "msg")msg ->calls_here q(strlit "create_finish")args ->
-reached root entry q s ->P s ->Qzd8a.active_child s child ->frame_record child ->
-Qz7e.entry_call s(strlit "create_finish")args p ls rt ->
-evaluate(p,set_locals ls(dec_clock s))=(r,z) ->finish_or_error r ->P z.
-Hypothesis placed:forall s t fr,reached root entry process_body s ->evaluate(process_body,s)=(Some(panSem.Return(ValWord fr)),t) ->frame_record fr.
-Local Opaque evaluate guest_table creation_child_tail deposit_catch_call.
-
-Lemma create_restore_discard args:preserves_phrase root entry P(discard_call(strlit "state_restore")args).
-Proof.
-refine(mapped_invariant_check root entry P(fun _=>false)(fun g=>bool_decide(g=strlit "state_restore")) _ M move _ _ _).
-- intros q Bad;discriminate Bad.
-- intros q g es H Here;apply bool_decide_spec in H;subst g;exact(restore q es Here).
-- cbn[discard_call invariant_check local_destination];apply bool_decide_spec;reflexivity.
-Qed.
-Local Abbreviation after_mark:=(Seq(discard_call(strlit "increment_nonce")[Var Local(strlit "target")])create_route).
-Theorem placed_creation_return msg tx fence (Q:state 64 F->Prop):has_word entry(strlit "msg")msg ->
-storage_before entry tx fence ->
-(forall s t,mapped s ->memory_globals s=memory_globals entry ->memaddrs s=memaddrs entry ->
-be s=be entry ->(forall key,gas_cell entry msg 32=Word key ->has_word s(strlit "target")key) ->
-evaluate(discard_call(strlit "mark_account_created")[Var Local(strlit "target")],s)=(None,t) ->P s ->P t /\Q t) ->
-(forall s t,reached root entry (discard_call(strlit "increment_nonce")[Var Local(strlit "target")])s ->Q s ->P s ->
-evaluate(discard_call(strlit "increment_nonce")[Var Local(strlit "target")],s)=(None,t) ->P t) ->
-(forall s ls rt fr mid,caller_path(child_binding(strlit "process_message"))create_route s root entry ->
-reached root entry create_route s ->Qz7e.entry_call s(strlit "process_message")[Var Local(strlit "msg")]process_body ls rt ->
-has_word(set_locals ls(dec_clock s))(strlit "msg")msg ->P s ->
-evaluate(process_body,set_locals ls(dec_clock s))=(Some(panSem.Return(ValWord fr)),mid) ->P mid) ->
-P entry ->P last.
-Proof.
-intros Msg Storage Mark Nonce Process Initial.
-destruct(checked_prefix_path _ _ _ _ creation_message_site root entry entry last v(reached_root _ _)Run)as(s & end_ & Path & At & Slots & Eval).
-destruct(cleared_creation_prefix entry s msg tx fence M Msg Storage Path)as(z & AtZ & Rest & Data & Dom & Byte & Named).
-destruct(Qz1853.path_seq_r root entry _ create_route s _ after_mark z AtZ Rest eq_refl)as(marked & Execute & After & AtMark).
-destruct(Mark z marked (path_mapped _ _ _ _ M AtZ)Data Dom Byte Named Execute (move entry z M Data Dom Byte Initial))as(Pm & Key).
-destruct(Qz1853.path_seq_r root entry _ create_route s _ create_route marked AtMark After eq_refl)as(charged & Inc & EndPath & _).
-pose proof(Qz18c1.path_at _ _ _ _ EndPath eq_refl)as SameSite;subst charged.
-pose proof(Nonce marked s (reached_child _ _ _ _ _ _ AtMark(seq_left_run _ _ _))Key Pm Inc)as Ps.
-destruct(caller_path_exit_frame _ _ _ _ _ Path _ _ Eval)as(u & U & Close);rewrite Run in U;injection U as <-.
-destruct(returning_binding_state _ _ _ _ _ root entry s end_ v At Eval)as(vs & p & ls & rt & val & mid & last_ & Args & Look & Inside & Child & InTail & Tail & End).
-pose proof(path_mapped _ _ _ _ M At)as Ms.
-pose proof(mapped_body s _ _ _ _ _ _ _ _ (proj1 Ms)process_decl Look)as ->.
-destruct(shaped_one val (returning_bind_shape _ _ _ _ _ _ _ _ _ _ _ _ _ Eval Args Look Child))as(fr & ->).
-pose proof(returning_binding_consumes_clock _ _ _ _ _ _ _ _ Eval)as Tick.
-assert(Enter:Qz7e.entry_call s(strlit "process_message")[Var Local(strlit "msg")]process_body ls rt)by(exists vs;repeat split;try assumption;lia).
-assert(MsgCall:has_word(set_locals ls(dec_clock s))(strlit "msg")msg).
-{ assert(Smsg:has_word s(strlit "msg")msg)by(unfold has_word;rewrite(Slots _ (or_introl eq_refl));exact Msg).
-cbn[extra.OPT_MMAP eval]in Args;rewrite Smsg in Args;injection Args as <-.
-unfold lookup_code in Look;rewrite(proj1 Ms),process_decl in Look;destruct(_ && _)%bool in Look;[injection Look as <- <-|discriminate Look];reflexivity. }
-pose proof(Process s ls rt fr mid Path At Enter MsgCall Ps Child)as B.
-set(en:=set_var(strlit "child")(ValWord fr)(set_locals(locals s)mid))in *.
-assert(Name:has_word en(strlit "child")fr)by(unfold en,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity).
-assert(Message:has_word en(strlit "msg")msg).
-{ unfold en,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE,(Slots (strlit "msg") (or_introl eq_refl));exact Msg. }
-assert(Catch:forall x r out,reached root entry deposit_catch_call x ->
-P x /\Qzd8a.active_child x fr ->has_word x(strlit "msg")msg ->
-evaluate(deposit_catch_call,x)=(r,out) ->launch_flow r ->P out /\Qzd8a.active_child out fr).
-{ apply placed_deposit_catch;[exact M|exact(placed _ _ _ Inside Child)|exact empty|exact same|exact move|exact heap|exact transfer|].
-intros q f es [->| ->] Here u p ls0 rt0 r outstate Visit Previous Active Origin Enter0 Exec Flow.
-- destruct(Origin eq_refl)as(-> & Bound).
-exact(finish q _ u p ls0 rt0 r outstate fr msg Msg (finish_message_entry u p ls0 rt0 msg (path_code _ _ (proj1 M)_ _ Visit) Bound Enter0) Here Visit Previous Active (placed _ _ _ Inside Child) Enter0 Exec Flow).
-- exact(restore q es Here u p ls0 rt0 r outstate Visit Previous Enter0 Exec Flow). }
-pose proof(placed_creation_tail root entry P fr msg M same ev_write Catch (create_restore_discard [Var Local(strlit "snapshot")])
-en _ last_ InTail (conj(same mid en eq_refl B)(conj Name Message))Tail I)as L.
-apply(same last_ last);[rewrite Close,End;reflexivity|exact L].
-Qed.
-End Return.
-End Qz2d77.
-
-Module Qz2d78.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem.
-Import Qz18a4 Qzf0b Qzde9 Qz162 Qz13e7 Qz2ff Qz17 Qz1d.
-Open Scope N_scope.
-
-(* process_create_message installs the child in ev and restores the parent after
-   create_finish. The registered packet only depends on the named heap roots. *)
-Theorem registered_ev_update {F}(s:state 64 F)bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet bytes v:
-mapped s ->owns packet bytes ->w2n msg+176<=w2n packet ->
-registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet bytes ->
-registered_heap (set_global(strlit "ev")v s) bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet bytes.
-Proof.
-intros M Owned Room Reg.
-pose proof(proj1 Reg)as(h & old & fresh & warm & Ptr & Al & Max & _).
-assert(Names:forall k,k<>strlit "ev" ->
-FLOOKUP(globals(set_global(strlit "ev")v s))k=FLOOKUP(globals s)k).
-{ intros k K;cbn[set_global globals set_globals];rewrite FLOOKUP_UPDATE;destruct(decide(strlit "ev"=k));congruence. }
-apply(registered_table_heap_frame s _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h h M Reg Owned Room).
-- constructor;[exact Ptr|unfold heap_ptr_at;rewrite Names by discriminate;exact Ptr|exact Al|exact(conj(N.le_refl _)Max)|
-apply Names;discriminate|apply Names;discriminate|reflexivity|reflexivity|reflexivity].
-- apply Names;discriminate.
-- apply Names;discriminate.
-Qed.
-End Qz2d78.
-
-Module Qz2d79.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz2026 Qz1 Qz18ad Qz2d77 Qz18a4 Qz18a9 Qzf0b Qz2f0 Qz437 Qz60f Qz9d6 Qz17 Qz1d Qz4d0 Qz162 Qz7e Qz461 Qz51 Qz50 Qz2ff Qz1a3 Qz9ff Qz19d Qz31f Qz12c7 Qz2d78 Qzde9 Qz45b Qz3 Qz5 Qze5 Qz4b.
-Import Qz18b1 Qz1c87 Qz67b Qzdb.
-Open Scope N_scope.
-Local Abbreviation body:=(function_body guestFn_increment_nonce).
-Section Nonce.
-Context {F:Type}(entry last:state 64 F)(ret:panSem.v 64)
-(bs pl rows n bo arr tx log buf ws dir:word 64)(floor:N)(msg fence first packet:word 64)(bytes:N)
-(owns:word 64->N->Prop)(watch:word 64->Prop).
-Local Abbreviation reg s:=(registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet bytes).
-Definition nonce_site_effect f:=forall en z v,reached body entry f en ->
-(forall key,has_word entry(strlit "addr")key ->has_word en(strlit "addr")key) ->reg en ->creation_cold_rows en tx fence ->
-evaluate(f,en)=(Some(panSem.Return v),z) ->reg z /\forall a,watch a ->memory z a=memory en a.
-Definition nonce_getter_effect:=forall en z v,reached body entry (function_body guestFn_get_account) en ->
-(forall key,has_word entry(strlit "addr")key ->has_word en(strlit "addr")key) ->reg en ->creation_cold_rows en tx fence ->
-evaluate(function_body guestFn_get_account,en)=(Some(panSem.Return v),z) ->creation_cold_rows z tx fence /\ reg z /\forall a,watch a ->memory z a=memory en a.
-Definition nonce_commit_post (Q:state 64 F->Prop):=let f:=function_body guestFn_modify_state_commit in forall en z v,reached body entry f en ->
-(forall key,has_word entry(strlit "addr")key ->has_word en(strlit "addr")key) ->reg en ->creation_cold_rows en tx fence ->
-evaluate(f,en)=(Some(panSem.Return v),z) ->Q z /\reg z /\forall a,watch a ->memory z a=memory en a.
-Theorem registered_nonce_return_post (Q:state 64 F->Prop):
-(forall s t,state_frame t=state_frame s -> Q s -> Q t) ->
-mapped entry ->evaluate(body,entry)=(Some(panSem.Return ret),last) ->reg entry ->creation_cold_rows entry tx fence ->
-owns packet bytes ->w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-nonce_getter_effect ->nonce_commit_post Q ->
-Q last /\reg last /\forall a,watch a ->memory last a=memory entry a.
-Proof.
-intros FrameQ M Run Init Cold Owned Room Before Read Commit.
-set(P:=fun s:state 64 F=>reg s /\forall a,watch a ->memory s a=memory entry a).
-assert(SameP:forall s t,state_frame t=state_frame s ->P s ->P t).
-{ intros s t E (R & W);split;[exact(registered_message_frame s t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ E R)|].
-intros a A;exact(eq_trans(f_equal(fun z=>memory z a)E)(W a A)). }
-refine(returning_increment_nonce_to entry last ret (fun s=>creation_cold_rows s tx fence /\P s) (fun s=>Q s /\P s) M
-(conj Cold(conj Init(fun _ _=>eq_refl))) _ _ _ _ _ _ Run).
-- intros s t E (C & R);split;[change(creation_cold_rows(state_frame t)tx fence);now rewrite E|exact(SameP s t E R)].
-- intros s t E (Q0 & Ps);exact(conj(FrameQ s t E Q0)(SameP s t E Ps)).
-- intros en z v At Arg (C & R & W) Ev;destruct(Read en z v At Arg R C Ev)as(C0 & Final & Keep).
-exact(conj C0(conj Final(fun a K=>eq_trans(Keep a K)(W a K)))).
-- intros pre _ (_ & (Gr & _) & _);destruct Gr as(h & os & fs & ws0 & Ptr & A & Max & _);exists h;auto.
-- intros pre updated h top At (C & R & W) Frame Names.
-split;[exact(creation_cold_heap pre updated bs tx msg fence first owns h top (proj1 R) C Frame)|].
-split;[refine(registered_table_heap_frame pre updated _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h top
-(path_mapped _ _ _ _ M At) R Owned Room Frame _ _);apply Names;cbn;tauto|].
-pose proof(proj1 R)as(h0 & os & fs & ws0 & Ptr & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Fits).
-pose proof(eq_trans(eq_sym Ptr)(table_heap_before _ _ _ _ Frame))as E;injection E as <-.
-intros a K;rewrite(table_older_words _ _ _ _ Frame);[exact(W a K)|pose proof(Before a K);pose proof(Fits packet bytes Owned);lia].
-- intros en z v At Arg (C & R & W) Ev;destruct(Commit en z v At Arg R C Ev)as(Qend & Final & Keep).
-exact(conj Qend(conj Final(fun a K=>eq_trans(Keep a K)(W a K)))).
-Qed.
-
-
-
-End Nonce.
-End Qz2d79.
-
-Module Qz2d7a.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem.
-Import Ast.
-Import Qz18ea Qz18a4 Qzf0b Qz18bb Qz18a9 Qzd6b Qz67b Qz889 Qz6b0 Qz9fd Qz6b3 Qzd66 Qz8c Qz993 Qz2a0 Qz183 Qz63 Qz18ed Qz3 Qz5 Qz1d Qz17 Qz2ff Qz50 Qz19d Qz1 Qzd62 Qzd68 Qzdb Qz46 Qz162.
-Import Qz18b1 Qz2d75 Qz2d72 Qz1686 Qz2026 Qz2d76 Qz2f9 Qz1793 Qz7e Qz51.
-Import extra.
-Import Qz2d79 Qz1c87 Qz1a3 Qz7e Qz67e.
-Open Scope N_scope.
-Local Abbreviation body:=(function_body guestFn_increment_nonce).
-Definition marked_creation_target {F}(s:state 64 F)bs tx msg fence first owns:=
-(exists key,has_word s(strlit "target")key /\gas_cell s msg 32=Word key) /\
-creation_key_at_route s bs tx msg fence first owns /\creation_cold_rows s tx fence.
-Section Nonce.
-Context {F:Type}(entry:state 64 F)(lower:N)(bs pl rows n bo arr tx log buf ws dir:word 64)(floor:N)
-(msg fence first packet:word 64)(bytes:N)(owns:word 64->N->Prop)(watch:word 64->Prop).
-Local Abbreviation reg s o:=(registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first o packet bytes).
-Definition creation_nonce_children:=forall en fin v key (extra:word 64->N->Prop),
-let wide:=fun b len=>owns b len \/extra b len in
-reached Qz4d0.creation_body entry body en ->evaluate(body,en)=(Some(panSem.Return v),fin) ->lower<=clock fin ->
-has_word en(strlit "addr")key ->owned_query 20 wide key ->reg en wide ->creation_cold_rows en tx fence ->
-nonce_getter_effect en bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes wide watch /\
-nonce_site_effect en bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes wide watch(function_body guestFn_modify_state_commit).
-
-
-Definition creation_nonce_children_post (Q:state 64 F->Prop):=forall en fin v key (extra:word 64->N->Prop),
-let wide:=fun b len=>owns b len \/extra b len in
-reached Qz4d0.creation_body entry body en ->evaluate(body,en)=(Some(panSem.Return v),fin) ->lower<=clock fin ->
-has_word en(strlit "addr")key ->owned_query 20 wide key ->reg en wide ->creation_cold_rows en tx fence ->
-nonce_getter_effect en bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes wide watch /\
-nonce_commit_post en bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes wide watch Q.
-Theorem marked_nonce_call_post (s t:state 64 F)(Q:state 64 F->Prop):
-(forall u v,state_frame v=state_frame u ->Q u ->Q v) ->
-let call:=discard_call(strlit "increment_nonce")[Var Local(strlit "target")] in
-mapped s ->reached Qz4d0.creation_body entry call s ->lower<=clock t ->
-marked_creation_target s bs tx msg fence first owns ->reg s owns ->
-owns packet bytes ->w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-creation_nonce_children_post Q ->evaluate(call,s)=(None,t) ->
-Q t /\reg t owns /\forall a,watch a ->memory t a=memory s a.
-Proof.
-intros FrameQ call M At Time ((arg & LocalKey & Cell) & (key & extra & Target & Gr & Operand) & Cold) R Owned Room Before Children Ev.
-rewrite Target in Cell;injection Cell as <-.
-destruct(plain_call_none s t _ _ Ev)as(pc & ls & sh & v & fin & Enter & Execute & Shape & ->).
-pose proof Enter as(args & Actual & Lookup & Tick).
-assert(Fn:FLOOKUP guest_table(strlit "increment_nonce")=Some([(strlit "addr",One)],(body,One)))by(vm_compute;reflexivity).
-rewrite(proj1 M)in Lookup;destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Lookup)as(w & -> & Addr & ->).
-cbn[extra.OPT_MMAP eval]in Actual;unfold has_word in LocalKey;rewrite LocalKey in Actual;injection Actual as <-.
-set(en:=set_locals ls(dec_clock s))in *;set(wide:=fun b len=>owns b len \/extra b len).
-assert(Ren:reg en wide)by(exact(registered_message_frame s en _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl (conj Gr (proj2 R)))).
-assert(Visit:reached Qz4d0.creation_body entry body en)by(eapply reached_child;[exact At|eapply called_run;exact Enter]).
-destruct(Children en fin v key extra Visit Execute Time Addr Operand Ren Cold)as(Read & Commit).
-destruct(registered_nonce_return_post en fin v bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes wide watch Q FrameQ
-M Execute Ren Cold (or_introl Owned) Room Before Read Commit)as(Qend & Final & Keep).
-pose proof(registered_message_frame fin (set_locals(locals s)fin) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Final)as(G & C).
-split;[exact(FrameQ fin (set_locals(locals s)fin) eq_refl Qend)|split];[exact(conj(runtime_table_restriction _ bs tx msg fence first wide owns(fun b len R=>or_introl R)G)C)|exact Keep].
-Qed.
-
-Theorem marked_nonce_call (s t:state 64 F):
-let call:=discard_call(strlit "increment_nonce")[Var Local(strlit "target")] in
-mapped s ->reached Qz4d0.creation_body entry call s ->lower<=clock t ->
-marked_creation_target s bs tx msg fence first owns ->reg s owns ->
-owns packet bytes ->w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-creation_nonce_children ->evaluate(call,s)=(None,t) ->
-reg t owns /\forall a,watch a ->memory t a=memory s a.
-Proof.
-intros call M At Time Mark R Own Room Before Children Run.
-refine(proj2(marked_nonce_call_post s t (fun _=>True) (fun _ _ _ _=>Logic.I) M At Time Mark R Own Room Before _ Run)).
-intros en fin v key extra wide NAt Ev Cut Addr Query R0 Cold.
-destruct(Children en fin v key extra NAt Ev Cut Addr Query R0 Cold)as(Read & Commit).
-split;[exact Read|intros u z rv Reach Arg Reg Rows Ret;exact(conj Logic.I(Commit u z rv Reach Arg Reg Rows Ret))].
-Qed.
-End Nonce.
-End Qz2d7a.
-
-Module Qz2d7b.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qzd8a Qz45f Qz1a6d Qz2021 Qz2028 Qz2029 Qz2d7a Qz2026 Qzdb Qz1 Qz18ad Qz2d77 Qz18a4 Qz18a9 Qzf0b Qz2f0 Qz437 Qz60f Qz9d6 Qz17 Qz1d Qz4d0 Qz162 Qz7e Qz461 Qz51 Qz50 Qz2ff Qz1a3 Qz9ff Qz19d Qz31f Qz12c7 Qz2d78 Qzde9 Qz45b Qz3 Qz5 Qze5 Qz4b.
-Open Scope N_scope.
-
-Import Qz1a72.
-Local Example finish_body:ep_bodyof(strlit "create_finish")=function_body guestFn_create_finish.
-Proof. vm_compute;reflexivity. Qed.
-Import Qz191 Qz4d1 Qz2a3.
-Section Registration.
-Context {F:Type}(entry:state 64 F)(lower:N)
-(bs pl rows n bo arr tx log buf ws dir:word 64)(floor:N)(msg fence first packet:word 64)(bytes:N)
-(owns:word 64->N->Prop)(watch:word 64->Prop).
-Local Abbreviation reg s:=(registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet bytes).
-Definition creation_process_site:=forall s ls rt child z,
-caller_path(child_binding(strlit "process_message"))create_route s creation_body entry ->
-reached creation_body entry create_route s ->
-Qz7e.entry_call s(strlit "process_message")[Var Local(strlit "msg")]process_body ls rt ->
-let call:=set_locals ls(dec_clock s)in has_word call(strlit "msg")msg ->
-evaluate(process_body,call)=(Some(panSem.Return(ValWord child)),z) ->lower<=clock z ->
-reg call ->(forall a,watch a ->memory call a=memory entry a) ->reg z /\forall a,watch a ->memory z a=memory call a.
-Definition creation_restore_sites:=forall q args s child ls rt r z,
-reached creation_body entry q s ->calls_here q(strlit "state_restore")args ->
-Qz7e.entry_call s(strlit "state_restore")args child ls rt ->
-let call:=set_locals ls(dec_clock s)in evaluate(child,call)=(r,z) ->finish_or_error r ->lower<=clock z ->
-reg call ->reg z /\forall a,watch a ->memory z a=memory call a.
-Definition creation_plain_sites:=creation_process_site /\creation_restore_sites.
-Definition creation_deposit_origin (call:state 64 F) ptr:=
-exists finish install last val,
-reached creation_body entry(function_body guestFn_create_finish)finish /\
-reached(function_body guestFn_create_finish)finish creation_install_tail install /\
-evaluate(creation_install_tail,install)=(Some(panSem.Return val),last) /\
-reached creation_install_tail install(function_body guestFn_set_code)call /\
-heap_ptr_at install ptr /\deposit_address install call ptr /\has_word install(strlit "msg")msg /\
-w2n msg+176<=w2n ptr /\forall a,watch a ->memory install a=memory entry a.
-Definition creation_call_sites:=creation_plain_sites /\
-(forall site fin hp len value,reached creation_body entry (function_body guestFn_set_code)site ->
-creation_deposit_origin site hp ->has_word site(strlit "code")hp ->has_word site(strlit "code_len")len ->
-w2n len<=65536 ->w2n hp+w2n len<=w2n heap_limit ->
-evaluate(function_body guestFn_set_code,site)=(Some(panSem.Return value),fin) ->
-lower<=clock fin ->reg site ->reg fin /\forall a,watch a ->memory fin a=memory site a).
-
-Theorem placed_registered_return last val:mapped entry ->evaluate(creation_body,entry)=(Some(panSem.Return val),last) ->
-lower<=clock last ->owns packet bytes ->w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-global_word entry(strlit "evm_empty") ->
-(forall s t fr,reached creation_body entry Qz2a3.process_body s ->
-evaluate(Qz2a3.process_body,s)=(Some(panSem.Return(ValWord fr)),t) ->frame_record fr) ->
-has_word entry(strlit "msg")msg ->storage_before entry tx fence ->
-(forall (s t:state 64 F),mapped s ->memory_globals s=memory_globals entry ->memaddrs s=memaddrs entry ->be s=be entry ->
-(forall key,gas_cell entry msg 32=Word key ->has_word s(strlit "target")key) ->
-evaluate(discard_call(strlit "mark_account_created")[Var Local(strlit "target")],s)=(None,t) ->reg s ->
-marked_creation_target t bs tx msg fence first owns /\reg t /\forall a,watch a ->memory t a=memory s a) ->
-creation_nonce_children entry lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes owns watch ->creation_call_sites ->reg entry ->reg last /\forall a,watch a ->memory last a=memory entry a.
-Proof.
-intros M Run Time Owned Room Before Empty Place Msg Storage Mark Nonce ((Process & Restore) & Install) Init.
-set(P:=fun s:state 64 F=>reg s /\forall a,watch a ->memory s a=memory entry a).
-assert(Same:forall s t,state_frame t=state_frame s ->P s ->P t).
-{ intros s t E (R & W);split;[exact(registered_message_frame s t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ E R)|].
-intros a A;exact(eq_trans(f_equal(fun z=>memory z a)E)(W a A)). }
-assert(Heap:forall s,P s ->exists h,heap_ptr_at s h /\alignment.aligned 3 h /\w2n h<=w2n heap_limit).
-{ intros s ((G & _) & _);destruct G as(h & old & fresh & warm & Ptr & Al & Max & _);exists h;auto. }
-assert(Transfer:forall s t h,mapped s ->table_heap_frame s t h h ->
-FLOOKUP(globals t)(strlit "bal_accounts")=FLOOKUP(globals s)(strlit "bal_accounts") ->
-FLOOKUP(globals t)(strlit "bal_idx_accts")=FLOOKUP(globals s)(strlit "bal_idx_accts") ->P s ->P t).
-{ intros s t h Ms Fr A I (R & W);split;[exact(registered_table_heap_frame s t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h h Ms R Owned Room Fr A I)|].
-pose proof(proj1 R)as(h0 & os & fs & ws0 & Ptr & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Fits).
-pose proof(table_heap_before _ _ _ _ Fr)as Eq;pose proof(eq_trans(eq_sym Ptr)Eq)as Ident;injection Ident as <-.
-intros a K;rewrite(table_older_words _ _ _ _ Fr);[exact(W a K)|pose proof(Before a K);pose proof(Fits packet bytes Owned);lia]. }
-assert(Move:forall s t,mapped s ->memory_globals t=memory_globals s ->memaddrs t=memaddrs s ->be t=be s ->P s ->P t).
-{ intros s t Ms E D B Ps;destruct(Heap _ Ps)as(h & Ptr & Al & Max).
-pose proof(f_equal fst E:memory t=memory s)as Mem;pose proof(f_equal snd E:globals t=globals s)as Gl.
-apply(Transfer s t h Ms);[constructor;[exact Ptr|unfold heap_ptr_at;now rewrite Gl|exact Al|exact(conj(N.le_refl _)Max)|
-now rewrite Gl|now rewrite Gl|exact D|exact B|intros a _;now rewrite Mem]|now rewrite Gl|now rewrite Gl|exact Ps]. }
-refine(placed_creation_return entry last val P M Run Same Move _ Empty Heap Transfer _ _ Place msg tx fence (fun s=>marked_creation_target s bs tx msg fence first owns) Msg Storage _ _ _ (conj Init(fun _ _=>eq_refl))).
-- intros s v Ms (R & W);split;[exact(registered_ev_update s _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ v Ms Owned Room R)|exact W].
-- intros q args Here s child ls rt r z At (R & W) Enter E Flow.
-pose proof(entry_reached creation_body entry q s (strlit "state_restore") args child ls rt At Here Enter)as Visit.
-pose proof(reached_return_time _ _ _ _ Visit)as T;rewrite Run,E in T;cbn[snd]in T.
-destruct(Restore q args s child ls rt r z At Here Enter E Flow ltac:(lia)
-(registered_message_frame s (set_locals ls(dec_clock s)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl R))as(Rt & Keep).
-exact(conj Rt(fun a K=>eq_trans(Keep a K)(W a K))).
-- intros q args s body ls rt r z child message Original BoundMsg Here At Ps Active Fr Enter E Flow.
-unfold has_word in Original,Msg;rewrite Msg in Original;injection Original as <-.
-pose proof(path_mapped _ _ _ _ M At)as Ms.
-assert(Fn:body=function_body guestFn_create_finish).
-{ rewrite(ep_entry_body _ _ _ _ _ _ (proj1 Ms) Enter).
-exact finish_body. }
-subst body;set(call:=set_locals ls(dec_clock s))in *.
-pose proof(entry_reached creation_body entry q s _ args _ ls rt At Here Enter)as Visit.
-destruct r as[[| | | |ret|tag err|event]|];try contradiction.
-+ destruct(returning_deposit_prefix P child Fr Move Heap Transfer call z ret Ms Active (Same s call eq_refl Ps) E)
-as(len & site & done_ & Path & Narg & Small & MsgSlot & Act & ExecInit & Exec & Close).
-apply Close;pose proof(reached_trans _ _ _ _ _ _ Visit Path)as To.
-assert(R:reg done_ /\forall a,watch a ->memory done_ a=memory site a).
-{ refine(registered_code_install site done_ bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes owns watch len _ (path_mapped _ _ _ _ M To)
-Owned Room Before Narg Small _ Exec I (proj1 ExecInit)).
-intros x fin hp v Step Code Len Range Ptr Addr Rx Ex.
-pose proof(reached_trans _ _ _ _ _ _ To Step)as AtSet.
-pose proof(reached_return_time _ _ _ _ AtSet)as T;rewrite Run,Ex in T;cbn[snd]in T.
-refine(Install x fin hp len v AtSet _ Code Len Small Range Ex ltac:(lia) Rx).
-exists call,site,done_,ret;refine(conj Visit(conj Path(conj Exec(conj Step(conj Ptr(conj Addr(conj _ (conj _ (proj2 ExecInit))))))))).
-- unfold has_word;rewrite MsgSlot;exact BoundMsg.
-- pose proof(proj1(proj1 ExecInit))as(h & os & fs & ws0 & H & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bounds).
-pose proof(eq_trans(eq_sym H)Ptr)as Equal;injection Equal as <-;pose proof(Bounds packet bytes Owned);lia. }
-exact(conj(proj1 R)(fun a K=>eq_trans(proj2 R a K)(proj2 ExecInit a K))).
-+ change(tag=strlit "EvmErr")in Flow;subst tag.
-exact(caught_deposit_prefix P child Fr Move Heap Transfer call z err Ms (conj(Same s call eq_refl Ps)Active) E).
-- intros s t Ms Data Dom Byte Named Eval (Rs & Old);destruct(Mark s t Ms Data Dom Byte Named Eval Rs)as(Key & Rt & Keep).
-exact(conj(conj Rt(fun a W=>eq_trans(Keep a W)(Old a W)))Key).
-- intros s t At Key (Rs & Old) Eval;pose proof(reached_return_time _ _ _ _ At)as T;rewrite Run,Eval in T;cbn[snd]in T.
-destruct(marked_nonce_call entry lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet bytes owns watch s t
-(path_mapped _ _ _ _ M At) At ltac:(lia) Key Rs Owned Room Before Nonce Eval)as(Rt & Keep).
-exact(conj Rt(fun a W=>eq_trans(Keep a W)(Old a W))).
-- intros s ls rt fr z Path At Enter Name (R & W) Ev.
-pose proof(entry_reached creation_body entry create_route s (strlit "process_message") [Var Local(strlit "msg")] process_body ls rt At ltac:(split;reflexivity) Enter)as Inside.
-pose proof(reached_return_time _ _ _ _ Inside)as Cut;rewrite Run,Ev in Cut;cbn[snd]in Cut.
-destruct(Process s ls rt fr z Path At Enter Name Ev ltac:(lia)
-(registered_message_frame s (set_locals ls(dec_clock s)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl R) W)as(Rt & Cells).
-exact(conj Rt(fun a Wa=>eq_trans(Cells a Wa)(W a Wa))).
-Qed.
-End Registration.
-End Qz2d7b.
-
-Module Qz2d7c.
-Import Base Classical.
-Import words.
-Import panSem.
-Import Ast.
-Import Qz2d7b Qz9ff Qz9d6 Qz2f0 Qz437 Qz18ed Qz18e7 Qz18f7 Qz18be Qz18a4 Qz3 Qz1d Qz17 Qz7e Qz19d Qz2ff Qz162 Qz1822 Qz67b Qzd62 Qzd6b Qzd68.
-Open Scope N_scope.
-
-Import SourceSemantics.
-Import Qz18d3 Qz18d1 Qz9b7 Qz60f Qz1830 Qz436 Qzf0b Qza15 Qz9e3 Qzd0d Qzd19 Qz1a3 Qz31f Qz45f Qz1 Qz4b Qzd6a.
-Import panProps.
-
-Import Qz18d0 Qz22 Qz18bb.
-Import finite_map.
-Import string.
-Import mlstring.
-Import Qzd63 Qz18b1 Qz18ef Qz67e Qz18ad Qz4d0 Qzde9.
-Import panLang.
-Import Qz4b3 Qz18e6 Qz18d4 Qz18c0 Qz466 Qz461.
-Theorem creation_read_cold_return (body:prog 64) input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch en mid val:
-creation_read_root body ->invariant_check pure_statement(phrase_tree_check account_witness_site deployable_leaf 7)body=true ->
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let registered:=fun s=>registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->
-wrapper_packet_origin start lower body en msg packet ->reached Qz1d.entry_call start body en ->
-evaluate(body,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(exists key,has_word en(strlit "addr")key /\owned_query 20 owns key) ->
-read_updates_at en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet(w2n stop-w2n packet) owns watch body ->
-registered en ->creation_cold_rows en tx fence ->
-creation_cold_rows mid tx fence /\registered mid /\forall a,watch a ->memory mid a=memory en a.
-Proof.
-intros Source Checked D start registered U P Nib Sponge Pl Root At Run Cut Room Before Sub Key Updates Init Storage.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(path_mapped _ _ _ _ M At)as Me.
-assert(Protect:owns(n2w 88)(w2n bs+80-88)).
-{ apply Sub;left;left;left;unfold withdrawal_block_regions;right;right;right;right;right;auto. }
-refine(read_observed en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet
-(w2n stop-w2n packet) owns watch Room (Sub _ _ (or_intror(conj eq_refl eq_refl))) Before
-body Checked (fun s=>creation_cold_rows s tx fence) mid val _ _ _ Me Run Cut Updates Init Storage).
-- intros s z h top Reg Frame Q.
-pose proof(proj1 Reg)as(h0 & os & fs & ws0 & Ptr & _ & _ & _ & _ & Fm & Ff & Fh & _).
-pose proof(eq_trans(eq_sym Ptr)(table_heap_before _ _ _ _ Frame))as E;injection E as <-.
-refine(creation_cold_older s z bs tx msg fence first owns (proj1 Reg) Protect Q (table_memory_domain _ _ _ _ Frame)(table_byte_order _ _ _ _ Frame)(table_transaction_pointer _ _ _ _ Frame) _).
-intros a L H;apply(table_older_words _ _ _ _ Frame);lia.
-- intros site f args x child ls rt r z ->;exact(creation_cold_setter body en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns Source Me Sub Key site args x child ls rt r z).
-- intros child x z v Kind To Ev End Reg Q.
-destruct(proj2 Updates child x z v Kind To Ev End Reg)as(Rz & _).
-pose proof(proj1 Reg)as(h & os & fs & ws0 & Ptr & _ & Max & TxLo & _ & Fm & Ff & Fh & _ & Ts & _).
-pose proof(proj1 Rz)as(h0 & os0 & fs0 & ws1 & _ & _ & _ & _ & _ & _ & _ & _ & _ & TsZ & _).
-pose proof(reached_trans _ _ _ _ _ _ At To)as Visit.
-destruct(wrapper_path_nibble input ctxt s0 k lower body en msg packet child x pl D Root To Nib)as(nib & Bound & Gap).
-pose proof(path_code _ _ (proj1 M) _ _ Visit)as Code.
-refine(creation_cold_older x z bs tx msg fence first owns (proj1 Reg) Protect Q (proj1(evaluate_invariants _ _ _ _ Ev))(proj1(proj2(proj2(evaluate_invariants _ _ _ _ Ev))))(eq_trans TsZ(eq_sym Ts)) _).
-intros a L H;destruct Kind as[->| ->].
-+ apply(witness_word_kept x z a v Code);[|exact Ev].
-apply(initialized_witness_word input ctxt s0 k x z h nib a lower v D Visit Ptr Max ltac:(lia) Bound);try assumption;lia.
-+ apply(witness_word_kept_sr x z a v Code);[|exact Ev].
-apply(initialized_witness_word_sr input ctxt s0 k x z h nib a lower v D Visit Ptr Max ltac:(lia) Bound);try assumption;lia.
-Qed.
-
-Theorem deployable_storage_return input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch en mid val:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let body:=function_body guestFn_account_deployable in
-let registered:=fun s=>registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->
-wrapper_packet_origin start lower body en msg packet ->reached Qz1d.entry_call start body en ->
-evaluate(body,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(exists key,has_word en(strlit "addr")key /\owned_query 20 owns key) ->
-deployable_updates en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet(w2n stop-w2n packet) owns watch ->
-registered en ->creation_cold_rows en tx fence ->
-creation_cold_rows mid tx fence /\registered mid /\forall a,watch a ->memory mid a=memory en a.
-Proof.
-apply(creation_read_cold_return (function_body guestFn_account_deployable) input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch en mid val (or_introl eq_refl) deployable_body_checked).
-Qed.
-End Qz2d7c.
-
-Module Qz2d7d.
-Import Base Classical.
-Import words.
-Import panSem.
-Import Ast.
-Import Qz9ff Qz9d6 Qz2f0 Qz437 Qz18ed Qz18e7 Qz18be Qz18a4 Qz3 Qz1d Qz17 Qz7e Qz19d Qz2ff Qz162 Qz1822 Qz67b Qzd62 Qzd6b Qzd68.
-Open Scope N_scope.
-
-Import SourceSemantics.
-Import Qz18d3 Qz18d1 Qz9b7 Qz60f Qz1830 Qz436 Qzf0b Qza15 Qz9e3 Qzd0d Qzd19 Qz1a3 Qz31f Qz45f Qz1 Qz4b Qzd6a.
-Import panProps.
-
-Import Qz18d0 Qz22 Qz18bb.
-Import finite_map.
-Import string.
-Import mlstring.
-Import Qz18b1 Qz2d7c Qz67e Qz18ad Qz4d0 Qzde9.
-Import panLang.
-Import Qz4b3 Qz18e6 Qz466 Qz18d4 Qz18c0 Qz51 Qz183 Qz461.
-Local Abbreviation getter:=(function_body guestFn_get_account).
-Example nonce_getter_checked:invariant_check pure_statement(phrase_tree_check account_witness_site deployable_leaf 7)getter=true.
-Proof. vm_compute;reflexivity. Qed.
-Theorem nonce_getter_registered input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns (watch:word 64->Prop) en mid val key:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let reg:=fun s=>registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->w2n pl<=w2n arr+128 ->w2n pl<=floor ->
-wrapper_packet_origin start lower getter en msg packet ->reached Qz1d.entry_call start getter en ->
-evaluate(getter,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n pl<=w2n a /\w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(forall a,watch a ->exists b len,owns b len /\contained_word b len a) ->
-has_word en(strlit "addr")key ->owned_query 20 owns key ->reg en ->creation_cold_rows en tx fence ->
-creation_cold_rows mid tx fence /\reg mid /\forall a,watch a ->memory mid a=memory en a.
-Proof.
-intros D start reg U P Nib Sponge Bl Arr Floor Origin Root Run Time Room Range Sub Covered Addr Operand Init Cold.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(path_mapped _ _ _ _ M Root)as Me.
-refine(creation_read_cold_return getter input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch en mid val
-(or_intror(or_introl eq_refl)) nonce_getter_checked D U P Nib Sponge Bl Origin Root Run Time Room
-(fun a W=>proj2(Range a W)) Sub (ex_intro _ key(conj Addr Operand)) _ Init Cold).
-split;[exact(creation_read_setters getter en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch
-(or_intror(or_introl eq_refl)) Me Sub Covered (ex_intro _ key(conj Addr Operand)))|].
-intros body x z v Kind At Ev Cut R.
-pose proof(reached_trans _ _ _ _ _ _ Root At)as To.
-destruct(wrapper_path_nibble input ctxt s0 k lower getter en msg packet body x pl D Origin At Nib)as(nib & Bound & Gap).
-pose proof(path_code _ _ (proj1 M) _ _ To)as C.
-split.
-- exact(account_witness_mode false body input ctxt s0 k x z lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet _ nib v owns
-Kind ltac:(apply Sub;left;left;left;right;right;right;right;right;auto) D To Bound ltac:(lia) ltac:(lia) ltac:(lia) U P R Ev Cut).
-- destruct(proj1 R)as(h & old & fresh & warm & Ptr & Al & Max & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Fits).
-intros a W;destruct(Range a W);pose proof(Fits packet (w2n stop-w2n packet)(Sub _ _ (or_intror(conj eq_refl eq_refl)))).
-destruct Kind as[->| ->].
-+ apply(witness_word_kept x z a v C);[|exact Ev].
-apply(initialized_witness_word input ctxt s0 k x z h nib a lower v D To Ptr Max ltac:(lia) Bound);try assumption;lia.
-+ apply(witness_word_kept_sr x z a v C);[|exact Ev].
-apply(initialized_witness_word_sr input ctxt s0 k x z h nib a lower v D To Ptr Max ltac:(lia) Bound);try assumption;lia.
-Qed.
-End Qz2d7d.
-
-Module Qz2d7e.
-Import Base Classical.
-Import words.
-Import panSem.
-Import Ast.
-Import Qz9ff Qz9d6 Qz2f0 Qz437 Qz18ed Qz18e7 Qz18be Qz18a4 Qz3 Qz1d Qz17 Qz7e Qz19d Qz2ff Qz162 Qz1822 Qz67b Qzd62 Qzd6b Qzd68.
-Open Scope N_scope.
-
-Import SourceSemantics.
-Import Qz18d3 Qz18d1 Qz9b7 Qz60f Qz1830 Qz436 Qzf0b Qza15 Qz9e3 Qzd0d Qzd19 Qz1a3 Qz31f Qz45f Qz1 Qz4b Qzd6a.
-Import panProps.
-
-Import Qz18d0 Qz22 Qz18bb.
-Import finite_map.
-Import string.
-Import mlstring.
-Import Qz18b1 Qz2d7c Qz67e Qz18ad Qz4d0 Qzde9.
-Import panLang.
-Import Qz4b3 Qz18e6 Qz466 Qz18d4 Qz18c0 Qz51 Qz183 Qz461.
-Local Abbreviation getter:=(function_body guestFn_get_account).
-Import Qz2d7d Qz18e7.
-Local Abbreviation pre_getter:=(function_body guestFn_get_pre_state_account).
-Import Qz466 Qz18c0 Qz18e7.
-Local Example pre_getter_checked:invariant_check pure_statement(phrase_tree_check account_witness_site deployable_leaf 7)pre_getter=true.
-Proof. vm_compute;reflexivity. Qed.
-Theorem registered_account_read_updates body (reader:body=getter \/body=pre_getter) input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns (watch:word 64->Prop) en mid val key:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->w2n pl<=w2n arr+128 ->w2n pl<=floor ->
-wrapper_packet_origin start lower body en msg packet ->reached Qz1d.entry_call start body en ->
-evaluate(body,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n pl<=w2n a /\w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(forall a,watch a ->exists b len,owns b len /\contained_word b len a) ->
-has_word en(strlit "addr")key ->owned_query 20 owns key ->
-read_updates_at en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet (w2n stop-w2n packet) owns watch body.
-Proof.
-intros D start U P Nib Sponge Bl Arr Floor Origin Root Run Time Room Range Sub Covered Addr Operand.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(path_mapped _ _ _ _ M Root)as Me.
-split;[exact(creation_read_setters body en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch
-(or_intror reader) Me Sub Covered (ex_intro _ key(conj Addr Operand)))|].
-intros sub x z v Kind At Ev Cut R.
-pose proof(reached_trans _ _ _ _ _ _ Root At)as To.
-destruct(wrapper_path_nibble input ctxt s0 k lower body en msg packet sub x pl D Origin At Nib)as(nib & Bound & Gap).
-pose proof(path_code _ _ (proj1 M) _ _ To)as C.
-split.
-- exact(account_witness_mode false sub input ctxt s0 k x z lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet _ nib v owns
-Kind ltac:(apply Sub;left;left;left;right;right;right;right;right;auto) D To Bound ltac:(lia) ltac:(lia) ltac:(lia) U P R Ev Cut).
-- destruct(proj1 R)as(h & old & fresh & warm & Ptr & Al & Max & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Fits).
-intros a W;destruct(Range a W);pose proof(Fits packet (w2n stop-w2n packet)(Sub _ _ (or_intror(conj eq_refl eq_refl)))).
-destruct Kind as[->| ->].
-+ apply(witness_word_kept x z a v C);[|exact Ev].
-apply(initialized_witness_word input ctxt s0 k x z h nib a lower v D To Ptr Max ltac:(lia) Bound);try assumption;lia.
-+ apply(witness_word_kept_sr x z a v C);[|exact Ev].
-apply(initialized_witness_word_sr input ctxt s0 k x z h nib a lower v D To Ptr Max ltac:(lia) Bound);try assumption;lia.
-Qed.
-
-Theorem returning_registered_account_read body (reader:body=getter \/body=pre_getter) input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns (watch:word 64->Prop) en mid val key:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let reg:=fun s=>registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->w2n pl<=w2n arr+128 ->w2n pl<=floor ->
-wrapper_packet_origin start lower body en msg packet ->reached Qz1d.entry_call start body en ->
-evaluate(body,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n pl<=w2n a /\w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(forall a,watch a ->exists b len,owns b len /\contained_word b len a) ->
-has_word en(strlit "addr")key ->owned_query 20 owns key ->reg en ->
-reg mid /\forall a,watch a ->memory mid a=memory en a.
-Proof.
-intros D start reg U P Nib Sponge Bl Arr Floor Origin Root Run Time Room Range Sub Covered Addr Operand Init.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(path_mapped _ _ _ _ M Root)as Me.
-refine(proj2(read_observed en lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet
-(w2n stop-w2n packet) owns watch Room (Sub _ _ (or_intror(conj eq_refl eq_refl)))
-(fun a W=>proj2(Range a W)) body ltac:(destruct reader as[->| ->];[exact nonce_getter_checked|exact pre_getter_checked]) (fun _=>True) mid val
-ltac:(intros;exact I) ltac:(intros;exact I) ltac:(intros;exact I) Me Run Time _ Init I)).
-exact(registered_account_read_updates body reader input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns watch en mid val key D U P Nib Sponge Bl Arr Floor Origin Root Run Time Room Range Sub Covered Addr Operand).
-Qed.
-
-Theorem returning_code_account_read input ctxt s0 k lower bs pl rows n bo arr tx log buf ws dir floor msg fence first packet stop owns (watch:word 64->Prop) en mid val key:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let reg:=fun s=>registered_heap s bs pl rows n bo arr tx log buf ws dir floor msg fence first owns packet(w2n stop-w2n packet) in
-unpaired_releases_from Qz1d.entry_call start lower ->saved_pair_words Qz1d.entry_call start lower ->
-input_nibble_order start pl ->w2n sponge_frontier<=w2n pl ->w2n pl<=w2n bs ->w2n pl<=w2n arr+128 ->w2n pl<=floor ->
-wrapper_packet_origin start lower getter en msg packet ->reached Qz1d.entry_call start getter en ->
-evaluate(getter,en)=(Some(panSem.Return val),mid) ->lower<=clock mid ->
-w2n msg+176<=w2n packet ->(forall a,watch a ->w2n pl<=w2n a /\w2n a+8<=w2n packet) ->
-(forall b len,add_interval(message_table_regions bs pl rows n bo arr tx log(BuilderKeyBuffer buf)fence first) packet stop b len ->owns b len) ->
-(forall a,watch a ->exists b len,owns b len /\contained_word b len a) ->
-has_word en(strlit "addr")key ->owned_query 20 owns key ->reg en ->
-reg mid /\forall a,watch a ->memory mid a=memory en a.
-Proof. apply(returning_registered_account_read getter (or_introl eq_refl)). Qed.
-End Qz2d7e.
-
-Module Qz2d7f.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import Qz1a6d Qz18a4 Qz18a9 Qzf0b Qz17 Qz1d Qz162 Qz7e Qz50 Qz1 Qzde9 Qz45b Qz3 Qz5 Qz4b.
-Open Scope N_scope.
-
-
-Import Qz1b0c Qz18cb Qzd68 Qz13e7.
-Import alignment.
-Theorem reserve_hashed_buffer {F}(s t:state 64 F)bs pl rows count bo arr tx log buf ws dir floor msg fence first packet bytes owns hp top lo:
-let reg:=fun st extra=>registered_heap st bs pl rows count bo arr tx log buf ws dir floor msg fence first extra packet bytes in
-mapped s ->reg s owns ->owns(n2w 88)(w2n bs+80-88) ->heap_ptr_at s hp ->heap_ptr_at t top ->
-aligned 3 top ->88<=w2n hp ->w2n hp+32<=w2n top<=w2n heap_limit ->
-lo<=w2n bs ->lo<=floor ->lo<=w2n arr+128 ->
-(forall k,List.In k [strlit "bs";strlit "ts";strlit "bal_accounts";builder_index_name false] ->
-FLOOKUP(globals t)k=FLOOKUP(globals s)k) ->memaddrs t=memaddrs s ->be t=be s ->
-(forall a,lo<=w2n a ->w2n a+8<=w2n hp ->memory t a=memory s a) ->
-reg t (add_interval owns hp top).
-Proof.
-intros reg M Init Prefix H T Al Base Span L F0 Ix Names Dom Byte Mem.
-pose proof(proj1 Init)as(mark & old & fresh & warm & Ptr & A & Max & _).
-unfold heap_ptr_at in Ptr;change(FLOOKUP(globals s)(strlit "heap_ptr")=Some(ValWord hp))in H;rewrite H in Ptr;injection Ptr as <-.
-(* The interval frame protects table reads above lo. Give the fresh-region
-    frame an intermediate memory which already includes the scratch writes. *)
-set(u:=set_memory(fun a=>if w2n a <? lo then memory t a else memory s a)s).
-assert(Iu:reg u owns).
-{ refine(registered_interval_by_mode false s u bs pl rows count bo arr tx log buf ws dir floor packet bytes msg fence first hp hp lo owns Prefix M Init H H A
-(conj(N.le_refl _)Max) L F0 Ix (fun _ _=>eq_refl) eq_refl eq_refl _).
-intros a Above End;change((if w2n a <? lo then memory t a else memory s a)=memory s a).
-destruct(N.ltb_spec(w2n a)lo);[lia|reflexivity]. }
-split.
-- refine(reserved_tables_across_fresh_region u t bs tx msg fence first hp top owns _ _ (proj1 Iu) H T Al ltac:(lia)
-(Names _ (or_introl eq_refl)) (Names _ (or_intror(or_introl eq_refl))) Dom Byte _).
-+ intros b len [B|[-> ->]];[now left|right;lia].
-+ intros a End;change(memory t a=(if w2n a <? lo then memory t a else memory s a)).
-destruct(N.ltb_spec(w2n a)lo);[reflexivity|now apply Mem].
-- exact(proj2(registered_interval_by_mode false s t bs pl rows count bo arr tx log buf ws dir floor packet bytes msg fence first hp top lo owns Prefix M Init H T Al
-ltac:(lia) L F0 Ix Names Dom Byte Mem)).
-Qed.
 End Qz2d7f.
