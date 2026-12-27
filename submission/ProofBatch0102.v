@@ -1,19 +1,1655 @@
-From Candidate Require Import ProofBatch0084 ProofBatch0089 ProofBatch0094 ProofBatch0053 ProofBatch0080 ProofBatch0091 ProofBatch0054 ProofBatch0007 ProofBatch0000 ProofBatch0047 ProofBatch0101 ProofBatch0095 ProofBatch0086 ProofBatch0018 ProofBatch0066 ProofBatch0023 ProofBatch0027 ProofBatch0016 ProofBatch0022 ProofBatch0009 ProofBatch0036 ProofBatch0057 ProofBatch0024 ProofBatch0014 ProofBatch0005 ProofBatch0077 ProofBatch0059 ProofBatch0003 ProofBatch0013 ProofBatch0037 ProofBatch0098 ProofBatch0093 ProofBatch0060 ProofBatch0034 ProofBatch0004 ProofBatch0001 ProofBatch0062 ProofBatch0042 ProofBatch0015 ProofBatch0096 ProofBatch0100 ProofBatch0099 ProofBatch0079 ProofBatch0055 ProofBatch0073 ProofBatch0063 ProofBatch0043 ProofBatch0088 ProofBatch0074 ProofBatch0061 ProofBatch0044 ProofBatch0051 ProofBatch0041 ProofBatch0087 ProofBatch0046 ProofBatch0069 ProofBatch0076 ProofBatch0071 ProofBatch0020 ProofBatch0029 ProofBatch0058 ProofBatch0045 ProofBatch0056 ProofBatch0097 ProofBatch0092 ProofBatch0065 ProofBatch0011 ProofBatch0006 ProofBatch0039 ProofBatch0064 ProofBatch0026 ProofBatch0081 ProofBatch0082 ProofBatch0083 ProofBatch0012 ProofBatch0038 ProofBatch0078 ProofBatch0075 ProofBatch0019 ProofBatch0033 ProofBatch0048 ProofBatch0067 ProofBatch0030 ProofBatch0072 ProofBatch0035 ProofBatch0025 ProofBatch0070.
-From InitE.InitE Require Parameters SourceSemantics SourceAllocation.
+From Candidate Require Import ProofBatch0047 ProofBatch0044 ProofBatch0089 ProofBatch0084 ProofBatch0101 ProofBatch0093 ProofBatch0079 ProofBatch0080 ProofBatch0096 ProofBatch0100 ProofBatch0094 ProofBatch0086 ProofBatch0054 ProofBatch0009 ProofBatch0000 ProofBatch0035 ProofBatch0088 ProofBatch0053 ProofBatch0042 ProofBatch0014 ProofBatch0065 ProofBatch0061 ProofBatch0057 ProofBatch0071 ProofBatch0043 ProofBatch0013 ProofBatch0075 ProofBatch0028 ProofBatch0073 ProofBatch0072 ProofBatch0083 ProofBatch0055 ProofBatch0023 ProofBatch0024 ProofBatch0015 ProofBatch0059 ProofBatch0004 ProofBatch0060 ProofBatch0036 ProofBatch0005 ProofBatch0056 ProofBatch0095 ProofBatch0018 ProofBatch0066 ProofBatch0016 ProofBatch0082 ProofBatch0046 ProofBatch0091 ProofBatch0097 ProofBatch0092 ProofBatch0099 ProofBatch0081 ProofBatch0077 ProofBatch0011 ProofBatch0027 ProofBatch0012 ProofBatch0007 ProofBatch0022 ProofBatch0067 ProofBatch0003 ProofBatch0037 ProofBatch0098 ProofBatch0001 ProofBatch0062 ProofBatch0063 ProofBatch0074 ProofBatch0051 ProofBatch0041 ProofBatch0087 ProofBatch0069 ProofBatch0076 ProofBatch0020 ProofBatch0030 ProofBatch0058 ProofBatch0045 ProofBatch0006 ProofBatch0039 ProofBatch0064 ProofBatch0026 ProofBatch0038 ProofBatch0078 ProofBatch0019 ProofBatch0070 ProofBatch0033 ProofBatch0049.
 From Galette Require Base Classical.
 From Galette.HOL.src.n_bit Require words alignment.
 From Galette.HOL.src.finite_maps Require finite_map alist.
 From Galette.HOL.src.string Require string.
 From Galette.cakeml.basis.pure Require mlstring.
-From Galette.cakeml.pancake Require panLang.
-From Galette.cakeml.compiler.encoders.asm Require asm.
-From Galette.cakeml.pancake.semantics Require panSem panProps.
+From Galette.cakeml.pancake.semantics Require panSem panProps pan_commonProps.
 From InitE.Guest Require Ast HostMemory.
 From Galette.HOL.src.n_bit.words Require lemmas.
+From Galette.cakeml.pancake Require panLang.
+From InitE.InitE Require Parameters SourceSemantics SourceAllocation.
+From Galette.cakeml.compiler.encoders.asm Require asm.
 From Galette.HOL.src.list.src.list Require extra.
+From Galette.HOL.src.list.src Require list.
 From Stdlib Require List.
 
-Module Qz2580.
+Module Qcbc.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import list.
+Import pan_commonProps.
+Import QQY QkH Qcl4 QhR Qa4I QdlA Qu2 QpX Qdd QmN QckZ QbHi Qcze Qck1 QaHn QEV Q0D Qas QY QT QU Qap QpG Qrg QaE QQ Qtp Qp6 Qai QJ Qde QhW QbK QaQ QN Qar QG Qxh QaJ Qad Qbe QaR QdJ.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+
+Theorem located_selected_state {F}(head s t:state 64 F)bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop prior kb address lo items hp outer registry count target ret:
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+mapped s ->G s ->floored_rows s bs pl rows n bo arr tx prior log kb address builder msg fence first lo items ->
+selected_storage s tx prior log kb address lo items hp outer registry count ->
+w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n msg+176<=lo ->separated_block_account_key bs target ->
+has_word s(strlit "addr")target ->has_word s(strlit "key")kb ->has_word s(strlit "outer")address ->
+evaluate(storage_selection_and_write,s)=(Some(panSem.Return ret),t) ->G t /\ (w2n target<=w2n log \/mixed_query s hp outer target).
+Proof.
+intros builder G M Gs Rows Selected PL Before After O BA Low Above [Early|Hi] A K T Update.
+- split;[|left;lia].
+exact(beacon_selected_state head s t bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop prior kb address lo items hp outer registry count target ret
+M Gs Rows Selected PL Before After O BA Low Above ltac:(lia) A K T Update).
+- pose proof Rows as(_ & (_ & _ & _ & _ & _ & (top & old & fresh & warm & Lay) & _) & _).
+pose proof Selected as(_ & _ & _ & (_ & Slot & _ & _ & Ptr & _ & _ & _ & (Ro & _) & _) & _).
+pose proof(proj1 Lay)as H;unfold heap_ptr_at in Ptr,H;rewrite Ptr in H;injection H as <-.
+set(active:=(old++fresh)++warm).
+pose proof Lay as(_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Tx & _ & Group & _).
+assert(SizeOuter:table_bytes outer=20).
+{ destruct(row_binding_member _ _ _ _ (Build_record_table 32 20 24 8) Tx ltac:(cbn[tx_rows List.In];tauto))
+as(pre & q & post & E & Bind & Size & _).
+assert(Iq:List.In q active)by(apply in_or_app;left;apply in_or_app;right;rewrite E;apply in_elt).
+assert(Same:table_address outer=table_address q)by(pose proof(proj2 Slot)as So;pose proof(proj2 Bind)as Sq;change(gas_cell s tx 32=Word(table_address q))in Sq;congruence).
+rewrite(reusable_address_unique s hp hp outer q (proj1 Ro)(proj1(proj1 Group q Iq))Same);exact Size. }
+split.
++ refine(query_selected_state head s t bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop prior kb address lo items hp outer registry count target ret
+M Gs Rows Selected PL Before After O BA Low Above _ A K T Update).
+left;rewrite SizeOuter;exact Hi.
++ right;right;rewrite SizeOuter;exact Hi.
+Qed.
+
+Theorem set_storage_located_layout input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v ws item:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let builder:=BuilderKeyBuffer buf in
+let R:=fun s rows'=>floored_rows s bs pl rows n bo arr tx prior log kb address builder msg fence first lo rows' in
+mapped start ->reached QG.entry_call start (function_body guestFn_process_unchecked_system_transaction) sys ->
+reached (function_body guestFn_process_unchecked_system_transaction) sys (function_body guestFn_set_storage) y ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+G y ->R y L ->w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->read_indexes y bs tx ->separated_block_account_key bs target ->
+has_word y(strlit "addr")target ->has_word y(strlit "key")kb ->
+witness_cache_after_workspaces start ws ->cache_placed y ws bs ->
+cache_prefix y ws item kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence L item ->
+w2n kb+128<=w2n pl ->w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->
+evaluate(function_body guestFn_set_storage,y)=(Some(panSem.Return v),z) ->lower<=clock z ->
+G z /\exists next,R z next /\cache_placed z ws bs /\
+cache_prefix z ws item kb bs pl rows n bo arr tx log builder msg fence first /\storage_cache_gap bs pl bo tx log msg fence next item.
+Proof.
+intros D start G builder R Map Sys Path U P Gy Wy PL Before After O BA Low Sponge Nib OriginHead Iy Position Addr Arg Work Placed Cache Sep Kpl Older Above Packet Body Bound.
+assert(Keys:account_key_phase true y tx target /\account_block_key y bs target).
+{ destruct Position as[Early|Hi].
+- exact(located_storage_keys y bs pl rows n bo arr tx log builder msg fence first target
+(runtime_tables_with_packet y bs pl rows n bo arr tx log builder msg fence first packet stop (proj1(proj1 Gy)))
+(proj2(proj1(proj2 Gy))) Iy Early).
+- split;left;[exact(conj(proj1 Iy)Hi)|exact(conj(proj2 Iy)Hi)]. }
+destruct Keys as(Phase & Block).
+destruct(sstore_placed_selection input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v ws item
+D Map Sys Path U P Gy Wy PL Before After ltac:(lia) BA ltac:(lia) Sponge Nib OriginHead Phase Block Addr Arg Work Placed Cache Body Bound)
+as(en & fin & hp & outer & registry & count & _ & Pe & Ce & Me & Ge & We & A & K & T & Selected & Update & Frame).
+destruct(located_selected_state head en fin bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop prior kb address lo L hp outer registry count target v
+Me Ge We Selected PL Before After O BA Low Above Position A K T Update)as(Gf & Query).
+assert(Floor:lo<=w2n hp).
+{ pose proof(proj1(proj1 Ge))as(top & _ & _ & _ & H & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bounds).
+pose proof Selected as(_ & _ & _ & (_ & _ & _ & _ & He & _) & _).
+unfold heap_ptr_at in H,He;rewrite He in H;injection H as <-.
+specialize(Bounds packet (w2n stop-w2n packet)(or_intror(conj eq_refl eq_refl)));lia. }
+destruct(mixed_sstore_cache_post head en fin bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v hp outer registry count ws item
+Ce Pe Sep Me Ge Selected Before ltac:(lia) After Older ltac:(lia) Floor A K T (fun _=>Query) Update Gf We)
+as(_ & next & Wf & Pf & Cf & Gap).
+split;[exact(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop fin z Frame Gf)|].
+exists next;split.
+2:{ split;[exact(cache_placed_eq fin z ws bs Frame Pf)|].
+split;[exact(cache_frame_eq fin z ws item kb bs pl rows n bo arr tx log builder msg fence first Frame Cf)|exact Gap]. }
+exact(rows_frame_step fin z bs pl rows n bo arr tx prior log kb address builder msg fence first lo next Before After Frame Wf).
+Qed.
+Theorem set_storage_located_reserved input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v X:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let builder:=BuilderKeyBuffer buf in
+let R:=fun s rows'=>floored_rows s bs pl rows n bo arr tx prior log kb address builder msg fence first lo rows' in
+mapped start ->reached QG.entry_call start (function_body guestFn_process_unchecked_system_transaction) sys ->
+reached (function_body guestFn_process_unchecked_system_transaction) sys (function_body guestFn_set_storage) y ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+G y ->R y L ->w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->read_indexes y bs tx ->separated_block_account_key bs target ->
+has_word y(strlit "addr")target ->has_word y(strlit "key")kb ->
+runtime_tables_owning y bs tx msg fence first X ->(forall q,List.In q L ->apart_from X q) ->
+w2n kb+128<=w2n pl ->w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->
+evaluate(function_body guestFn_set_storage,y)=(Some(panSem.Return v),z) ->lower<=clock z ->
+runtime_tables_owning z bs tx msg fence first X /\exists next,R z next /\(forall q,List.In q next ->apart_from X q).
+Proof.
+intros D start G builder R Map Sys Path U P Gy Wy PL Before After O BA Low Sponge Nib OriginHead Iy Position Addr Arg RY Sep Kpl Older Above Packet Body Bound.
+assert(Keys:account_key_phase true y tx target /\account_block_key y bs target).
+{ destruct Position as[Early|Hi].
+- exact(located_storage_keys y bs pl rows n bo arr tx log builder msg fence first target
+(runtime_tables_with_packet y bs pl rows n bo arr tx log builder msg fence first packet stop (proj1(proj1 Gy)))
+(proj2(proj1(proj2 Gy))) Iy Early).
+- split;left;[exact(conj(proj1 Iy)Hi)|exact(conj(proj2 Iy)Hi)]. }
+destruct Keys as(Phase & Block).
+destruct(sstore_reserved_selection input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v
+D Map Sys Path U P Gy Wy PL Before After ltac:(lia) BA ltac:(lia) Sponge Nib OriginHead Phase Block Addr Arg Body Bound)
+as(en & fin & hp & outer & registry & count & _ & Save & Me & Ge & We & A & K & T & Selected & Update & Frame).
+destruct(located_selected_state head en fin bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop prior kb address lo L hp outer registry count target v
+Me Ge We Selected PL Before After O BA Low Above Position A K T Update)as(Gf & Query).
+assert(Floor:lo<=w2n hp).
+{ pose proof(proj1(proj1 Ge))as(top & _ & _ & _ & H & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bounds).
+pose proof Selected as(_ & _ & _ & (_ & _ & _ & _ & He & _) & _).
+unfold heap_ptr_at in H,He;rewrite He in H;injection H as <-.
+specialize(Bounds packet (w2n stop-w2n packet)(or_intror(conj eq_refl eq_refl)));lia. }
+destruct(mixed_sstore_reserved_post head en fin bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo L target v hp outer registry count X
+(Save X RY) Sep Me Ge Selected Before ltac:(lia) After Older ltac:(lia) Floor A K T (fun _=>Query) Update Gf We)
+as(RF & next & Wf & Apart).
+split;[exact(preserve_reservations_frame fin z bs tx msg fence first Frame X RF)|].
+exists next;split;[|exact Apart].
+exact(rows_frame_step fin z bs pl rows n bo arr tx prior log kb address builder msg fence first lo next Before After Frame Wf).
+Qed.
+End Qcbc.
+
+Module QbHu.
+Import QaJT.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import list.
+Import pan_commonProps.
+Import QbCz QQY Q1j QkH QaEu QhR Qapd QVz Qati Qu2 QpX QaSW QaaG QaP2 Qcl5 QmN Qa61 Q8F QbLF QaN7 QaDp QaO6 QaWH QEV Q0D QbCr QNd QaO3 QbLz Qas QY QT Qqf Qcn QsQ Qap QpG Qaq Qlb Qrg QaE QHP Qeg QQ Qa7 Qab Qai Qan QJ Qde QhW QbK Qaa QaH QN Qa9 QG Qaz Qbv Qad QdJ Qae.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+Local Abbreviation opcode:=(function_body guestFn_op_sstore).
+Local Abbreviation original:=(function_body guestFn_get_storage_original).
+
+
+Lemma located_readable_key {F}(s:state 64 F)bs pl rows n bo arr tx log builder msg fence first target:
+runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
+read_indexes s bs tx ->separated_block_account_key bs target ->readable_block s bs target.
+Proof.
+intros R Reads Pos.
+pose proof R as(hp & _ & _ & _ & H & Al & _).
+destruct(block_read_target s bs target hp H Al (located_index_key s bs pl rows n bo arr tx log builder msg fence first target R (proj2 Reads) Pos))
+as(tab & Slot & h & r & Ph & Addr & Row & K).
+destruct(proj2 Reads)as(h0 & r0 & P0 & Slot0 & Row0 & Size).
+assert(r=r0)by(apply(reusable_address_unique s h h0 r r0 (proj1 Row)(proj1 Row0));
+pose proof(proj2 Slot);pose proof(proj2 Slot0);congruence).
+subst tab r0;exists h,r;auto 7.
+Qed.
+
+Theorem located_write_layout input ctxt s0 k lower sys head h t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache cm target r site0 x0 args0:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let R:=fun s L=>floored_rows s bs pl rows n bo arr tx prior log kbuf address builder msg fence first lo L in
+mapped start ->reached QG.entry_call start main sys ->reached main sys (function_body guestFn_op_sstore) h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->witness_cache_after_workspaces start ws ->
+linked_driver_memory h bs pl rows n bo arr tx log builder msg fence first ev a b ->
+FLOOKUP(globals h)(strlit "ev")=Some(ValWord ev) ->frame_record ev ->
+FLOOKUP(globals h)(strlit "evm_key_buf")=Some(ValWord kb) ->FLOOKUP(globals head)(strlit "evm_key_buf")=Some(ValWord kb) ->88<=w2n kb ->w2n kb+128<=w2n pl ->
+storage_key_order bs tx ->w2n pl+64<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->
+w2n log+journal_bytes<=w2n tx ->w2n log<=w2n bo ->w2n bo+88<=w2n arr ->w2n log<=floor ->
+(forall q u,lreach(function_body guestFn_op_sstore)h q u ->FLOOKUP(globals u)sk_key=Some(ValWord(block_key_address bs))) ->
+target_slot_safe ev cm kb ->
+gas_cell h ev 112=Word cm ->gas_cell h cm 32=Word target ->readable_block h bs target ->
+cache_prefix h ws cache kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence items cache ->
+separated_block_account_key bs target ->remaining_links h tx ->
+w2n pl+64<=w2n ws ->cache_placed h ws bs ->cache_locations pl bs msg cache ->
+G h ->R h items ->
+read_indexes h bs tx ->evaluate(opcode,h)=(r,t) ->lower<=clock t ->
+lreach opcode h site0 x0 ->calls_here site0(strlit "set_storage")args0 ->G x0 /\R x0 items /\read_indexes x0 bs tx /\
+cache_placed x0 ws bs /\exists next,
+cache_prefix x0 ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence items next /\cache_locations pl bs msg next /\(forall base,heap_ptr_at h base ->cache_carry base cache next).
+Proof.
+intros D start main builder G R Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Position Marks PW Ph Loc Gh Rh Ih Run Time At0 Here0.
+pose proof(path_mapped _ _ _ _ Map(reached_trans _ _ _ _ _ _ Sys Hit))as M.
+assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
+set(C:=fun u:state 64 HostMemory=>cache_placed u ws bs /\exists next,
+cache_prefix u ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence items next /\cache_locations pl bs msg next /\(forall base,heap_ptr_at h base ->cache_carry base cache next)).
+set(Inv:=fun u=>G u /\R u items /\read_indexes u bs tx /\C u).
+assert(LimBs:w2n bs<=scratchStart).
+{ pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+change(w2n heap_limit)with scratchStart in Lim;lia. }
+
+refine(sstore_write_flow h t ev Inv r lower site0 x0 args0 M Ev Fr _ _ _ (conj Gh(conj Rh(conj Ih(conj Ph(ex_intro _ cache(conj Cache(conj Sep (conj Loc (fun _ _ _ Clear _=>Clear))))))))) Run Time At0 Here0).
+- intros x y Eq (Gx & Rx & Ix & Px & row & Cx & Sx).
+exact(conj(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Eq Gx)
+(conj(rows_frame_step x y bs pl rows n bo arr tx prior log kbuf address builder msg fence first lo items Before After Eq Rx)
+(conj (read_indexes_state_frame x y bs tx Eq Ix)
+(conj (cache_placed_eq x y ws bs Eq Px) (ex_intro _ row(conj
+(cache_frame_eq x y ws row kb bs pl rows n bo arr tx log builder msg fence first Eq Cx) Sx)))))).
+- intros x y Mx Op (Gx & Rx & Ix & Px & row & Cx & Sx).
+split;[exact(catalog_operand head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Mx Op Gx)|].
+split;[exact(operand_rows x y bs pl rows n bo arr tx prior log kbuf address builder msg fence first lo items Before After Op Rx)|].
+destruct Op as(Gl & Dm & B & W).
+split.
+2:{ split.
+- apply(cache_placed_slab x y ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px);intros;apply W;lia.
+- exists row;split;[|exact Sx].
+refine(cache_prefix_data ws row kb bs pl rows n bo arr tx log builder msg fence first x y _ _ Dm B W Cx);
+intros;now rewrite Gl. }
+exact(storage_buffer_indexes x y bs pl rows n bo arr tx log builder msg fence first kb
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head x Gx)
+Ix ltac:(lia) Order Gl Dm B (or_introl W)).
+- intros site f args x p ls rt v z Split At Here (Gx & Rx & Ix & Px & row & Cx & Sx) En Body Bound.
+assert(Keep:(G z /\ R z items) /\(read_indexes x bs tx ->read_indexes z bs tx) ->C z ->Inv z)
+by(intros ((A & B) & F) Cz;exact(conj A(conj B(conj (F Ix) Cz)))).
+destruct Split as[Allowed|[->|[->| ->]]].
++ {
+pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Lim;lia).
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+destruct(prefix_effect h x z ev kb bs site f args p ls rt v M Kb Fit ltac:(pose proof(w2n_lt log);lia)
+At Here Allowed En Body Ex (All site x At))as(Gl & Eff).
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+destruct(evaluate_invariants _ _ _ _ Body)as(Dom & _ & Byte & _).
+destruct(sload_buffer_step head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x z
+prior kbuf address lo items kb Mx Gx Rx KeyHead K88 Kpl Order PL Gap After O BA Low Gl Dom Byte)as(Gz & Rz & _ & CacheZ).
+- destruct Eff as[S|W];[left|now right].
+intros ptr H;apply S;intro Bad;pose proof(stack_cells_high ev ptr Fr Bad);lia.
+- split;[exact Gz|split;[exact Rz|split]].
+2:{ split;[|exists row;exact(conj(CacheZ ws row Cx)Sx)].
+apply(cache_placed_slab x z ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px).
+intros a0 L0 H0;destruct Eff as[S|[W|W]].
+- apply S;intro Bad;pose proof(stack_cells_high ev a0 Fr Bad);lia.
+- apply W;right;lia.
+- apply W;left;destruct Order;lia. }
+refine(storage_buffer_indexes x z bs pl rows n bo arr tx log builder msg fence first kb
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head x Gx)
+Ix ltac:(lia) Order Gl Dom Byte _).
+destruct Eff as[S|W];[left|now right].
+intros ptr H;apply S;intro Bad;pose proof(stack_cells_high ev ptr Fr Bad);lia. }
++ destruct(proj2(sstore_prelude_sites head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache M Links Ev Fr Kb KeyHead K88 Kpl (All _ _ (lr0 _ _))
+Order PL Gap After O BA Low All Gh Rh Cache) x site args p ls rt v z At Here En Body)as(Post & Iwarm & c & d & _ & (fl & Car) & L).
+apply(Keep (conj Post Iwarm)).
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ (proj1 Mx) En wsk2_lookup)as ->.
+set(e:=set_locals ls(dec_clock x))in *.
+destruct(storage_warm_preserves head e z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+ev fl c d prior kbuf address lo items v Mx Fr Ex (All site x At) (child_access_rows_frame x e fl ev c d eq_refl Car) L
+Order PL Gap After O BA Low (beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x e eq_refl Gx)
+(rows_frame_step x e bs pl rows n bo arr tx prior log kbuf address builder msg fence first lo items Before After eq_refl Rx) Body)
+as(Wz & _ & _ & _ & Cz).
+split.
+* apply(cache_placed_slab x z ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px).
+intros;apply Wz;lia || assumption.
+* exists row;split;[|exact Sx].
+exact(Cz ws row kb(cache_frame_eq x e ws row kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)).
++ apply Keep.
+* exact(readable_located_original_post input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(pose proof(proj1 Links)as(gp & _ & _ & _ & _ & _ & gtop & gbt & gtf & gfm & gmf & gfh & _);lia) Loc) Gh Rh At Here En Body Bound).
+* exact(readable_sstore_placed_original input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep PW Ph Loc Gh Rh At Here En Body Bound).
++ pose proof(located_readable_key x bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head x Gx) Ix Position)as Kx.
+apply Keep.
+2:{ exact(readable_sstore_placed_reads input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep PW Ph Loc Kx Gh Rh At Here En Body Bound). }
+destruct(sstore_current_records input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior kbuf address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell (located_index_key h bs pl rows n bo arr tx log builder msg fence first target (proj1 Links) (proj2 Ih) Position) Cache Sep PW Ph Loc Position Gh Rh At Here En Body Bound Ix Marks)as(Post & CurIx & _);exact(conj Post (fun _=>CurIx)).
+Qed.
+End QbHu.
+
+Module QdlB.
+Import QaJT.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import list.
+Import pan_commonProps.
+Import Qbaz QaGo QQY QkH QaEu QhR Qcbc Qapd QbHu QVz Qu2 QpX QaaG QaP2 Qbsi Qdd QmN Qczf Qa61 Q8F Qayh QbLF QaMB QaN7 QaDp QaO6 QaTS QaWH QaJl QEV Q0D QbCr Qbsg QNd Qke Qas QY QT Qqf Qcn QsQ Qap QpG Qaq Qlb Qrg QaE Qa4 QHP Qeg QQ Qa7 Qab Qai QJ Qde QhW Qac Qaa QqI QaQ QN Qar Qa9 QG Qaz Qbv QdJ Qae.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+Local Abbreviation opcode:=(function_body guestFn_op_sstore).
+Local Abbreviation original:=(function_body guestFn_get_storage_original).
+
+Theorem located_reserved_exit input ctxt s0 k lower sys head h t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior address lo items ev kb a b ws cache cm target r X:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let R:=fun s L=>floored_rows s bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L in
+mapped start ->reached QG.entry_call start main sys ->reached main sys (function_body guestFn_op_sstore) h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->witness_cache_after_workspaces start ws ->
+linked_driver_memory h bs pl rows n bo arr tx log builder msg fence first ev a b ->
+FLOOKUP(globals h)(strlit "ev")=Some(ValWord ev) ->frame_record ev ->
+FLOOKUP(globals h)(strlit "evm_key_buf")=Some(ValWord kb) ->FLOOKUP(globals head)(strlit "evm_key_buf")=Some(ValWord kb) ->88<=w2n kb ->w2n kb+128<=w2n pl ->
+storage_key_order bs tx ->w2n pl+64<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->
+w2n log+journal_bytes<=w2n tx ->w2n log<=w2n bo ->w2n bo+88<=w2n arr ->w2n log<=floor ->
+(forall q u,lreach(function_body guestFn_op_sstore)h q u ->FLOOKUP(globals u)sk_key=Some(ValWord(block_key_address bs))) ->
+target_slot_safe ev cm kb ->
+gas_cell h ev 112=Word cm ->gas_cell h cm 32=Word target ->readable_block h bs target ->
+cache_prefix h ws cache kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence items cache ->
+separated_block_account_key bs target ->remaining_links h tx ->w2n log+journal_bytes<=w2n bo ->w2n log+journal_bytes<=floor ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->
+w2n pl+64<=w2n ws ->cache_placed h ws bs ->cache_locations pl bs msg cache ->
+G h ->R h items ->
+read_indexes h bs tx ->evaluate(opcode,h)=(r,t) ->finish_or_error r ->lower<=clock t ->
+runtime_tables_owning h bs tx msg fence first X ->(forall q,List.In q items ->apart_from X q) ->
+G t /\runtime_tables_owning t bs tx msg fence first X /\exists L,R t L /\(forall q,List.In q L ->apart_from X q).
+Proof.
+intros D start main builder G R Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Position Marks LB LF Older Above Packet PW Ph Loc Gh Rh Ih Run Good Time RH Away0.
+pose proof(path_mapped _ _ _ _ Map(reached_trans _ _ _ _ _ _ Sys Hit))as M.
+assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
+set(RO:=fun u:state 64 HostMemory.HostMemory=>runtime_tables_owning u bs tx msg fence first X).
+set(Inv:=fun u=>G u /\RO u /\exists L,R u L /\(forall q,List.In q L ->apart_from X q)).
+refine(sstore_flow h t ev Inv r lower M Ev Fr _ _ (conj Gh(conj RH(ex_intro _ items(conj Rh Away0)))) Run Good Time).
+- intros x y Mx Op (Gx & RX & L & Rx & Ax).
+split;[exact(catalog_operand head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Mx Op Gx)|].
+split;[|exists L;exact(conj(operand_rows x y bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L Before After Op Rx) Ax)].
+destruct Op as(Gl & Dm & B & W).
+refine(runtime_tables_heap_frame x y bs tx msg fence first X RX Dm B _ W);intros;now rewrite Gl.
+- intros site f args x p ls rt v z In At Here (Gx & RX & L & Rx & Ax) En Body Bound.
+assert(Keep:(G z /\ R z items) /\(read_indexes x bs tx ->read_indexes z bs tx) ->preserves_reservations x z bs tx msg fence first ->Inv z)
+by(intros ((A & B) & _) Cz;exact(conj A(conj(Cz X RX)(ex_intro _ items(conj B Away0))))).
+cbn[sstore_writers List.map List.In]in In.
+assert(Split:prefix_call f=true \/ f=strlit "warm_storage_key" \/ f=strlit "get_storage_original" \/ f=strlit "get_storage" \/ f=strlit "set_storage").
+{ destruct In as[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]];[left;reflexivity|left;reflexivity| | | | ];right;auto. }
+destruct Split as[Allowed|[->|[->|[->| ->]]]].
++ {
+pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Lim;lia).
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+destruct(prefix_effect h x z ev kb bs site f args p ls rt v M Kb Fit ltac:(pose proof(w2n_lt log);lia)
+At Here Allowed En Body Ex (All site x At))as(Gl & Eff).
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+destruct(evaluate_invariants _ _ _ _ Body)as(Dom & _ & Byte & _).
+destruct(sload_buffer_step head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x z
+prior (n2w 0) address lo L kb Mx Gx Rx KeyHead K88 Kpl Order PL Gap After O BA Low Gl Dom Byte)as(Gz & Rz & _ & CacheZ).
+- destruct Eff as[S|W];[left|now right].
+intros ptr H;apply S;intro Bad;pose proof(stack_cells_high ev ptr Fr Bad);lia.
+- split;[exact Gz|split;[|exists L;exact(conj Rz Ax)]].
+pose proof Rx as(_ & (_ & _ & _ & _ & _ & RM & _) & _).
+refine(buffer_reservations x z kb bs pl rows n bo arr tx log builder msg fence first RM K88 ltac:(lia) Order Gl Dom Byte _ X RX).
+intros ptr H Buf Block;destruct Eff as[S|[W|W]];[apply S;intro Bad;pose proof(stack_cells_high ev ptr Fr Bad);lia|exact(W ptr Buf)|exact(W ptr Block)]. }
++ destruct(proj2(sstore_prelude_sites head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache M Links Ev Fr Kb KeyHead K88 Kpl (All _ _ (lr0 _ _))
+Order PL Gap After O BA Low All Gh Rh Cache) x site args p ls rt v z At Here En Body)as(Post & Iwarm & c & d & _ & (fl & Car) & ML).
+
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ (proj1 Mx) En wsk2_lookup)as ->.
+set(e:=set_locals ls(dec_clock x))in *.
+destruct(storage_warm_preserves head e z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+ev fl c d prior (n2w 0) address lo L v Mx Fr Ex (All site x At) (child_access_rows_frame x e fl ev c d eq_refl Car) ML
+Order PL Gap After O BA Low (beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x e eq_refl Gx)
+(rows_frame_step x e bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L Before After eq_refl Rx) Body)
+as(Wz & Gz & Rz & _ & Cz).
+split;[exact Gz|split;[|exists L;exact(conj Rz Ax)]].
+exact(storage_warm_reservations head e z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+ev fl c d prior (n2w 0) address lo L v ltac:(lia) Mx Fr Ex (All site x At) (child_access_rows_frame x e fl ev c d eq_refl Car) ML
+Order PL Gap After O BA Low (beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x e eq_refl Gx)
+(rows_frame_step x e bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L Before After eq_refl Rx) Body X (preserve_reservations_frame x e bs tx msg fence first eq_refl X RX)).
++ apply Keep.
+* exact(readable_located_original_post input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(pose proof(proj1 Links)as(gp & _ & _ & _ & _ & _ & gtop & gbt & gtf & gfm & gmf & gfh & _);lia) Loc) Gh Rh At Here En Body Bound).
+* exact(proj2(readable_saved_original_reservations input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Gh Rh At Here En Body Bound)).
++ assert(Ix:read_indexes x bs tx).
+{ destruct(sstore_current_site h x site args At Here)as(_ & u & op & ol & ort & value & end0 & Visit & Called & Enter & Read & Resume).
+assert(Close:state_frame x=state_frame end0)by(rewrite Resume;reflexivity).
+assert(Tz:lower<=clock end0).
+{ pose proof(evaluate_clock _ _ _ _ Body)as Le;change(clock z<=clock(dec_clock x))in Le.
+assert(Sm:clock(dec_clock x)<=clock x)by(change(clock x-1<=clock x);lia).
+assert(Eq:clock x=clock end0)by(rewrite Resume;reflexivity);lia. }
+destruct(before_original_indexes head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache original_phrase u read_args M Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All Cache Gh Rh Ih Visit Called)as(_ & _ & Iu).
+apply(read_indexes_state_frame end0 x bs tx Close).
+exact(proj2(readable_located_original_post input ctxt s0 k lower sys head h u end0 bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target original_phrase read_args op ol ort value
+D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb K88 Kpl Order PL Gap After O BA Low All Safe Ptr Cell Key Cache Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(pose proof(proj1 Links)as(gp & _ & _ & _ & _ & _ & gtop & gbt & gtf & gfm & gmf & gfh & _);lia) Loc) Gh Rh Visit Called Enter Read Tz) Iu). }
+apply Keep.
+2:{ exact(proj2(saved_current_reservations input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell (located_index_key h bs pl rows n bo arr tx log builder msg fence first target (proj1 Links) (proj2 Ih) Position) Cache Sep PW Ph Loc Position Gh Rh At Here En Body Bound Ix)). }
+destruct(sstore_current_records input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell (located_index_key h bs pl rows n bo arr tx log builder msg fence first target (proj1 Links) (proj2 Ih) Position) Cache Sep PW Ph Loc Position Gh Rh At Here En Body Bound Ix Marks)as(Post & CurIx & _);exact(conj Post (fun _=>CurIx)).
++ pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Lim;lia).
+destruct(located_write_entry h x ev cm target kb site args p ls rt M Fr Ev Kb Fit Safe Ptr Cell At Here En)
+as(-> & Addr & KeyArg).
+set(y:=set_locals ls(dec_clock x))in *.
+destruct(located_write_layout input ctxt s0 k lower sys head h t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target r site x args D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Position Marks PW Ph Loc Gh Rh Ih Run Time At Here)as(_ & R0 & Ix & P0 & q & C0 & S0 & Loc0).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Site.
+pose proof(rows_frame_step x y bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo items Before After eq_refl R0)as Ry.
+destruct(set_storage_located_layout input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo items target v ws q
+D Map Sys (reached_trans _ _ _ _ _ _ Hit Site) U P
+(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y eq_refl Gx)
+(storage_buffer_rows y bs pl rows n bo arr tx prior log (n2w 0) kb address builder msg fence first lo items ltac:(lia) Ry)
+PL Before After LB BA LF Sponge Nib OriginHead (read_indexes_state_frame x y bs tx eq_refl Ix) Position Addr KeyArg Work
+(cache_placed_eq x y ws bs eq_refl P0) (cache_frame_eq x y ws q kb bs pl rows n bo arr tx log builder msg fence first eq_refl C0)
+S0 Kpl Older Above Packet Body Bound)as(Gz & _).
+destruct(set_storage_located_reserved input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo items target v X
+D Map Sys (reached_trans _ _ _ _ _ _ Hit Site) U P
+(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y eq_refl Gx)
+(storage_buffer_rows y bs pl rows n bo arr tx prior log (n2w 0) kb address builder msg fence first lo items ltac:(lia) Ry)
+PL Before After LB BA LF Sponge Nib OriginHead (read_indexes_state_frame x y bs tx eq_refl Ix) Position Addr KeyArg
+(preserve_reservations_frame x y bs tx msg fence first eq_refl X RX) Away0 Kpl Older Above Packet Body Bound)as(RZ & next & Wz & SepZ).
+split;[exact Gz|split;[exact RZ|exists next;split;[|exact SepZ]]].
+refine(storage_buffer_rows z bs pl rows n bo arr tx prior log kb (n2w 0) address builder msg fence first lo next _ Wz).
+change(w2n (n2w 0:word 64))with 0;lia.
+Qed.
+End QdlB.
+
+Module Qcl8.
+Import QaJT QjM.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Parameters.
+Import SourceSemantics.
+
+Import extra.
+Import Qbaz QQY QkH QFT QhR Qclm QdlB Qapd QbHu QcaH QQo Qati Qu2 QaLk Qb2G QpX Qdd QmN Qazz Qb2H QbHi Q8F Qayh Qb2w QaMB QaGY QaTS QaWH QaJl QaHn QaRQ QaKD QbLG Qb2I QEV Q0D QaQS QNd QaL5 Qke Qas QY QT Qah QL1 Qij Qsc QMJ QsQ Qazj QaxS Qap QpG QaU Qaq Qts Qlb Qrg QaE Q7W Qeg QQ Qtp Qp6 Qye QSA Qab Qai Qcu Qaf QcC QJ QaY Qde QhW Qac Qag Qaa Q0L QaQ QN Qar Qa9 QeP QG Qaz Qbv Qad QdJ Qae.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+
+Import ListNotations.
+Theorem located_reserved_dispatch input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+address lo ev rec a b kb cm target X items ws cache watch:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+mapped start ->base_addr start=n2w sourceBase ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+lower<=clock(snd(evaluate(main,sys))) ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->w2n kb+128<=w2n pl ->
+w2n pl+64<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->remaining_links s tx ->read_indexes s bs tx ->
+frame_record ev ->w2n rec+104<=w2n ev ->aligned_stack s ev rec ->
+linked_driver_memory s bs pl rows n bo arr tx log builder msg fence first ev a b ->
+FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
+target_slot_safe ev cm kb ->gas_cell s ev 112=Word cm ->gas_cell s cm 32=Word target ->
+separated_block_account_key bs target ->witness_cache_after_workspaces start ws ->w2n pl+64<=w2n ws ->cache_placed s ws bs ->cache_locations pl bs msg cache ->
+cache_prefix s ws cache kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence items cache ->
+floored_rows s bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items ->G s ->
+eval s frame_opcode_fetch=Some(ValWord(n2w 85)) ->evaluate(frame_dispatch_call,s)=(None,t) ->
+runtime_tables_owning s bs tx msg fence first X ->(forall q,List.In q items ->apart_from X q) ->
+sstore_word ev watch ->scratchStart<=w2n watch ->w2n rec<=w2n watch ->
+startup_stack t ev rec /\runtime_tables_owning t bs tx msg fence first X /\
+exists L,floored_rows t bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo L /\
+(forall q,List.In q L ->apart_from X q).
+Proof.
+intros D start main builder G M Base Sys Path Time U P Sponge Nib OriginHead Kpl PL KeyGap After O BA LowFloor Older Above Packet Marks Reads Fr Gap Live R K0 Safe Ptr Cell Position Work PW Placed Loc Prefix Sep Rows Gs Fetch Run RX Away0 Off High Level.
+pose proof(reached_trans _ _ _ _ _ _ Sys Path)as Site.
+pose proof(proj1 R)as(hp & _ & _ & _ & Hp & _ & Top & BT & TF & FM & MF & FH & Bs & Ts & _).
+pose proof(initialized_dispatch_key_order input ctxt s0 k s bs tx D Site Bs Ts BT ltac:(lia))as Order.
+destruct(sys_key_address input ctxt s0 k sys D Sys)as(bs0 & Bs0 & All).
+destruct(All _ _ Path)as(Bs' & _);rewrite Bs in Bs';injection Bs' as <-.
+assert(Fresh:reached QG.entry_call start QcC.fresh_tx_call sys).
+{ eapply reached_child;[exact Sys|unfold main;rewrite sys_shape;constructor]. }
+destruct(initialized_storage_key_buffer start sys QcC.fresh_tx_call M Base ltac:(vm_compute;reflexivity)Fresh)
+as(kb0 & Low & _ & Init & Ksys & _).
+destruct evm_startup_checks as(_ & _ & Stable & _).
+destruct fresh_checks as(_ & _ & Keep).
+assert(Key:FLOOKUP(globals s)evm_key_name=Some(ValWord kb0)).
+{ rewrite(proj2(reached_keeps_key _ _ Stable _ _ _ _ (path_code _ _ (proj1 M) _ _ Sys) Keep Path));exact Ksys. }
+pose proof(path_mapped _ _ _ _ M Site)as Ms.
+rewrite K0 in Key;injection Key as <-.
+rename K0 into Key.
+assert(K88:88<=w2n kb)by(change sourceBase with 2701131776 in Low;lia).
+assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
+set(Post:=fun items=>runtime_tables_owning t bs tx msg fence first X /\(forall q,List.In q items ->apart_from X q)).
+set(Q:=fun items (x:state 64 HostMemory.HostMemory)=>memaddrs t=memaddrs x ->be t=be x ->
+(forall name,List.In name table_global_keys ->FLOOKUP(globals t)name=FLOOKUP(globals x)name) ->
+(forall a,w2n a+8<=scratchStart ->memory t a=memory x a) ->Post items).
+assert(KeepQ:forall items x y,dispatch_return_frame x y ->(forall a,w2n a+8<=scratchStart ->memory y a=memory x a) ->Q items x ->Q items y).
+{ intros L0 x y Frame W H Dm Byte Keys Words.
+apply H;[rewrite Dm|rewrite Byte|intros name I;rewrite Keys by exact I|intros q L;rewrite Words by exact L;exact(W q L)];
+destruct Frame as[Eq|(_ & D' & B' & K' & _)];try assumption.
+- exact(f_equal (@memaddrs 64 _) Eq).
+- exact(f_equal (@be 64 _) Eq).
+- now rewrite (f_equal (@globals 64 _) Eq:globals y=globals x).
+- apply K';apply in_or_app;now left. }
+assert(Result:(exists L,floored_rows t bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo L /\Q L t) /\startup_stack t ev rec).
+2:{ destruct Result as((L & Rt & Qt) & St).
+destruct(Qt eq_refl eq_refl (fun _ _=>eq_refl)(fun _ _=>eq_refl))as(RtX & AtL).
+exact(conj St(conj RtX(ex_intro _ L(conj Rt AtL)))). }
+refine(sstore_coupled_dispatch Q KeepQ main sys s t ev rec bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo
+Path Fetch Ms Fr Gap (executing_stack_floor s ev rec(proj1 Live)) Before After _ Run).
+intros h y r Body Eq Eval Good.
+change(reached main sys (function_body guestFn_op_sstore)h)in Body.
+change(evaluate(function_body guestFn_op_sstore,h)=(r,y))in Eval.
+pose proof(f_equal (@memory_globals _) Eq:memory_globals h=memory_globals s)as Data.
+pose proof(linked_driver_same_data s h bs pl rows n bo arr tx log builder msg fence first ev a b Data
+(f_equal (@memaddrs 64 _) Eq)(f_equal (@be 64 _) Eq) R)as Ready.
+pose proof(aligned_stack_data s h ev rec Data Live)as Stack.
+pose proof(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop s h Eq Gs)as OrigGh.
+assert(Gh:beacon_state h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop h).
+{ exact(conj(proj1 OrigGh)(conj(proj1(proj2 OrigGh))(fun _ _=>eq_refl))). }
+pose proof(initialized_system_nibble_origin input ctxt s0 k sys _ h D Sys Body)as HandlerNib.
+pose proof(rows_frame_step s h bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items Before After Eq Rows)as Rh.
+pose proof(cache_frame_eq s h ws cache kb bs pl rows n bo arr tx log builder msg fence first Eq Prefix)as Ch.
+assert(Kh:FLOOKUP(globals h)evm_key_name=Some(ValWord kb))by(rewrite(f_equal (@globals 64 _) Eq:globals h=globals s);exact Key).
+pose proof(path_mapped _ _ _ _ M(reached_trans _ _ _ _ _ _ Sys Body))as Mh.
+assert(Sk:forall p u,reached(function_body guestFn_op_sstore)h p u ->FLOOKUP(globals u)sk_key=Some(ValWord(block_key_address bs))).
+{ intros p u At;exact(proj2(All p u(reached_trans _ _ _ _ _ _ Body At))). }
+pose proof(N.le_trans _ _ _ Time(reached_return_time _ _ _ _ Body))as End;rewrite Eval in End.
+unfold gas_cell in Ptr,Cell;rewrite <-(f_equal (@memory 64 _) Eq:memory h=memory s) in Ptr,Cell.
+pose proof(located_readable_key h bs pl rows n bo arr tx log builder msg fence first target
+(proj1 Ready) (read_indexes_state_frame s h bs tx Eq Reads) Position)as QueryH.
+destruct(located_reserved_exit input ctxt s0 k lower sys h h y bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first address lo items ev kb a b ws cache cm target r X D M Sys Body U P Sponge Nib HandlerNib Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell QueryH Ch Sep Position (proj2(call_records_frame s h tx msg Eq)Marks) O LowFloor Older Above Packet PW
+(cache_placed_eq s h ws bs Eq Placed) Loc Gh Rh (read_indexes_state_frame s h bs tx Eq Reads) Eval Good End
+(preserve_reservations_frame s h bs tx msg fence first Eq X RX) Away0)
+as(Gy & RY & L0 & Ry & Ay).
+split.
+{ exists L0;split;[exact Ry|].
+intros Dm Byte Keys Words;split;[|exact Ay].
+pose proof RY as(top & _ & _ & _ & H & A & Lim & _).
+refine(owning_heap_frame y t bs tx msg fence first X top top RY _).
+constructor;[exact H|unfold heap_ptr_at;rewrite Keys by(cbn;tauto);exact H|exact A|exact(conj(N.le_refl _)Lim)|
+apply Keys;cbn;tauto|apply Keys;cbn;tauto|exact Dm|exact Byte|].
+intros addr Bound;apply Words;exact(N.le_trans _ _ _ Bound Lim). }
+
+enough(startup_stack y ev rec /\memory y watch=memory h watch)as StW by exact(proj1 StW).
+assert(ArgsKeys:forall x,state_frame x=state_frame s ->beacon_state h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x ->
+read_indexes x bs tx ->account_key_phase true x tx target /\account_block_key x bs target).
+{ intros x Ex Gx Ix;destruct Position as[Early|Hi].
+- exact(located_storage_keys x bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop h x Gx)
+(proj2(proj1(proj2 Gx))) Ix Early).
+- split;left;[exact(conj(proj1 Ix)Hi)|exact(conj(proj2 Ix)Hi)]. }
+pose proof(proj2(ArgsKeys h Eq Gh (read_indexes_state_frame s h bs tx Eq Reads)))as BlockKey.
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Top;lia).
+assert(RoomSk:w2n(block_key_address bs)+52<=scratchStart)
+by(change(w2n heap_limit)with scratchStart in Top;lia).
+pose proof(proj1(proj2(proj1 Stack)))as(base & cap & sp & _ & _ & Sp & LeSp & _).
+assert(BelowSp:w2n sp<=w2n watch)by lia.
+refine(sstore_word_tables h y ev rec r lower kb bs watch sp Sp Off High Mh Fr Kh Fit RoomSk
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) _ (proj1(proj1 Stack)) Eval Good End).
+intros site f args x p ls rt v z [<-|[<-|[<-|[<-|[]]]]] At Here Px Sx En Call Bound.
+- destruct(proj2(sstore_prelude_sites h h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl
+(Sk _ _ (reached_root _ _)) Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Gh Rh Ch) x site args p ls rt v z At Here En Call)
+as(_ & _ & c & d & Tables).
+split;[exact(sstore_warm_stack x z bs pl rows n bo arr tx log builder msg fence first ev rec c d args p ls rt v
+(path_mapped _ _ _ _ Mh(lreach_reached _ _ _ _ At)) Fr Px Tables (Sk _ _ (lreach_reached _ _ _ _ At)) Order En Call)|].
+pose proof(path_mapped _ _ _ _ Mh(lreach_reached _ _ _ _ At))as Mx.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ (proj1 Mx) En wsk2_lookup)as ->.
+destruct Tables as(Rx & _ & Links).
+pose proof(rt_same x (set_locals ls(dec_clock x)) _ _ _ _ _ _ _ _ _ _ _ _ Rx eq_refl eq_refl eq_refl eq_refl)as Rx'.
+exact(warm_storage_high (set_locals ls(dec_clock x)) z ev bs pl rows n bo arr tx log builder msg fence first v
+Mx Rx' (proj1 Px) Fr Links (Sk _ _ (lreach_reached _ _ _ _ At)) Order Call watch High).
+- destruct(sstore_prelude h h x bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b site args ws cache Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl
+(Sk _ _ (reached_root _ _)) Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Gh Rh Ch At Here)as(_ & Gx & _ & Cx & Keys & Shape).
+subst site.
+pose proof(sstore_located_target h x ev cm target kb Mh Fr (proj1(proj1(proj1 Stack))) Kh Fit Safe Ptr Cell At)as T.
+destruct(sstore_address_entry x target args p ls rt (lreach_code _ _ _ _ (proj1 Mh)At) T Here En)as(-> & Addr).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Visit.
+
+set(c:=set_locals ls(dec_clock x))in *.
+split.
++ exact(original_storage_stack input ctxt s0 k lower sys c z bs pl rows n bo arr tx log builder msg fence first target v ws cache kb ev rec
+D M Base Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Work Bs0 ltac:(lia)
+Fr (startup_stack_frame_eq x c ev rec eq_refl Px)
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop h c
+(beacon_state_frame h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx))
+(cache_frame_eq x c ws cache kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)
+(account_block_key_frame_k x c bs target eq_refl (Keys target BlockKey)) Addr Call Bound).
++ exact(original_storage_word input ctxt s0 k lower sys c z bs pl rows n bo arr tx log builder msg fence first target v ws cache kb sp watch
+D M Base Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Work Bs0 ltac:(lia)
+Sx High BelowSp
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop h c
+(beacon_state_frame h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx))
+(cache_frame_eq x c ws cache kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)
+(account_block_key_frame_k x c bs target eq_refl (Keys target BlockKey)) Addr Call Bound).
+-
+assert(Ix:read_indexes x bs tx).
+{ destruct(sstore_current_site h x site args At Here)as(_ & u & op & ol & ort & value & end0 & Visit & Called & Enter & Read & Resume).
+assert(Close:state_frame x=state_frame end0)by(rewrite Resume;reflexivity).
+assert(Tz:lower<=clock end0).
+{ pose proof(evaluate_clock _ _ _ _ Call)as Le;change(clock z<=clock(dec_clock x))in Le.
+assert(Sm:clock(dec_clock x)<=clock x)by(change(clock x-1<=clock x);lia).
+assert(Eclk:clock x=clock end0)by(rewrite Resume;reflexivity);lia. }
+destruct(before_original_indexes h h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache original_phrase u read_args Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia) (fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Ch Gh Rh (read_indexes_state_frame s h bs tx Eq Reads) Visit Called)as(_ & _ & Iu).
+apply(read_indexes_state_frame end0 x bs tx Close).
+exact(proj2(located_original_post input ctxt s0 k lower sys h h u end0 bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target original_phrase read_args op ol ort value
+D M Sys Body U P Sponge Nib Work Ready (proj1(proj1(proj1 Stack))) Fr Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia) (fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep HandlerNib Kh (cache_input_gap pl bs msg cache ltac:(lia) ltac:(lia) Loc) Gh Rh Visit Called Enter Read Tz) Iu). }
+exact(located_current_word input ctxt s0 k lower sys h h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v sp watch rec D M Sys Body U P Sponge Nib HandlerNib Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep PW (cache_placed_eq s h ws bs Eq Placed)
+Loc Position Gh Rh At Here En Call Bound Ix Base Bs0 Sx High BelowSp Px).
+-
+destruct(sstore_write_records input ctxt s0 k lower sys h h y bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target r site x args D M Sys Body U P Sponge Nib HandlerNib Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep
+Position PW (cache_placed_eq s h ws bs Eq Placed) Loc (proj2(call_records_frame s h tx msg Eq)Marks) Gh Rh
+(read_indexes_state_frame s h bs tx Eq Reads) Eval End At Here)as(Gx & Rx & Ix & _).
+destruct(located_write_entry h x ev cm target kb site args p ls rt Mh Fr (proj1(proj1(proj1 Stack))) Kh Fit Safe Ptr Cell At Here En)
+as(-> & Addr & KeyArg).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Visit.
+set(c:=set_locals ls(dec_clock x))in *.
+pose proof(beacon_state_frame h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx)as Gc.
+pose proof(rows_frame_step x c bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items Before After eq_refl Rx)as Rc.
+assert(Pair:account_key_phase true c tx target /\account_block_key c bs target).
+{ pose proof(read_indexes_state_frame x c bs tx eq_refl Ix)as Ic.
+destruct Position as[Early|Hi].
+- exact(located_storage_keys c bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop h c Gc)
+(proj2(proj1(proj2 Gc))) Ic Early).
+- split;left;[exact(conj(proj1 Ic)Hi)|exact(conj(proj2 Ic)Hi)]. }
+destruct Pair as(Phase & Block).
+destruct(sstore_lookup_word input ctxt s0 k lower sys h c z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first first kb address lo items target v
+D M Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Gc (storage_buffer_rows c bs pl rows n bo arr tx first log (n2w 0) kb address builder msg fence first lo items ltac:(lia) Rc) PL Before After ltac:(lia) BA ltac:(lia) Sponge Nib HandlerNib Phase Block Addr KeyArg Call Bound)
+as(mid & lastWrite & WidthQuery & KeepQuery & KeepWord & Mm & Gm & Rm & Target & KeyM & Outer & Tail & Exit).
+destruct(sstore_selection h mid lastWrite bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first first kb address lo items target v
+Mm Gm Rm Before After Target KeyM Outer Tail)
+as(en & fin & hp0 & outer & registry & count & WidthLookup & Frame & Me & Ge & Re & A & K & T & Selected & Update & Finish).
+destruct(selected_stack_word en fin bs pl rows n bo arr tx log buf msg fence first first kb address lo items hp0 outer registry count target v ev rec Me Re Selected After
+ltac:(destruct Position;[left;lia|now right]) A K T
+(WidthLookup(WidthQuery(storage_value_entry x args ls rt (lreach_code _ _ _ _ (proj1 Mh) At) En))) Fr
+(startup_stack_frame_eq mid en ev rec Frame (KeepQuery ev rec Fr (startup_stack_frame_eq x c ev rec eq_refl Px))) Update)as(St & Words).
+split;[exact(startup_stack_frame_eq fin z ev rec (eq_trans Exit Finish) St)|].
+rewrite(f_equal (@memory 64 _) (eq_trans Exit Finish):memory z=memory fin), (Words watch High).
+rewrite(f_equal (@memory 64 _) Frame:memory en=memory mid).
+exact(KeepWord sp watch Sx BelowSp High).
+Qed.
+End Qcl8.
+
+Module QdlC.
+Import QaJT.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import list.
+Import pan_commonProps.
+Import Qbaz QQY Q1j QkH QaEu QhR Qcbc Qapd QbHu QVz Qati Qu2 QpX QaSW QaaG QaP2 Qcl5 QmN Qa61 Q8F Qayh QbLF QaMB QaN7 QaDp QaO6 QaTS QaWH QaJl QEV Q0D QbCr QNd Qke Qas QY QT Qqf Qcn QsQ Qap QpG Qaq Qlb Qrg QaE Qa4 QHP Qeg QQ Qa7 Qab Qai QJ Qde QhW Qac Qaa QN Qa9 QG Qaz Qbv Qad QdJ Qae.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+Local Abbreviation opcode:=(function_body guestFn_op_sstore).
+Local Abbreviation original:=(function_body guestFn_get_storage_original).
+
+Theorem located_placed_exit input ctxt s0 k lower sys head h t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior address lo items ev kb a b ws cache cm target r:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let R:=fun s L=>floored_rows s bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L in
+mapped start ->reached QG.entry_call start main sys ->reached main sys (function_body guestFn_op_sstore) h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->witness_cache_after_workspaces start ws ->
+linked_driver_memory h bs pl rows n bo arr tx log builder msg fence first ev a b ->
+FLOOKUP(globals h)(strlit "ev")=Some(ValWord ev) ->frame_record ev ->
+FLOOKUP(globals h)(strlit "evm_key_buf")=Some(ValWord kb) ->FLOOKUP(globals head)(strlit "evm_key_buf")=Some(ValWord kb) ->88<=w2n kb ->w2n kb+128<=w2n pl ->
+storage_key_order bs tx ->w2n pl+64<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->
+w2n log+journal_bytes<=w2n tx ->w2n log<=w2n bo ->w2n bo+88<=w2n arr ->w2n log<=floor ->
+(forall q u,lreach(function_body guestFn_op_sstore)h q u ->FLOOKUP(globals u)sk_key=Some(ValWord(block_key_address bs))) ->
+target_slot_safe ev cm kb ->
+gas_cell h ev 112=Word cm ->gas_cell h cm 32=Word target ->readable_block h bs target ->
+cache_prefix h ws cache kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence items cache ->
+separated_block_account_key bs target ->remaining_links h tx ->w2n log+journal_bytes<=w2n bo ->w2n log+journal_bytes<=floor ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->
+w2n pl+64<=w2n ws ->cache_placed h ws bs ->cache_locations pl bs msg cache ->
+G h ->R h items ->
+read_indexes h bs tx ->evaluate(opcode,h)=(r,t) ->finish_or_error r ->lower<=clock t ->
+G t /\exists L,R t L /\cache_placed t ws bs /\exists next,
+cache_prefix t ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence L next /\cache_locations pl bs msg next /\(forall base,heap_ptr_at h base ->cache_carry base cache next).
+Proof.
+intros D start main builder G R Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Position Marks LB LF Older Above Packet PW Ph Loc Gh Rh Ih Run Good Time.
+pose proof(path_mapped _ _ _ _ Map(reached_trans _ _ _ _ _ _ Sys Hit))as M.
+assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
+set(C:=fun (u:state 64 HostMemory) L=>cache_placed u ws bs /\exists next,
+cache_prefix u ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence L next /\cache_locations pl bs msg next /\(forall base,heap_ptr_at h base ->cache_carry base cache next)).
+set(Inv:=fun u=>G u /\exists L,R u L /\C u L).
+assert(LimBs:w2n bs<=scratchStart).
+{ pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+change(w2n heap_limit)with scratchStart in Lim;lia. }
+
+refine(sstore_flow h t ev Inv r lower M Ev Fr _ _ (conj Gh(ex_intro _ items(conj Rh(conj Ph(ex_intro _ cache(conj Cache(conj Sep (conj Loc (fun _ _ _ Clear _=>Clear))))))))) Run Good Time).
+- intros x y Mx Op (Gx & L & Rx & Px & row & Cx & Sx).
+split;[exact(catalog_operand head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Mx Op Gx)|].
+exists L;split;[exact(operand_rows x y bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L Before After Op Rx)|].
+destruct Op as(Gl & Dm & B & W).
+split.
++ apply(cache_placed_slab x y ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px);intros;apply W;lia.
++ exists row;split;[|exact Sx].
+refine(cache_prefix_data ws row kb bs pl rows n bo arr tx log builder msg fence first x y _ _ Dm B W Cx);
+intros;now rewrite Gl.
+- intros site f args x p ls rt v z In At Here (Gx & L & Rx & Px & row & Cx & Sx) En Body Bound.
+assert(Keep:(G z /\ R z items) /\(read_indexes x bs tx ->read_indexes z bs tx) ->C z items ->Inv z)
+by(intros ((A & B) & _) Cz;exact(conj A(ex_intro _ items(conj B Cz)))).
+cbn[sstore_writers List.map List.In]in In.
+assert(Split:prefix_call f=true \/ f=strlit "warm_storage_key" \/ f=strlit "get_storage_original" \/ f=strlit "get_storage" \/ f=strlit "set_storage").
+{ destruct In as[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]];[left;reflexivity|left;reflexivity| | | | ];right;auto. }
+destruct Split as[Allowed|[->|[->|[->| ->]]]].
++ {
+pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Lim;lia).
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+destruct(prefix_effect h x z ev kb bs site f args p ls rt v M Kb Fit ltac:(pose proof(w2n_lt log);lia)
+At Here Allowed En Body Ex (All site x At))as(Gl & Eff).
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+destruct(evaluate_invariants _ _ _ _ Body)as(Dom & _ & Byte & _).
+destruct(sload_buffer_step head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x z
+prior (n2w 0) address lo L kb Mx Gx Rx KeyHead K88 Kpl Order PL Gap After O BA Low Gl Dom Byte)as(Gz & Rz & _ & CacheZ).
+- destruct Eff as[S|W];[left|now right].
+intros ptr H;apply S;intro Bad;pose proof(stack_cells_high ev ptr Fr Bad);lia.
+- split;[exact Gz|exists L;split;[exact Rz|split;[|exists row;exact(conj(CacheZ ws row Cx)Sx)]]].
+apply(cache_placed_slab x z ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px).
+intros a0 L0 H0;destruct Eff as[S|[W|W]].
++ apply S;intro Bad;pose proof(stack_cells_high ev a0 Fr Bad);lia.
++ apply W;right;lia.
++ apply W;left;destruct Order;lia. }
+
++ destruct(proj2(sstore_prelude_sites head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache M Links Ev Fr Kb KeyHead K88 Kpl (All _ _ (lr0 _ _))
+Order PL Gap After O BA Low All Gh Rh Cache) x site args p ls rt v z At Here En Body)as(Post & Iwarm & c & d & _ & (fl & Car) & ML).
+
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mx.
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) sstore_active At))Ev)as Ex.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ (proj1 Mx) En wsk2_lookup)as ->.
+set(e:=set_locals ls(dec_clock x))in *.
+destruct(storage_warm_preserves head e z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+ev fl c d prior (n2w 0) address lo L v Mx Fr Ex (All site x At) (child_access_rows_frame x e fl ev c d eq_refl Car) ML
+Order PL Gap After O BA Low (beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x e eq_refl Gx)
+(rows_frame_step x e bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo L Before After eq_refl Rx) Body)
+as(Wz & Gz & Rz & _ & Cz).
+split;[exact Gz|exists L;split;[exact Rz|split]].
+* apply(cache_placed_slab x z ws bs row kb pl rows n bo arr tx log builder msg fence first Cx Px).
+intros;apply Wz;lia || assumption.
+* exists row;split;[|exact Sx].
+exact(Cz ws row kb(cache_frame_eq x e ws row kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)).
++ apply Keep.
+* exact(readable_located_original_post input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(pose proof(proj1 Links)as(gp & _ & _ & _ & _ & _ & gtop & gbt & gtf & gfm & gmf & gfh & _);lia) Loc) Gh Rh At Here En Body Bound).
+* exact(readable_sstore_placed_original input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep PW Ph Loc Gh Rh At Here En Body Bound).
++ assert(Ix:read_indexes x bs tx).
+{ destruct(sstore_current_site h x site args At Here)as(_ & u & op & ol & ort & value & end0 & Visit & Called & Enter & Read & Resume).
+assert(Close:state_frame x=state_frame end0)by(rewrite Resume;reflexivity).
+assert(Tz:lower<=clock end0).
+{ pose proof(evaluate_clock _ _ _ _ Body)as Le;change(clock z<=clock(dec_clock x))in Le.
+assert(Sm:clock(dec_clock x)<=clock x)by(change(clock x-1<=clock x);lia).
+assert(Eq:clock x=clock end0)by(rewrite Resume;reflexivity);lia. }
+destruct(before_original_indexes head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache original_phrase u read_args M Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All Cache Gh Rh Ih Visit Called)as(_ & _ & Iu).
+apply(read_indexes_state_frame end0 x bs tx Close).
+exact(proj2(readable_located_original_post input ctxt s0 k lower sys head h u end0 bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target original_phrase read_args op ol ort value
+D Map Sys Hit U P Sponge Nib Work Links Ev Fr Kb K88 Kpl Order PL Gap After O BA Low All Safe Ptr Cell Key Cache Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(pose proof(proj1 Links)as(gp & _ & _ & _ & _ & _ & gtop & gbt & gtf & gfm & gmf & gfh & _);lia) Loc) Gh Rh Visit Called Enter Read Tz) Iu). }
+pose proof(located_readable_key x bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head x Gx) Ix Position)as Kx.
+apply Keep.
+2:{ exact(readable_sstore_placed_reads input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep PW Ph Loc Kx Gh Rh At Here En Body Bound). }
+destruct(sstore_current_records input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell (located_index_key h bs pl rows n bo arr tx log builder msg fence first target (proj1 Links) (proj2 Ih) Position) Cache Sep PW Ph Loc Position Gh Rh At Here En Body Bound Ix Marks)as(Post & CurIx & _);exact(conj Post (fun _=>CurIx)).
++ pose proof(proj1 Links)as(hp & _ & _ & _ & _ & _ & Lim & BT & TF & FM & MF & FH & _).
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Lim;lia).
+destruct(located_write_entry h x ev cm target kb site args p ls rt M Fr Ev Kb Fit Safe Ptr Cell At Here En)
+as(-> & Addr & KeyArg).
+set(y:=set_locals ls(dec_clock x))in *.
+destruct(located_write_layout input ctxt s0 k lower sys head h t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+prior (n2w 0) address lo items ev kb a b ws cache cm target r site x args D Map Sys Hit U P Sponge Nib OriginHead Work Links Ev Fr Kb KeyHead K88 Kpl Order PL Gap After O BA Low All
+Safe Ptr Cell Key Cache Sep Position Marks PW Ph Loc Gh Rh Ih Run Time At Here)as(_ & R0 & Ix & P0 & q & C0 & S0 & Loc0).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Site.
+pose proof(rows_frame_step x y bs pl rows n bo arr tx prior log (n2w 0) address builder msg fence first lo items Before After eq_refl R0)as Ry.
+destruct(set_storage_located_layout input ctxt s0 k lower sys head y z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first prior kb address lo items target v ws q
+D Map Sys (reached_trans _ _ _ _ _ _ Hit Site) U P
+(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y eq_refl Gx)
+(storage_buffer_rows y bs pl rows n bo arr tx prior log (n2w 0) kb address builder msg fence first lo items ltac:(lia) Ry)
+PL Before After LB BA LF Sponge Nib OriginHead (read_indexes_state_frame x y bs tx eq_refl Ix) Position Addr KeyArg Work
+(cache_placed_eq x y ws bs eq_refl P0) (cache_frame_eq x y ws q kb bs pl rows n bo arr tx log builder msg fence first eq_refl C0)
+S0 Kpl Older Above Packet Body Bound)as(Gz & next & Wz & Pz & Cz & Sz).
+split;[exact Gz|exists next;split;[|exact(conj Pz(ex_intro _ q(conj Cz(conj Sz Loc0))))]].
+refine(storage_buffer_rows z bs pl rows n bo arr tx prior log kb (n2w 0) address builder msg fence first lo next _ Wz).
+change(w2n (n2w 0:word 64))with 0;lia.
+Qed.
+End QdlC.
+
+Module Qb3d.
+Import QaJT QjM.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Parameters.
+Import SourceSemantics.
+
+Import extra.
+Import Qbaz Qiq QQY Q1j QkH QFT QhR Qclm QdlC Qapd QbHu QcaH QQo Qati Qu2 QaLk Qb2G QpX QaSW QmN Qazz Qb2H QbHi Q8F Qayh Qb2w QaMB QaGY QaTS QaWH QaJl QaHn QaRQ QaKD QbLG Qb2I QEV Q0D QaQS QNd QaL5 Qke Qas QY QT Qah QL1 Qij Qsc QMJ QsQ Qazj QaxS Qap QpG QaU Qaq Qts Qlb Qrg QaE Q7W Qeg QQ Qtp Qp6 QSA Qab Qai Qcu Qaf QcC QJ QaY Qde QhW Qac Qag Qaa Q0L QN Qa9 QeP QG Qaz Qbv Qad QdJ Qae.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+
+Import ListNotations.
+Theorem located_placed_carry input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+address lo ev rec a b kb cm target ws cache items watch:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+let builder:=BuilderKeyBuffer buf in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+mapped start ->base_addr start=n2w sourceBase ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+lower<=clock(snd(evaluate(main,sys))) ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->(exists p,reached main sys p head) ->w2n kb+128<=w2n pl ->
+w2n pl+64<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->remaining_links s tx ->read_indexes s bs tx ->
+frame_record ev ->w2n rec+104<=w2n ev ->aligned_stack s ev rec ->
+linked_driver_memory s bs pl rows n bo arr tx log builder msg fence first ev a b ->
+FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
+target_slot_safe ev cm kb ->gas_cell s ev 112=Word cm ->gas_cell s cm 32=Word target ->
+separated_block_account_key bs target ->witness_cache_after_workspaces start ws ->w2n pl+64<=w2n ws ->cache_placed s ws bs ->cache_locations pl bs msg cache ->
+cache_prefix s ws cache kb bs pl rows n bo arr tx log builder msg fence first ->
+storage_cache_gap bs pl bo tx log msg fence items cache ->
+floored_rows s bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items ->G s ->
+eval s frame_opcode_fetch=Some(ValWord(n2w 85)) ->evaluate(frame_dispatch_call,s)=(None,t) ->
+sstore_word ev watch ->scratchStart<=w2n watch ->w2n rec<=w2n watch ->
+G t /\startup_stack t ev rec /\exists L,floored_rows t bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo L /\
+cache_placed t ws bs /\exists next,cache_prefix t ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence L next /\cache_locations pl bs msg next /\
+(forall base,heap_ptr_at s base ->cache_carry base cache next).
+Proof.
+intros D start main builder G M Base Sys Path Time U P Sponge Nib OriginHead HeadPath Kpl PL KeyGap After O BA LowFloor Older Above Packet Marks Reads Fr Gap Live R K0 Safe Ptr Cell Position Work PW Placed Loc Prefix Sep Rows Gs Fetch Run Off High Level.
+pose proof(reached_trans _ _ _ _ _ _ Sys Path)as Site.
+pose proof(proj1 R)as(hp & _ & _ & _ & Hp & _ & Top & BT & TF & FM & MF & FH & Bs & Ts & _).
+pose proof(initialized_dispatch_key_order input ctxt s0 k s bs tx D Site Bs Ts BT ltac:(lia))as Order.
+destruct(sys_key_address input ctxt s0 k sys D Sys)as(bs0 & Bs0 & All).
+destruct(All _ _ Path)as(Bs' & _);rewrite Bs in Bs';injection Bs' as <-.
+assert(Fresh:reached QG.entry_call start QcC.fresh_tx_call sys).
+{ eapply reached_child;[exact Sys|unfold main;rewrite sys_shape;constructor]. }
+destruct(initialized_storage_key_buffer start sys QcC.fresh_tx_call M Base ltac:(vm_compute;reflexivity)Fresh)
+as(kb0 & Low & _ & Init & Ksys & _).
+destruct evm_startup_checks as(_ & _ & Stable & _).
+destruct fresh_checks as(_ & _ & Keep).
+assert(Key:FLOOKUP(globals s)evm_key_name=Some(ValWord kb0)).
+{ rewrite(proj2(reached_keeps_key _ _ Stable _ _ _ _ (path_code _ _ (proj1 M) _ _ Sys) Keep Path));exact Ksys. }
+pose proof(path_mapped _ _ _ _ M Site)as Ms.
+rewrite K0 in Key;injection Key as <-.
+rename K0 into Key.
+destruct HeadPath as(phead & AtHead).
+assert(KeyHead:FLOOKUP(globals head)evm_key_name=Some(ValWord kb)).
+{ rewrite(proj2(reached_keeps_key _ _ Stable _ _ _ _ (path_code _ _ (proj1 M) _ _ Sys) Keep AtHead));exact Ksys. }
+assert(K88:88<=w2n kb)by(change sourceBase with 2701131776 in Low;lia).
+assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
+set(Post:=fun items=>cache_placed t ws bs /\exists next,cache_prefix t ws next kb bs pl rows n bo arr tx log builder msg fence first /\
+storage_cache_gap bs pl bo tx log msg fence items next /\cache_locations pl bs msg next /\(forall base,heap_ptr_at s base ->cache_carry base cache next)).
+set(Q:=fun items (x:state 64 HostMemory.HostMemory)=> G x /\ (memaddrs t=memaddrs x ->be t=be x ->
+(forall name,List.In name table_global_keys ->FLOOKUP(globals t)name=FLOOKUP(globals x)name) ->
+(forall a,w2n a+8<=scratchStart ->memory t a=memory x a) ->Post items)).
+assert(KeepQ:forall items x y,dispatch_return_frame x y ->(forall a,w2n a+8<=scratchStart ->memory y a=memory x a) ->Q items x ->Q items y).
+{ intros L0 x y Frame W (Gx & H);split.
+{ destruct Frame as[Eq|(Mx & Dm & Byte & Keys & Idx)].
+- exact(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Eq Gx).
+- exact(beacon_heap_transfer head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x y Mx Dm Byte Keys Idx W Gx). }
+intros Dm Byte Keys Words.
+apply H;[rewrite Dm|rewrite Byte|intros name I;rewrite Keys by exact I|intros q L;rewrite Words by exact L;exact(W q L)];
+destruct Frame as[Eq|(_ & D' & B' & K' & _)];try assumption.
+- exact(f_equal (@memaddrs 64 _) Eq).
+- exact(f_equal (@be 64 _) Eq).
+- now rewrite (f_equal (@globals 64 _) Eq:globals y=globals x).
+- apply K';apply in_or_app;now left. }
+assert(Result:(exists L,floored_rows t bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo L /\Q L t) /\startup_stack t ev rec).
+2:{ destruct Result as((L & Rt & (Gt & Qt)) & St).
+split;[exact Gt|split;[exact St|]].
+exists L;exact(conj Rt(Qt eq_refl eq_refl (fun _ _=>eq_refl)(fun _ _=>eq_refl))). }
+refine(sstore_coupled_dispatch Q KeepQ main sys s t ev rec bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo
+Path Fetch Ms Fr Gap (executing_stack_floor s ev rec(proj1 Live)) Before After _ Run).
+intros h y r Body Eq Eval Good.
+change(reached main sys (function_body guestFn_op_sstore)h)in Body.
+change(evaluate(function_body guestFn_op_sstore,h)=(r,y))in Eval.
+pose proof(f_equal (@memory_globals _) Eq:memory_globals h=memory_globals s)as Data.
+pose proof(linked_driver_same_data s h bs pl rows n bo arr tx log builder msg fence first ev a b Data
+(f_equal (@memaddrs 64 _) Eq)(f_equal (@be 64 _) Eq) R)as Ready.
+pose proof(aligned_stack_data s h ev rec Data Live)as Stack.
+pose proof(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop s h Eq Gs)as Gh.
+pose proof(rows_frame_step s h bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items Before After Eq Rows)as Rh.
+pose proof(cache_frame_eq s h ws cache kb bs pl rows n bo arr tx log builder msg fence first Eq Prefix)as Ch.
+assert(Kh:FLOOKUP(globals h)evm_key_name=Some(ValWord kb))by(rewrite(f_equal (@globals 64 _) Eq:globals h=globals s);exact Key).
+pose proof(path_mapped _ _ _ _ M(reached_trans _ _ _ _ _ _ Sys Body))as Mh.
+assert(Sk:forall p u,reached(function_body guestFn_op_sstore)h p u ->FLOOKUP(globals u)sk_key=Some(ValWord(block_key_address bs))).
+{ intros p u At;exact(proj2(All p u(reached_trans _ _ _ _ _ _ Body At))). }
+pose proof(N.le_trans _ _ _ Time(reached_return_time _ _ _ _ Body))as End;rewrite Eval in End.
+unfold gas_cell in Ptr,Cell;rewrite <-(f_equal (@memory 64 _) Eq:memory h=memory s) in Ptr,Cell.
+pose proof(located_readable_key h bs pl rows n bo arr tx log builder msg fence first target
+(proj1 Ready) (read_indexes_state_frame s h bs tx Eq Reads) Position)as QueryH.
+destruct(located_placed_exit input ctxt s0 k lower sys head h y bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first address lo items ev kb a b ws cache cm target r D M Sys Body U P Sponge Nib OriginHead Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell QueryH Ch Sep Position (proj2(call_records_frame s h tx msg Eq)Marks) O LowFloor Older Above Packet PW
+(cache_placed_eq s h ws bs Eq Placed) Loc Gh Rh (read_indexes_state_frame s h bs tx Eq Reads) Eval Good End)
+as(Gy & L0 & Ry & Py & next & Cy & Sn & Locations & Carry).
+split.
+{ exists L0;split;[exact Ry|split;[exact Gy|]].
+intros Dm Byte Keys Words.
+assert(Ws:FLOOKUP(globals t)(strlit "ws")=FLOOKUP(globals y)(strlit "ws")).
+{ rewrite(run_keeps_key _ _ (proj1 ws_pointer_after_init) (frame_dispatch_call,s)(proj1 Ms) eq_refl _ _ Run).
+pose proof(proj1 Prefix)as(_ & _ & _ & _ & _ & Ws & _).
+pose proof(proj1 Cy)as(_ & _ & _ & _ & _ & Wy & _).
+exact(eq_trans Ws(eq_sym Wy)). }
+split.
+- apply(cache_placed_slab y t ws bs next kb pl rows n bo arr tx log builder msg fence first Cy Py).
+intros;apply Words;assert(Lim:w2n hp<=scratchStart)by exact Top;lia.
+- exists next;split.
+2:{ split;[exact Sn|split;[exact Locations|]].
+intros base Hbase;apply(Carry base).
+unfold heap_ptr_at;rewrite(f_equal (@globals 64 _) Eq:globals h=globals s);exact Hbase. }
+exact(cache_prefix_data ws next kb bs pl rows n bo arr tx log builder msg fence first y t Keys Ws Dm Byte Words Cy).
+}
+
+enough(startup_stack y ev rec /\memory y watch=memory h watch)as StW by exact(proj1 StW).
+assert(ArgsKeys:forall x,state_frame x=state_frame s ->beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x ->
+read_indexes x bs tx ->account_key_phase true x tx target /\account_block_key x bs target).
+{ intros x Ex Gx Ix;destruct Position as[Early|Hi].
+- exact(located_storage_keys x bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head x Gx)
+(proj2(proj1(proj2 Gx))) Ix Early).
+- split;left;[exact(conj(proj1 Ix)Hi)|exact(conj(proj2 Ix)Hi)]. }
+pose proof(proj2(ArgsKeys h Eq Gh (read_indexes_state_frame s h bs tx Eq Reads)))as BlockKey.
+assert(Fit:w2n kb+32<=scratchStart)by(change(w2n heap_limit)with scratchStart in Top;lia).
+assert(RoomSk:w2n(block_key_address bs)+52<=scratchStart)
+by(change(w2n heap_limit)with scratchStart in Top;lia).
+pose proof(proj1(proj2(proj1 Stack)))as(base & cap & sp & _ & _ & Sp & LeSp & _).
+assert(BelowSp:w2n sp<=w2n watch)by lia.
+refine(sstore_word_tables h y ev rec r lower kb bs watch sp Sp Off High Mh Fr Kh Fit RoomSk
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) _ (proj1(proj1 Stack)) Eval Good End).
+intros site f args x p ls rt v z [<-|[<-|[<-|[<-|[]]]]] At Here Px Sx En Call Bound.
+- destruct(proj2(sstore_prelude_sites head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl
+(Sk _ _ (reached_root _ _)) Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Gh Rh Ch) x site args p ls rt v z At Here En Call)
+as(_ & _ & c & d & Tables).
+split;[exact(sstore_warm_stack x z bs pl rows n bo arr tx log builder msg fence first ev rec c d args p ls rt v
+(path_mapped _ _ _ _ Mh(lreach_reached _ _ _ _ At)) Fr Px Tables (Sk _ _ (lreach_reached _ _ _ _ At)) Order En Call)|].
+pose proof(path_mapped _ _ _ _ Mh(lreach_reached _ _ _ _ At))as Mx.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ (proj1 Mx) En wsk2_lookup)as ->.
+destruct Tables as(Rx & _ & Links).
+pose proof(rt_same x (set_locals ls(dec_clock x)) _ _ _ _ _ _ _ _ _ _ _ _ Rx eq_refl eq_refl eq_refl eq_refl)as Rx'.
+exact(warm_storage_high (set_locals ls(dec_clock x)) z ev bs pl rows n bo arr tx log builder msg fence first v
+Mx Rx' (proj1 Px) Fr Links (Sk _ _ (lreach_reached _ _ _ _ At)) Order Call watch High).
+- destruct(sstore_prelude head h x bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b site args ws cache Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl
+(Sk _ _ (reached_root _ _)) Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Gh Rh Ch At Here)as(_ & Gx & _ & Cx & Keys & Shape).
+subst site.
+pose proof(sstore_located_target h x ev cm target kb Mh Fr (proj1(proj1(proj1 Stack))) Kh Fit Safe Ptr Cell At)as T.
+destruct(sstore_address_entry x target args p ls rt (lreach_code _ _ _ _ (proj1 Mh)At) T Here En)as(-> & Addr).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Visit.
+
+set(c:=set_locals ls(dec_clock x))in *.
+split.
++ exact(original_storage_stack input ctxt s0 k lower sys c z bs pl rows n bo arr tx log builder msg fence first target v ws cache kb ev rec
+D M Base Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Work Bs0 ltac:(lia)
+Fr (startup_stack_frame_eq x c ev rec eq_refl Px)
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head c
+(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx))
+(cache_frame_eq x c ws cache kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)
+(account_block_key_frame_k x c bs target eq_refl (Keys target BlockKey)) Addr Call Bound).
++ exact(original_storage_word input ctxt s0 k lower sys c z bs pl rows n bo arr tx log builder msg fence first target v ws cache kb sp watch
+D M Base Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Work Bs0 ltac:(lia)
+Sx High BelowSp
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head c
+(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx))
+(cache_frame_eq x c ws cache kb bs pl rows n bo arr tx log builder msg fence first eq_refl Cx)
+(account_block_key_frame_k x c bs target eq_refl (Keys target BlockKey)) Addr Call Bound).
+-
+assert(Ix:read_indexes x bs tx).
+{ destruct(sstore_current_site h x site args At Here)as(_ & u & op & ol & ort & value & end0 & Visit & Called & Enter & Read & Resume).
+assert(Close:state_frame x=state_frame end0)by(rewrite Resume;reflexivity).
+assert(Tz:lower<=clock end0).
+{ pose proof(evaluate_clock _ _ _ _ Call)as Le;change(clock z<=clock(dec_clock x))in Le.
+assert(Sm:clock(dec_clock x)<=clock x)by(change(clock x-1<=clock x);lia).
+assert(Eclk:clock x=clock end0)by(rewrite Resume;reflexivity);lia. }
+destruct(before_original_indexes head h bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache original_phrase u read_args Mh Ready (proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia) (fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Ch Gh Rh (read_indexes_state_frame s h bs tx Eq Reads) Visit Called)as(_ & _ & Iu).
+apply(read_indexes_state_frame end0 x bs tx Close).
+exact(proj2(located_original_post input ctxt s0 k lower sys head h u end0 bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target original_phrase read_args op ol ort value
+D M Sys Body U P Sponge Nib Work Ready (proj1(proj1(proj1 Stack))) Fr Kh K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia) (fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep OriginHead KeyHead (cache_input_gap pl bs msg cache ltac:(lia) ltac:(lia) Loc) Gh Rh Visit Called Enter Read Tz) Iu). }
+exact(located_current_word input ctxt s0 k lower sys head h x z bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target site args p ls rt v sp watch rec D M Sys Body U P Sponge Nib OriginHead Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep PW (cache_placed_eq s h ws bs Eq Placed)
+Loc Position Gh Rh At Here En Call Bound Ix Base Bs0 Sx High BelowSp Px).
+-
+destruct(sstore_write_records input ctxt s0 k lower sys head h y bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+first (n2w 0) address lo items ev kb a b ws cache cm target r site x args D M Sys Body U P Sponge Nib OriginHead Work Ready
+(proj1(proj1(proj1 Stack))) Fr Kh KeyHead K88 Kpl Order PL KeyGap After ltac:(lia) BA ltac:(lia)
+(fun q u L=>Sk q u(lreach_reached _ _ _ _ L)) Safe Ptr Cell BlockKey Ch Sep
+Position PW (cache_placed_eq s h ws bs Eq Placed) Loc (proj2(call_records_frame s h tx msg Eq)Marks) Gh Rh
+(read_indexes_state_frame s h bs tx Eq Reads) Eval End At Here)as(Gx & Rx & Ix & _).
+destruct(located_write_entry h x ev cm target kb site args p ls rt Mh Fr (proj1(proj1(proj1 Stack))) Kh Fit Safe Ptr Cell At Here En)
+as(-> & Addr & KeyArg).
+pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ At) Here En)as Visit.
+set(c:=set_locals ls(dec_clock x))in *.
+pose proof(beacon_state_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop x c eq_refl Gx)as Gc.
+pose proof(rows_frame_step x c bs pl rows n bo arr tx first log (n2w 0) address builder msg fence first lo items Before After eq_refl Rx)as Rc.
+assert(Pair:account_key_phase true c tx target /\account_block_key c bs target).
+{ pose proof(read_indexes_state_frame x c bs tx eq_refl Ix)as Ic.
+destruct Position as[Early|Hi].
+- exact(located_storage_keys c bs pl rows n bo arr tx log builder msg fence first target
+(mark_message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop head c Gc)
+(proj2(proj1(proj2 Gc))) Ic Early).
+- split;left;[exact(conj(proj1 Ic)Hi)|exact(conj(proj2 Ic)Hi)]. }
+destruct Pair as(Phase & Block).
+destruct(sstore_lookup_word input ctxt s0 k lower sys head c z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first first kb address lo items target v
+D M Sys (reached_trans _ _ _ _ _ _ Body Visit) U P Gc (storage_buffer_rows c bs pl rows n bo arr tx first log (n2w 0) kb address builder msg fence first lo items ltac:(lia) Rc) PL Before After ltac:(lia) BA ltac:(lia) Sponge Nib OriginHead Phase Block Addr KeyArg Call Bound)
+as(mid & lastWrite & WidthQuery & KeepQuery & KeepWord & Mm & Gm & Rm & Target & KeyM & Outer & Tail & Exit).
+destruct(sstore_selection head mid lastWrite bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first first kb address lo items target v
+Mm Gm Rm Before After Target KeyM Outer Tail)
+as(en & fin & hp0 & outer & registry & count & WidthLookup & Frame & Me & Ge & Re & A & K & T & Selected & Update & Finish).
+destruct(selected_stack_word en fin bs pl rows n bo arr tx log buf msg fence first first kb address lo items hp0 outer registry count target v ev rec Me Re Selected After
+ltac:(destruct Position;[left;lia|now right]) A K T
+(WidthLookup(WidthQuery(storage_value_entry x args ls rt (lreach_code _ _ _ _ (proj1 Mh) At) En))) Fr
+(startup_stack_frame_eq mid en ev rec Frame (KeepQuery ev rec Fr (startup_stack_frame_eq x c ev rec eq_refl Px))) Update)as(St & Words).
+split;[exact(startup_stack_frame_eq fin z ev rec (eq_trans Exit Finish) St)|].
+rewrite(f_equal (@memory 64 _) (eq_trans Exit Finish):memory z=memory fin), (Words watch High).
+rewrite(f_equal (@memory 64 _) Frame:memory en=memory mid).
+exact(KeepWord sp watch Sx BelowSp High).
+Qed.
+End Qb3d.
+
+Module QdlD.
+Import Qcb QcJ.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast HostMemory.
+Import BBCopy QbCV Qdlv Qcl8 Qb3d Qby1 Qapd QaTQ QaAp QS1 Q6E QQo QaNq Qamq Q8Y QpX QVJ Qbze QbdN QaGY Q0D Qrq QNd Qas QIJ QT QL1 QiN Qap Qq6 QamV QyY QdT QaU QZ Qip QaK QaE QpV QQ QcW Qo6 Qai QJ QhW Qhl QN QG Qaz QdJ.
+Open Scope N_scope.
+Local Opaque evaluate guestAst guest_table.
+
+Import SourceSemantics Parameters.
+Theorem located_sstore_log input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let builder:=BuilderKeyBuffer buf in
+let Live:=fun x:state 64 HostMemory=>floored_live x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+mapped start ->base_addr start=n2w sourceBase ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+lower<=clock(snd(evaluate(main,sys))) ->
+nested_frames root stack ((ev,rec)::tail) ->xinv ev rec tail l s ->
+reserved_chain s bs tx msg fence first ((ev,rec)::tail) ->
+copy_ready s ->joint_live bs pl rows n bo arr tx log builder msg fence first s ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->(exists p,reached main sys p head) ->
+w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n(block_key_address bs)+64<=w2n log ->w2n kb+128<=w2n pl ->eval s frame_opcode_fetch=Some(ValWord(n2w 85)) ->evaluate(frame_dispatch_call,s)=(None,t) ->
+G s ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->remaining_links s tx ->read_indexes s bs tx ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->target_location s ev msg bs ->
+storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
+log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
+log_packet_head t bs pl rows n bo arr tx log buf address msg fence first lo.
+Proof.
+intros D start G builder Live main M Base U P Sys Site Time N X C Copy (Ix & (child & r & a & b & Fr & Lo & Gap & St & L) & _)
+Sponge Nib OriginHead HeadPath PL B After O BA Low KeyGap Early Fetch Call Before Key Marks Reads Older Above Packet Target Layout ((Res & Pack) & Clear & Capacity).
+pose proof Layout as(ws & cache & initial & Work & PW & Placed & Loc & Prefix & Sep0 & Rows0).
+pose proof(proj1(proj1 X))as(E & R & _).
+pose proof St as(E' & R' & _).
+unfold active_child in E,E';rewrite E in E';injection E' as <-;rewrite R in R';injection R' as <-.
+assert(Align:aligned_stack s ev rec).
+{ split;[exact(proj1 X)|].
+specialize(Copy ev E);unfold copy_range_check in Copy;apply andb_true_iff in Copy as(A & _);apply N.eqb_eq in A.
+eexists;exact(conj(load_cell_word s ev 32)A). }
+destruct(storage_target_slot s ev bs pl rows n bo arr tx log builder msg fence first kb Fr ltac:(lia) (proj1 Ix) Target)
+as(cm & target & Ptr & Cell & SlotSafe & Lookup).
+destruct Target as(pm & addr & Ep & Ec & K0 & _).
+rewrite Ptr in Ep;injection Ep as <-;rewrite Cell in Ec;injection Ec as <-.
+destruct(creation_site s ev rec 112 Fr Gap (proj1 X) eq_refl)as(_ & _ & _ & Lev & _).
+assert(Off112:sstore_word ev (ev+n2w 112)%w).
+{ intros i I Eq;apply(f_equal w2n)in Eq.
+pose proof(proj1(proj2 Fr))as Roof;change scratchEnd with 2965299200 in Roof.
+cbn[List.In]in I;rewrite !frame_slot_offset in Eq by(change(dimword 64)with 18446744073709551616;lia);lia. }
+destruct(packet_live_rows s s ev bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo (Pack ev E))as(L0 & Live0 & Safe).
+destruct(floored_rows_meet s bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo initial L0 Rows0 Live0)as(items & Rows & Both).
+assert(Sep:storage_cache_gap bs pl bo tx log msg fence items cache).
+{ intros base len c width J Seg;apply(Sep0 base len c width);[|exact Seg].
+destruct J as[J|[J|[J|[J|[J|[J|[J|(row & Hit & S)]]]]]]];try tauto.
+do 7 right;exists row;exact(conj(proj1(Both row Hit)) S). }
+pose proof(reserve_active_packet s bs tx msg fence first ev rec tail C (Res ev E))as RX.
+destruct(located_reserved_dispatch input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+address lo ev rec a b kb cm target (packet_allocations s ev) items ws cache (ev+n2w 112)%w
+D M Base Sys Site Time U P Sponge Nib OriginHead Early PL KeyGap After O BA Low
+Older Above Packet Marks Reads Fr Gap Align L Key SlotSafe Ptr Cell K0
+Work PW Placed Loc Prefix Sep Rows Before Fetch Call RX (fun q I=>Safe q(proj2(Both q I))) Off112 ltac:(lia) Lev)
+as((Et & _) & RT & advanced & RowsT & Apart).
+assert(Id:forall e,active_child t e ->e=ev).
+{ intros e Ae;unfold active_child in Ae,Et;rewrite Et in Ae;now injection Ae. }
+pose proof(proj1(proj1(proj2 X)))as Full.
+pose proof(proj1 L)as(hp & _ & _ & _ & Hp & _ & Limit & _).
+change(w2n hp<=scratchStart)in Limit.
+assert(Keep:forall x,owned_packet_cell s ev x ->scratchStart<=w2n x ->memory t x=memory s x).
+{ intros watch Owned High.
+destruct(packet_scratch_shape s root stack ev rec tail l hp N X Hp Limit watch Owned High)
+as(_ & Hand & _ & Level & _).
+refine(proj2(located_sstore_word input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+address lo ev rec a b kb cm target initial ws cache watch
+D M Base Sys Site Time U P Sponge Nib OriginHead Early PL KeyGap After ltac:(lia) BA ltac:(lia)
+Marks Reads Fr Gap Align L Key SlotSafe Ptr Cell K0
+Work PW Placed Loc Prefix Sep0 Rows0 Before Fetch Call _ High Level Hand)).
+intros i I Eq;subst watch.
+pose proof(proj1(proj2 Fr))as Roof;change scratchEnd with 2965299200 in Roof.
+assert(Off:forall j,j<=232 ->w2n(ev+n2w j)%w=w2n ev+j)
+by(intros;apply frame_slot_offset;change(dimword 64)with 18446744073709551616;lia).
+destruct(active_cell_shape_hp s ev rec hp _ (full_pair s ev rec Full) Fr Hp Owned)as[H|[H|[H|H]]];
+try apply(f_equal w2n)in H;cbn[List.In]in I;rewrite !Off in H by lia;lia. }
+pose proof(packet_headers_preserved s t ev rec Fr Full Keep)as Stable.
+split;[split|split].
+4:{ exact(capacity_headers s t ev rec E Id Capacity Fr Full Keep). }
+- intros e Ae header data cap Slot Data Size Small Heap;rewrite(Id e Ae)in Slot.
+assert(Alloc:packet_allocations t ev data (8*cap)).
+{ right;exists header,cap;auto 8. }
+pose proof(Stable _ _ Alloc)as Old.
+split;[exact(proj1(allocated_packet_ranges s bs tx msg fence first ev rec tail hp Hp C (Res ev E) _ _ Old))|].
+exists(packet_allocations s ev);exact(conj RT Old).
+- intros e Ae;rewrite(Id e Ae).
+refine(packet_from_rows t ev bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo advanced RowsT _).
+intros q I region len c z Alloc Seg;exact(Apart q I region len c z (Stable region len Alloc) Seg).
+- intros e Ae;rewrite(Id e Ae);destruct(located_placed_carry input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
+address lo ev rec a b kb cm target ws cache initial (ev+n2w 112)%w
+D M Base Sys Site Time U P Sponge Nib OriginHead HeadPath Early PL KeyGap After O BA Low
+Older Above Packet Marks Reads Fr Gap Align L Key SlotSafe Ptr Cell K0
+Work PW Placed Loc Prefix Sep0 Rows0 Before Fetch Call Off112 ltac:(lia) Lev)
+as(_ & _ & _ & _ & _ & next & Ct & _ & _ & Carry).
+exact(cache_carry_packet s t bs pl tx msg fence first ev rec tail hp ws cache next Hp C (Res ev E)
+(proj1 Prefix) Loc (Clear ev E) (Carry hp Hp) (proj1 Ct) Stable).
+Qed.
+
+Theorem readable_sstore_log input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
+let builder:=BuilderKeyBuffer buf in
+let Live:=fun x:state 64 HostMemory=>floored_live x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo in
+let main:=function_body guestFn_process_unchecked_system_transaction in
+mapped start ->base_addr start=n2w sourceBase ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+lower<=clock(snd(evaluate(main,sys))) ->
+nested_frames root stack ((ev,rec)::tail) ->xinv ev rec tail l s ->
+reserved_chain s bs tx msg fence first ((ev,rec)::tail) ->
+copy_ready s ->joint_live bs pl rows n bo arr tx log builder msg fence first s ->
+w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->(exists p,reached main sys p head) ->
+w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
+w2n(block_key_address bs)+64<=w2n log ->w2n kb+128<=w2n pl ->eval s frame_opcode_fetch=Some(ValWord(n2w 85)) ->evaluate(frame_dispatch_call,s)=(None,t) ->
+G s ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
+w2n tx+72<=w2n address ->w2n msg+176<=lo ->lo<=w2n stop ->readable_launcher bs tx msg fence first s ->
+storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
+log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
+log_packet_head t bs pl rows n bo arr tx log buf address msg fence first lo.
+Proof.
+intros D start G builder Live main M Base U P Sys Site Time N X C Copy Joint Sponge Nib OriginHead HeadPath PL B After O BA Low KeyGap Early Fetch Call Before Key Older Above Packet Saved.
+pose proof(proj1(proj1 X))as(E & _).
+pose proof(proj2(proj2(proj1(proj1 Joint))))as Reads.
+destruct(proj1 Saved ev E)as(pm & addr & Ptr & Cell & [K|K] & Place).
+
+- refine(located_sstore_log input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l
+D M Base U P Sys Site Time N X C Copy Joint Sponge Nib OriginHead HeadPath PL B After O BA Low KeyGap Early Fetch Call Before Key
+(proj1(proj2 Saved)) Reads Older Above Packet _).
+exists pm,addr;auto.
+
+- refine(created_sstore_log input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l
+D M Base U P Sys Site Time N X C Copy Joint Sponge Nib OriginHead HeadPath PL B After O BA Low KeyGap Early Fetch Call Before Key
+(proj1(proj2 Saved)) Reads Older Above Packet _).
+exists pm,addr;auto.
+Qed.
+End QdlD.
+
+Module QbvI.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QY QT QU QtT QPB QMl QQ QiZ QN Qad Qae.
+Open Scope N_scope.
+Local Opaque guest_table evaluate.
+Import asm.
+Import alignment.
+Import Parameters SourceSemantics.
+
+Import SourceAllocation.
+
+ 
+Theorem deletion_array_origin {F}(s t:state 64 F)(tab okeys onodes oord b ev cursor:word 64) ocap size stride value ret:
+deletion_ready s tab okeys onodes oord ocap size stride ->mapped s ->
+has_word s(strlit "t")tab ->has_word s(strlit "key")b ->FLOOKUP(locals s)(strlit "value")=Some(Val value) ->
+evaluate(function_body guestFn_htab_set,s)=(Some(panSem.Return ret),t) ->
+heap_ptr_at s cursor ->gas_cell s ev 136=Word tab ->gas_cell t ev 136=Word tab ->
+forall base len,relocated_segment t ev base len ->relocated_segment s ev base len \/w2n cursor<=w2n base.
+Proof.
+intros(keys & nodes & ord & pos & next & root & tag & cap & Post & KN & Mapped & Shape & Nc & Ev & C2 & Cb & Sb & Bsz & Width & An & Hi & Floor & Place) M T K V Run.
+destruct(fits_of_bounds cap stride Cb Sb)as(Fit & Large).
+assert(Small:cap<dimword 64)by(change(dimword 64)with 18446744073709551616;lia).
+intros Ptr Pub Out base len (d & k & n & o & c & Sl & K0 & N0 & O0 & C0 & Bound & Low & -> & End).
+rewrite Out in Sl;injection Sl as <-.
+assert(Back:forall pos' next' root' tag',
+linked_post t tab keys nodes ord pos' next' root' size stride cap(fun i=>0<w2n i<w2n next')tag' ->
+relocated_segment s ev k len).
+{ intros pos' next' root' tag' (_ & Head' & Lay' & _).
+destruct Post as(_ & Head & Lay & _).
+pose proof Lay as(_ & _ & _ & _ & _ & _ & _ & _ & Ks & Ns & _ & Os).
+pose proof Lay' as(_ & _ & _ & _ & _ & _ & _ & _ & Kt & Nt & _ & Ot).
+exists tab,k,n,o,c;refine(conj Pub(conj _(conj _(conj _(conj _(conj Bound(conj Low(conj eq_refl End)))))))).
+- rewrite(proj2 Ks),<-(proj2 Kt);exact K0.
+- rewrite(proj2 Ns),<-(proj2 Nt);exact N0.
+- rewrite(proj2 Os),<-(proj2 Ot);exact O0.
+- rewrite(proj2(Head 80 _(or_intror(or_intror(or_introl eq_refl))))),<-(proj2(Head' 80 _(or_intror(or_intror(or_introl eq_refl)))));exact C0. }
+destruct(N.lt_ge_cases(w2n next)cap)as[Lt|Ge].
+- destruct(linked_set_step s t tab keys nodes ord pos next root b tag size stride cap value ret Post KN Mapped Shape Lt Ev Small Bsz Width M T K V Run)
+as(Dt & (pos' & next' & root' & tag' & Post' & KN' & Mapped' & Shape' & Nc' & Ev' & _ & _ & _)).
+left;exact(Back pos' next' root' tag' Post').
+- assert(Eq:w2n next=cap)by lia.
+destruct Shape as[(N1 & _ & _)|(Rr & Np)];[lia|].
+destruct Post as(O & Head & Lay & Rs).
+destruct Floor as(hp & Hpg & Lo & Up).
+assert(PlaceX:(w2n heap_limit<=w2n nodes /\w2n nodes+(cap+1)*32<=dimword 64) \/w2n nodes+(cap+1)*32<=w2n hp).
+{ destruct Place as[(_ & _ & _ & _ & P1 & P2)|(_ & _ & NO & (hp2 & Hpg2 & L2 & _))];[left;exact(conj P1 P2)|right].
+rewrite Hpg in Hpg2;injection Hpg2 as <-;lia. }
+assert(Small2:2*cap<dimword 64)by(change(dimword 64)with 18446744073709551616;lia).
+destruct(populated_set_post_cross s t tab keys nodes ord pos next root b hp(fun i=>0<w2n i<w2n next)tag size stride cap value ret
+Lay Head KN Mapped Eq ltac:(lia) ltac:(lia) Small2 Bsz Width Hpg Lo Up Hi An PlaceX Fit Large ltac:(intros i L;exact L) O Rr Rs M T K V Run)
+as(Dt & [Same|(bit & root' & ns & os & hp' & Bb & Rr' & Arr & Post')]).
++ left;exact(Back pos next root tag Same).
++ right;destruct Post' as(_ & _ & Lay' & _).
+pose proof Lay' as(_ & _ & _ & _ & _ & _ & _ & _ & Kt & _).
+rewrite(proj2 Kt)in K0;injection K0 as <-.
+unfold heap_ptr_at in Ptr;rewrite Ptr in Hpg;injection Hpg as <-;lia.
+Qed.
+End QbvI.
+
+Module QdlE.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import Qas3 QbvI QaKK Qahn Qa68 Qw9 Qdv QcB QY QT Qwk QsS QtT Qcn QnM QZ Qaq Qip QaK QHP QQ Qg4 Qab QbA Qan QJ QiZ QN Qsz Qa9 Qc0 QhG Qad Qao Qae.
+Open Scope N_scope.
+Local Opaque evaluate guest_table guestAst.
+
+Local Abbreviation opcode:=(function_body guestFn_op_selfdestruct).
+
+Theorem deletion_call_headers {F}(s h x t:state 64 F) ev rec tx msg hp site args body ls rt ret:
+mapped h ->active_child h ev ->frame_record ev ->heap_ptr_at s hp ->
+full_packet s ev rec ->
+covered_step s x tx msg ->memaddrs x=memaddrs s ->
+(forall tab,gas_cell s ev 136=Word tab ->
+forall a,deletion_log_cells s tab ev a ->memory x a=memory s a) ->
+heap_in_range x ->
+lreach opcode h site x ->calls_here site(strlit "htab_set")args ->
+QJ.entry_call x(strlit "htab_set")args body ls rt ->
+evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return ret),t) ->
+log_header_frame x t ev /\
+(forall base len,relocated_segment t ev base len ->relocated_segment s ev base len \/w2n hp<=w2n base).
+Proof.
+intros M Ev Fr H (tab & ok & on & oo & oc & size & stride & Pub & R & Order &
+(l & data & n & cap & L & Vec & Low & Gap & _) & BoundRec & Above & _)
+Step Dom Keep Heap At Here (vs & Args & Look & Tick) Run.
+pose proof(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At))as Mu.
+pose proof(eq_trans(proj2(lreach_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 M) destruct_active At))Ev)as Eu.
+pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 Mu) setter_decl Look)as Eq;subst body.
+rewrite(proj1 Mu)in Look;destruct(setter_lookup_words _ _ _ Look)as(d & key & val & -> & T & K & V).
+pose proof(allcalls_reach _ _ _ _ _ _ At Here)as In;rewrite deletion_arguments in In.
+destruct In as[<-|[]].
+destruct(Qdv.mmap_nth _ _ _ 0%nat _ Args eq_refl)as(w & [= <-] & Arg).
+assert(Slot:gas_cell x ev 136=Word tab).
+{ unfold gas_cell;rewrite (Keep tab Pub _ (or_intror(or_introl eq_refl)));exact Pub. }
+change(eval x(frame_slot 136)=Some(ValWord d))in Arg.
+rewrite(frame_slot_read x ev 136 tab Eu (scalar_frame_access x ev 136 Mu Fr ltac:(lia) eq_refl)Slot)in Arg.
+injection Arg as <-.
+set(y:=set_locals ls(dec_clock x)).
+pose proof(covered_trans s x y tx msg Step (covered_data x y tx msg eq_refl eq_refl eq_refl))as Sy.
+
+assert(My:mapped y)by exact Mu.
+pose proof Heap as(cursor & P & Lo & Max & A).
+assert(Py:heap_ptr_at y cursor)by exact P.
+destruct(Sy hp H)as(z & Z & Le & Cover).
+pose proof(heap_fold y cursor z Py Z)as Id;subst z.
+assert(Ry:deletion_ready y tab ok on oo oc size stride).
+{ apply(bounded_deletion_frame s y tab ok on oo oc size stride R Dom).
+- intros low(q & Q & Bound & _);pose proof(heap_fold s hp q H Q)as Eq;subst q.
+exists cursor;exact(conj Py(conj(N.le_trans _ _ _ Bound Le)Max)).
+- intros p B;exact(Keep tab Pub p (or_intror(or_intror B))). }
+specialize(Above l L).
+assert(High:forall p,w2n tab+88<=w2n p ->memory t p=memory x p).
+{ intros p Roof.
+apply(deletion_step_keep y t tab ok on oo key p oc size stride (Word val) ret Ry My T K V Run).
+- change(w2n heap_limit)with scratchStart;unfold scratch_table_order in Order;lia.
+- unfold table_apart,seg_apart,scratch_table_order in *;lia. }
+assert(Record:forall i,i<=136 ->gas_cell t ev i=gas_cell x ev i).
+{ intros i Small;unfold gas_cell;apply High.
+pose proof(proj1(proj2 Fr))as Roof;change scratchEnd with 2965299200 in Roof.
+rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia. }
+split.
+- split;[apply Record;lia|].
+intros q S i I;unfold gas_cell in S;rewrite(Keep tab Pub _ (or_introl eq_refl))in S.
+unfold gas_cell in L;rewrite L in S;injection S as <-.
+unfold gas_cell;apply High;rewrite frame_slot_offset by(pose proof(w2n_lt ev);cbn in I;lia);lia.
+- intros base len Seg.
+destruct(deletion_array_origin y t tab ok on oo key ev cursor oc size stride (Word val) ret
+Ry My T K V Run Py Slot (eq_trans(Record 136 ltac:(lia)) Slot) base len Seg)as[Prev|Fresh];[left|right;lia].
+destruct Prev as(d & keys & nodes & ord & c & S & K0 & N0 & O0 & C0 & Rest).
+change(gas_cell x ev 136=Word d)in S;rewrite Slot in S;injection S as <-.
+assert(Header:forall i,i<88 ->gas_cell y tab i=gas_cell s tab i).
+{ intros i Small;unfold gas_cell;apply(Keep tab Pub);right;right;left.
+pose proof(w2n_lt ev);rewrite frame_slot_offset by lia;lia. }
+exists tab,keys,nodes,ord,c;rewrite <- !Header by lia;auto 8.
+Qed.
+End QdlE.
+
+Module QbQN.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import lemmas.
+Import panLang.
+Import Parameters.
+Import alignment.
+Import SourceSemantics.
+Import HostMemory.
+Import asm.
+Import extra.
+Import Qas3 Qw9 QcB QY QT QU QMx Q23 QsS QtT QnM QZ QQ QiZ QN Qsz Qad Qae.
+Open Scope N_scope.
+Local Opaque evaluate guest_table guestAst.
+
+ 
+Lemma deletion_old_clear {F}(s:state 64 F) ev hp tab ok on oo oc size stride a:
+heap_ptr_at s hp ->gas_cell s ev 136=Word tab ->
+scratch_table_order tab ok on oo ev stride oc ->
+deletion_ready s tab ok on oo oc size stride ->
+w2n a+8<=scratchStart ->
+(forall base len,relocated_segment s ev base len ->w2n a+8<=w2n base \/w2n base+len<=w2n a) ->
+deletion_arrays_clear s tab stride a.
+Proof.
+intros Ptr Pub (Lo & ON & NK & KT & _) R Low Clear keys nodes ord cap K N O C Small.
+pose proof R as(keys' & nodes' & ord' & pos & next & root & tag & cap' & (O' & Head & Lay & Rs) & KN & Mapped & Shape & Nc & Ev & C2 & Cb & Sb & Bsz & Width & An & Hi & Floor & Place).
+pose proof Lay as(_ & _ & _ & _ & _ & _ & _ & _ & Ks & Ns & _ & Os).
+assert(V80:gas_cell s tab 80=panSem.Word(n2w cap'))by exact(proj2(Head 80 _(or_intror(or_intror(or_introl eq_refl))))).
+rewrite V80 in C;injection C as Eq.
+rewrite !N.mod_small in Eq by(change(dimword 64)with 18446744073709551616 in *;lia);subst cap.
+rewrite(proj2 Ks)in K;injection K as <-.
+rewrite(proj2 Ns)in N;injection N as <-.
+rewrite(proj2 Os)in O;injection O as <-.
+change(w2n heap_limit)with scratchStart in *.
+destruct Place as[(Ek & En & Eo & Ec & Hn & _)|(Sk & KE & NO & top & Pt & End & Limit)].
+- subst ok on oo oc;unfold seg_apart;repeat split;left;lia.
+- change(w2n top<=scratchStart)in Limit.
+pose proof(heap_fold s hp top Ptr Pt)as Id;subst top.
+assert(Seg:relocated_segment s ev keys'(w2n ord'+(cap'+1)*8-w2n keys')).
+{ exists tab,keys',nodes',ord',cap'.
+refine(conj Pub(conj(proj2 Ks)(conj(proj2 Ns)(conj(proj2 Os)(conj V80(conj Cb(conj _ (conj eq_refl _))))))));lia. }
+specialize(Clear _ _ Seg).
+unfold seg_apart;repeat split;lia.
+Qed.
+
+Theorem deletion_protected_word {F}(s x t:state 64 F)ev tx msg hp a tab ok on oo oc size stride key value ret:
+heap_ptr_at s hp ->
+gas_cell s ev 136=Word tab ->scratch_table_order tab ok on oo ev stride oc ->
+deletion_ready s tab ok on oo oc size stride ->
+covered_step s x tx msg ->memaddrs x=memaddrs s ->
+(forall a,bounded_deletion_cell s tab a ->memory x a=memory s a) ->
+mapped x ->heap_in_range x ->
+has_word x(strlit "t")tab ->has_word x(strlit "key")key ->FLOOKUP(locals x)(strlit "value")=Some(Val value) ->
+evaluate(function_body guestFn_htab_set,x)=(Some(panSem.Return ret),t) ->
+(exists h,heap_ptr_at x h /\w2n a+8<=w2n h) ->
+(forall base len,relocated_segment s ev base len ->w2n a+8<=w2n base \/w2n base+len<=w2n a) ->
+memory t a=memory x a.
+Proof.
+intros H Pub Order R Step Dom Keep M (h & P & Lo & Max & A) T K V Run (h' & P' & Bound) Clear.
+pose proof(heap_fold x h h' P P')as Eq0;subst h'.
+destruct(Step hp H)as(z & Z & Le & Cover).
+pose proof(heap_fold x h z P Z)as Id;subst z.
+assert(Rx:deletion_ready x tab ok on oo oc size stride).
+{ apply(bounded_deletion_frame s x tab ok on oo oc size stride R Dom);[|exact Keep].
+intros low(q & Q & PriorBound & _);pose proof(heap_fold s hp q H Q)as Eq;subst q.
+exists h;exact(conj P(conj(N.le_trans _ _ _ PriorBound Le)Max)). }
+apply(deletion_step_low x t tab ok on oo key a oc size stride value ret Rx M T K V Run).
+- exists h;exact(conj P(conj Bound Max)).
+- assert(Hd:forall off,off<88 ->gas_cell x tab off=gas_cell s tab off).
+{ intros off Small;unfold gas_cell;apply Keep;left.
+pose proof Order as(_ & _ & _ & _ & Room);pose proof(w2n_lt ev).
+rewrite frame_slot_offset by lia;lia. }
+intros keys nodes ord cap A1 A2 A3 A4 Small.
+rewrite Hd in A1,A2,A3,A4 by lia.
+exact(deletion_old_clear s ev hp tab ok on oo oc size stride a H Pub Order R
+(N.le_trans _ _ _ Bound Max) Clear keys nodes ord cap A1 A2 A3 A4 Small).
+Qed.
+End QbQN.
+
+Module Qa14.
+Import Parameters.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+
+Import panSem panProps.
+Import Ast.
+
+
+
+
+Import SourceSemantics.
+Import QlL QkH QK8 QhR QaTQ QaAp Qh6 QS1 QaNq Qamq QaBg Qaxe QbdN Q0D Qrq Qas QfH QiN QpG QamV QyY QZ QaK QQI QaE QlI QcW QbO Qo6 Qhl QaQ QN.
+Open Scope N_scope.
+Local Opaque evaluate guest_table dispatcher guestAst.
+Import ListNotations.
+
+
+Section Prefix.
+Context {F:Type}(s pre:state 64 F)(ev bs pl rows n bo arr tx log buf address msg fence first:word 64)(lo:N).
+Local Abbreviation builder:=(BuilderKeyBuffer buf).
+
+
+ 
+Definition packet_layout_step kb:Prop:=
+forall ws item L,cache_placed s ws bs ->
+storage_cache_gap bs pl bo tx log msg fence L item ->
+floored_rows s bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L ->
+cache_prefix s ws item kb bs pl rows n bo arr tx log builder msg fence first ->
+floored_rows pre bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L /\
+cache_prefix pre ws item kb bs pl rows n bo arr tx log builder msg fence first.
+
+Lemma common_packet_step start t root stack rec tail l kb:
+w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
+nested_frames root stack ((ev,rec)::tail) ->xinv ev rec tail l s ->
+reserved_chain s bs tx msg fence first ((ev,rec)::tail) ->
+storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
+log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
+packet_tail_ok s pre ev bs pl rows n bo arr tx log buf address msg fence first lo t ->
+(forall a,copy_clear ev rec a ->(forall i,List.In i refund_frame_fields ->a<>(ev+n2w i)%w) ->handler_outside ev rec a ->cellP s ev rec a(memory s a) ->
+copy_watch s pre bs tx msg fence first ev rec a) ->
+packet_layout_step kb ->
+log_packet_head t bs pl rows n bo arr tx log buf address msg fence first lo.
+Proof.
+intros Before After N X C (ws & item & L0 & Work & PW & Placed & Loc & Prefix & Gap0 & Live)
+((Res & Pack) & Clear & Capacity) Tail Watch Step.
+pose proof(proj1(proj1 X))as(E & R & _).
+destruct(nested_frame_geometry _ _ _ N)as((Fr & Gap & _) & _).
+destruct(proj1 Prefix)as(hp & Hp & _ & Hi & _).
+pose proof Fr as(Pf & Roof & _);change scratchEnd with 2965299200 in Roof.
+assert(Off:forall i,i<=232 ->w2n(ev+n2w i)%w=w2n ev+i)by(intros;apply frame_slot_offset;change(dimword 64)with 18446744073709551616;lia).
+pose proof(proj1(proj1(proj2 X)))as Full.
+assert(Keep:forall x,owned_packet_cell s ev x ->scratchStart<=w2n x ->
+preserves_regions s t bs tx msg fence first /\memory t x=memory s x /\active_child t ev /\
+(forall L,floored_rows pre bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L ->
+floored_rows t bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L) /\
+(forall w q k,cache_prefix pre w q k bs pl rows n bo arr tx log builder msg fence first ->
+cache_prefix t w q k bs pl rows n bo arr tx log builder msg fence first)).
+{ intros x Own High.
+destruct(reject_watch_seed s root stack ev rec tail l hp x N X Hp Hi Own High)as(Cls & Away & Cell).
+destruct(packet_scratch_shape s root stack ev rec tail l hp N X Hp Hi x Own High)as(_ & Hand & _).
+exact(Tail rec x Fr Gap Cls Away Hand (Watch x Cls Away Hand Cell)). }
+assert(Header:owned_packet_cell s ev (ev+n2w 88)%w).
+{ destruct Full as(tab & keys & nodes & ord & max & size & stride & Name & _).
+left;exists tab;split;[exact Name|now left]. }
+destruct(Keep _ Header ltac:(rewrite Off by lia;lia))as(Transfer & _ & Et & Row & CacheEnd).
+assert(Id:forall e,active_child t e ->e=ev).
+{ intros e Ae;unfold active_child in Ae,Et;rewrite Et in Ae;now injection Ae. }
+pose proof(packet_headers_preserved s t ev rec Fr Full (fun x A H=>proj1(proj2(Keep x A H))))as Stable.
+destruct(packet_live_rows s s ev bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo (Pack ev E))as(items & Rows & Apart).
+destruct(floored_rows_meet s bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L0 items Live Rows)
+as(L & Common & Sub).
+assert(SubGap:storage_cache_gap bs pl bo tx log msg fence L item).
+{ intros b len c k I Seg;refine(Gap0 b len c k _ Seg).
+destruct I as[A|[A|[A|[A|[A|[A|[A|(r & Ir & Sg)]]]]]]];try solve[tauto].
+do 7 right;exists r;exact(conj(proj1(Sub r Ir))Sg). }
+destruct(Step ws item L Placed SubGap Common Prefix)as(Preserved & Cached).
+pose proof(CacheEnd ws item kb Cached)as Ct.
+split;[split|split].
+4:{ exact(capacity_headers s t ev rec E Id Capacity Fr Full (fun x A H=>proj1(proj2(Keep x A H)))). }
+- intros e Ae header data cap Slot Data Size Small Heap;rewrite(Id e Ae)in Slot.
+assert(Alloc:packet_allocations t ev data (8*cap)).
+{ right;exists header,cap;auto 8. }
+pose proof(Stable _ _ Alloc)as Old.
+assert(Owned:exists owns,runtime_tables_owning s bs tx msg fence first owns /\owns data (8*cap)).
+{ destruct Old as[Del|(q & c & S & D0 & Z & Low & High & Eq)].
+- destruct C as(owns & Rt & O);exists owns;exact(conj Rt(proj1(O ev rec (or_introl eq_refl) _ _ Del))).
+- rewrite Eq;exact(proj2(Res ev E q data c S D0 Z Low High)). }
+destruct Owned as(owns & Rt & Own).
+destruct(Transfer owns Rt)as(more & T & Add).
+split;[|exists more;exact(conj T(Add _ _ Own))].
+destruct Old as[Del|(q & c & S & D0 & Z & Low & High & Eq)].
++ destruct C as(other & Ro & O);exact(proj2(O ev rec (or_introl eq_refl) _ _ Del)).
++ exact(proj1(Res ev E q data c S D0 Z Low High)).
+- intros e Ae;rewrite(Id e Ae).
+refine(packet_from_rows t ev bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L _ _).
++ exact(Row L Preserved).
++ intros r I b len c z Alloc Seg;exact(Apart r (proj2(Sub r I)) b len c z (Stable b len Alloc) Seg).
+- intros e Ae (w & q & b & len & c & z & Cache & Alloc & Seg & Rest);rewrite(Id e Ae)in Alloc.
+destruct(live_cache_unique t ws item w q (proj1 Ct) Cache)as(Ew & Eq);subst w q.
+apply(Clear ev E);exists ws,item,b,len,c,z;exact(conj (proj1 Prefix)(conj(Stable b len Alloc)(conj Seg Rest))).
+Qed.
+End Prefix.
+End Qa14.
+
+Module QaaH.
 Import Parameters.
 Import Base Classical.
 Import words.
@@ -26,13 +1662,12 @@ Import panSem panProps.
 Import Ast.
 
 Import SourceSemantics.
-Import Qz1cdf Qz1f5c Qz21ce Qz1f74 Qz1f3b Qz1f5d Qzd77 Qz1a9c Qz2031 Qz1f6e Qzd9f Qzfa Qzf Qza12.
+Import QkH QhR QS1 QbdN Q0D Qrq Qas QpG QamV QyY QaK QbO QN Qar.
 Open Scope N_scope.
 Local Opaque evaluate guest_table dispatcher guestAst.
 Import ListNotations.
 
-(* The row registry allows extra tables. Restrict its transport to
-   rows disjoint from the initial log vector and deletion arrays. *)
+ 
 Definition destruct_gap {F}(s:state 64 F) bs pl bo tx log msg fence L item:Prop:=
 storage_cache_gap bs pl bo tx log msg fence L item /\
 forall ev,active_child s ev ->forall r,List.In r L ->apart_from(packet_allocations s ev)r.
@@ -72,9 +1707,9 @@ assert(parent=ev)by(unfold active_child in A,E;rewrite E in A;now injection A).
 subst parent;exact(Apart r (proj2(Sub r I))).
 Qed.
 End Prefix.
-End Qz2580.
+End QaaH.
 
-Module Qz2581.
+Module QatU.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -89,8 +1724,8 @@ Import alignment.
 Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import Parameters.
-Import Qz1cd1 Qz1f0d Qz257f Qz2241 Qz1d8a Qz1f0f Qz1d89 Qzd77 Qzd Qz257 Qzb Qz13db Qz2e8 Qz361 Qz37d Qz200 Qz2d0 Qz136 Qzd9f Qzd6c Qz483 Qz1e Qzfa Qz2ef Qzeb Qzf0e Qz30f Qz1d0 Qza14 Qza0 Qz13fd Qz1930 Qzf Qz1ced Qz1cee Qz1029 Qz6f Qz1a0.
-Import Qz2580.
+Import Qiq Q1j Qa14 Qahn QVz Qazz QEV Qas QT Qah QU QLH Qee Qfd Qcn QaU QbL Qaq QaK QaE Qa4 QQ QbO Qab QaO Qcu Qan QJ QaY Qac Qlj QmR QN QEz Qank Qa9 QaF Qad.
+Import QaaH.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque evaluate guest_table dispatcher guestAst.
@@ -126,7 +1761,7 @@ Qed.
 Definition destruct_sites main (start:state 64 F) lower:Prop:=
 forall h site f args x body ls rt v z,reached main start opcode h ->state_frame h=state_frame s ->
 List.In f destruct_writers ->lreach opcode h site x ->calls_here site f args ->Step x ->
-Qz1d0.entry_call x f args body ls rt ->
+QJ.entry_call x f args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->Step z.
 
 Theorem destruct_layout main (start t:state 64 F) lower ev rec:
@@ -211,9 +1846,9 @@ destruct In as[<-|[<-|[<-|[]]]];vm_compute;reflexivity.
 * intros;apply Words;lia.
 Qed.
 End Layout.
-End Qz2581.
+End QatU.
 
-Module Qz2582.
+Module Qcbd.
 Import asm.
 Import Base Classical.
 Import words.
@@ -223,8 +1858,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz505 Qz1d87 Qz257f Qz2581 Qz224e Qz21cc Qz2383 Qz2147 Qz1f5d Qz10bb Qzd77 Qzd Qzb Qz45e Qz96 Qz26 Qzd6c Qz11a8 Qz1e Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza14 Qz1e3 Qzf Qz1029 Qz15 Qz9b.
-Import Qz2580.
+Import Qk6 Qbp QpU Qa14 QatU QaGX Qh6 QclD Qa8L Qrq Qke Qas QT QU Qap QZ Qak QaE Qja QQ QcW Qab Qai Qan QJ QaY Qaa QN Qa9 QG Qae.
+Import QaaH.
 Open Scope N_scope.
 
 Import Parameters.
@@ -242,8 +1877,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=fun x:S=>destruct_layout_step o x bs pl rows n bo arr tx log buf address msg fence first lo kb in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_is_account_alive)en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_is_account_alive)en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start o bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -259,11 +1894,11 @@ destruct(extra.OPT_MMAP _ _)as[vs|]eqn:A in Run;[|discriminate Run].
 destruct(lookup_code _ _ _)as[[b [ls rt]]|]eqn:L in Run;[|discriminate Run].
 destruct(clock en=?0)eqn:Tick in Run;[discriminate Run|apply N.eqb_neq in Tick].
 rewrite fix_clock_evaluate in Run.
-assert(Enter:Qz1d0.entry_call en(strlit "get_account_optional")[Var Local(strlit "addr")]b ls rt)by(exists vs;auto).
+assert(Enter:QJ.entry_call en(strlit "get_account_optional")[Var Local(strlit "addr")]b ls rt)by(exists vs;auto).
 cbn[extra.OPT_MMAP eval]in A;rewrite Addr in A;injection A as <-.
 assert(Fn:FLOOKUP guest_table(strlit "get_account_optional")=Some([(strlit "addr",One)],(function_body guestFn_get_account_optional,One)))by(vm_compute;reflexivity).
 unfold lookup_code in L;rewrite(proj1 M),Fn in L;destruct(_ && _)%bool in L;[injection L as <- <- <-|discriminate L].
-lazymatch type of Enter with Qz1d0.entry_call _ _ _ _ ?bindings _=>set(x:=set_locals bindings(dec_clock en))in Run end.
+lazymatch type of Enter with QJ.entry_call _ _ _ _ ?bindings _=>set(x:=set_locals bindings(dec_clock en))in Run end.
 assert(At:reached main sys(function_body guestFn_get_account_optional)x)
 by(eapply reached_child;[exact Visit|cbn[function_body body guestFn_is_account_alive];econstructor;exact Enter]).
 lazymatch type of Run with context[evaluate(?b,x)]=>change b with (function_body guestFn_get_account_optional) in Run end.
@@ -300,14 +1935,14 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=fun y:S=>destruct_layout_step o y bs pl rows n bo arr tx log buf address msg fence first lo kb in
-reached Qz15.entry_call start main sys ->reached main sys opcode h ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys opcode h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start o bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 mapped h ->bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b h ->
 lreach opcode h site x ->calls_here site(strlit "is_account_alive")args ->
-Qz1d0.entry_call x(strlit "is_account_alive")args body ls rt ->
+QJ.entry_call x(strlit "is_account_alive")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->C x ->C z.
 Proof.
 intros D start main builder C Sys Hit U P Time Sponge Before After Layout M B At Here En Run Old.
@@ -329,9 +1964,9 @@ D Sys (reached_trans _ _ _ _ _ _ Hit Into) U P Time Sponge Before After Layout
 (lookup_indexes_data x y bs pl rows n bo arr tx log builder msg fence first Ix eq_refl eq_refl eq_refl)
 eq_refl (conj Hi Fit) (layout_same o bs pl rows n bo arr tx log buf address msg fence first lo kb Before After x y eq_refl Old) Run).
 Qed.
-End Qz2582.
+End Qcbd.
 
-Module Qz2583.
+Module Qcbe.
 Import asm.
 Import Base Classical.
 Import words.
@@ -341,8 +1976,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz1d87 Qz1f0c Qz22cc Qz257f Qz2581 Qz24d6 Qz21a1 Qz21cc Qz2276 Qz2448 Qz1a70 Qz2555 Qz2556 Qz1f5d Qz10bb Qzd77 Qzd Qzb Qz45e Qz26 Qzd6c Qz11a8 Qz1e Qze13 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qzf Qz1029 Qz15.
-Import Qz2580.
+Import Qk6 QpU Qa8I QjH Qa14 QatU QaWP Qa5S Qh6 QR5 Qjm Qdd Qbzd QbHt Qrq Qke Qas QT QU Qap Qak QaE Qja QQ Qa7 Qab Qai Qan QJ Qac Qaa QN Qa9 QG.
+Import QaaH.
 Open Scope N_scope.
 
 Import Parameters.
@@ -361,15 +1996,15 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=fun y:S=>destruct_layout_step o y bs pl rows n bo arr tx log buf address msg fence first lo kb in
-reached Qz15.entry_call start main sys ->reached main sys opcode h ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys opcode h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start o bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 mapped h ->bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b h ->
 state_frame h=state_frame o ->readable_target bs tx msg fence first o ev ->storage_key_order bs tx ->
 lreach opcode h site x ->calls_here site(strlit "get_account")args ->
-Qz1d0.entry_call x(strlit "get_account")args body ls rt ->
+QJ.entry_call x(strlit "get_account")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->C x ->C z.
 Proof.
 intros D start main builder C Sys Hit U P Time Sponge Before After Layout M B Eq Loc Order At Here En Run Bound Old.
@@ -409,9 +2044,9 @@ D M0 Sys Path U P Rows Before After Sponge Tx Bl A Run Bound).
 + exact(resident_getter_cache input ctxt s0 k lower sys y z ws item kb bs pl rows n bo arr tx log builder msg fence first key v
 D M0 Sys Path U P Cache Work Sponge Tx Bl A Run Bound).
 Qed.
-End Qz2583.
+End Qcbe.
 
-Module Qz2584.
+Module Qcbf.
 Import asm.
 Import Base Classical.
 Import words.
@@ -423,8 +2058,8 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 Import SourceSemantics.
-Import Qz1d87 Qz21ae Qz257f Qz2581 Qz224e Qz21a9 Qzd77 Qz12c Qzd Qzb Qzda6 Qz96 Qzd6c Qz1e Qz13b8 Qz2ef Qz30f Qz1d0 Qz1a87 Qzf Qza12 Qz1029 Qz9b.
-Import Qz2580.
+Import QpU Qcay Qa14 QatU QaGX QbG9 Qas QY QT QU QdT QZ QaE QQ QcW Qab Qan QJ QB1 QN Qar Qa9 Qae.
+Import QaaH.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque guest_table guestAst evaluate.
@@ -443,7 +2078,7 @@ Hypothesis After:w2n log+journal_bytes<=w2n tx.
 Lemma destruct_warm_layout (h x z:state 64 F)root stack ev rec tail l a b site args body ls rt v:
 mapped h ->bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b h ->
 lreach opcode h site x ->calls_here site(strlit "warm_address")args ->
-Qz1d0.entry_call x(strlit "warm_address")args body ls rt ->
+QJ.entry_call x(strlit "warm_address")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->Step x ->Step z.
 Proof.
 intros M B At Here En Run Old.
@@ -479,9 +2114,9 @@ Fr Mx Act S168 Row Hp Lim Key Run S152 Hi ltac:(rewrite Bytes;exact Fit) Before 
 Fr Row Hp Al Lim Bytes Hi Fit Cs Mx Act S168 S152 Key Run).
 Qed.
 End Warm.
-End Qz2584.
+End Qcbf.
 
-Module Qz2585.
+Module Qahq.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -492,15 +2127,14 @@ Import panSem panProps.
 Import Ast.
 Import alignment.
 Import extra.
-Import Qzd80 Qz1cd1 Qz1f0b Qz1cd5 Qz1cdf Qz2569 Qz256c Qz2537 Qz1a8e Qz2142 Qz1f3b Qz12c Qzd Qz257 Qzb Qz172c Qz1736 Qz1709 Qz172f Qz1734 Qz1a9c Qz96 Qzd6c Qz1bd Qz1210 Qz1e Qze02 Qz2ef Qz1d0 Qzf0f Qz1a25 Qzdff Qzd81 Qzf Qz819 Qza12 Qz15 Qz848 Qz1a0 Qze32 Qz9b.
-Import Qz172b.
+Import Qaw Qiq Qkz QcA QkH Qa4I Qcl7 QclY Qa1N Qa1X Q0D QY QT Qah QU QvM QGu QBJ QC6 Qyh QpG QZ QaE QaD Qdi QQ QgW Qab QJ QbK QNh Qbi QaH QN Qam Qar QG QaJ Qad Qb0 Qae.
+Import QEh.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
 Import ListNotations.
 
-(* A relocated cache can lie between the journal and the fence. Only the
-   journal bytes and the registered inner tables need static separation. *)
+ 
 Definition journal_cache_gap (log:word 64) L item:=
 apart_from(fun b len=>(b=log /\len=journal_bytes) \/
 exists r,List.In r L /\instance_segments r b len)item.
@@ -530,8 +2164,7 @@ pose proof(Sep r I c k b len (or_intror Seg) Sg)as Away.
 unfold segment_apart in *;tauto.
 Qed.
 
-(* The placement at the driver head gives the two numeric bounds on ws.
-   Requiring the entire witness forest at each nested call is unnecessary. *)
+ 
 Lemma slot_write_group {F}(s:state 64 F)bs pl rows n bo arr tx log builder msg fence first hp old fresh warm items ws item kb:
 let owns:=cache_ownership ws item bs pl rows n bo arr tx log builder fence first in
 cache_prefix s ws item kb bs pl rows n bo arr tx log builder msg fence first ->
@@ -688,7 +2321,7 @@ floored_rows s bs pl rows n bo arr tx floor log kbuf address builder msg fence f
 88<=w2n ws ->w2n ws+40<=w2n bs ->cache_prefix s ws item kb bs pl rows n bo arr tx log builder msg fence first ->
 journal_cache_gap log L item ->
 runtime_message_tables t bs pl rows n bo arr tx log builder msg fence first ->
-has_word s(strlit "value")value ->reached Qz15.entry_call start(function_body guestFn_jset)s ->
+has_word s(strlit "value")value ->reached QG.entry_call start(function_body guestFn_jset)s ->
 evaluate(function_body guestFn_jset,s)=(Some(panSem.Return ret),t) ->
 (forall hp r,heap_ptr_at s hp ->table_address r=tab ->truncate_row s hp r ->
 mixed_query s hp r key) ->
@@ -744,7 +2377,7 @@ has_word s(strlit "t")tab ->has_word s(strlit "key")key ->has_word s(strlit "val
 List.In off [16;48;64] ->leaf_table_slot s tx off tab ->
 Rows s ->88<=w2n ws ->w2n ws+40<=w2n bs ->Cache s ->
 journal_cache_gap log L item ->
-reached Qz15.entry_call start(function_body guestFn_jset)s ->
+reached QG.entry_call start(function_body guestFn_jset)s ->
 evaluate(function_body guestFn_jset,s)=(Some(panSem.Return ret),t) ->
 w2n log+journal_bytes<=w2n tab ->
 (forall hp r,heap_ptr_at s hp ->table_address r=tab ->truncate_row s hp r ->read_query hp r key) ->
@@ -761,9 +2394,9 @@ refine(owner_jset_cache_slot start s t off tab key value ret bs pl rows n bo arr
 M Before Low After T K Off Slot R Base Span C Gap RM V Site Run _).
 intros hp r H A Tr;destruct(Q hp r H A Tr)as[High|Res];[now right|left;now right].
 Qed.
-End Qz2585.
+End Qahq.
 
-Module Qz2586.
+Module QtX.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -774,14 +2407,13 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import alignment.
-Import Qz21dd Qz22cb Qz1a70 Qz12c Qz170b Qz1eda Qz17dd Qz1170 Qzf0f Qz1a71 Qz205c Qzd81 Qzf20 Qza12 Qz848 Qz1a0 Qzd7b Qz89e.
+Import QlL QaO8 Qdd QY QnM Qrg QQG QhW QbK QPu Qpr QaH QaQ Qar QaJ Qad Qbe QaR.
 Open Scope N_scope.
 
 
 
 
-(* The transaction sender is allocated before the message. An aligned,
-   reserved address suffices for queries and reservation transport. *)
+ 
 Definition reserved_address_key {F}(x:state 64 F)bs tx msg fence first ca:Prop:=
 aligned 3 ca /\
 exists owns,runtime_tables_owning x bs tx msg fence first owns /\owns ca 24.
@@ -799,7 +2431,7 @@ Lemma reserved_address_key_reads:Key x ->read_indexes x bs tx ->
 table_resident_key_at x tx 8 20 ca /\table_resident_key_at x bs 72 20 ca.
 Proof. intros(Al & R) Ix;exact(address_queries x bs tx msg fence first ca R Al Ix). Qed.
 
-(* Includes the account, storage directory and created-account rows. *)
+ 
 Lemma reserved_address_key_row spec hp row:
 Key x ->List.In spec tx_rows ->record_key_size spec=20 ->
 gas_cell x tx(record_offset spec)=panSem.Word(table_address row) ->
@@ -818,9 +2450,9 @@ refine(allocated_region_supplies_resident_query hp row ca 3 Al ltac:(lia) End _)
 intros b len c n [-> ->] Seg;exact(Apart ca 24 c n Own Seg).
 Qed.
 End Keys.
-End Qz2586.
+End QtX.
 
-Module Qz2587.
+Module Qao0.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -831,8 +2463,8 @@ Import panSem panProps.
 Import Ast.
 Import alignment.
 Import extra.
-Import Qzd80 Qz1cdf Qz22cc Qz2585 Qz2448 Qz1f3b Qz12c Qzd Qz1908 Qz1909 Qzb Qz170b Qz1a9c Qzd6c Qz1e Qz2ef Qz1d0 Qzf0f Qzf26 Qz1e3 Qzf Qz819 Qza12 Qz15 Qz848 Qz118b Qzd7b Qz89e.
-Import Qz1eda Qz2586.
+Import Qaw QkH QjH Qahq Qjm Q0D QY QT QAf Qzt QU QnM QpG QaE QQ Qab QJ QbK Qog Qaa QN Qam Qar QG QaJ Qgz Qbe QaR.
+Import Qrg QtX.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -852,7 +2484,7 @@ Theorem account_journal_preserves_local_reserved (start en s t:S) ret bs pl rows
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
 mapped start ->w2n bs+80<=w2n log ->88<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-reached Qz15.entry_call start commit en ->has_word en(strlit "addr")key ->
+reached QG.entry_call start commit en ->has_word en(strlit "addr")key ->
 reached commit en jset s ->evaluate(jset,s)=(Some(panSem.Return ret),t) ->
 transaction_fields_after_record s tx ->(separated_block_account_key bs key \/reserved_address_key s bs tx msg fence first key) ->
 Rows s ->88<=w2n ws ->w2n ws+40<=w2n bs ->Cache s ->
@@ -895,7 +2527,7 @@ Theorem account_journal_preserves (start en s t:S) ret bs pl rows n bo arr tx fl
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
 mapped start ->w2n bs+80<=w2n log ->88<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-reached Qz15.entry_call start commit en ->has_word en(strlit "addr")key ->
+reached QG.entry_call start commit en ->has_word en(strlit "addr")key ->
 reached commit en jset s ->evaluate(jset,s)=(Some(panSem.Return ret),t) ->
 transaction_fields_after_record s tx ->readable_key bs tx msg fence first s key ->
 Rows s ->88<=w2n ws ->w2n ws+40<=w2n bs ->Cache s ->
@@ -908,9 +2540,9 @@ intros Rows Cache M Before Low After At Addr Site Run Fields Read R Base Span C 
 exact(account_journal_preserves_local_reserved start en s t ret bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L ws item kb key
 M Before Low After At Addr Site Run Fields (readable_reserved _ _ _ _ _ _ _ Read) R Base Span C (journal_cache_of_storage bs pl bo tx log msg fence L item Gap)).
 Qed.
-End Qz2587.
+End Qao0.
 
-Module Qz2588.
+Module Qcbg.
 Import alignment.
 Import Base Classical.
 Import words.
@@ -920,7 +2552,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qzd80 Qz84d Qz84b Qzc45 Qzdff Qzd81 Qzf Qz819 Qza12 Qz1a0 Qzd7b Qz89e Qz9b.
+Import Qaw Qa3 Qb8 Qa2 Qbi QaH QN Qam Qar Qad Qbe QaR Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -960,9 +2592,9 @@ intros row [<-|[<-|[]]];vm_compute;discriminate.
 * split;[|split;[exact Unique|intros b len O;specialize(Bounds b len O);lia]].
 exact(runtime_group_data_frame s t hp stop _ _ Gr (proj1 Span) Dom Byte (Group old fresh warm Block Tx Warm Gr)).
 Qed.
-End Qz2588.
+End Qcbg.
 
-Module Qz2589.
+Module QaQY.
 Import alignment.
 Import Base Classical.
 Import words.
@@ -972,7 +2604,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qzd80 Qz84d Qz84b Qzc45 Qzdff Qzd81 Qzf Qz819 Qza12 Qz1a0 Qzd7b Qz89e Qz9b.
+Import Qaw Qa3 Qb8 Qa2 Qbi QaH QN Qam Qar Qad Qbe QaR Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -980,11 +2612,11 @@ Import SourceSemantics.
 Local Opaque guestAst guest_table.
 Import lemmas.
 
-Import Qz848 Qz2588 Qzf11 Qzf1f Qzf0f Qz769 Qz136 Qz96 Qz12c.
+Import QaJ Qcbg Qf8 Qc6 QbK QbE Qaq QZ QY.
 Import List.
 Import ListNotations.
 
-Import Qzd8d Qzdfe Qz1bd Qz1a68.
+Import Qjd Qbk QaD QqI.
 Definition stable_warm {F}(s t:state 64 F)msg:=
 memaddrs t=memaddrs s /\be t=be s /\
 (forall i,i=152 \/i=160 ->gas_cell t msg i=gas_cell s msg i) /\
@@ -1032,9 +2664,9 @@ exists stop;split;[exact Pt|split;[lia|]].
 intros ws Rows Live r InR b len a Seg [Low End].
 pose proof(ready_segments_below s h r b len (Live r InR) Seg);apply K;lia.
 Qed.
-End Qz2589.
+End QaQY.
 
-Module Qz258a.
+Module Qcbh.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1043,7 +2675,7 @@ Import mlstring.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz84d Qz1902 Qz12c Qzd Qzb Qz96 Qz1e Qzf12 Qzf20 Qz819 Qza12 Qz7f5 Qz2589 Qz848 Qz1a0 Qzd7b Qz89e Qz1e3e.
+Import Qa3 QaAP QY QT QU QZ QQ Qko QaQ Qam Qar Qg2 QaQY QaJ Qad Qbe QaR QaO1.
 Open Scope N_scope.
 Local Abbreviation body := (function_body guestFn_get_code).
 Import lemmas.
@@ -1076,9 +2708,9 @@ destruct Hit as[(I & Slot)|(I & Slot)].
 + exact(transaction_set_keeps_warm_rows s t bs tx msg fence first owns spec dst key value ret R I Slot M T K V Run hp).
 + exact(block_set_keeps_warm_rows s t bs tx msg fence first owns spec dst key value ret R I Slot M T K V Run hp).
 Qed.
-End Qz258a.
+End Qcbh.
 
-Module Qz258b.
+Module Qbsl.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1094,7 +2726,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz9a8 Qzd80 Qz84d Qz12c Qzd Qzb Qz9a9 Qz1e Qzf2c Qza0 Qzd81 Qzf Qza12 Qz2589 Qz258a Qz848 Qzd7b Qz89e.
+Import Qdp Qaw Qa3 QY QT QU QjZ QQ Qg6 Qac QaH QN Qar QaQY Qcbh QaJ Qbe QaR.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -1148,9 +2780,9 @@ account_index_table _ key (n2w 1) rv
 (or_intror(conj Mem Cell)) Me T K V Body).
 right;auto.
 Qed.
-End Qz258b.
+End Qbsl.
 
-Module Qz258c.
+Module Qcbi.
 Import Base.
 Import words alignment.
 Import lemmas.
@@ -1161,7 +2793,7 @@ Import panLang.
 Import panSem.
 Import Ast.
 
-Import Qzd80 Qz12c Qzd Qz1908 Qzb Qz96 Qzd6c Qz1e Qz118a Qz2ef Qzd78 Qz1d0 Qz1170 Qz1569 Qzdf4 Qz1ec9 Qzd81 Qz171c Qz1a68 Qz819 Qza12 Qz2589 Qz258b Qz258a Qz848 Qz1a0 Qz118b Qz1189 Qz89e.
+Import Qaw QY QT QAf QU QZ QaE QQ QRV Qab Qbd QJ QhW QkL Qhq QT9 QaH QBR QqI Qam Qar QaQY Qbsl Qcbh QaJ Qad Qgz QyN QaR.
 Open Scope N_scope.
 Lemma stable_warm_owned {F}(s t:state 64 F)bs pl rows n bo arr tx log builder msg fence first hp stop buf bytes:
 runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
@@ -1236,9 +2868,9 @@ account_row tab key value rv (proj1 Layout) _ (or_introl(conj Member Slot))
 (path_mapped _ _ _ _ (path_mapped _ _ _ _ Map Visit) At) Tab Key Value Eval).
 right;auto.
 Qed.
-End Qz258c.
+End Qcbi.
 
-Module Qz258d.
+Module Qbpm.
 Import Base.
 Import words alignment.
 Import lemmas.
@@ -1250,7 +2882,7 @@ Import panSem.
 Import Ast.
 
 
-Import Qzd80 Qz22cc Qz228e Qz1a70 Qz2417 Qz1a72 Qz12c Qzd Qz1908 Qz1909 Qzb Qzd6c Qz1bd Qz1e Qze02 Qz118a Qz2ef Qzd78 Qz1d0 Qz1170 Qzf2c Qza0 Qza1 Qzf0f Qz18d2 Qzdf4 Qz1ec9 Qzd81 Qz1188 Qz1ec4 Qz819 Qza12 Qz848 Qz1a0 Qz118b Qz1189 Qz89e Qze32.
+Import Qaw QjH QSi Qdd QbmI QP9 QY QT QAf Qzt QU QaE QaD QQ QgW QRV Qab Qbd QJ QhW Qg6 Qac Qag QbK Qhu Qhq QT9 QaH QMM QbGZ Qam Qar QaJ Qad Qgz QyN QaR Qb0.
 Open Scope N_scope.
 
 Local Abbreviation commit := (function_body guestFn_modify_state_commit).
@@ -1262,7 +2894,7 @@ Proof.
 cbn[tx_rows List.In];intros[<-|[<-|[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]]]];vm_compute;discriminate.
 Qed.
 
-Import Qz2586 Qz2589 Qz258b Qz258c Qz258a.
+Import QtX QaQY Qbsl Qcbi Qcbh.
 Theorem reserved_address_jset {F}(en s t:state 64 F)
 bs pl rows n bo arr tx log builder msg fence first ret ca:
 let R:=fun st=>runtime_message_tables st bs pl rows n bo arr tx log builder msg fence first in
@@ -1366,9 +2998,9 @@ account_row (table_address row) ca value rv (proj1 Layout) _ (or_introl(conj Mem
 MapZ Tab Key Value Eval).
 right;auto.
 Qed.
-End Qz258d.
+End Qbpm.
 
-Module Qz258e.
+Module QbvJ.
 Import Base.
 Import words.
 Import finite_map.
@@ -1379,9 +3011,9 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 
-Import Qz505 Qz1f0d Qz1cdf Qz2291 Qz22cc Qz2587 Qz2418 Qz2448 Qz1d89 Qz1f3b Qz228d Qz12c Qzd Qz1909 Qz1eca Qzb Qz1a9c Qzd6c Qz1e Qze13 Qz2ef Qz118f Qz1d0 Qz1170 Qza0 Qza1 Qz7f8 Qz1ed0 Qz1ecf Qzd81 Qz171c Qzf Qza12 Qz15 Qza01 Qz84f Qz848 Qz1a0 Qz118b Qz1189 Qz89e Qz190b.
-Import Qz2585.
-Import Qz1eda Qz2586 Qz258d.
+Import Qbp Q1j QkH QaTR QjH Qao0 Qa5Z Qjm QEV Q0D QajI QY QT Qzt Qa1T QU QpG QaE QQ Qa7 Qab QOG QJ QhW Qac Qag QdK Qay5 QaRO QaH QBR QN Qar QG Qaz Qbv QaJ Qad Qgz QyN QaR Qw8.
+Import Qahq.
+Import Qrg QtX Qbpm.
 Open Scope N_scope.
 
 
@@ -1407,7 +3039,7 @@ bs pl rows n bo arr tx log builder msg fence first ret ca:
 let R:=fun st=>runtime_message_tables st bs pl rows n bo arr tx log builder msg fence first in
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-mapped start ->reached Qz15.entry_call start commit en ->
+mapped start ->reached QG.entry_call start commit en ->
 88<=w2n log ->88<=w2n ws ->w2n ws+40<=w2n bs ->
 journal_cache_gap log L item ->
 Rows en -> Cache en ->
@@ -1513,7 +3145,7 @@ bs pl rows n bo arr tx log builder msg fence first ret ca:
 let R:=fun st=>runtime_message_tables st bs pl rows n bo arr tx log builder msg fence first in
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-mapped start ->reached Qz15.entry_call start commit en ->
+mapped start ->reached QG.entry_call start commit en ->
 88<=w2n log ->88<=w2n ws ->w2n ws+40<=w2n bs ->
 storage_cache_gap bs pl bo tx log msg fence L item ->
 Rows en -> Cache en ->
@@ -1539,9 +3171,9 @@ exact(commit_journal_layout_local_reserved start en t floor kbuf address lo L ws
 M At Low Base Span (journal_cache_of_storage bs pl bo tx log msg fence L item Gap)
 R0 C0 Clear Map Ready Reads Floor Links Order Key Before After Log Cap Addr (readable_reserved _ _ _ _ _ _ _ CK) Run).
 Qed.
-End Qz258e.
+End QbvJ.
 
-Module Qz258f.
+Module QbvK.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1552,7 +3184,7 @@ Import panSem panProps.
 Import Ast.
 Import alignment.
 Import extra.
-Import Qz1cd1 Qz1f0b Qz1cdf Qz2585 Qz218b Qz2142 Qz1f3b Qzd Qz257 Qzb Qz17d7 Qz172f Qz170b Qz1a9c Qzd6c Qz1e Qz2ef Qz1d0 Qzd81 Qzf Qz819 Qza12 Qz15 Qz1a0.
+Import Qiq Qkz QkH Qahq Qcya Qa1X Q0D QT Qah QU QbdB QC6 QnM QpG QaE QQ Qab QJ QaH QN Qam Qar QG Qad.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -1565,7 +3197,7 @@ floored_rows s bs pl rows n bo arr tx floor log kbuf address builder msg fence f
 88<=w2n ws ->w2n ws+40<=w2n bs ->cache_prefix s ws item kb bs pl rows n bo arr tx log builder msg fence first ->
 journal_cache_gap log L item ->
 runtime_message_tables t bs pl rows n bo arr tx log builder msg fence first ->
-reached Qz15.entry_call start(function_body guestFn_jdel)s ->
+reached QG.entry_call start(function_body guestFn_jdel)s ->
 evaluate(function_body guestFn_jdel,s)=(Some(panSem.Return ret),t) ->
 cache_prefix t ws item kb bs pl rows n bo arr tx log builder msg fence first.
 Proof.
@@ -1604,7 +3236,7 @@ assert(G:reusable_instance_group t top owns(L++row::rest)).
 intros q I;apply List.in_app_or in I as[I|[<-|I]];[right;apply List.in_or_app;left;exact I|left;reflexivity|right;apply List.in_or_app;right;exact I]. }
 exact(slot_after_write s t bs pl rows n bo arr tx log builder msg fence first hp old fresh warm top L (row::rest) ws item kb L
 Lay Cache Base Span Gap RM Ws Dom Byte Grow Before After Pt Keep G Cover Ne). }
-destruct(jdel_group Qz15.entry_call start s t hp log r key rn ret owns (L++rest) M At H Fit J Cap N Tr Tout K Group Diff Bounds Log Run)
+destruct(jdel_group QG.entry_call start s t hp log r key rn ret owns (L++rest) M At H Fit J Cap N Tr Tout K Group Diff Bounds Log Run)
 as(top & Pt & Grow & Gt & Keep).
 destruct(evaluate_invariants _ _ _ _ Run)as(Dom & _ & Byte & _).
 exact(Post top r Pt Grow eq_refl Gt Keep (run_keeps_key _ _ (proj1 ws_pointer_after_init) (function_body guestFn_jdel,s)(proj1(path_mapped _ _ _ _ M At)) eq_refl _ _ Run) Dom Byte).
@@ -1617,7 +3249,7 @@ floored_rows s bs pl rows n bo arr tx floor log kbuf address builder msg fence f
 88<=w2n ws ->w2n ws+40<=w2n bs ->cache_prefix s ws item kb bs pl rows n bo arr tx log builder msg fence first ->
 storage_cache_gap bs pl bo tx log msg fence L item ->
 runtime_message_tables t bs pl rows n bo arr tx log builder msg fence first ->
-reached Qz15.entry_call start(function_body guestFn_jdel)s ->
+reached QG.entry_call start(function_body guestFn_jdel)s ->
 evaluate(function_body guestFn_jdel,s)=(Some(panSem.Return ret),t) ->
 cache_prefix t ws item kb bs pl rows n bo arr tx log builder msg fence first.
 Proof.
@@ -1625,9 +3257,9 @@ intros M Before Low After T K R Base Span C Gap.
 exact(directory_delete_cache_local start s t key ret bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L ws item kb
 M Before Low After T K R Base Span C (journal_cache_of_storage bs pl bo tx log msg fence L item Gap)).
 Qed.
-End Qz258f.
+End QbvK.
 
-Module Qz2590.
+Module Qbsm.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1641,7 +3273,7 @@ Import SourceSemantics Parameters.
 Import alignment.
 Import extra.
 Import panProps.
-Import Qzd80 Qz12c Qzd Qz257 Qzb Qzd7d Qzd71 Qz1745 Qz1742 Qz17d6 Qz17d7 Qz17cc Qz1733 Qz170b Qz1795 Qz1a9c Qzd79 Qzd6c Qz162b Qz17c1 Qz1639 Qz1650 Qze2a Qz1e Qz2ef Qzd78 Qz1d0 Qzf0f Qze00 Qz164a Qz1607 Qz11b7 Qze03 Qzdff Qzf Qz819 Qza12 Qz1629 Qz1a0 Qze6a Qze32 Qz9b.
+Import Qaw QY QT Qah QU Qbl Qb2 QH9 QGM Qbvf QbdB QbKZ QDT QnM Q88 QpG QbT QaE Qri QbPL Qw7 Qwp Qlw QQ Qab Qbd QJ QbK Qh4 QazT Qht Qauy QiX Qbi QN Qam Qar Qtd Qad Qd1 Qb0 Qae.
 Import lemmas.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate.
@@ -1773,7 +3405,7 @@ pose proof(heap_fold t stop top Pt Htp)as <-.
 destruct(evaluate_invariants _ _ _ _ Run)as(Dom & _ & Byt & _).
 assert(Gbs:FLOOKUP(globals t)(strlit "bs")=FLOOKUP(globals s)(strlit "bs")).
 { pose proof jdel_bs_keeps as Ck;apply andb_true_iff in Ck as[Closed Checked].
-exact(Qz257.run_keeps_key _ _ Closed(_,s)(proj1 M)Checked _ _ Run). }
+exact(Qah.run_keeps_key _ _ Closed(_,s)(proj1 M)Checked _ _ Run). }
 assert(Gts:FLOOKUP(globals t)(strlit "ts")=FLOOKUP(globals s)(strlit "ts"))by(rewrite Ts,Ts';reflexivity).
 destruct(rt_member_replace3 s t bs pl rows n bo arr tx log builder msg fence first hp old fresh warm L outer outer top Lay Gr Ne Io Pt At' Span Gbs Gts Dom Byt Kt
 eq_refl eq_refl eq_refl(proj1 Trt)(fun X A _=>A))as(Rt & Et).
@@ -1781,9 +3413,9 @@ exists prior;split;[exists c|exact FloorKeep];refine(conj Nt(conj Capt(conj _(co
 - exists top,outer,rws;split;[exact Reg|split;[lia|split;[exact Id|split;[exact Dir'|split;[exact Ptrt|split;[exact Keyst|exact Innert]]]]]].
 - rewrite<-Id;apply(jt_registry t tx log(table_address outer)rws prior);[intros p0 Rp;apply Reg;exact Rp|exact Tgt].
 Qed.
-End Qz2590.
+End Qbsm.
 
-Module Qz2591.
+Module Qbcg.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1799,7 +3431,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qzd80 Qz1f0b Qz1cdf Qz1a97 Qz1a9e Qz1a6d Qz12c Qzd Qz258 Qzb Qz172a Qz1734 Qz170b Qz1a9c Qzd6c Qz281 Qz1e Qze13 Qze02 Qz1abe Qz3bb Qzf0f Qzf12 Qz1a69 Qzdff Qzf20 Qz1188 Qzf Qz819 Qz1197 Qza12 Qza01 Qz1aa8 Qz848 Qzf95 Qz1a0 Qza0c Qz118b Qzd7b Qz89e.
+Import Qaw Qkz QkH QaZh QaOZ QaGg QY QT QaW QU Qoa Qyh QnM QpG QaE QiL QQ Qa7 QgW QJn QgC QbK Qko Qarl Qbi QaQ QMM QN Qam Qhr Qar Qaz Qaok QaJ Qph Qad QaX Qgz Qbe QaR.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -1913,9 +3545,9 @@ apply(scan_journal_globals s t _ (proj1 M) Run);cbn;auto.
 - intros a Cell;apply(Keep log journal_bytes a);[left;left;left;right;right;right;left;right;split;reflexivity|exact Cell].
 - intros q I b len a;exact(Inner q b len a I).
 Qed.
-End Qz2591.
+End Qbcg.
 
-Module Qz2592.
+Module QbvL.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1926,7 +3558,7 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 
-Import Qz505 Qz1f37 Qz1cdf Qz1d8a Qz1f2b Qz12c Qzd Qz1ec8 Qz17c4 Qzb Qz248 Qz1b8 Qz1a9c Qz1190 Qzd6c Qz1e Qze13 Qz957 Qz959 Qz95a Qz1dd Qz30f Qzec4 Qz1d0 Qz1ec6 Qza1 Qzf Qz1197 Qza01 Qz1ece Qz84f Qz1e2 Qz190b.
+Import Qbp QaCN QkH QVz QaCM QY QT QaJV Qani QU Qay QcP QpG QbbO QaE QQ Qa7 QcM QeK QeM Qaf Qan QasV QJ QbdL Qag QN Qhr Qaz QaSV Qbv Qao Qw8.
 Open Scope N_scope.
 
 Local Abbreviation clear_storage := (function_body guestFn_destroy_storage).
@@ -1937,7 +3569,7 @@ Local Definition key_call f:=bool_decide(f=strlit "sk_make").
 Local Definition storage_clear_summarized_call f:=mark_call f||key_call f||bool_decide(f=strlit "jdel").
 Local Definition clear_site(p:prog 64):bool:=
 match p with Call _ f _|DecCall _ _ f _ _=>storage_clear_summarized_call f|_=>false end.
-Local Definition clear_names:=Eval vm_compute in call_closure 5000 [](Qz957.callees clear_storage).
+Local Definition clear_names:=Eval vm_compute in call_closure 5000 [](QcM.callees clear_storage).
 Local Definition in_clear f:=existsb(fun k=>bool_decide(k=f))clear_names.
 Local Definition prefix_callee f:=arithmetic_reader 10 f||mark_call f||key_call f.
 Local Definition prefix_leaf p:=arithmetic_read_only(arithmetic_reader 10)p.
@@ -2043,9 +3675,9 @@ split.
 (proj1 Order) High After Names Domain Byte Words Rz).
 * exact(cache_code_key_frame z t ws item kb bs pl rows n bo arr tx log builder msg fence first Cz Order Names Domain Byte Words).
 Qed.
-End Qz2592.
+End QbvL.
 
-Module Qz2593.
+Module Qatk.
 Import asm.
 Import Base Classical.
 Import words.
@@ -2055,9 +3687,9 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1f37 Qz1cdf Qz258e Qz258f Qz2590 Qz2591 Qz2592 Qz1d8a Qz2448 Qz1f3b Qzd77 Qz12c Qzd Qz17be Qz1ec8 Qzb Qz2542 Qz1a9c Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qza0 Qza1 Qz1e3 Qzf Qz1197 Qz15 Qza01 Qz1ece Qz84f Qz848.
-Import Qz2585.
-Import Qz1eda Qz2586.
+Import QaCN QkH QbvJ QbvK Qbsm Qbcg QbvL QVz Qjm Q0D Qas QY QT QMw QaJV QU Qbpk QpG QaE QQ Qa7 Qab QJ Qac Qag Qaa QN Qhr QG Qaz QaSV Qbv QaJ.
+Import Qahq.
+Import Qrg QtX.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -2085,10 +3717,9 @@ Local Abbreviation Tables:=(fun x:S=>indexed_transfer_tables x bs pl rows n bo a
 
 
 
-(* Also used by the direct destroy_storage call in the child prelude,
-   where there is no enclosing modify_state_commit. *)
+ 
 Theorem clear_layout_local start u t ret L ws item kb:
-mapped start ->reached Qz15.entry_call start clear_storage u ->
+mapped start ->reached QG.entry_call start clear_storage u ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 journal_cache_gap log L item ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2142,7 +3773,7 @@ assert(High:w2n tx+72<=w2n address).
 destruct(directory_delete_facts z addr bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first
 (path_mapped _ _ _ _ M Path) Before After High T K (ex_intro _ rn(ex_intro _ prior(ex_intro _ L State))))
 as(_ & _ & _ & Updates).
-pose proof(jdel_directory_rows Qz15.entry_call start z last addr value bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L
+pose proof(jdel_directory_rows QG.entry_call start z last addr value bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L
 M ltac:(lia) ltac:(lia) Before After Path Eval T K Rz Updates)as Last.
 split;[exact Last|].
 pose proof Last as(_ & (_ & _ & _ & _ & _ & RM & _) & _).
@@ -2151,7 +3782,7 @@ M Before ltac:(lia) After T K Rz Base Span Cz Gap RM Path Eval).
 Qed.
 
 Theorem clear_layout start u t ret L ws item kb:
-mapped start ->reached Qz15.entry_call start clear_storage u ->
+mapped start ->reached QG.entry_call start clear_storage u ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 storage_cache_gap bs pl bo tx log msg fence L item ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2166,7 +3797,7 @@ M Visit Base Span (journal_cache_of_storage bs pl bo tx log msg fence L item Gap
 Qed.
 
 Theorem commit_layout_local_reserved start u t ret ca L ws item kb:
-mapped start ->reached Qz15.entry_call start commit u ->
+mapped start ->reached QG.entry_call start commit u ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 journal_cache_gap log L item ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2188,7 +3819,7 @@ Base Span Gap Order High After (conj R(conj I(conj F Links))) Installed Rx Cx Ev
 Qed.
 
 Theorem commit_layout_local start u t ret ca L ws item kb:
-mapped start ->reached Qz15.entry_call start commit u ->
+mapped start ->reached QG.entry_call start commit u ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 journal_cache_gap log L item ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2200,11 +3831,11 @@ Rows L t /\Cache ws item kb t.
 Proof.
 intros M Visit Base Span Gap Order High After Live Key Ru Cu Arg Read Run.
 exact(commit_layout_local_reserved start u t ret ca L ws item kb M Visit Base Span Gap Order High After Live Key Ru Cu Arg
-(Qz2587.readable_reserved _ _ _ _ _ _ _ Read) Run).
+(Qao0.readable_reserved _ _ _ _ _ _ _ Read) Run).
 Qed.
 
 Theorem commit_layout start u t ret ca L ws item kb:
-mapped start ->reached Qz15.entry_call start commit u ->
+mapped start ->reached QG.entry_call start commit u ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 storage_cache_gap bs pl bo tx log msg fence L item ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2219,9 +3850,9 @@ exact(commit_layout_local start u t ret ca L ws item kb
 M Visit Base Span (journal_cache_of_storage bs pl bo tx log msg fence L item Gap)).
 Qed.
 End Loss.
-End Qz2593.
+End Qatk.
 
-Module Qz2594.
+Module QaO9.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2234,7 +3865,7 @@ Import panLang.
 Import alignment.
 Import SourceSemantics Parameters.
 Import asm.
-Import Qzd80 Qz1cdf Qz2363 Qz2360 Qz20d4 Qzd77 Qz172b Qz170b Qz45e Qz1a9c Qzd6c Qz281 Qz1210 Qzdff Qzd81 Qzf Qz819 Qza12 Qz1a0 Qz9b.
+Import Qaw QkH QcyL QLY QawQ Qas QEh QnM Qap QpG QaE QiL Qdi Qbi QaH QN Qam Qar Qad Qae.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -2284,8 +3915,7 @@ assert(Ew:w2=warm)by(apply(rows_unique t msg _ stop stop w2 warm Wo Wl);intros x
 subst o2 f2 w2;exact(conj Gt Ne).
 Qed.
 
-(* The fresh allocator proof only needs the bounds on old cells. It does
-   not need an active stack while the child message is being built. *)
+ 
 Theorem fresh_layout {F}(x z:state 64 F)hp stop bs pl rows n bo arr tx log buf msg fence first address lo L ws item kb:
 let builder:=BuilderKeyBuffer buf in
 fresh_output x z hp stop ->w2n sponge_frontier<=w2n bs ->w2n sponge_frontier<=w2n ws ->
@@ -2314,9 +3944,9 @@ by(left;left;right;right;right;right;right;split;reflexivity);
 pose proof(proj2(proj1 Gr r I)_ _ _ _ Early Seg)as Away;
 unfold contained_word in Cell;unfold segment_apart in Away;change(w2n(n2w 88:word 64))with 88 in Away;lia.
 Qed.
-End Qz2594.
+End QaO9.
 
-Module Qz2595.
+Module Qbzf.
 Import asm.
 Import Base Classical.
 Import words.
@@ -2326,7 +3956,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qzd80 Qz1f0c Qz1cdf Qz22cc Qz21a1 Qz2448 Qz2555 Qz2556 Qz84d Qzd77 Qzd Qzb Qz45e Qz1a9c Qz26 Qzd6c Qz11a8 Qz1bd Qz1e Qzc45 Qz7ca Qzd78 Qz1d0 Qz130e Qz1170 Qzf0f Qz1e3 Qz1180 Qzd81 Qzf Qz1197 Qza12 Qz15 Qz848 Qz1a0 Qzd7b Qz89e Qze32.
+Import Qk6 Qaw Qa8I QkH QjH Qa5S Qjm Qbzd QbHt Qa3 Qas QT QU Qap QpG Qak QaE Qja QaD QQ Qa2 Qai Qbd QJ Qde QhW QbK Qaa Q8g QaH QN Qhr Qar QG QaJ Qad Qbe QaR Qb0.
 Open Scope N_scope.
 
 Import Parameters.
@@ -2361,8 +3991,8 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let R:=fun x=>floored_rows x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo items in
 let C:=fun x=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account)y ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_get_account)y ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 evaluate(function_body guestFn_get_account,y)=(Some(panSem.Return v),z) ->lower<=clock z ->
 witness_cache_after_workspaces start ws ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -2389,9 +4019,9 @@ D M0 Sys Path U P Rows Before After Sponge Tx Bl A Run Bound).
 + exact(resident_getter_cache input ctxt s0 k lower sys y z ws item kb bs pl rows n bo arr tx log builder msg fence first key v
 D M0 Sys Path U P Cache Work Sponge Tx Bl A Run Bound).
 Qed.
-End Qz2595.
+End Qbzf.
 
-Module Qz2596.
+Module Qcbj.
 Import Base.
 Import words.
 Import finite_map.
@@ -2402,7 +4032,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz1193 Qz163 Qz505 Qz2c1 Qz12c Qzd Qzb Qz118c Qz1e Qzc58 Qz2ef Qza0 Qza1 Qz1dd Qz1d0 Qz822 Qzf Qz1197 Qz170 Qz1a0 Qzdfe Qz1e2 Qz1194 Qzc7 Qz9b.
+Import QaPM Qgt Qbp QaA QY QT QU QIo QQ Qajv Qab Qac Qag Qaf QJ Qbx QN Qhr Q9p Qad Qbk Qao QasW Qau Qae.
 
 Open Scope N_scope.
 
@@ -2514,9 +4144,9 @@ assert(Entered:reached receiver_balance_suffix s commit(set_locals locals'(dec_c
 refine(Same final _ _ (Commit _ _ _ Entered (Same updated (set_locals locals'(dec_clock updated)) eq_refl Updated)Call)).
 exact Exit.
 Qed.
-End Qz2596.
+End Qcbj.
 
-Module Qz2597.
+Module QbQO.
 Import Base.
 Import words.
 Import finite_map.
@@ -2526,10 +4156,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import Qz10b5.
-Import Qzd Qz1ed1 Qzb Qz1ed5 Qz1ed4 Qzd6c Qz63c Qz1d1 Qz1e Qze13 Qz2ef Qz311 Qz95a Qza1 Qz1191 Qz1dd Qz30f Qz1d0 Qz489 Qz1e3 Qzf Qz1197 Qza01 Qz84f Qz1e2.
+Import QbbN.
+Import QT Qym QU QbLr Q1i QaE QHM QaL QQ Qa7 Qab Qem QeM Qag Q0k Qaf Qan QJ Qbt Qaa QN Qhr Qaz Qbv Qao.
 
-Import Qz2596.
+Import Qcbj.
 Open Scope N_scope.
 
 Local Abbreviation move := (function_body guestFn_move_ether).
@@ -2544,7 +4174,7 @@ Proof. vm_compute;repeat split;reflexivity. Qed.
 
 Local Opaque evaluate.
 
-Import Qz10b6 Qz1ed2 Qz1196 Qz1195 Qzdfe Qz1a0 Qz9b Qz12dc Qz959 Qz483.
+Import QasH QbLq QbF1 QbF0 Qbk Qad Qae QdO QeK Qa4.
 Import alignment.
 Local Example move_writer_decls:
 FLOOKUP guest_table(strlit "acct_copy")=Some([(strlit "a",One)],(function_body guestFn_acct_copy,One)) /\
@@ -2552,7 +4182,7 @@ FLOOKUP guest_table(strlit "modify_state_commit")=Some([(strlit "addr",One);(str
 evm_quiet_fn(strlit "acct_copy")=true /\evm_quiet_fn(strlit "modify_state_commit")=true.
 Proof. vm_compute;repeat split;reflexivity. Qed.
 
-Import Qzdaa Qza0.
+Import Qjn Qac.
 Local Opaque guest_table.
 Theorem transfer_heap_keys {F}(en t:state 64 F)(R:state 64 F->Prop) ret:
 mapped en ->R en ->
@@ -2596,9 +4226,9 @@ assert(End:R last).
 destruct(caller_path_exit_frame _ _ _ _ _ Path _ _ Suffix)as(done & Back & Frame);rewrite Run in Back;injection Back as <-.
 exact(Same last t(f_equal(@memory_globals F)Frame)(f_equal(@memaddrs 64 F)Frame)(f_equal(@be 64 F)Frame)End).
 Qed.
-End Qz2597.
+End QbQO.
 
-Module Qz2598.
+Module Qcbk.
 Import Base.
 Import words.
 Import finite_map.
@@ -2609,8 +4239,8 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import SourceSemantics.
 
-Import Qz1cdf Qz223e Qz228a Qz2239 Qz24da Qz22cc Qz24dc Qz2593 Qz2594 Qz257f Qz243b Qz2581 Qz2360 Qz21cc Qz2448 Qz2238 Qz2290 Qz223d Qz1a70 Qz1f5d Qz2595 Qz2597 Qz228d Qz2172 Qzd77 Qzd Qz1ed1 Qzb Qz12dc Qz45e Qz26 Qz118c Qz1eda Qzd6c Qz1e Qz95b Qze13 Qz959 Qz2ef Qz7ca Qz95a Qz1dd Qz1d0 Qz130e Qz1e3 Qzf Qz1197 Qz15 Qza01 Qz84f Qz1e2 Qz190b Qz1ed3 Qz1ede.
-Import Qz2580.
+Import QkH QaOa QaAS Qas3 Qa8T QjH QbfN Qatk QaO9 Qa14 Qavf QatU QLY Qh6 Qjm QaXZ QaxC QxY Qdd Qrq Qbzf QbQO QajI QEZ Qas QT Qym QU QdO Qap Qak QIo Qrg QaE QQ QcZ Qa7 QeK Qab Qai QeM Qaf QJ Qde Qaa QN Qhr QG Qaz Qbv Qao Qw8 QaGT QUI.
+Import QaaH.
 Open Scope N_scope.
 
 Local Abbreviation move := (function_body guestFn_move_ether).
@@ -2632,11 +4262,11 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let Step:=fun y=>destruct_layout_step origin y bs pl rows n bo arr tx log buf address msg fence first lo kb in
 let R:=fun s=>indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first in
-reached Qz15.entry_call start main sys ->reached main sys move en ->
+reached QG.entry_call start main sys ->reached main sys move en ->
 storage_layout start origin bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 w2n(block_key_address bs)+64<=w2n log ->Step en ->R en ->
-unpaired_releases_from Qz15.entry_call start lower ->
-saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->
+saved_pair_words QG.entry_call start lower ->
 evaluate(move,en)=(Some(panSem.Return value),fin) ->lower<=clock fin ->
 w2n sponge_frontier<=w2n bs ->
 has_word en(strlit "sender")sender ->has_word en(strlit "recipient")recipient ->
@@ -2650,15 +4280,15 @@ Step fin.
 Proof.
 intros D start main builder Step R Sys FromSys Layout High Initial Live Releases Saved Whole Low Sponge Sender Recipient SenderRange RecipientRange
 Order Buffer Before After Log Cap.
-assert(Map:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst initial D)|exact(Qz26.declaration_domain guestAst (set_structs ctxt(sourceInitialState input)) initial D)]).
+assert(Map:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst initial D)|exact(Qak.declaration_domain guestAst (set_structs ctxt(sourceInitialState input)) initial D)]).
 pose proof(reached_trans _ _ _ _ _ _ Sys FromSys)as Root.
 pose proof(path_mapped _ _ _ _ Map Root)as M.
 set(P:=fun x=>Step x /\ R x /\ transfer_step en x bs tx msg fence first).
 assert(Range:forall addr,separated_block_account_key bs addr ->separated_account_commit_key tx addr).
 { pose proof(proj1 Live)as(h & old & fresh & warm & Ptr & Al & Max & BsTx & _).
 intros addr [Older|Upper];[left;lia|right;exact Upper]. }
-assert(Work:forall ws item,Qz1cdf.cache_prefix origin ws item kb bs pl rows n bo arr tx log builder msg fence first ->
-Qz130e.witness_cache_after_workspaces start ws).
+assert(Work:forall ws item,QkH.cache_prefix origin ws item kb bs pl rows n bo arr tx log builder msg fence first ->
+Qde.witness_cache_after_workspaces start ws).
 { intros ws item Prefix;destruct Layout as(w & row & _ & W & _ & _ & _ & C & _).
 destruct(live_cache_unique origin ws item w row(proj1 Prefix)(proj1 C))as(-> & ->);exact W. }
 refine(proj1 (_:P fin)).
@@ -2747,9 +4377,9 @@ exact(commit_layout bs pl rows n bo arr tx log buf address msg fence first lo st
 Map (reached_trans _ _ _ _ _ _ Root Seen) Base Span (proj1 Gap) Order High After Ready K Rows Cache A Read Run). }
 exact(conj New(transfer_trans en u last bs tx msg fence first Word Upper)).
 Qed.
-End Qz2598.
+End Qcbk.
 
-Module Qz2599.
+Module Qcbl.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -2760,8 +4390,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1e81 Qz1d87 Qz257f Qz2581 Qz2452 Qz2285 Qz24d8 Qz2448 Qz1a70 Qz1f5d Qz2598 Qz10bb Qz1518 Qzd6e Qzd77 Qzd Qz257 Qzb Qz45f Qz45e Qz200 Qz342 Qz26 Qz9af Qz1eda Qzd6c Qzd1b Qzd02 Qz9b0 Qz1e Qze13 Qz2ef Qz7ca Qz9fa Qz1dd Qz30f Qz1dcb Qz1d0 Qza0 Qza1 Qz1e3 Qzf Qz1197 Qz1029 Qz15 Qza01 Qz84f.
-Import Qz2580.
+Import Q6k QpU Qa14 QatU Q66 QaME QaKN Qjm Qdd Qrq Qcbk Qke Qik QfL Qas QT Qah QU Qav Qap QaU QaV Qak Qbb Qrg QaE QLs Qcd Qbr QQ Qa7 Qab Qai Qdc Qaf Qan Qzu QJ Qac Qag Qaa QN Qhr Qa9 QG Qaz Qbv.
+Import QaaH.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -2780,9 +4410,9 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let Step:=fun y=>destruct_layout_step origin y bs pl rows n bo arr tx log buf address msg fence first lo kb in
-reached Qz15.entry_call start main sys ->reached main sys move en ->
+reached QG.entry_call start main sys ->reached main sys move en ->
 storage_layout start origin bs pl rows n bo arr tx log buf address msg fence first lo kb ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 evaluate(move,en)=(Some(panSem.Return v),t) ->lower<=clock t ->
 indexed_transfer_tables en bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals en)(strlit "journal")=Some(ValWord log) ->
@@ -2793,7 +4423,7 @@ Proof.
 intros D start main builder Step Sys Site Layout U P Whole Cut Live Journal Sender Recipient SR RR Old.
 pose proof(reached_trans _ _ _ _ _ _ Sys Site)as Pro.
 assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
-destruct ProofBatch0086.Qz1dcb.journal_entry_checks as(_ & _ & _ & Closed & Good).
+destruct ProofBatch0086.Qzu.journal_entry_checks as(_ & _ & _ & Closed & Good).
 destruct(reached_cut _ _ _ Closed _ _ _ _ (proj1 M) Good move_initialized Pro)as(q & st & Q & Init & Path).
 pose proof(reached_selected tail_marker _ _ _ _ (proj1 M) Init Q)as In;rewrite unique_initialized_tail in In;destruct In as[<-|[]].
 pose proof(path_code _ _ (proj1 M) _ _ Init)as C.
@@ -2824,8 +4454,8 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let Step:=fun y=>destruct_layout_step s y bs pl rows n bo arr tx log buf address msg fence first lo kb in
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -2835,7 +4465,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "move_ether")args ->
-Qz1d0.entry_call x(strlit "move_ether")args body ls rt ->
+QJ.entry_call x(strlit "move_ether")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 Step x ->Step z.
 Proof.
@@ -2865,9 +4495,9 @@ D Sys (reached_trans _ _ _ _ _ _ Hit Into) Layout U P Call Bound
 Jx eq_refl eq_refl (readable_key_keep x y bs tx msg fence first key (preserve_reservations_frame x y bs tx msg fence first eq_refl) SR) RR
 (layout_same s bs pl rows n bo arr tx log buf address msg fence first lo kb Before After x y eq_refl Old)).
 Qed.
-End Qz2599.
+End Qcbl.
 
-Module Qz259a.
+Module QaLq.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -2878,7 +4508,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz1d87 Qz2280 Qz228a Qz24da Qz22cc Qz224e Qz24de Qz24d6 Qz2282 Qz227b Qz2279 Qz24d8 Qz2448 Qz2290 Qz22a1 Qz223d Qz22a2 Qz1a70 Qz228d Qz10bb Qzd Qzb Qz45e Qz200 Qz96 Qz1eda Qz11a8 Qz1d1 Qz1e Qz95b Qze13 Qz13b8 Qz2ef Qz7ca Qz1d0 Qza0 Qza1 Qz1b21 Qz1e3 Qzf Qz819 Qz1197 Qz1029 Qz15 Qz1a0 Qz9b.
+Import Qk6 QpU QbyW QaAS Qa8T QjH QaGX QbdW QaWP QbHg QaAR QbCC QaKN Qjm QaxC QbyY QxY QbyZ Qdd QajI Qke QT QU Qap QaU QZ Qrg Qja QaL QQ QcZ Qa7 QcW Qab Qai QJ Qac Qag QiZ Qaa QN Qam Qhr Qa9 QG Qad Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -2896,8 +4526,8 @@ Local Abbreviation opcode:=(function_body guestFn_op_selfdestruct).
 Theorem emit_relocation_step input ctxt initial k main start (h x o:S) root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 let boot:=set_clock k initial in
-reached Qz15.entry_call boot main start ->reached main start opcode h ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->reached main start opcode h ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 mapped start ->reached main start frame_dispatch_call o ->eval o frame_opcode_fetch=Some(ValWord(n2w 255)) ->state_frame h=state_frame o ->
 bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b o ->
 readable_target bs tx msg fence first o ev ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
@@ -3009,9 +4639,9 @@ D (reached_trans _ _ _ _ _ _ Visit Into) U P Call Bound Floor eq_refl
 (created_key_keep x c bs tx msg fence first key (preserve_reservations_frame x c bs tx msg fence first eq_refl) K) Tc)). }
 exact(relocation_trans x c z _ _ _ _ _ (relocation_frame x c _ _ _ _ _ eq_refl) (proj2 Cov)).
 Qed.
-End Qz259a.
+End QaLq.
 
-Module Qz259b.
+Module Qbsn.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3022,14 +4652,12 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import extra.
-Import Qz2580 Qz2236 Qz2202 Qz12c Qzd Qz1f6e Qz96 Qz136 Qz1b20 Qzd9f Qz1e Qz1af3 Qz10c4 Qz1d0 Qzf Qz819 Qza12 Qz15 Qz1a0 Qz9b.
+Import QaaH Qa68 Qaxd QY QT QyY QZ Qaq Qip QaK QQ QtM Qfu QJ QN Qam Qar QG Qad Qae.
 Open Scope N_scope.
 
 Local Opaque evaluate guest_table guestAst.
 
-(* Account writes before emit_transfer_log can move the heap cursor.
-   Only the vector header and the separation of the protected word
-   from the original allocation need to survive that prefix. *)
+ 
 Lemma separated_vector_frame {F}(s x:state 64 F)ev rec l a:
 full_packet s ev rec ->frame_record ev ->gas_cell s ev 88=panSem.Word l ->
 log_header_frame s x ev ->w2n a+8<=scratchStart ->
@@ -3060,7 +4688,7 @@ Qed.
 
 Theorem emitter_row_word input ctxt s0 k s x t ev rec l hp ret a bs pl bo tx log msg fence L item r b len:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_emit_transfer_log)x ->
+mapped start ->reached QG.entry_call start(function_body guestFn_emit_transfer_log)x ->
 frame_record ev ->active_child s ev ->active_child x ev ->full_packet s ev rec ->
 gas_cell s ev 88=panSem.Word l ->log_header_frame s x ev ->
 heap_ptr_at x hp ->w2n hp<=w2n heap_limit ->w2n a+8<=w2n hp ->
@@ -3079,9 +4707,9 @@ assert(Alloc:packet_allocations s ev data (8*cap)).
 specialize(Apart ev E r I data _ b len Alloc Seg).
 unfold segment_apart in Apart;unfold contained_word in Cell;lia.
 Qed.
-End Qz259b.
+End Qbsn.
 
-Module Qz259c.
+Module Qcl9.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3092,14 +4720,14 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import extra.
-Import Qz1cd5 Qz2236 Qz259b Qz2202 Qz21cc Qz21ce Qz1f5d Qz2172 Qz12c Qzd Qz136 Qz1b20 Qzd9f Qz1e Qz1d0 Qzf Qz819 Qz15 Qz1a0 Qz9b.
+Import QcA Qa68 Qbsn Qaxd Qh6 QS1 Qrq QEZ QY QT Qaq Qip QaK QQ QJ QN Qam QG Qad Qae.
 Open Scope N_scope.
 
 Local Opaque evaluate guest_table guestAst.
 
 Theorem emitter_cache_word input ctxt s0 k s x t ev rec l hp ret a bs pl rows n bo arr tx log buf address msg fence first lo kb ws item b len:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_emit_transfer_log)x ->
+mapped start ->reached QG.entry_call start(function_body guestFn_emit_transfer_log)x ->
 frame_record ev ->active_child s ev ->active_child x ev ->full_packet s ev rec ->
 gas_cell s ev 88=panSem.Word l ->log_header_frame s x ev ->
 heap_ptr_at x hp ->w2n hp<=w2n heap_limit ->w2n bs<=w2n msg ->
@@ -3129,9 +4757,9 @@ assert(Apart:segment_apart data (8*cap) b len).
 exists ws,item,data,(8*cap),b,len;split;[exact Seed|split;[right;exists l,cap;auto 8|auto 8]]. }
 unfold segment_apart in Apart;lia.
 Qed.
-End Qz259c.
+End Qcl9.
 
-Module Qz259d.
+Module Qb3e.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3144,7 +4772,7 @@ Import panLang.
 Import alignment.
 Import SourceSemantics Parameters.
 Import asm.
-Import Qz2236 Qz259b Qz2202 Qz20d4 Qz1a70 Qz1f6b Qz12c Qzd Qz136 Qz1b20 Qzd9f Qzd6c Qz1210 Qz1e Qz1d0 Qz1ba7 Qzd81 Qzf Qz819 Qz15.
+Import Qa68 Qbsn Qaxd QawQ Qdd QF6 QY QT Qaq Qip QaK QaE Qdi QQ QJ Qhl QaH QN Qam QG.
 Open Scope N_scope.
 
 Import ListNotations.
@@ -3153,7 +4781,7 @@ Local Opaque guest_table evaluate.
 
 Lemma emitter_lookup_word input ctxt s0 k s x t ev rec l hp ret a bs pl rows n bo arr tx log builder msg fence first old fresh warm:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_emit_transfer_log)x ->
+mapped start ->reached QG.entry_call start(function_body guestFn_emit_transfer_log)x ->
 frame_record ev ->active_child s ev ->active_child x ev ->full_packet s ev rec ->
 gas_cell s ev 88=panSem.Word l ->log_header_frame s x ev ->
 w2n log+journal_bytes<=w2n tx ->reserved_log s bs tx msg fence first ev ->
@@ -3184,9 +4812,9 @@ assert(E3:warm=warm').
 subst old' fresh' warm'.
 exact(Apart a A).
 Qed.
-End Qz259d.
+End Qb3e.
 
-Module Qz259e.
+Module QbHv.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3199,7 +4827,7 @@ Import panLang.
 Import alignment.
 Import SourceSemantics Parameters.
 Import asm.
-Import Qzd80 Qz20d4 Qz172b Qz170b Qz1a9c Qzd6c Qz281 Qz1210 Qzdff Qzd81 Qzf Qz819 Qza12 Qz1a0.
+Import Qaw QawQ QEh QnM QpG QaE QiL Qdi Qbi QaH QN Qam Qar Qad.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -3248,9 +4876,9 @@ assert(Ef:f2=fresh)by(apply(rows_unique t tx _ stop stop f2 fresh To Tl);intros 
 assert(Ew:w2=warm)by(apply(rows_unique t msg _ stop stop w2 warm Wo Wl);intros x I;[apply RdB|apply RdA];apply in_or_app;right;exact I).
 subst o2 f2 w2;exact(conj Gt Ne).
 Qed.
-End Qz259e.
+End QbHv.
 
-Module Qz259f.
+Module QdlF.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -3263,7 +4891,7 @@ Import asm.
 Import Ast.
 Import alignment.
 Import SourceSemantics Parameters.
-Import Qz1cd1 Qz1cd5 Qz2580 Qz259c Qz2236 Qz2200 Qz259d Qz259e Qz259b Qz20d4 Qz21ce Qz24be Qz1f5d Qzd77 Qz12c Qzd Qz257 Qz258 Qz136 Qz1b20 Qzd9f Qzd6c Qz1210 Qz1e Qz2ef Qz1d0 Qz1a68 Qzf Qz819 Qz15 Qz1a0.
+Import Qiq QcA QaaH Qcl9 Qa68 QazZ Qb3e QbHv Qbsn QawQ QS1 Qa3f Qrq Qas QY QT Qah QaW Qaq Qip QaK QaE Qdi QQ Qab QJ QqI QN Qam QG Qad.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import ListNotations.
@@ -3272,7 +4900,7 @@ Theorem emitter_layout input ctxt s0 k s x t ev rec l ret bs pl rows n bo arr tx
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let builder:=BuilderKeyBuffer buf in
 let Step:=fun y=>destruct_layout_step s y bs pl rows n bo arr tx log buf address msg fence first lo kb in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_emit_transfer_log)x ->
+mapped start ->reached QG.entry_call start(function_body guestFn_emit_transfer_log)x ->
 frame_record ev ->active_child s ev ->active_child x ev ->full_packet s ev rec ->
 gas_cell s ev 88=panSem.Word l ->log_header_frame s x ev ->
 w2n log+journal_bytes<=w2n tx ->
@@ -3322,9 +4950,9 @@ D M Visit Fr E Ex Live Slot Head H Lim ltac:(lia) Layout Packet (proj1 Prefix) C
 exact(runtime_lookup_layout_frame x t bs pl rows n bo arr tx log builder msg fence first hp top old fresh warm
 Lay Pt Al Span Bs Ts Dom Byte (fun a K=>Keep a(or_introl K))).
 Qed.
-End Qz259f.
+End QdlF.
 
-Module Qz25a0.
+Module Qcbm.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -3335,7 +4963,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz2580 Qz2241 Qz2581 Qz227b Qz259a Qz259f Qz2246 Qz21ce Qz24e0 Qz2448 Qz1a70 Qz1f5d Qz10bb Qzd77 Qz12c Qzd Qz257 Qz37d Qz45e Qz200 Qz1b20 Qzd9f Qz26 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qzf Qz1197 Qz1029 Qz15.
+Import QpU QaaH Qahn QatU QaAR QaLq QdlF Qaz0 QS1 QaE7 Qjm Qdd Qrq Qke Qas QY QT Qah Qcn Qap QaU Qip QaK Qak QaE QQ Qa7 QcW Qab Qai Qan QJ Qac Qaa QN Qhr Qa9 QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -3357,8 +4985,8 @@ let builder:=BuilderKeyBuffer buf in
 let Step:=fun y=>destruct_layout_step s y bs pl rows n bo arr tx log buf address msg fence first lo kb in
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -3368,7 +4996,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "emit_transfer_log")args ->
-Qz1d0.entry_call x(strlit "emit_transfer_log")args body ls rt ->
+QJ.entry_call x(strlit "emit_transfer_log")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 Step x ->Step z.
 Proof.
@@ -3400,9 +5028,9 @@ D M0 (reached_trans _ _ _ _ _ _ Sys (reached_trans _ _ _ _ _ _ Hit Into)) Fr Ev 
 (layout_same s bs pl rows n bo arr tx log buf address msg fence first lo kb Before After x y eq_refl Old) Call).
 intros _ owns Rt;exact(preserve_reservations_frame x y _ _ _ _ _ eq_refl owns (proj1(Rel owns Rt))).
 Qed.
-End Qz25a0.
+End Qcbm.
 
-Module Qz25a1.
+Module QdlG.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -3415,13 +5043,12 @@ Import asm.
 Import Ast.
 Import alignment.
 Import SourceSemantics Parameters.
-Import Qz1cd5 Qz2580 Qz259e Qz21cc Qz20d4 Qz21ce Qz1f6b Qz1f5d Qz2172 Qzd77 Qz1f6e Qzd9f Qzd6c Qz281 Qz1210 Qz1ba7 Qzd81 Qz1a68 Qzf20 Qzf Qz819 Qz1a0.
+Import QcA QaaH QbHv Qh6 QawQ QS1 QF6 Qrq QEZ Qas QyY QaK QaE QiL Qdi Qhl QaH QqI QaQ QN Qam Qad.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import ListNotations.
 
-(* A call summary names the writable parts of the old packet.
-   Fresh heap allocations need no individual frame lemmas. *)
+ 
 Theorem packet_write_layout {F}(start s x t:state 64 F) ev bs pl rows n bo arr tx log buf address msg fence first lo kb
 (X:word 64->N->Prop) cursor top:
 let builder:=BuilderKeyBuffer buf in
@@ -3498,9 +5125,9 @@ unfold segment_apart in Off;lia.
 exact(runtime_lookup_layout_frame x t bs pl rows n bo arr tx log builder msg fence first hp top old fresh warm
 Lay Pt Al Span Bs Ts Dom Byte (fun a K=>Keep a(or_introl K))).
 Qed.
-End Qz25a1.
+End QdlG.
 
-Module Qz25a2.
+Module QdlH.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3516,7 +5143,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz2239 Qz227f Qz257e Qz2580 Qz2241 Qz2581 Qz21ce Qz25a1 Qz1a70 Qz1f5d Qz1038 Qz309 Qz12c Qzd Qz258 Qz1b14 Qz37d Qz136 Qz1b20 Qzd9f Qzd6c Qz1c45 Qz1e Qz7f2 Qz2ef Qz36b Qz30f Qz1d0 Qz1ba7 Qz1b21 Qzf Qz7f5 Qz1029 Qz190 Qz12b Qz1a0 Qz1e2.
+Import Qas3 QaKK QbQN QaaH Qahn QatU QS1 QdlG Qdd Qrq Qdv QcB QY QT QaW Qwk Qcn Qaq Qip QaK QaE QHP QQ Qg4 Qab QbA Qan QJ Qhl QiZ QN Qg2 Qa9 Qc0 QhG Qad Qao.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -3536,7 +5163,7 @@ covered_step s x tx msg ->memaddrs x=memaddrs s ->
 forall a,deletion_log_cells s tab ev a ->memory x a=memory s a) ->
 heap_in_range x ->
 lreach opcode h site x ->calls_here site(strlit "htab_set")args ->
-Qz1d0.entry_call x(strlit "htab_set")args body ls rt ->
+QJ.entry_call x(strlit "htab_set")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return ret),t) ->
 Q t.
 Proof.
@@ -3548,7 +5175,7 @@ pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 Mu) setter_decl Look)as Eq;subst
 rewrite(proj1 Mu)in Look;destruct(setter_lookup_words _ _ _ Look)as(d & key & val & -> & T & K & V).
 pose proof(allcalls_reach _ _ _ _ _ _ At Here)as In;rewrite deletion_arguments in In.
 destruct In as[<-|[]].
-destruct(Qz1038.mmap_nth _ _ _ 0%nat _ Args eq_refl)as(w & [= <-] & Arg).
+destruct(Qdv.mmap_nth _ _ _ 0%nat _ Args eq_refl)as(w & [= <-] & Arg).
 assert(Slot:gas_cell x ev 136=Word tab).
 { unfold gas_cell;rewrite (Keep tab Pub _ (or_intror(or_introl eq_refl)));exact Pub. }
 change(eval x(frame_slot 136)=Some(ValWord d))in Arg.
@@ -3582,9 +5209,9 @@ exact(deletion_protected_word s y t ev tx msg hp a tab ok on oo oc size stride k
 H Pub Order R Sy Dom (fun p B=>Keep tab Pub p (or_intror(or_intror B))) My Heap T K V Run
 (ex_intro _ cursor(conj Py Low)) Clear).
 Qed.
-End Qz25a2.
+End QdlH.
 
-Module Qz25a3.
+Module Qcbn.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -3595,7 +5222,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz25a2 Qz227c Qz2580 Qz2241 Qz227b Qz259a Qz2246 Qz1a5b Qz21ce Qz24e4 Qz24e0 Qz24e2 Qz2448 Qz1a70 Qz24e8 Qz1f5d Qz1f5e Qz10bb Qzd77 Qz12c Qzd Qz257 Qz37d Qz45e Qz200 Qz1b20 Qzd9f Qz26 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qz1a68 Qzf Qz1197 Qz1029 Qz15.
+Import QpU QdlH QaRS QaaH Qahn QaAR QaLq Qaz0 Qaow QS1 Qa4G QaE7 QaNr Qjm Qdd Qa4H Qrq QNd Qke Qas QY QT Qah Qcn Qap QaU Qip QaK Qak QaE QQ Qa7 QcW Qab Qai Qan QJ Qac Qaa QqI QN Qhr Qa9 QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -3618,8 +5245,8 @@ let Step:=fun y=>destruct_layout_step s y bs pl rows n bo arr tx log buf address
 head_orders msg tx s ->remaining_links s tx ->
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -3629,7 +5256,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "htab_set")args ->
-Qz1d0.entry_call x(strlit "htab_set")args body ls rt ->
+QJ.entry_call x(strlit "htab_set")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 Step x ->Step z.
 Proof.
@@ -3684,9 +5311,9 @@ exact(deletion_call_layout boot s h x z pl rows n bo arr log buf address lo kb e
 Before After Layout Good Ev Prev Old Mh Eh Fr (proj1(proj2(proj1(proj2 B)))) Ptr ltac:(lia) ltac:(lia) Packet Cov
 (eq_trans(proj2 Mx)(eq_sym(proj2 Ms))) Cells Hx At Here En Call).
 Qed.
-End Qz25a3.
+End Qcbn.
 
-Module Qz25a4.
+Module QbhT.
 Import asm.
 Import Base Classical.
 Import words.
@@ -3696,11 +5323,11 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz257f Qz2582 Qz2583 Qz2581 Qz2584 Qz2448 Qz1f5d Qzd77 Qzd Qz13eb Qz45e Qz200 Qz26 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qzf Qz1029 Qz15.
-Import Qz2599 Qz1f5e Qz1a5b.
-Import Qz2580.
-Import Qz25a0 Qz21ce.
-Import Qz25a3.
+Import QpU Qa14 Qcbd Qcbe QatU Qcbf Qjm Qrq Qas QT Qij Qap QaU Qak QaE QQ Qa7 QcW Qab Qai Qan QJ Qac QN Qa9 QG.
+Import Qcbl QNd Qaow.
+Import QaaH.
+Import Qcbm QS1.
+Import Qcbn.
 Open Scope N_scope.
 
 Import Parameters.
@@ -3721,8 +5348,8 @@ Local Abbreviation Step:=(fun x:S=>destruct_layout_step s x bs pl rows n bo arr 
 Theorem destruct_layout_preserved input ctxt s0 k sys t lower root stack ev rec tail l a b:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 head_orders msg tx s ->remaining_links s tx ->
@@ -3763,9 +5390,9 @@ bs pl rows n bo arr tx log buf msg fence first a b lower D Orders Marks Layout P
 Init Journal Hit Eq At Here En Call Bound Old).
 Qed.
 End Sites.
-End Qz25a4.
+End QbhT.
 
-Module Qz25a5.
+Module QdlI.
 Import Parameters.
 Import Base Classical.
 Import words.
@@ -3778,15 +5405,13 @@ Import panSem panProps.
 Import Ast.
 
 Import SourceSemantics.
-Import Qz1cd5 Qz257f Qz1f6f Qz21cc Qz21ce Qz20a4 Qz1f6b Qz1f74 Qz1f3b Qz1f5d Qzd77 Qz2031 Qz1f6e Qzd9f Qzfa Qz1a68 Qzf Qz1a0.
-Import Qz2580.
+Import QcA Qa14 QaTQ Qh6 QS1 QaNq QF6 QbdN Q0D Qrq Qas QamV QyY QaK QbO QqI QN Qad.
+Import QaaH.
 Open Scope N_scope.
 Local Opaque evaluate guest_table dispatcher guestAst.
 Import ListNotations.
 
-(* The log vector and deletion table may both grow during SELFDESTRUCT.
-   Their old allocations need separation, but new ones are above every
-   segment of the original cache and every row in the common list. *)
+ 
 Lemma destruct_packet_join {F}(start s t:state 64 F) ev hp bs pl rows n bo arr tx log buf address msg fence first lo kb:
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
@@ -3825,9 +5450,9 @@ unfold heap_ptr_at in H,Hp;rewrite Hp in H;injection H as <-.
 destruct(cache_regions_fit s hp ws item Ws C0 c k (or_intror Seg))as(_ & _ & End).
 apply Bad;right;lia.
 Qed.
-End Qz25a5.
+End QdlI.
 
-Module Qz25a6.
+Module QbdY.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3836,8 +5461,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz1d87 Qz257f Qz25a4 Qz25a5 Qz1a5b Qz21ce Qz24ea Qz244b Qz24be Qz1f5d Qzd77 Qz12c Qzd Qz45e Qz200 Qzd9f Qz26 Qz1bc3 Qzd6c Qz1e Qzfa Qz2ef Qz7ca Qz1d0 Qz1b21 Qz1e3 Qzd81 Qzf20 Qzf Qz15 Qz1a0.
-Import Qz2580.
+Import QpU Qa14 QbhT QdlI Qaow QS1 Qbj7 QVJ Qa3f Qrq Qas QY QT Qap QaU QaK Qak Qts QaE QQ QbO Qab Qai QJ QiZ Qaa QaH QaQ QN QG Qad.
+Import QaaH.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters.
@@ -3897,9 +5522,9 @@ Qed.
 
 
 End Loss.
-End Qz25a6.
+End QbdY.
 
-Module Qz25a7.
+Module QdlJ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3909,7 +5534,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1b79 Qz20c8 Qz5d7 Qz1265 Qz12c Qzd Qz257 Qz1b7b Qz1b7a Qz248 Qz37d Qz96 Qz136 Qzd9f Qz1e Qz1af3 Qz2ef Qz633 Qz10c4 Qz1dd Qz30f Qz1d0 Qzf Qz15 Qz1a0 Qz9b.
+Import QbGI QaKG Qjr QjT QY QT Qah QayI Qa8D Qay Qcn QZ Qaq QaK QQ QtM Qab QgU Qfu Qaf Qan QJ QN QG Qad Qae.
 Open Scope N_scope.
 Local Abbreviation emitter:=(function_body guestFn_emit_transfer_log).
 
@@ -3917,7 +5542,7 @@ Local Opaque evaluate guest_table guestAst.
 
 Lemma emitter_vector_origin input ctxt s0 k en t ev l hp top rv:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->reached Qz15.entry_call start emitter en ->frame_record ev ->active_child en ev ->
+mapped start ->reached QG.entry_call start emitter en ->frame_record ev ->active_child en ev ->
 heap_ptr_at en hp ->w2n hp<=w2n heap_limit ->heap_ptr_at t top ->
 gas_cell en ev 88=panSem.Word l ->
 owned_merge_log en ev (fun p=>p=(ev+n2w 88)%w) ->
@@ -3930,17 +5555,17 @@ destruct(emitter_return_append_mg en t rv Me Run)as[Same|(x & b & ls & rt & v & 
 - unfold gas_cell,vector_origin;unfold gas_cell;rewrite(f_equal fst Same:memory t=memory en).
 split;[exact Slot|intros;now left].
 - pose proof(path_code _ _ (proj1 Me) _ _ At)as Cx.
-destruct(ProofBatch0081.Qz1b7b.heap_checks)as(Table & Marks & Pure & NoInit).
+destruct(ProofBatch0082.QayI.heap_checks)as(Table & Marks & Pure & NoInit).
 assert(NoReset:forall q y args,reached emitter en q y ->calls_here q(strlit "mem_init")args ->False).
 { intros q y args Visit Here;pose proof(excluded_reach _ _ (proj1 permanent_sponge_checks) _ _ _ _ (proj1 Me) NoInit Visit)as Off.
 destruct q;cbn[calls_here]in Here;try contradiction;destruct Here as[-> _];discriminate Off. }
 destruct(runtime_heap_floor emitter en (w2n hp)(proj1 Me) NoReset append_arena_observer Table Marks Pure
-(ex_intro _ hp(conj H(conj(N.le_refl _)Hi))) ProofBatch0081.Qz1b7b.log_site x At eq_refl)as(h & Ptr & Bound).
-pose proof(eq_trans(proj2(reached_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 Me) ProofBatch0081.Qz1b7b.ev_check At)) Ev)as Owner.
+(ex_intro _ hp(conj H(conj(N.le_refl _)Hi))) ProofBatch0082.QayI.log_site x At eq_refl)as(h & Ptr & Bound).
+pose proof(eq_trans(proj2(reached_keeps_key _ _ (proj1 active_writer_table) _ _ _ _ (proj1 Me) ProofBatch0082.QayI.ev_check At)) Ev)as Owner.
 pose proof(path_mapped _ _ _ _ Me At)as Mx.
 
 assert(Keep:forall p,scratchStart<=w2n p ->memory x p=memory en p).
-{ intros p High;exact(emitter_prefix_scratch input ctxt s0 k en x ProofBatch0081.Qz1b7b.log_site ProofBatch0081.Qz1b7b.log_args p D(proj1 M)Enter High At(conj eq_refl eq_refl)). }
+{ intros p High;exact(emitter_prefix_scratch input ctxt s0 k en x ProofBatch0082.QayI.log_site ProofBatch0082.QayI.log_args p D(proj1 M)Enter High At(conj eq_refl eq_refl)). }
 pose proof Fr as(Pf & Roof & _);change scratchEnd with 2965299200 in Roof.
 assert(Off:w2n(ev+n2w 88)%w=w2n ev+88)by(apply frame_slot_offset;change(dimword 64)with 18446744073709551616;lia).
 destruct Layout as(q & data & n & cap & Pub & (Data & Len & Size) & Above & Gap & Rest).
@@ -3949,9 +5574,9 @@ assert(Sx:gas_cell x ev 88=panSem.Word l).
 { unfold gas_cell;rewrite Keep by(rewrite Off;change(scratchStart<=w2n ev)in Pf;lia);exact Slot. }
 assert(Vx:vector_words x l data n cap).
 { unfold vector_words,gas_cell;repeat split;rewrite Keep by(rewrite frame_slot_offset by(pose proof(w2n_lt ev);lia);lia);assumption. }
-destruct(checked_scalar_call_argument x _ _ _ _ _ _ _ _ 0%nat _ _ Cx E ProofBatch0081.Qz1b7b.append_decl eq_refl eq_refl)as(w & -> & Read & Name).
+destruct(checked_scalar_call_argument x _ _ _ _ _ _ _ _ 0%nat _ _ Cx E ProofBatch0082.QayI.append_decl eq_refl eq_refl)as(w & -> & Read & Name).
 change(FLOOKUP(globals x)(strlit "ev")=Some(ValWord w))in Read;rewrite Owner in Read;injection Read as <-.
-destruct(checked_scalar_call_argument x _ _ _ _ _ _ _ _ 1%nat _ _ Cx E ProofBatch0081.Qz1b7b.append_decl eq_refl eq_refl)as(entry & _ & _ & Log).
+destruct(checked_scalar_call_argument x _ _ _ _ _ _ _ _ 1%nat _ _ Cx E ProofBatch0082.QayI.append_decl eq_refl eq_refl)as(entry & _ & _ & Log).
 
 set(y:=set_locals ls(dec_clock x)).
 assert(Pz:heap_ptr_at z top)by(unfold heap_ptr_at in *;rewrite(f_equal snd Same:globals t=globals z)in Pt;exact Pt).
@@ -3971,9 +5596,9 @@ destruct Rest as(Pos & Fit & End & _);repeat split;try assumption;contradiction.
 intros i I;change(gas_cell x l i=gas_cell en l i);unfold gas_cell.
 rewrite Keep by(rewrite frame_slot_offset by(pose proof(w2n_lt ev);lia);lia);reflexivity.
 Qed.
-End Qz25a7.
+End QdlJ.
 
-Module Qz25a8.
+Module Qb3f.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -3986,7 +5611,7 @@ Import asm.
 Import Ast.
 Import alignment.
 Import SourceSemantics Parameters.
-Import Qz2236 Qz2200 Qz259d Qz25a7 Qz239c Qz20d4 Qz1a70 Qz1f6b Qz12c Qzd Qz258 Qz136 Qz1b20 Qzd9f Qzd6c Qz1210 Qz1e Qz1af3 Qz2ef Qz10c4 Qz1d0 Qzd81 Qzf20 Qzf Qz15 Qz1a0.
+Import Qa68 QazZ Qb3e QdlJ QbQx QawQ Qdd QF6 QY QT QaW Qaq Qip QaK QaE Qdi QQ QtM Qab Qfu QJ QaH QaQ QN QG Qad.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import ListNotations.
@@ -4011,11 +5636,11 @@ Qed.
 
 Theorem emitter_vector_post input ctxt s0 k s x t ev rec l ret bs pl rows n bo arr tx log builder msg fence first cursor:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_emit_transfer_log)x ->
+mapped start ->reached QG.entry_call start(function_body guestFn_emit_transfer_log)x ->
 frame_record ev ->active_child s ev ->active_child x ev ->full_packet s ev rec ->
 gas_cell s ev 88=panSem.Word l ->log_header_frame s x ev ->
 w2n log+journal_bytes<=w2n tx ->
-Qz1f6b.reserved_log s bs tx msg fence first ev ->
+QF6.reserved_log s bs tx msg fence first ev ->
 gas_cell s l 16<>panSem.Word(n2w 1) ->
 preserves_reservations s x bs tx msg fence first ->
 runtime_message_tables x bs pl rows n bo arr tx log builder msg fence first ->
@@ -4059,9 +5684,9 @@ destruct BigCap as[Large|Tiny];[|rewrite(Fields l Slot)in Tiny by(cbn;auto);cont
 exact(proj2(reserve_after_layout x t bs pl rows n bo arr tx log builder msg fence first hp top old fresh warm data (8*cap)
 Lay Post Floor ltac:(lia) End)).
 Qed.
-End Qz25a8.
+End Qb3f.
 
-Module Qz25a9.
+Module Qcma.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -4072,7 +5697,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz2241 Qz25a6 Qz227b Qz259a Qz25a8 Qz2246 Qz21ce Qz24e0 Qz2448 Qz1a70 Qz1f5d Qz10bb Qzd77 Qz12c Qzd Qz257 Qz37d Qz45e Qz200 Qz1b20 Qzd9f Qz26 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1b21 Qz1e3 Qzf Qz1197 Qz1029 Qz15 Qz1a0.
+Import QpU Qahn QbdY QaAR QaLq Qb3f Qaz0 QS1 QaE7 Qjm Qdd Qrq Qke Qas QY QT Qah Qcn Qap QaU Qip QaK Qak QaE QQ Qa7 QcW Qab Qai Qan QJ Qac QiZ Qaa QN Qhr Qa9 QG Qad.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -4093,8 +5718,8 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -4104,7 +5729,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "emit_transfer_log")args ->
-Qz1d0.entry_call x(strlit "emit_transfer_log")args body ls rt ->
+QJ.entry_call x(strlit "emit_transfer_log")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 heap_ptr_at s hp ->vector_post s z ev l hp bs tx msg fence first.
 Proof.
@@ -4159,9 +5784,9 @@ intros Slot Back (End & Post);split;[exact Back|].
 intros q data cap Q Data Size Small;rewrite End in Q;injection Q as <-.
 destruct(Post data cap Data Size Small)as[Old|New];[left;auto|now right].
 Qed.
-End Qz25a9.
+End Qcma.
 
-Module Qz25aa.
+Module QbHw.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4170,7 +5795,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz25a9 Qz25a6 Qz25a8 Qz2246 Qz1a70 Qz12c Qz96 Qz1b20 Qzfa Qz1b21 Qzf.
+Import Qcma QbdY Qb3f Qaz0 Qdd QY QZ Qip QbO QiZ QN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters.
@@ -4216,9 +5841,9 @@ rewrite Copy in K,N,O,C by lia.
 apply Back;exists tab,k,n,o,c;rewrite Slot;auto 8.
 Qed.
 End Headers.
-End Qz25aa.
+End QbHw.
 
-Module Qz25ab.
+Module QcRW.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4234,8 +5859,8 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz2239 Qz227f Qz257d Qz257e Qz25a9 Qz2241 Qz25a6 Qz25a8 Qz1a70 Qz24e8 Qz18c3 Qz1038 Qz309 Qz12c Qzd Qz1b14 Qz37d Qz136 Qz1b20 Qzd9f Qz1c45 Qz1c2e Qz1e Qz7f2 Qz2ef Qz36b Qz30f Qz1d0 Qz1ba7 Qz19ce Qzf Qz7f5 Qz1029 Qz190 Qz12b Qz1a0 Qz1e2.
-Import Qz25aa Qz24e9 Qz96.
+Import Qas3 QaKK QdlE QbQN Qcma Qahn QbdY Qb3f Qdd Qa4H QH0 Qdv QcB QY QT Qwk Qcn Qaq Qip QaK QHP Q0O QQ Qg4 Qab QbA Qan QJ Qhl QLj QN Qg2 Qa9 Qc0 QhG Qad Qao.
+Import QbHw QbHq QZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -4250,7 +5875,7 @@ covered_step s x tx msg ->memaddrs x=memaddrs s ->
 forall a,deletion_log_cells s tab ev a ->memory x a=memory s a) ->
 heap_in_range x ->
 lreach opcode h site x ->calls_here site(strlit "htab_set")args ->
-Qz1d0.entry_call x(strlit "htab_set")args body ls rt ->
+QJ.entry_call x(strlit "htab_set")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return ret),t) ->
 gas_cell s ev 88=Word l ->preserves_reservations s x bs tx msg fence first ->
 vector_post s x ev l hp bs tx msg fence first ->
@@ -4276,7 +5901,7 @@ pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 Mu) setter_decl Look)as Eq;subst
 rewrite(proj1 Mu)in Look;destruct(setter_lookup_words _ _ _ Look)as(d & key & val & -> & T & K & V).
 pose proof(allcalls_reach _ _ _ _ _ _ At Here)as In;rewrite deletion_arguments in In.
 destruct In as[<-|[]].
-destruct(Qz1038.mmap_nth _ _ _ 0%nat _ Args eq_refl)as(w & [= <-] & Arg).
+destruct(Qdv.mmap_nth _ _ _ 0%nat _ Args eq_refl)as(w & [= <-] & Arg).
 assert(Slot:gas_cell x ev 136=Word tab).
 { unfold gas_cell;rewrite (Keep tab Pub _ (or_intror(or_introl eq_refl)));exact Pub. }
 change(eval x(frame_slot 136)=Some(ValWord d))in Arg.
@@ -4308,9 +5933,9 @@ exact(saved_frozen_apart s y bs tx msg fence first cursor owns more base len a
 (preserve_reservations_trans s x y _ _ _ _ _ Pres (preserve_reservations_frame x y _ _ _ _ _ eq_refl))
 R0 Own Above Fz).
 Qed.
-End Qz25ab.
+End QcRW.
 
-Module Qz25ac.
+Module QcRX.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -4321,8 +5946,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz227c Qz25ab Qz25a9 Qz2241 Qz25a6 Qz2236 Qz227b Qz259a Qz25a8 Qz2246 Qz1a5b Qz21ce Qz24e4 Qz24e0 Qz24e2 Qz2448 Qz1a70 Qz24e8 Qz1f5d Qz1f5e Qz10bb Qzd77 Qz12c Qzd Qz257 Qz37d Qz45e Qz200 Qz1b20 Qzd9f Qz26 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza14 Qza0 Qz1e3 Qz1a68 Qzf Qz1197 Qz1029 Qz15 Qz1a0.
-Import Qz25aa.
+Import QpU QaRS QcRW Qcma Qahn QbdY Qa68 QaAR QaLq Qb3f Qaz0 Qaow QS1 Qa4G QaE7 QaNr Qjm Qdd Qa4H Qrq QNd Qke Qas QY QT Qah Qcn Qap QaU Qip QaK Qak QaE QQ Qa7 QcW Qab Qai Qan QJ QaY Qac Qaa QqI QN Qhr Qa9 QG Qad.
+Import QbHw.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -4344,8 +5969,8 @@ let builder:=BuilderKeyBuffer buf in
 head_orders msg tx s ->remaining_links s tx ->
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -4355,7 +5980,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "htab_set")args ->
-Qz1d0.entry_call x(strlit "htab_set")args body ls rt ->
+QJ.entry_call x(strlit "htab_set")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 heap_ptr_at s cursor ->header_post s ev l cursor bs tx msg fence first z.
 Proof.
@@ -4434,9 +6059,9 @@ pose proof(enter_observed_call _ _ _ _ _ _ _ _ _ (lreach_reached _ _ _ _ A) C En
 pose proof(reached_trans _ _ _ _ _ _ Hit Into)as Path.
 pose proof(N.le_trans _ _ _ Time(reached_return_time _ _ _ _ Path))as Cut;rewrite R in Cut;exact Cut.
 Qed.
-End Qz25ac.
+End QcRX.
 
-Module Qz25ad.
+Module QcRY.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -4447,7 +6072,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1d87 Qz2244 Qz2247 Qz25a9 Qz2235 Qz227b Qz25aa Qz2246 Qz21ce Qz24e0 Qz24e2 Qz2448 Qz1f5d Qzd77 Qz12c Qzd Qz45e Qz200 Qz96 Qz1b20 Qzd9f Qzd6c Qz1e Qze13 Qz13b8 Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qzf Qz1197 Qz1029 Qz15 Qz1a0.
+Import QpU Qa0K Qa0L Qcma QaSX QaAR QbHw Qaz0 QS1 QaE7 QaNr Qjm Qrq Qas QY QT Qap QaU QZ Qip QaK QaE QQ Qa7 QcW Qai Qan QJ Qac Qaa QN Qhr Qa9 QG Qad.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -4468,8 +6093,8 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 mapped start ->reached main start frame_dispatch_call s ->
 eval s frame_opcode_fetch=Some(ValWord(n2w 255)) ->
@@ -4479,7 +6104,7 @@ indexed_transfer_tables s bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals s)(strlit "journal")=Some(ValWord log) ->
 reached main start opcode h ->state_frame h=state_frame s ->
 lreach opcode h site x ->calls_here site(strlit "emit_transfer_log")args ->
-Qz1d0.entry_call x(strlit "emit_transfer_log")args body ls rt ->
+QJ.entry_call x(strlit "emit_transfer_log")args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 heap_ptr_at s hp ->header_post s ev l hp bs tx msg fence first z.
 Proof.
@@ -4523,9 +6148,9 @@ left;exists tab,keys,nodes,ord,c;auto 8.
 - exact(destruct_emit_vector input ctxt initial k address lo kb hp start s h site args x body ls rt v z root stack ev rec tail l bs pl rows n bo arr tx log buf msg fence first a b lower
 D Layout Good Sys U P Before After M Site Fetch B Loc Order Floor Time Init Journal Hit Eq At Here En Call Bound Hp).
 Qed.
-End Qz25ad.
+End QcRY.
 
-Module Qz25ae.
+Module QdlK.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -4536,7 +6161,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz1d87 Qz224e Qz24de Qz2452 Qz24d6 Qz229d Qz2246 Qz2276 Qz24df Qz2448 Qz229c Qz1a70 Qz10bb Qzd Qzb Qz45e Qz200 Qz96 Qz1eda Qz11a8 Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qzf Qz1197 Qz1029 Qz15 Qz9b.
+Import Qk6 QpU QaGX QbdW Q66 QaWP QbhL Qaz0 QR5 Qbzb Qjm QbfJ Qdd Qke QT QU Qap QaU QZ Qrg Qja QQ Qa7 QcW Qab Qai Qan QJ Qac Qaa QN Qhr Qa9 QG Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -4553,8 +6178,8 @@ Local Abbreviation opcode:=(function_body guestFn_op_selfdestruct).
 Theorem destruct_prefix_watch input ctxt initial k main start (o:S) root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 let boot:=set_clock k initial in
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 mapped start ->reached main start frame_dispatch_call o ->eval o frame_opcode_fetch=Some(ValWord(n2w 255)) ->
 bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b o ->
 readable_target bs tx msg fence first o ev ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
@@ -4563,7 +6188,7 @@ indexed_transfer_tables o bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals o)(strlit "journal")=Some(ValWord log) ->
 forall h site f args x body ls rt v z,reached main start opcode h ->state_frame h=state_frame o ->
 List.In f (List.map strlit ["warm_address";"is_account_alive";"get_account";"move_ether"]) ->lreach opcode h site x ->calls_here site f args ->
-Qz1d0.entry_call x f args body ls rt ->
+QJ.entry_call x f args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 forall p,prefix_watch ev rec l p ->memory z p=memory x p.
 Proof.
@@ -4625,9 +6250,9 @@ eq_refl High Safe Call).
 D Sys U P Map Site Fetch Bo Loc Order Floor Time Io Journal Hit Eq At Here En Call Bound)as(_ & T & Cov & _ & Keep).
 exact(Keep addr High Safe).
 Qed.
-End Qz25ae.
+End QdlK.
 
-Module Qz25af.
+Module Qczt.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -4638,7 +6263,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz1d87 Qz224e Qz25ae Qz24de Qz24d6 Qz25aa Qz2276 Qz2448 Qz22a1 Qz223d Qz22a2 Qz10bb Qzd Qzb Qz45e Qz200 Qz96 Qz1b20 Qz1eda Qz11a8 Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qz30f Qz1d0 Qza0 Qz1e3 Qzf Qz1197 Qz1029 Qz15 Qz9b.
+Import Qk6 QpU QaGX QdlK QbdW QaWP QbHw QR5 Qjm QbyY QxY QbyZ Qke QT QU Qap QaU QZ Qip Qrg Qja QQ Qa7 QcW Qab Qai Qan QJ Qac Qaa QN Qhr Qa9 QG Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -4655,8 +6280,8 @@ Local Abbreviation opcode:=(function_body guestFn_op_selfdestruct).
 Theorem destruct_prefix_headers input ctxt initial k main start hp (o:S) root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 let boot:=set_clock k initial in
-reached Qz15.entry_call boot main start ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main start ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 mapped start ->reached main start frame_dispatch_call o ->eval o frame_opcode_fetch=Some(ValWord(n2w 255)) ->
 bal_inv o root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first a b o ->
 readable_target bs tx msg fence first o ev ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
@@ -4665,7 +6290,7 @@ indexed_transfer_tables o bs pl rows n bo arr tx log builder msg fence first ->
 FLOOKUP(globals o)(strlit "journal")=Some(ValWord log) ->
 forall h site f args x body ls rt v z,reached main start opcode h ->state_frame h=state_frame o ->
 List.In f (List.map strlit ["warm_address";"is_account_alive";"get_account";"move_ether"]) ->lreach opcode h site x ->calls_here site f args ->
-Qz1d0.entry_call x f args body ls rt ->
+QJ.entry_call x f args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->
 header_post o ev l hp bs tx msg fence first x ->header_post o ev l hp bs tx msg fence first z.
 Proof.
@@ -4721,9 +6346,9 @@ D (reached_trans _ _ _ _ _ _ Visit Into) U P Call Bound Floor _ Tx Bl eq_refl (p
 D Sys U P Map Site Fetch Bo Loc Order Floor Time Io Journal Hit Eq At Here En Call Bound)as(_ & T & Cov & _ & Keep).
 exact(proj2 Cov).
 Qed.
-End Qz25af.
+End Qczt.
 
-Module Qz25b0.
+Module QdlL.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4734,7 +6359,7 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 
-Import Qz505 Qz1ff Qz2241 Qz1d8a Qz22a5 Qz2164 Qz10bb Qzd Qz37d Qz136 Qz9c Qz2da Qz483 Qz1c45 Qz1974 Qz1e Qz95b Qz2ef Qz95a Qz30f Qz1d0 Qza0 Qza1 Qz4a1 Qz1248 Qzf Qz1029 Qz1e2.
+Import Qbp QiG Qahn QVz QaGY Qbay Qke QT Qcn Qaq QaC Qb5 Qa4 QHP Qvk QQ QcZ Qab QeM Qan QJ Qac Qag Qjw Qmg QN Qa9 Qao.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque evaluate guest_table guestAst.
@@ -4746,7 +6371,7 @@ mapped h ->FLOOKUP(globals h)(strlit "ev")=Some(ValWord ev) ->frame_record ev ->
 (forall a,sstore_word ev a ->w2n a+8<=w2n ev+240 ->memory y a=memory x a) ->P x ->P y) ->
 (forall site f args x body ls rt v z,List.In f destruct_writers ->
 lreach opcode h site x ->calls_here site f args ->P x ->
-Qz1d0.entry_call x f args body ls rt ->
+QJ.entry_call x f args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->P z) ->
 P h ->evaluate(opcode,h)=(r,t) ->finish_or_error r ->lower<=clock t ->P t.
 Proof.
@@ -4765,7 +6390,7 @@ specialize(Active q x L).
 apply orb_true_iff in Check as[Check|Sq].
 + assert(Read:read_only(fun _=>false)q=true).
 { destruct q;cbn[neutral_statement]in Check;try discriminate Check;
-cbn[Qza1.read_only Qza0.read_only];try reflexivity.
+cbn[Qag.read_only Qac.read_only];try reflexivity.
 destruct v;[reflexivity|discriminate Check]. }
 assert(NoCalls:@read_env F(fun _=>false))by(intros f Impossible;discriminate Impossible).
 pose proof(read_only_sound _ NoCalls q Read x z o (lreach_code _ _ _ _ C L) Body)as Eq.
@@ -4808,9 +6433,9 @@ pose proof(reached_subrun_clock _ _ _ _ _ _ _ _ Enter Run Body)as Bound.
 exact(Write site f args x body ls rt v z W L Here Px En Body ltac:(lia)).
 - destruct r;exact Good || contradiction.
 Qed.
-End Qz25b0.
+End QdlL.
 
-Module Qz25b1.
+Module QdlM.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4819,7 +6444,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz25a8 Qz25aa Qz2246 Qz1a70 Qz22a5 Qz12c Qz362 Qz96 Qz136 Qz1b20 Qzfa Qzf.
+Import Qb3f QbHw Qaz0 Qdd QaGY QY QfH QZ Qaq Qip QbO QN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters.
@@ -4862,9 +6487,9 @@ rewrite Copy in K,N,O,C by lia.
 apply Back;exists tab,k,n,o,c;rewrite Slot;auto 8.
 Qed.
 End Headers.
-End Qz25b1.
+End QdlM.
 
-Module Qz25b2.
+Module Qczu.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -4879,7 +6504,7 @@ Import alignment.
 Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import Parameters.
-Import Qz2241 Qz25b0 Qz25b1 Qz25aa Qz1a70 Qz12c Qzd Qz257 Qzb Qz13db Qz2e8 Qz37d Qz200 Qz2d0 Qz136 Qz1b20 Qzd9f Qz483 Qz1e Qzfa Qz2ef Qzeb Qzf0e Qz30f Qz1d0 Qza14 Qza0 Qz13fd Qz1930 Qz1a68 Qzf Qz1ced Qz1cee Qz1029 Qz6f Qzee5.
+Import Qahn QdlL QdlM QbHw Qdd QY QT Qah QU QLH Qee Qcn QaU QbL Qaq Qip QaK Qa4 QQ QbO Qab QaO Qcu Qan QJ QaY Qac Qlj QmR QqI QN QEz Qank Qa9 QaF Qjy.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque evaluate guest_table dispatcher guestAst.
@@ -4898,7 +6523,7 @@ gas_cell s ev 88=panSem.Word l ->full_packet s ev rec ->
 lower<=clock(snd(evaluate(main,start))) ->
 (forall h site f args x body ls rt v z,reached main start opcode h ->state_frame h=state_frame s ->
 List.In f destruct_writers ->lreach opcode h site x ->calls_here site f args ->Step x ->
-Qz1d0.entry_call x f args body ls rt ->
+QJ.entry_call x f args body ls rt ->
 evaluate(body,set_locals ls(dec_clock x))=(Some(panSem.Return v),z) ->lower<=clock z ->Step z) ->
 evaluate(frame_dispatch_call,s)=(None,t) ->Step t.
 Proof.
@@ -4976,9 +6601,9 @@ intros p _ _ Hand;exact(Foot p Hand).
 intros p H0;apply Words;lia.
 Qed.
 End Dispatch.
-End Qz25b2.
+End Qczu.
 
-Module Qz25b3.
+Module QdlN.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4987,7 +6612,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz1d87 Qz25ac Qz25ad Qz25a4 Qz25a6 Qz25af Qz25b2 Qz25aa Qz1a5b Qz21ce Qz24ea Qz244b Qz1f5d Qz1f5e Qzd77 Qzd Qz13eb Qz45e Qz200 Qz26 Qz1bc3 Qzd6c Qz1e Qz13b8 Qzfa Qz2ef Qz7ca Qz1d0 Qz1e3 Qzf Qz15.
+Import QpU QcRX QcRY QbhT QbdY Qczt Qczu QbHw Qaow QS1 Qbj7 QVJ Qrq QNd Qas QT Qij Qap QaU Qak Qts QaE QQ QcW QbO Qab Qai QJ Qaa QN QG.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque evaluate guest_table guestAst.
@@ -5004,8 +6629,8 @@ Local Abbreviation builder:=(BuilderKeyBuffer buf).
 Theorem destruct_packet_closed input ctxt s0 k sys lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 head_orders msg tx s ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -5057,9 +6682,9 @@ bs pl rows n bo arr tx log buf msg fence first aa ak lower D Orders Marks Layout
 Init Journal Hit Eq At Here En Run Bound Hp).
 Qed.
 End Loss.
-End Qz25b3.
+End QdlN.
 
-Module Qz25b4.
+Module QdlO.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -5069,7 +6694,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz254f Qz2342 Qz233f Qz2378 Qz21ce Qz2462 Qz2450 Qz244b Qz2263 Qz1f5d Qz185a Qz1ccb Qz1cc8 Qz1b30 Qz200 Qz206 Qz2d0 Qzd9f Qzd6c Qz1cc6 Qz1d1 Qz1e Qz13b8 Qz2ef Qz1d0 Qza0 Qz1ba7 Qzf.
+Import QbQL QaKL QXh Qac1 QS1 QaDW Qa11 QVJ QaBg Qrq QS6 Q2q Qnp QiN QaU Qbf QbL QaK QaE QOW QaL QQ QcW Qab QJ Qac Qhl QN.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -5079,8 +6704,7 @@ Import ListNotations.
 Section Loss.
 Context (bs pl rows n bo arr tx log buf address msg fence first:word 64)(lo:N).
 
-(* The allocation prefix preserves the log packet even on an EVM exception.
-   If a loss did occur, execution must have reached the sender getter. *)
+ 
 Lemma creation_packet_sender (s d h t y:S) second r start kb root stack parent cont tail l:
 readable_creation_setup bs pl rows n bo arr tx log buf address msg fence first lo s ->
 reached frame_iteration s frame_dispatch_call d ->state_frame d=state_frame s ->
@@ -5152,9 +6776,9 @@ Qed.
 
 
 End Loss.
-End Qz25b4.
+End QdlO.
 
-Module Qz25b5.
+Module QcRZ.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5164,7 +6788,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz2378 Qz22cc Qz2416 Qz2414 Qz2413 Qz21d1 Qz246b Qz246e Qz246c Qz244b Qz1a70 Qz21d8 Qz1f5d Qzd77 Qz12c Qz2d4 Qzb Qz45e Qz200 Qzd6c Qz1e Qze13 Qz7ca Qz1d0 Qza0 Qza1 Qzf Qz819 Qz1197 Qz15.
+Import Qac1 QjH QaDs QbaD Qa4D Qapu QbHn QclN QaWM QVJ Qdd Qbpb Qrq Qas QY Qhb QU Qap QaU QaE QQ Qa7 Qai QJ Qac Qag QN Qam Qhr QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -5181,8 +6805,8 @@ Local Abbreviation Key:=(fun (x:S) ca=>created_key x bs tx msg fence first ca).
 
 Theorem creation_loss_guard (y:S) input ctxt s0 k d kb h t second r lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(frame_dispatch_call,d))) ->w2n sponge_frontier<=w2n bs ->
 state_frame d=state_frame s ->storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -5216,9 +6840,9 @@ open_en & opened & child & cr & entry & final & out &
 exfalso;exact(Safe(packet_loss_data y t (f_equal (@memory_globals _) Same) Shape)).
 Qed.
 End Entry.
-End Qz25b5.
+End QcRZ.
 
-Module Qz25b6.
+Module Qbzg.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5228,7 +6852,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qzeec Qz21e0 Qz2347 Qz2346 Qz2378 Qz21e1 Qz2259 Qze14 Qz1cc8 Qz1c53 Qz487 Qz1e Qzeeb Qza0 Qzf.
+Import QdV QK8 Qa4B Q9X Qac1 Q7m Qaxe Qel Qnp QFg QbC QQ Qea Qac QN.
 Open Scope N_scope.
 
 Import Parameters.
@@ -5300,9 +6924,9 @@ exact(packet_reject_join post last t ev A(packet_reject_join last v t ev(packet_
 (packet_reject_join v w t ev(packet_reject_stack _ _ ev _ 1 _ started_tail_checked Mv Tail Flow)
 (packet_reject_frame _ _ _ Exit)))).
 Qed.
-End Qz25b6.
+End Qbzg.
 
-Module Qz25b7.
+Module QdlP.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5313,7 +6937,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz234c Qz235c Qz235f Qz235d Qz2346 Qz25b6 Qz235e Qz2275 Qz21e1 Qz2259 Qzd77 Qz12c Qzb Qz136 Qz1c4c Qzd6c Qz1e Qz2ef Qz1d0 Qz1e3 Qzf.
+Import QaMF QbvE QaX2 QaqW Q9X Qbzg QawS QPO Q7m Qaxe Qas QY QU Qaq QQI QaE QQ Qab QJ Qaa QN.
 Open Scope N_scope.
 
 Import Parameters.
@@ -5336,9 +6960,9 @@ Local Abbreviation Live:=(paid_context s bs pl rows n bo arr tx log buf address 
 
 
 End Loss.
-End Qz25b7.
+End QdlP.
 
-Module Qz25b8.
+Module Qcmb.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5348,7 +6972,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz2c1 Qz21df Qz240f Qz25b6 Qz240a Qz1d8a Qz21e1 Qz2259 Qz12c Qz277 Qz9d Qz9c Qz2da Qzc4 Qz1c4f Qz1e Qz959 Qzee9 Qz49c Qzf Qz1c56 Qzb4.
+Import QaA Qano Qa3e Qbzg Qahp QVz Q7m Qaxe QY Qrr QaI QaC Qb5 Qaj QaaZ QQ QeK Qf2 Qnz QN QabJ Qa6.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -5424,9 +7048,9 @@ exact(watch_optional orig u bs tx msg fence first ev rec a Fr Gap Away u v Mu
 - refine(packet_reject_stack v t ev _ 2 _ reject_push_effect(mapped_preserved _ _ _ _ B Mu) C _).
 destruct Flow as[(val & ->)|(ex & ->)];[exact I|reflexivity].
 Qed.
-End Qz25b8.
+End Qcmb.
 
-Module Qz25b9.
+Module Qbso.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5436,7 +7060,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz254f Qz21e0 Qz23bc Qz2345 Qz22cc Qz25b6 Qz21ce Qz2276 Qz2275 Qz2349 Qz2448 Qz2263 Qz21e1 Qz2259 Qz2366 Qz1f5d Qzd77 Qzd Qzb Qz1cc8 Qz362 Qz13e3 Qz1b30 Qz45e Qz200 Qz136 Qzd9f Qz1c4c Qzd6c Qz11a8 Qz1c07 Qz1e Qze13 Qz13b8 Qzee9 Qz7ca Qz1d0 Qza0 Qz1ba7 Qz1e3 Qz1a68 Qzf Qz15.
+Import QbQL QK8 QbCJ QaUE QjH Qbzg QS1 QR5 QPO Qakw Qjm QaBg Q7m Qaxe Qa10 Qrq Qas QT QU Qnp QfH Qdo QiN Qap QaU Qaq QaK QQI QaE Qja QlI QQ Qa7 QcW Qf2 Qai QJ Qac Qhl Qaa QqI QN QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -5467,8 +7091,8 @@ Theorem creation_post_watch input ctxt s0 k sys lower kb ev rec pre en x ls z va
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let a:=(ev+n2w 112)%w in let g:=set_locals ls(dec_clock x)in
-reached Qz15.entry_call start main sys ->reached main sys gc_body en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys gc_body en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -5480,7 +7104,7 @@ evaluate(function_body guestFn_get_account,g)=(Some(panSem.Return val),z) ->
 let post:=set_var(strlit "sender")val(set_locals(locals x)z)in
 quiet_prefix_ok s pre ev bs pl rows n bo arr tx log buf address msg fence first lo ->
 forall q,copy_clear ev rec q ->(forall i,List.In i refund_frame_fields ->q<>(ev+n2w i)%w) ->
-Qz362.handler_outside ev rec q ->cellP s ev rec q(memory s q) ->
+QfH.handler_outside ev rec q ->cellP s ev rec q(memory s q) ->
 Live ev rec q post.
 Proof.
 intros D start main a g Sys Site U P Time Floor Order Before After Layout Fr Gap Stack E L ClearStep Visit Addr Mode Run post
@@ -5588,9 +7212,9 @@ rewrite R in R0;injection R0 as <-.
 exact(Bad(creation_rejected_log start kb root stack ev rec tail l post t y r Before After N X C Layout Old Watch Refund M End)).
 Qed.
 End Loss.
-End Qz25b9.
+End Qbso.
 
-Module Qz25ba.
+Module Qcbo.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5601,7 +7225,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz235d Qz25b9 Qz2275 Qz2450 Qz244b Qz2469 Qz2448 Qz1f5d Qzd77 Qz12c Qzd Qzb Qz13e3 Qz45e Qz96 Qz136 Qz1c4c Qzd6c Qz1e Qze13 Qz7ca Qz1d0 Qza0 Qzf20 Qzf Qz15 Qzb4.
+Import QaqW Qbso QPO Qa11 QVJ QbCP Qjm Qrq Qas QY QT QU Qdo Qap QZ Qaq QQI QaE QQ Qa7 Qai QJ Qac QaQ QN QG Qa6.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -5660,7 +7284,7 @@ intros Fr Gap Old (((Reg & St & _) & Rest) & Data) (_ & _ & _ & Keep) q Clear Aw
 destruct(Old q Clear Away Hand Cell)as(((_ & _ & Apart & Eq) & _) & _).
 refine(conj(conj (conj Reg(conj St(conj _ _))) Rest)Data).
 - intros b c L8 L232;apply(Apart b c);unfold gas_cell in *;
-rewrite <-Keep;try assumption;intros i I E;apply Qzb4.offset_equal in E;
+rewrite <-Keep;try assumption;intros i I E;apply Qa6.offset_equal in E;
 change(dimword 64)with 18446744073709551616 in *;cbn in I;lia.
 - rewrite Keep;[exact Eq|intros i I;apply Away;cbn[refund_frame_fields List.In]in *;tauto].
 Qed.
@@ -5669,8 +7293,8 @@ Theorem creation_watched_nonce_read input ctxt s0 k sys lower kb ev rec (x t:S) 
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let a:=(ev+n2w 112)%w in let nonce:=function_body guestFn_increment_nonce in
-reached Qz15.entry_call start main sys ->reached main sys nonce x ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys nonce x ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -5693,9 +7317,9 @@ refine(conj Reach(conj A(conj Key(conj _ (conj Lu(conj Held(conj High(conj Commi
 exact(creation_watch_high x u ev rec Fr Gap Old Lu High).
 Qed.
 End Loss.
-End Qz25ba.
+End Qcbo.
 
-Module Qz25bb.
+Module Qczv.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5705,7 +7329,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cd0 Qz505 Qz21dd Qz2380 Qz21e0 Qz2386 Qz2276 Qz2275 Qz2349 Qz21dc Qz244d Qz245a Qz2448 Qz233d Qz2366 Qz2272 Qz226a Qz1f5d Qzd77 Qz1cbe Qz12c Qzd Qzb Qz157f Qz45e Qz96 Qz136 Qz1cce Qz24e Qzd9f Qz490 Qz26 Qzd6c Qz11a8 Qz1c07 Qzf57 Qz1e Qze13 Qz1abe Qz2ef Qz7ca Qz30f Qz1d0 Qza14 Qza0 Qza1 Qz1e3 Qzf Qz1d85 Qz15 Qz1e2 Qzaf Qz9b.
+Import Qk6 Qbp QlL QaCO QK8 QbCI QR5 QPO Qakw Q9W QauU QbdV Qjm QU5 Qa10 QaeO Q5E Qrq Qas QDk QY QT QU Qky Qap QZ Qaq Qai6 Qbu QaK Qjp Qak QaE Qja QlI Qks QQ Qa7 QJn Qab Qai Qan QJ QaY Qac Qag Qaa QN Qqc QG Qao Qax Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -5722,8 +7346,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=paid_context o bs pl rows n bo arr tx log buf address msg fence first lo ev rec a in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account)en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_get_account)en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 frame_record ev ->w2n rec+104<=w2n ev ->copy_clear ev rec a ->
@@ -5755,8 +7379,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=paid_context o bs pl rows n bo arr tx log buf address msg fence first lo ev rec a in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account_optional)en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_get_account_optional)en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 frame_record ev ->w2n rec+104<=w2n ev ->copy_clear ev rec a ->
@@ -5789,8 +7413,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let C:=paid_context o bs pl rows n bo arr tx log buf address msg fence first lo ev rec a in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_is_account_alive)en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_is_account_alive)en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 frame_record ev ->w2n rec+104<=w2n ev ->copy_clear ev rec a ->
@@ -5808,11 +7432,11 @@ destruct(extra.OPT_MMAP _ _)as[vs|]eqn:A in Run;[|discriminate Run].
 destruct(lookup_code _ _ _)as[[b [ls rt]]|]eqn:L in Run;[|discriminate Run].
 destruct(clock en=?0)eqn:Tick in Run;[discriminate Run|apply N.eqb_neq in Tick].
 rewrite fix_clock_evaluate in Run.
-assert(Enter:Qz1d0.entry_call en(strlit "get_account_optional")[Var Local(strlit "addr")]b ls rt)by(exists vs;auto).
+assert(Enter:QJ.entry_call en(strlit "get_account_optional")[Var Local(strlit "addr")]b ls rt)by(exists vs;auto).
 cbn[extra.OPT_MMAP eval]in A;rewrite Addr in A;injection A as <-.
 assert(Fn:FLOOKUP guest_table(strlit "get_account_optional")=Some([(strlit "addr",One)],(function_body guestFn_get_account_optional,One)))by(vm_compute;reflexivity).
 unfold lookup_code in L;rewrite(proj1 M),Fn in L;destruct(_ && _)%bool in L;[injection L as <- <- <-|discriminate L].
-lazymatch type of Enter with Qz1d0.entry_call _ _ _ _ ?bindings _=>set(x:=set_locals bindings(dec_clock en))in Run end.
+lazymatch type of Enter with QJ.entry_call _ _ _ _ ?bindings _=>set(x:=set_locals bindings(dec_clock en))in Run end.
 assert(At:reached main sys(function_body guestFn_get_account_optional)x)
 by(eapply reached_child;[exact Visit|cbn[function_body body guestFn_is_account_alive];econstructor;exact Enter]).
 lazymatch type of Run with context[evaluate(?b,x)]=>change b with (function_body guestFn_get_account_optional) in Run end.
@@ -5842,8 +7466,8 @@ Theorem paid_account_slot input ctxt s0 k sys h op ev rec a lower kb:
 let f0:=opcode_decl op in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys(function_body f0)h ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body f0)h ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -5853,7 +7477,7 @@ paid_tables bs pl rows n bo arr tx log buf msg fence first s ->readable_target b
 frame_record ev ->w2n rec+104<=w2n ev ->copy_clear ev rec a ->cellP s ev rec a(memory s a) ->
 forall site f args x p ls rt val z,(f=strlit "get_account" \/f=strlit "is_account_alive") ->
 calls_here site f args ->reached(before_mark funds_mark(function_body f0))h site x ->Live ev rec a x ->
-Qz1d0.entry_call x f args p ls rt ->evaluate(p,set_locals ls(dec_clock x))=(Some(panSem.Return val),z) ->
+QJ.entry_call x f args p ls rt ->evaluate(p,set_locals ls(dec_clock x))=(Some(panSem.Return val),z) ->
 (f=strlit "get_account" ->sender_site site=true) ->Live ev rec a z /\record_words x z rec /\gas_cell z ev off=gas_cell x ev off.
 Proof.
 intros f0 D start main Sys Handler U P Time Floor Order Before After Layout Op Mh Ev E Ga Root Tables Loc Fr Gap Clear Cell
@@ -5922,9 +7546,9 @@ D Sys Path U P Time Floor Before After Fr Gap Clear Layout Order Addr KeyArg Le 
 Qed.
 End Loss.
 End Slot.
-End Qz25bb.
+End Qczv.
 
-Module Qz25bc.
+Module Qcmc.
 Import asm.
 Import Base Classical.
 Import words.
@@ -5934,7 +7558,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz21e0 Qz23bc Qz235d Qz2345 Qz22cc Qz2331 Qz2276 Qz2275 Qz2349 Qz2448 Qz2366 Qz25bb Qz1f5d Qzd77 Qz12c Qzd Qzb Qz1cc8 Qz13e3 Qz45e Qz96 Qz136 Qzd6c Qz11a8 Qze13 Qzee9 Qz7ca Qz1d0 Qza0 Qz1e3 Qz1a68 Qzf Qz15 Qzb4.
+Import QK8 QbCJ QaqW QaUE QjH Q6E QR5 QPO Qakw Qjm Qa10 Qczv Qrq Qas QY QT QU Qnp Qdo Qap QZ Qaq QaE Qja Qa7 Qf2 Qai QJ Qac Qaa QqI QN QG Qa6.
 Open Scope N_scope.
 
 Import Parameters.
@@ -5956,8 +7580,8 @@ Theorem post_getter_room input ctxt s0 k sys lower kb ev rec pre en x ls z val t
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let a:=(ev+n2w 112)%w in let g:=set_locals ls(dec_clock x)in
-reached Qz15.entry_call start main sys ->reached main sys gc_body en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys gc_body en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -5972,7 +7596,7 @@ Proof.
 intros D start main a g Sys Site U P Time Floor Order Before After Layout Fr Gap Stack E L ClearStep Visit Addr Mode Run post.
 destruct(creation_site s ev rec 112 Fr Gap Stack eq_refl)as(K & Hand & Unt & Lev & Cell).
 assert(Clear:copy_clear ev rec a).
-{ refine(conj K(conj Unt(conj Lev _)));unfold a;split;intro Eq;apply Qzb4.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;lia. }
+{ refine(conj K(conj Unt(conj Lev _)));unfold a;split;intro Eq;apply Qa6.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;lia. }
 assert(Frame:clear_step pre x ev).
 { destruct ClearStep as(G & Dom & Byte & Words).
 unfold clear_step;rewrite(f_equal globals E:globals pre=globals en),(f_equal (@memaddrs 64 _)E:memaddrs pre=memaddrs en),
@@ -5982,7 +7606,7 @@ pose proof(paid_data s bs pl rows n bo arr tx log buf address msg fence first lo
 Fr Gap Clear Before After eq_refl eq_refl eq_refl Lx)as Le.
 intros i J;unfold gas_cell;transitivity(memory x (ev+n2w i)%w).
 2:{ apply(proj2(proj2(proj2 Frame)));intros j Small Eq.
-apply Qzb4.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;cbn in Small;lia. }
+apply Qa6.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;cbn in Small;lia. }
 change(gas_cell z ev i=gas_cell g ev i).
 destruct Mode as[Mode|Mode].
 {
@@ -6019,13 +7643,13 @@ split.
 + intros j J Eq;subst q;cbn in J;rewrite frame_slot_offset in I by lia;lia.
 - intros i I;unfold gas_cell;rewrite Keep.
 + apply High;rewrite frame_slot_offset by lia;lia.
-+ intros j J Eq;apply Qzb4.offset_equal in Eq;cbn in J;change(dimword 64)with 18446744073709551616 in *;lia.
++ intros j J Eq;apply Qa6.offset_equal in Eq;cbn in J;change(dimword 64)with 18446744073709551616 in *;lia.
 Qed.
 
 End Loss.
-End Qz25bc.
+End Qcmc.
 
-Module Qz25bd.
+Module Qcmd.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6036,8 +7660,8 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz2409 Qz21e0 Qz234c Qz235c Qz235f Qz235d Qz2346 Qz22cb Qz25b9 Qz25b6 Qz25ba Qz2367 Qz236f Qz2368 Qz235e Qz2331 Qz240a Qz2275 Qz2349 Qz2448 Qz21e1 Qz2259 Qz2373 Qz1f5d Qz2376 Qzd77 Qz12c Qzd Qzb Qz1cc8 Qz13e3 Qz45e Qz136 Qz1c4c Qzd6c Qz1e Qze13 Qz1abe Qz2ef Qz7ca Qz1d0 Qza0 Qza1 Qz1e3 Qzf20 Qzf Qz15 Qzb4.
-Import Qz25bc.
+Import Qbj2 QK8 QaMF QbvE QaX2 QaqW Q9X QaO8 Qbso Qbzg Qcbo QaTU QbQu QbQt QawS Q6E Qahp QPO Qakw Qjm Q7m Qaxe QbQv Qrq Qa5W Qas QY QT QU Qnp Qdo Qap Qaq QQI QaE QQ Qa7 QJn Qab Qai QJ Qac Qag Qaa QaQ QN QG Qa6.
+Import Qcmc.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -6119,8 +7743,8 @@ evaluate(gc_t2,z)=(o,final) /\state_frame last=state_frame final.
 Theorem watched_checks input ctxt s0 k sys lower kb post last ev rec ca o:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys after_sender post ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys after_sender post ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -6137,7 +7761,7 @@ set(en:=set_locals ls(dec_clock w)).
 set(v:=set_var(strlit "deployable")val(set_locals(locals w)z)).
 destruct(creation_site s ev rec 112 Fr Gap St eq_refl)as(K & _ & Unt & Lev & _).
 assert(Cls:copy_clear ev rec (ev+n2w 112)%w).
-{ refine(conj K(conj Unt(conj Lev _)));split;intro E;apply Qzb4.offset_equal in E;change(dimword 64)with 18446744073709551616 in *;lia. }
+{ refine(conj K(conj Unt(conj Lev _)));split;intro E;apply Qa6.offset_equal in E;change(dimword 64)with 18446744073709551616 in *;lia. }
 pose proof(paid_data s bs pl rows n bo arr tx log buf address msg fence first lo ev rec _ w en
 Fr Gap Cls Before After eq_refl eq_refl eq_refl L)as Le.
 destruct(deploy_account input ctxt s0 k sys en z val lower s ev rec _ kb bs pl rows n bo arr tx log buf address msg fence first lo ca
@@ -6168,8 +7792,8 @@ evaluate(gc_t2,z)=(o,final) /\state_frame last=state_frame final.
 Theorem watched_collision input ctxt s0 k sys lower kb post last ev rec ca o:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys after_sender post ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys after_sender post ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -6181,7 +7805,7 @@ intros D start main Sys Site U P Time Floor Before After Layout M Fr Gap St Al
 (x & exit & z & v & final & At & Key & L & Watch & Rec & Fields & (owns & R & Own) & Run & Ez & To & LocalKey & Val & Tail & End).
 destruct(creation_site s ev rec 112 Fr Gap St eq_refl)as(K & _ & Unt & Lev & _).
 assert(Cls:copy_clear ev rec (ev+n2w 112)%w).
-{ refine(conj K(conj Unt(conj Lev _)));split;intro E;apply Qzb4.offset_equal in E;change(dimword 64)with 18446744073709551616 in *;lia. }
+{ refine(conj K(conj Unt(conj Lev _)));split;intro E;apply Qa6.offset_equal in E;change(dimword 64)with 18446744073709551616 in *;lia. }
 set(C:=Live ev rec (ev+n2w 112)%w).
 set(Hold:=fun u:S=>runtime_tables_owning u bs tx msg fence first owns).
 set(Ok:=fun u:S=>C u /\Hold u /\forall q,w2n rec<=w2n q ->memory u q=memory x q).
@@ -6232,7 +7856,7 @@ state_frame last=state_frame stop.
 
 Theorem watched_nonce (x z last:S) ls rt val addr ev rec ca o:
 code x=guest_table ->
-Qz1d0.entry_call x(strlit "get_account")sender_args (function_body guestFn_get_account) ls rt ->
+QJ.entry_call x(strlit "get_account")sender_args (function_body guestFn_get_account) ls rt ->
 has_word(set_locals ls(dec_clock x))(strlit "addr")addr ->readable_key bs tx msg fence first s addr ->
 let post:=set_var(strlit "sender")val(set_locals(locals x)z)in
 mapped post ->frame_record ev ->w2n rec+104<=w2n ev ->
@@ -6269,9 +7893,9 @@ refine(conj Arg(conj (readable_key_regions bs tx msg fence first s en addr (proj
 - unfold has_word;rewrite Names;exact K.
 Qed.
 End Loss.
-End Qz25bd.
+End Qcmd.
 
-Module Qz25be.
+Module QbHx.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6281,7 +7905,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz21ff Qz23ba Qz2346 Qz25b9 Qz25bd Qz25ba Qz2452 Qz240a Qz2275 Qz2469 Qz246a Qz2448 Qz1a70 Qz1f5d Qzd77 Qz12c Qzd Qzb Qz13e3 Qz45e Qz200 Qz96 Qz136 Qzd6c Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qza0 Qza1 Qz1e3 Qzf20 Qzf Qz1d85 Qz1197 Qz15.
+Import QFT Q0Q Q9X Qbso Qcmd Qcbo Q66 Qahp QPO QbCP QcaZ Qjm Qdd Qrq Qas QY QT QU Qdo Qap QaU QZ Qaq QaE QQ Qa7 Qab Qai QJ Qac Qag Qaa QaQ QN Qqc Qhr QG.
 Open Scope N_scope.
 
 
@@ -6305,8 +7929,7 @@ Local Abbreviation Live:=(paid_context s bs pl rows n bo arr tx log buf address 
 
 
 
-(* Name the actual commit and its return so a later heap preservation proof
-   can be applied to this same execution. *)
+ 
 Definition watched_commit (post u after:S) ev rec addr:Prop:=
 creation_watched s bs pl rows n bo arr tx log buf address msg fence first lo ev rec u /\
 reached after_sender post (function_body guestFn_modify_state_commit)u /\
@@ -6332,9 +7955,9 @@ state_frame last=state_frame stop.
 Theorem reach_watched_nonce_exit input ctxt s0 k sys lower kb ev rec (post last d:S) ca o:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call d ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call d ->
 reached frame_dispatch_call d after_sender post ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -6387,9 +8010,9 @@ intros(u & after & stop & addr & _ & L & R & W & Run);exists u,after,stop,addr.
 split;[exact L|split;[exact R|split;[intros i I;apply W;tauto|exact Run]]].
 Qed.
 End Loss.
-End Qz25be.
+End QbHx.
 
-Module Qz25bf.
+Module Qcbp.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6400,10 +8023,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz235c Qz2369 Qz2377 Qz2347 Qz235f Qz2346 Qz2342 Qz237c Qz233f Qz237d Qz239d Qz2378 Qz2345 Qz2341 Qz239f Qz234b Qz23a1 Qz2333 Qz2275 Qz237a Qz2462 Qz2468 Qz2450 Qz244b Qz246a Qz2448 Qz1f5d Qzd77 Qz12c Qzd Qzb Qz1cc8 Qz45f Qz13e3 Qz170b Qz45e Qz200 Qz96 Qz206 Qz2d0 Qz136 Qz203 Qzd9f Qz26 Qzd6c Qz1caf Qz428 Qz1cc6 Qz1d1 Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qza0 Qz769 Qzf98 Qz1e3 Qzf Qz15 Qz1a0 Qz9b.
-Import Qz2259 Qz25b6 Qz25b7 Qz25b8 Qz234c Qz240a Qz487.
-Import Qz25b9 Qz25bd Qz25be.
-Import Qz25bc.
+Import QbvE QcaM Qb2S Qa4B QaX2 Q9X QaKL Qa0N QXh Qb2T QbjY Qac1 QaUE QaTT QbjZ Q1M Qbj0 QaQW QPO QaqE QaDW Qbce Qa11 QVJ QcaZ Qjm Qrq Qas QY QT QU Qnp Qav Qdo QnM Qap QaU QZ Qbf QbL Qaq Qc5 QaK Qak QaE QauG QbU QOW QaL QQ Qa7 Qab Qai QJ Qac QbE Q1H Qaa QN QG Qad Qae.
+Import Qaxe Qbzg QdlP Qcmb QaMF Qahp QbC.
+Import Qbso Qcmd QbHx.
+Import Qcmc.
 Open Scope N_scope.
 
 Import Parameters.
@@ -6439,12 +8062,12 @@ let en:=set_locals ls(dec_clock u)in
 let post:=set_var(strlit "sender")val(set_locals(locals x)z)in
 evaluate(creation_prefix second,h)=(None,pre) /\state_frame pre=state_frame en /\
 caller_path create_mark(creation_binding second)u(creation_body second)h /\
-Qz1d0.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
+QJ.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
 reached(creation_body second)h gc_body en /\creation_outcome u en mid t r /\
 Ready s h pre second /\evaluate(gc_body,en)=(o,mid) /\
 ((exists v,o=Some(panSem.Return v)) \/exists ex,o=Some(Exception(strlit "EvmErr")ex)) /\
 active_child pre ev /\frame_record ev /\w2n rec+104<=w2n ev /\executing_stack_state pre ev rec /\
-caller_path account_mark Qz2342.sender_site x gc_body en /\
+caller_path account_mark QaKL.sender_site x gc_body en /\
 reached gc_body en(function_body guestFn_get_account)(set_locals ls'(dec_clock x)) /\
 evaluate(function_body guestFn_get_account,set_locals ls'(dec_clock x))=(Some(panSem.Return val),z) /\
 reached gc_body en after_sender post /\evaluate(after_sender,post)=(o,last) /\state_frame mid=state_frame last /\
@@ -6467,8 +8090,8 @@ evaluate(nonce_tail true,after)=(o,stop) ->state_frame last=state_frame stop ->r
 Theorem creation_sender_cases_at pc h t second r input ctxt s0 k sys lower kb:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -6581,9 +8204,9 @@ D Sys (reached_trans _ _ _ _ _ _ Handler (reached_trans _ _ _ _ _ _ At Post)) U 
 Layout Mp Fr Gap Stack Align Flow Done).
 Qed.
 End Loss.
-End Qz25bf.
+End Qcbp.
 
-Module Qz25c0.
+Module Qczw.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6593,8 +8216,8 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz2378 Qz22cc Qz2416 Qz2414 Qz25b4 Qz25b5 Qz2413 Qz21d1 Qz21ce Qz246b Qz2462 Qz246c Qz2450 Qz244b Qz1a70 Qz1f5d Qzd77 Qz12c Qz2d4 Qzd Qzb Qz1cca Qz1b30 Qz45e Qz200 Qz206 Qz490 Qzd6c Qz1e Qze13 Qz13b8 Qz2ef Qz7ca Qzeb Qz1d0 Qza0 Qz1ba7 Qz1930 Qzf Qz819 Qz1197 Qz15 Qz6f.
-Import Qz25bf Qz203 Qz25b9.
+Import Qac1 QjH QaDs QbaD QdlO QcRZ Qa4D Qapu QS1 QbHn QaDW QaWM Qa11 QVJ Qdd Qrq Qas QY Qhb QT QU Q3Y QiN Qap QaU Qbf Qjp QaE QQ Qa7 QcW Qab Qai QaO QJ Qac Qhl QmR QN Qam Qhr QG QaF.
+Import Qcbp Qc5 Qbso.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -6629,12 +8252,12 @@ state_frame t=state_frame last /\
 
 Lemma creation_log_dispatch (s d u y:S) (b:word 8) pc sys input ctxt s0 k lower kb root stack parent cont tail l:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->
-reached Qz15.entry_call start (function_body guestFn_process_unchecked_system_transaction) sys ->
+reached QG.entry_call start frame_dispatch_call d ->
+reached QG.entry_call start (function_body guestFn_process_unchecked_system_transaction) sys ->
 reached (function_body guestFn_process_unchecked_system_transaction) sys frame_iteration s ->
 lower<=clock(snd(evaluate(function_body guestFn_process_unchecked_system_transaction,sys))) ->
 d=frame_call_state(before_selection s)pc ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(frame_dispatch_call,d))) ->w2n sponge_frontier<=w2n bs ->
 storage_key_order bs tx ->readable_launcher bs tx msg fence first s ->mapped d ->(w2n b=240 \/w2n b=245) ->
 eval d frame_opcode_fetch=Some(ValWord(w2w b)) ->evaluate(frame_dispatch_call,d)=(None,u) ->state_frame y=state_frame u ->
@@ -6663,7 +8286,7 @@ pose proof(path_mapped _ _ _ _ M Via)as Mh.
 pose proof(creation_packet_sender bs pl rows n bo arr tx log buf address msg fence first lo s d h t y second r start kb root stack parent cont tail l
 Prepare Local Frame Via (eq_trans Eq Frame) Mh Run Out Before After Nest X Chain Layout Old Lost)as Sender.
 exists second,h,t,r;refine(conj Num(conj Via(conj(eq_trans Eq Frame)(conj Run(conj Out(conj Sender(conj _ _))))))).
-- assert(Fl:Qz487.launch_flow r)by(destruct Out as[(val & -> & _)|(ex & w & q & -> & _)];[exact I|reflexivity]).
+- assert(Fl:QbC.launch_flow r)by(destruct Out as[(val & -> & _)|(ex & w & q & -> & _)];[exact I|reflexivity]).
 subst d;exact(creation_sender_cases_at s bs pl rows n bo arr tx log buf address msg fence first lo pc h t second r input ctxt s0 k sys lower kb
 D Sys Iter U P TimeSys Floor SK Before After Layout Local Via (eq_trans Eq Frame)
 (readable_same bs tx msg fence first s h (eq_trans Eq Frame) Fresh) Fl
@@ -6685,9 +8308,9 @@ refine(Use h t _ At En Hr _);right;exists exn,(set_var(strlit "err")exn(set_loca
 exact(conj eq_refl(conj Fin(conj eq_refl(conj Handler End)))).
 Qed.
 End Loss.
-End Qz25c0.
+End Qczw.
 
-Module Qz25c1.
+Module Qczx.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6698,7 +8321,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz235c Qz2347 Qz2346 Qz2342 Qz233f Qz2378 Qz2345 Qz2341 Qz25bf Qz25ba Qz25be Qz25b9 Qz240a Qz2275 Qz237a Qz246b Qz2450 Qz244b Qz246a Qz2259 Qzd77 Qz12c Qzd Qzb Qz1cc8 Qz13e3 Qz96 Qz136 Qzd9f Qz1cc6 Qz1d1 Qz1d0 Qza0 Qz769 Qzf98 Qzf Qz1a0 Qz9b.
+Import QbvE Qa4B Q9X QaKL QXh Qac1 QaUE QaTT Qcbp Qcbo QbHx Qbso Qahp QPO QaqE QbHn Qa11 QVJ QcaZ Qaxe Qas QY QT QU Qnp Qdo QZ Qaq QaK QOW QaL QJ Qac QbE Q1H QN Qad Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -6737,12 +8360,12 @@ let en:=set_locals ls(dec_clock u)in
 let post:=set_var(strlit "sender")val(set_locals(locals x)z)in
 evaluate(creation_prefix second,h)=(None,pre) /\state_frame pre=state_frame en /\
 caller_path create_mark(creation_binding second)u(creation_body second)h /\
-Qz1d0.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
+QJ.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
 reached(creation_body second)h gc_body en /\creation_outcome u en mid t r /\
 Ready s h pre second /\evaluate(gc_body,en)=(o,mid) /\
 ((exists v,o=Some(panSem.Return v)) \/exists ex,o=Some(Exception(strlit "EvmErr")ex)) /\
 active_child pre ev /\frame_record ev /\w2n rec+104<=w2n ev /\executing_stack_state pre ev rec /\
-caller_path account_mark Qz2342.sender_site x gc_body en /\
+caller_path account_mark QaKL.sender_site x gc_body en /\
 reached gc_body en(function_body guestFn_get_account)(set_locals ls'(dec_clock x)) /\
 evaluate(function_body guestFn_get_account,set_locals ls'(dec_clock x))=(Some(panSem.Return val),z) /\
 reached gc_body en after_sender post /\evaluate(after_sender,post)=(o,last) /\state_frame mid=state_frame last /\
@@ -6762,9 +8385,9 @@ evaluate(nonce_tail true,after)=(o,stop) ->state_frame last=state_frame stop ->r
 
 
 End Loss.
-End Qz25c1.
+End Qczx.
 
-Module Qz25c2.
+Module Qcbq.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6774,7 +8397,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1f0e Qz1cdf Qz2346 Qz258e Qz25be Qz1f5c Qz2275 Qz1d89 Qz1f3b Qz1f5e Qz2172 Qzd77 Qzd Qz1a9c Qz200 Qz26 Qz1bc4 Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qz1170 Qz1e3 Qzd81 Qzf Qz1197 Qz15 Qza01 Qz84f Qz118b Qz1189 Qz89e.
+Import QQY QkH Q9X QbvJ QbHx QhR QPO QEV Q0D QNd QEZ Qas QT QpG QaU Qak QSZ QaE QQ Qa7 Qab QJ QhW Qaa QaH QN Qhr QG Qaz Qbv Qgz QyN QaR.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -6801,8 +8424,7 @@ Local Abbreviation clear_storage := (function_body guestFn_destroy_storage).
 Local Abbreviation Rows:=(fun L (x:S)=>floored_rows x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L).
 Local Abbreviation Cache:=(fun ws item kb (x:S)=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first).
 
-(* The only remaining writer is the optional storage clear between
-   the two account journal writes. Record the reached call and result. *)
+ 
 Definition creation_clear_loss (en:S) L ws item kb:Prop:=
 exists u v value,reached commit en clear_storage u /\
 indexed_transfer_tables u bs pl rows n bo arr tx log builder msg fence first /\
@@ -6812,7 +8434,7 @@ Rows L u /\Cache ws item kb u /\evaluate(clear_storage,u)=(Some(panSem.Return va
 
 Theorem watched_commit_layout input ctxt s0 k d post u after ev rec addr L ws item kb:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->
+reached QG.entry_call start frame_dispatch_call d ->
 reached frame_dispatch_call d after_sender post ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 Rows L s ->Cache ws item kb s ->cache_placed s ws bs ->
@@ -6855,9 +8477,9 @@ split.
 - exact(cache_frame_eq t after ws item kb bs pl rows n bo arr tx log builder msg fence first E Ct).
 Qed.
 End Loss.
-End Qz25c2.
+End Qcbq.
 
-Module Qz25c3.
+Module Qczy.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6867,7 +8489,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cdf Qz254f Qz2346 Qz25be Qz25b6 Qz257f Qz25c2 Qz1f5c Qz21ce Qz240a Qz2275 Qz21e1 Qz2259 Qz1f3b Qz1f5d Qzd77 Qz12c Qz1b30 Qz1a9c Qz200 Qz96 Qzd6c Qz1e Qze13 Qz13b8 Qz1d0 Qza0 Qz1ba7 Qzf Qz15.
+Import QkH QbQL Q9X QbHx Qbzg Qa14 Qcbq QhR QS1 Qahp QPO Q7m Qaxe Q0D Qrq Qas QY QiN QpG QaU QZ QaE QQ Qa7 QcW QJ Qac Qhl QN QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -6906,7 +8528,7 @@ creation_clear_loss bs pl rows n bo arr tx log buf address msg fence first lo u 
 
 Theorem collision_refund_loss input ctxt s0 k d kb root stack ev rec tail l (post last t y:S) ca o (r:option(result 64)):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->
+reached QG.entry_call start frame_dispatch_call d ->
 reached frame_dispatch_call d after_sender post ->
 storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -6958,9 +8580,9 @@ exfalso;apply Safe;exists en,post',addr,ws,item,L.
 exact(conj Witness(conj Lu(conj Placed(conj Gap(conj Seed(conj Prefix Loss)))))).
 Qed.
 End Loss.
-End Qz25c3.
+End Qczy.
 
-Module Qz25c4.
+Module QdlQ.
 Import asm.
 Import Base Classical.
 Import words.
@@ -6970,7 +8592,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1f0d Qz1cdf Qz25c2 Qz1d89 Qzd77 Qz12c Qzd Qz1ec8 Qz1a9c Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qza0 Qza1 Qzf Qz1197 Qza01 Qz1ece Qz84f Qz1a0.
+Import Q1j QkH Qcbq QEV Qas QY QT QaJV QpG QaE QQ Qa7 Qab QJ Qac Qag QN Qhr Qaz QaSV Qbv Qad.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7050,9 +8672,9 @@ split;[exact Rz|split;[exact Cz|]].
 intros Finish;exact(Bad(Same last t(f_equal (@memory_globals _) Exit)(f_equal memaddrs Exit)(f_equal be Exit)Finish)).
 Qed.
 End Loss.
-End Qz25c4.
+End QdlQ.
 
-Module Qz25c5.
+Module QdlR.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7062,7 +8684,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz1cdf Qz25c4 Qz258f Qz2590 Qz25c2 Qz1f3b Qzd77 Qzd Qz17be Qz2542 Qz1a9c Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qz1e3 Qzf Qz1197 Qz15 Qza01 Qz1ece Qz84f Qz848.
+Import QkH QdlQ QbvK Qbsm Qcbq Q0D Qas QT QMw Qbpk QpG QaE QQ Qa7 Qab QJ Qaa QN Qhr QG Qaz QaSV Qbv QaJ.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7090,7 +8712,7 @@ Local Abbreviation Tables:=(fun x:S=>indexed_transfer_tables x bs pl rows n bo a
 
 
 Theorem clear_scan_loss start en L ws item kb:
-mapped start ->reached Qz15.entry_call start commit en ->
+mapped start ->reached QG.entry_call start commit en ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->
 storage_cache_gap bs pl bo tx log msg fence L item ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -7123,7 +8745,7 @@ assert(High:w2n tx+72<=w2n address).
 destruct(directory_delete_facts z addr bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first
 (path_mapped _ _ _ _ M Path) Before After High T K (ex_intro _ rn(ex_intro _ prior(ex_intro _ L State))))
 as(_ & _ & _ & Updates).
-pose proof(jdel_directory_rows Qz15.entry_call start z last addr value bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L
+pose proof(jdel_directory_rows QG.entry_call start z last addr value bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L
 M ltac:(lia) ltac:(lia) Before After Path Eval T K Rz Updates)as Last.
 split;[exact Last|].
 pose proof Last as(_ & (_ & _ & _ & _ & _ & RM & _) & _).
@@ -7131,9 +8753,9 @@ exact(directory_delete_cache start z last addr value bs pl rows n bo arr tx firs
 M Before ltac:(lia) After T K Rz Base Span Cz Gap RM Path Eval).
 Qed.
 End Loss.
-End Qz25c5.
+End QdlR.
 
-Module Qz25c6.
+Module Qczz.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7143,7 +8765,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz2346 Qz25c3 Qz25c5 Qz2591 Qz2592 Qz2172 Qzd77 Qz200 Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qz1e3 Qzf Qz15 Qza01.
+Import Q9X Qczy QdlR Qbcg QbvL QEZ Qas QaU QaE QQ Qa7 Qab QJ Qaa QN QG Qaz.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7162,7 +8784,7 @@ Local Abbreviation builder:=(BuilderKeyBuffer buf).
 
 
 Theorem collision_impossible (s start d post:S) ev rec kb:
-mapped start ->reached Qz15.entry_call start frame_dispatch_call d ->
+mapped start ->reached QG.entry_call start frame_dispatch_call d ->
 reached frame_dispatch_call d after_sender post ->
 storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 collision_clear s bs pl rows n bo arr tx log buf address msg fence first lo post ev rec kb ->False.
@@ -7183,9 +8805,9 @@ exact(scan_mark_layout z t bs pl rows n bo arr tx first log(n2w 0)address builde
 (path_mapped _ _ _ _ Mu Entered) Order After Tz Field T K V Rz Cz Run).
 Qed.
 End Loss.
-End Qz25c6.
+End Qczz.
 
-Module Qz25c7.
+Module QbQP.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7201,7 +8823,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz9a8 Qzd80 Qz2c1 Qz1f0b Qz1cd5 Qz1f0e Qz1cdf Qz22cc Qz2591 Qz1a97 Qz1a9e Qz1a70 Qz1d89 Qz1a72 Qz12c Qzd Qz257 Qzb Qz172a Qz170b Qz1a9c Qzd6c Qz1e Qza0 Qza1 Qz1a69 Qzf Qz819 Qz1197 Qza12 Qzf8b Qz9c3 Qz848 Qz1a0 Qzd7b Qz89e Qzc7 Qz9b.
+Import Qdp Qaw QaA Qkz QcA QQY QkH QjH Qbcg QaZh QaOZ Qdd QEV QP9 QY QT Qah QU Qoa QnM QpG QaE QQ Qac Qag Qarl QN Qam Qhr Qar Qj3 Qlf QaJ Qad Qbe QaR Qau Qae.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7343,9 +8965,9 @@ split.
 - exact(rows_frame_step fin (empty_locals mid) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After Exit Rf).
 - exact(cache_frame_eq fin (empty_locals mid) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Exit Cf).
 Qed.
-End Qz25c7.
+End QbQP.
 
-Module Qz25c8.
+Module Qcme.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7356,7 +8978,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz2e9 Qz1f0e Qz1cdf Qz22cc Qz2594 Qz2361 Qz1a70 Qz2351 Qz2359 Qz1d89 Qzd77 Qzd Qzb Qz45f Qz45e Qz1a9c Qz26 Qzd6c Qz1e Qz1d5 Qz2ef Qz7ca Qzeca Qz1d0 Qza14 Qz130e Qz1170 Qzc41 Qz1e3 Qzf Qzafe Qz15.
+Import QbP QQY QkH QjH QaO9 QUK Qdd QcyK QaMG QEV Qas QT QU Qav Qap QpG Qak QaE QQ Qcy Qab Qai QIu QJ QaY Qde QhW Qeu Qaa QN Qmw QG.
 Open Scope N_scope.
 
 Import Parameters.
@@ -7380,8 +9002,8 @@ let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let Rows:=fun x=>floored_rows x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L in
 let Cache:=fun x=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account)en ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys(function_body guestFn_get_account)en ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 witness_cache_after_workspaces start ws ->has_word en(strlit "addr")target ->
@@ -7403,7 +9025,7 @@ pose proof(eq_trans(eq_sym Get)Get0)as Same;injection Same as Ev Ez;subst value 
 destruct(unary_entry_value _ _ _ _ _ _ _ _ optional_decl L0)as(m0 & -> & Lm & _).
 
 assert(Em:m0=target).
-{ cbn[extra.OPT_MMAP eval]in A0;unfold has_word in Addr;change(FLOOKUP(locals en)(strlit "addr"))with(eval en(Qz1d5.loc "addr"))in Addr;rewrite Addr in A0;injection A0 as E;exact(eq_sym E). }
+{ cbn[extra.OPT_MMAP eval]in A0;unfold has_word in Addr;change(FLOOKUP(locals en)(strlit "addr"))with(eval en(Qcy.loc "addr"))in Addr;rewrite Addr in A0;injection A0 as E;exact(eq_sym E). }
 subst m0.
 set(e:=set_locals ls0(dec_clock en))in *.
 assert(K:has_word e(strlit "addr")target)by(unfold has_word,e;cbn[set_locals locals];exact Lm).
@@ -7417,13 +9039,13 @@ D Sys ReadSite U P Get0 (N.le_trans _ _ _ Time Bound) Work Sponge target Tk Bk K
 (cache_frame_eq en e _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Cen))as Cy.
 pose proof Ry as(_ & (_ & _ & _ & _ & _ & (hp & old & fresh & warm & Ptr & Align & Lim & Bt & Tf & Fm & Mf & Fh & _) & _) & _).
 destruct(empty_fresh start sys y (set_var(strlit "a")result(set_locals(locals en)y)) last z main hp ret
-M0 (Qz45f.declaration_base _ _ _ D) Sys Post Ptr Align Lim ltac:(lia) eq_refl Tail Frame HighK)as(stop & Out).
+M0 (Qav.declaration_base _ _ _ D) Sys Post Ptr Align Lim ltac:(lia) eq_refl Tail Frame HighK)as(stop & Out).
 exact(fresh_layout y z hp stop bs pl rows n bo arr tx log buf msg fence first address lo L ws item kb
 Out Sponge (proj1 Work) Before After Ry Cy).
 Qed.
-End Qz25c8.
+End Qcme.
 
-Module Qz25c9.
+Module Qb3g.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -7436,7 +9058,7 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
 Import extra.
-Import Qz1f0e Qz1cdf Qz22cc Qz241c Qz25c8 Qz2593 Qz2594 Qz240d Qz223d Qz1a70 Qz1d89 Qz1f3b Qzd77 Qzd Qzb Qz45e Qz1a9c Qz200 Qz26 Qz118c Qz1bc4 Qzd6c Qz1e Qz95b Qze13 Qz7ca Qz1d0 Qza14 Qz130e Qza0 Qza1 Qz1e3 Qzf Qz1197 Qz15 Qza01.
+Import QQY QkH QjH Qatz Qcme Qatk QaO9 QauT QxY Qdd QEV Q0D Qas QT QU Qap QpG QaU Qak QIo QSZ QaE QQ QcZ Qa7 Qai QJ QaY Qde Qac Qag Qaa QN Qhr QG Qaz.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7453,8 +9075,8 @@ let builder:=BuilderKeyBuffer buf in
 let Tables:=fun u:S=>indexed_transfer_tables u bs pl rows n bo arr tx log builder msg fence first in
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-reached Qz15.entry_call boot main sys ->reached main sys frame_dispatch_call d ->reached frame_dispatch_call d nonce s ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+reached QG.entry_call boot main sys ->reached main sys frame_dispatch_call d ->reached frame_dispatch_call d nonce s ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 mapped s ->Tables s ->has_word s(strlit "addr")ca ->created_key s bs tx msg fence first ca ->
 w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->w2n(block_key_address bs)+64<=w2n log ->
@@ -7480,7 +9102,7 @@ pose proof(indexed_transfer_tables_same_data s g bs pl rows n bo arr tx log buil
 pose proof(preserve_reservations_frame s g bs tx msg fence first E)as Pass.
 pose proof(created_key_keep s g _ _ _ _ _ _ Pass Key)as K.
 pose proof(reached_subrun_clock _ _ _ _ _ _ _ _ At Call Get)as Tl.
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Site At)as Root.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Site At)as Root.
 destruct(creation_account input ctxt initial k g z ca lower bs pl rows n bo arr tx log builder msg fence first val
 D Root U P Tg Arg K Floor Get ltac:(lia))as(New & Keep & Words).
 split;[exact New|split;[intros X H;exact(Keep X(Pass X H))|]].
@@ -7511,9 +9133,9 @@ split.
 - exact(rows_frame_step last t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After End Rt).
 - exact(cache_frame_eq last t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ End Ct).
 Qed.
-End Qz25c9.
+End Qb3g.
 
-Module Qz25ca.
+Module QcR0.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -7526,7 +9148,7 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
 Import extra.
-Import Qz1f0e Qz1cdf Qz22cc Qz2593 Qz25c7 Qz241f Qz25c9 Qz242f Qz246c Qz2431 Qz1d89 Qz1f3b Qz1f5d Qzd77 Qzd Qz45e Qz1a9c Qz200 Qz26 Qz1bc4 Qzd6c Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qz130e Qza0 Qz1e3 Qzf Qz1197 Qz15 Qza01.
+Import QQY QkH QjH Qatk QbQP QWi Qb3g Qa0P QaWM QaCi QEV Q0D Qrq Qas QT Qap QpG QaU Qak QSZ QaE QQ Qa7 Qab Qai QJ Qde Qac Qaa QN Qhr QG Qaz.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7541,9 +9163,9 @@ let builder:=BuilderKeyBuffer buf in
 let Tables:=fun u:S=>indexed_transfer_tables u bs pl rows n bo arr tx log builder msg fence first in
 let Rows:=fun x:S=>floored_rows x bs pl rows n bo arr tx first log(n2w 0)address builder msg fence first lo L in
 let Cache:=fun x:S=>cache_prefix x ws item kb bs pl rows n bo arr tx log builder msg fence first in
-reached Qz15.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
+reached QG.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
 reached frame_dispatch_call d(function_body guestFn_start_child)s ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 storage_layout boot d bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 Tables s ->created_key s bs tx msg fence first ca ->
@@ -7587,9 +9209,9 @@ destruct(creation_nonce_layout input ctxt initial k sys d e f ca lower ws item k
 D Sys Dispatch De U P Clock (path_mapped _ _ _ _ M0(reached_trans _ _ _ _ _ _ Sd De)) Te Addr Ke Floor Order High After Work Base Span Gap Re Ce Run)as(Rf & Cf).
 exact(Frame f z F Rf Cf).
 Qed.
-End Qz25ca.
+End QcR0.
 
-Module Qz25cb.
+Module QbWq.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7599,7 +9221,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz21e0 Qz2346 Qz25be Qz25c6 Qz257f Qz25c2 Qz2275 Qz1a70 Qzd77 Qz12c Qz362 Qz13e3 Qz200 Qz96 Qz136 Qz26 Qz1c4c Qzd6c Qz1c07 Qz1e Qze13 Qz1d0 Qzf Qz15 Qza01.
+Import QK8 Q9X QbHx Qczz Qa14 Qcbq QPO Qdd Qas QY QfH Qdo QaU QZ Qaq Qak QQI QaE QlI QQ Qa7 QJ QN QG Qaz.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -7634,7 +9256,7 @@ packet_layout_step s pre bs pl rows n bo arr tx log buf address msg fence first 
 
 Theorem commit_packet_at input ctxt s0 k d kb ev rec (post en post':S) addr:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->
+reached QG.entry_call start frame_dispatch_call d ->
 reached frame_dispatch_call d after_sender post ->
 storage_key_order bs tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -7668,9 +9290,9 @@ exfalso;apply Safe;exists en,post',addr,ws,item,L.
 exact(conj Witness(conj Lu(conj Placed(conj Gap(conj Seed(conj Prefix Loss)))))).
 Qed.
 End Loss.
-End Qz25cb.
+End QbWq.
 
-Module Qz25cc.
+Module Qbsp.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7681,7 +9303,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
 Import alignment.
-Import Qz235c Qz2347 Qz2346 Qz2342 Qz233f Qz2378 Qz2345 Qz2341 Qz25bf Qz25be Qz25c1 Qz25b9 Qz25ba Qz2275 Qz237a Qz246b Qz2450 Qz244b Qzd77 Qz12c Qzd Qzb Qz1cc8 Qz13e3 Qz136 Qzd9f Qz1cc6 Qz1d1 Qz1d0 Qza0 Qz769 Qzf98 Qzf Qz1a0 Qz9b.
+Import QbvE Qa4B Q9X QaKL QXh Qac1 QaUE QaTT Qcbp QbHx Qczx Qbso Qcbo QPO QaqE QbHn Qa11 QVJ Qas QY QT QU Qnp Qdo Qaq QaK QOW QaL QJ Qac QbE Q1H QN Qad Qae.
 Open Scope N_scope.
 
 Import Parameters.
@@ -7720,12 +9342,12 @@ let en:=set_locals ls(dec_clock u)in
 let post:=set_var(strlit "sender")val(set_locals(locals x)z)in
 evaluate(creation_prefix second,h)=(None,pre) /\state_frame pre=state_frame en /\
 caller_path create_mark(creation_binding second)u(creation_body second)h /\
-Qz1d0.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
+QJ.entry_call u(strlit "generic_create")(creation_args second)gc_body ls rt /\
 reached(creation_body second)h gc_body en /\creation_outcome u en mid t r /\
 Ready s h pre second /\evaluate(gc_body,en)=(o,mid) /\
 ((exists v,o=Some(panSem.Return v)) \/exists ex,o=Some(Exception(strlit "EvmErr")ex)) /\
 active_child pre ev /\frame_record ev /\w2n rec+104<=w2n ev /\executing_stack_state pre ev rec /\
-caller_path account_mark Qz2342.sender_site x gc_body en /\
+caller_path account_mark QaKL.sender_site x gc_body en /\
 reached gc_body en(function_body guestFn_get_account)(set_locals ls'(dec_clock x)) /\
 evaluate(function_body guestFn_get_account,set_locals ls'(dec_clock x))=(Some(panSem.Return val),z) /\
 reached gc_body en after_sender post /\evaluate(after_sender,post)=(o,last) /\state_frame mid=state_frame last /\
@@ -7776,9 +9398,9 @@ split;[exact Old|split;[exact Weak|]].
 exists prior,ca;do 11 (split;[assumption|]);exact Nonce.
 Qed.
 End Loss.
-End Qz25cc.
+End Qbsp.
 
-Module Qz25cd.
+Module QbhU.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7788,7 +9410,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz12c Qz13e3 Qz136 Qz483 Qz1e Qz962 Qz4d6 Qz1d0 Qz489 Qza1 Qz980 Qz960 Qzf Qz352 Qz4c5 Qz1e2.
+Import QY Qdo Qaq Qa4 QQ QRR Qim QJ Qbt Qag Qs5 Qq2 QN QbD QBY Qao.
 Open Scope N_scope.
 
 Import Parameters.
@@ -7805,7 +9427,7 @@ Proof. unfold parent_push_fits,cell_nat;intros Fit K;rewrite !K by auto;exact Fi
 
 Lemma pop_result_room {F}(x z:state 64 F) ev rec args p ls rt rv:
 mapped x ->frame_record ev ->executing_stack_state x ev rec ->
-Qz1d0.entry_call x(strlit "stack_pop")args p ls rt ->
+QJ.entry_call x(strlit "stack_pop")args p ls rt ->
 evaluate(p,set_locals ls(dec_clock x))=(Some(panSem.Return rv),z) ->
 parent_push_fits z ev.
 Proof.
@@ -7819,7 +9441,7 @@ Qed.
 
 Lemma pop_keeps_room {F}(x z:state 64 F) ev rec args p ls rt r:
 mapped x ->frame_record ev ->executing_stack_state x ev rec ->
-Qz1d0.entry_call x(strlit "stack_pop")args p ls rt ->
+QJ.entry_call x(strlit "stack_pop")args p ls rt ->
 evaluate(p,set_locals ls(dec_clock x))=(r,z) ->finish_or_error r ->
 parent_push_fits x ev ->parent_push_fits z ev.
 Proof.
@@ -7827,7 +9449,7 @@ intros M Fr St Enter Run Flow Fits.
 destruct r as[[| | | |v|tag ex|evt]|];try contradiction Flow.
 - exact(pop_result_room x z ev rec args p ls rt v M Fr St Enter Run).
 - destruct Enter as(vs & _ & L & _).
-pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 M) Qz4c5.stack_lookup L)as ->.
+pose proof(mapped_body _ _ _ _ _ _ _ _ _ (proj1 M) QBY.stack_lookup L)as ->.
 pose proof(pop_exception_memory (set_locals ls(dec_clock x)) z tag ex(proj1 M)Run)as Eq.
 apply(fits_fields x z ev Fits);intros;unfold gas_cell;rewrite(f_equal fst Eq:memory z=memory x);reflexivity.
 Qed.
@@ -7846,7 +9468,7 @@ destruct(extra.OPT_MMAP _ _)as[vs|]eqn:A in Run;[|discriminate Run].
 destruct(lookup_code _ _ _)as[[p[ls rt]]|]eqn:L in Run;[|discriminate Run].
 destruct(clock e=?0)eqn:Tick in Run;[discriminate Run|apply N.eqb_neq in Tick].
 rewrite fix_clock_evaluate in Run.
-assert(Enter:Qz1d0.entry_call e(strlit "stack_pop")args p ls rt)by(exists vs;auto).
+assert(Enter:QJ.entry_call e(strlit "stack_pop")args p ls rt)by(exists vs;auto).
 destruct(evaluate(p,_))as[[res|]z]eqn:B in Run;[destruct res as[| | | |rv| |]|];try discriminate Run.
 destruct(_ && _)%bool eqn:Sh in Run;[|discriminate Run];apply andb_true_iff in Sh as(S & T);apply bool_decide_spec in S,T.
 lazymatch type of Run with context[evaluate(q,?st)]=>set(en:=st) in Run end.
@@ -7857,9 +9479,9 @@ destruct(Next en None u At (conj(Same z en eq_refl eq_refl eq_refl K)
 (pop_result_room e z ev rec args p ls rt rv M Fr St Enter B))Body Logic.I)as(Final & Fit).
 split;[apply(Same u);try reflexivity;exact Final|exact Fit].
 Qed.
-End Qz25cd.
+End QbhU.
 
-Module Qz25ce.
+Module QcR1.
 Import asm.
 Import Base Classical.
 Import words.
@@ -7869,10 +9491,10 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast HostMemory.
-Import Qz2378 Qz22cc Qz25cb Qz2420 Qz2425 Qz2412 Qz2423 Qz25cc Qz240a Qz2448 Qz1a70 Qzd77 Qz12c Qz2d4 Qzd Qzb Qz13e3 Qz200 Qz136 Qze0d Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qza0 Qz1e3 Qz1a68 Qzf Qz1197 Qzd9f Qz15 Qza01 Qz209.
-Import Qzf76 Qz233d Qz23a2 Qz96.
+Import Qac1 QjH QbWq QbdT QaL6 Qadi QaLp Qbsp Qahp Qjm Qdd Qas QY Qhb QT QU Qdo QaU Qaq Qbg QaE QQ Qa7 Qab QJ Qac Qaa QqI QN Qhr QaK QG Qaz Qbs.
+Import QmQ QU5 QaBh QZ.
 Import lemmas.
-Import Qz25cd Qz980 Qz233f.
+Import QbhU Qs5 QXh.
 Open Scope N_scope.
 
 
@@ -7891,7 +9513,7 @@ Local Abbreviation builder:=(BuilderKeyBuffer buf).
 
 Theorem packet_after_nonce input ctxt s0 k d kb h t second r:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
+reached QG.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 w2n(block_key_address bs)+64<=w2n log ->
 watched_after_loss s bs pl rows n bo arr tx log buf address msg fence first lo h t second r ->
@@ -7948,7 +9570,7 @@ Local Abbreviation builder:=(BuilderKeyBuffer buf).
 
 Theorem packet_begin_from_loss input ctxt s0 k d kb h t second r:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
+reached QG.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 w2n(block_key_address bs)+64<=w2n log ->
 mapped h ->watched_after_loss s bs pl rows n bo arr tx log buf address msg fence first lo h t second r ->
@@ -8004,7 +9626,7 @@ Qed.
 
 Theorem packet_kind_from_loss input ctxt s0 k d kb h t second r:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
+reached QG.entry_call start frame_dispatch_call d ->reached frame_dispatch_call d (creation_body second)h ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 w2n(block_key_address bs)+64<=w2n log ->
 mapped h ->watched_after_loss s bs pl rows n bo arr tx log buf address msg fence first lo h t second r ->
@@ -8056,9 +9678,9 @@ refine(conj Fr(conj Gap(conj Stack(conj Tables(conj Key(conj _ Ptr)))))).
 exact(created_key_keep site en bs tx msg fence first ca (preserve_reservations_frame site en _ _ _ _ _ Eq) New).
 Qed.
 End Loss.
-End Qz25ce.
+End QcR1.
 
-Module Qz25cf.
+Module QczA.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -8071,8 +9693,8 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
 Import extra.
-Import Qz1f0e Qz1cdf Qz22cc Qz2593 Qz25c7 Qz241f Qz25c9 Qz242f Qz246c Qz2431 Qz1d89 Qz1f3b Qz1f5d Qzd77 Qzd Qz45e Qz1a9c Qz200 Qz26 Qz1bc4 Qzd6c Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qz130e Qza0 Qz1e3 Qzf Qz1197 Qz15 Qza01.
-Import Qz25ca Qz257f Qz1f0d Qz21cc Qz2172 Qz21c9 Qz1a0 Qzdfe Qz209 Qze0d.
+Import QQY QkH QjH Qatk QbQP QWi Qb3g Qa0P QaWM QaCi QEV Q0D Qrq Qas QT Qap QpG QaU Qak QSZ QaE QQ Qa7 Qab Qai QJ Qde Qac Qaa QN Qhr QG Qaz.
+Import QcR0 Qa14 Q1j Qh6 QEZ Q0E Qad Qbk Qbs Qbg.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -8085,9 +9707,9 @@ let boot:=set_clock k initial in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 let Step:=fun x:S=>packet_layout_step s x bs pl rows n bo arr tx log buf address msg fence first lo kb in
-reached Qz15.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
+reached QG.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
 reached frame_dispatch_call d(function_body guestFn_start_child)en ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 state_frame d=state_frame s ->
@@ -8125,9 +9747,9 @@ change(w2n hp<=scratchStart)in Max;intros;apply Outside;lia.
 - exact(conj(rows_frame_step z t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After End (proj1 Result))
 (cache_frame_eq z t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ End (proj2 Result))).
 Qed.
-End Qz25cf.
+End QczA.
 
-Module Qz25d0.
+Module Qbpn.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -8140,7 +9762,7 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
 Import extra.
-Import Qz22cc Qz2419 Qz241e Qz241f Qz2416 Qz242f Qz246c Qz1a70 Qz2431 Qz1f5d Qzd6e Qzd77 Qzd Qz45e Qz200 Qz1ccc Qz1bc4 Qzd6c Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qza14 Qz1e3 Qzf Qz1197 Qz15.
+Import QjH Qa4F QcaV QWi QaDs Qa0P QaWM Qdd QaCi Qrq QfL Qas QT Qap QaU QKO QSZ QaE QQ Qa7 Qab Qai QJ QaY Qaa QN Qhr QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -8150,9 +9772,9 @@ Theorem trace_watch input ctxt s0 k d kb (entry z:S) ca lower m
 bs pl rows n bo arr tx log buf address msg fence first lo:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let builder:=BuilderKeyBuffer buf in
-reached Qz15.entry_call start frame_dispatch_call d ->
+reached QG.entry_call start frame_dispatch_call d ->
 reached frame_dispatch_call d (function_body guestFn_start_child)entry ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(frame_dispatch_call,d))) ->w2n sponge_frontier<=w2n bs ->
 storage_layout start d bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 storage_key_order bs tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -8220,9 +9842,9 @@ rewrite(proj2(Scratch m Gm)q Low Above),(f_equal memory E:memory e=memory v0),Hi
 rewrite(f_equal memory B:memory c=memory b),High by exact Low.
 now rewrite(f_equal memory A:memory a=memory entry).
 Qed.
-End Qz25d0.
+End Qbpn.
 
-Module Qz25d1.
+Module QczB.
 Import lemmas.
 Import asm.
 Import Base Classical.
@@ -8235,10 +9857,10 @@ Import panSem panProps.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
 Import extra.
-Import Qz1f0e Qz1cdf Qz22cc Qz2593 Qz25c7 Qz241f Qz25c9 Qz242f Qz246c Qz2431 Qz1d89 Qz1f3b Qz1f5d Qzd77 Qzd Qz45e Qz1a9c Qz200 Qz26 Qz1bc4 Qzd6c Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qz130e Qza0 Qz1e3 Qzf Qz1197 Qz15 Qza01.
-Import Qz25ca Qz257f Qz1f0d Qz21cc Qz2172 Qz21c9 Qz1a0 Qzdfe Qz209 Qze0d.
-Import Qz25ce Qz25cf Qz25d0 Qz25cc Qz25cb Qz2415 Qz2427 Qz2445 Qz21e0 Qz13e3 Qz1d85 Qz96 Qz12c Qz1a68 Qz2378.
-Import Qzf76 Qz233d Qza1.
+Import QQY QkH QjH Qatk QbQP QWi Qb3g Qa0P QaWM QaCi QEV Q0D Qrq Qas QT Qap QpG QaU Qak QSZ QaE QQ Qa7 Qab Qai QJ Qde Qac Qaa QN Qhr QG Qaz.
+Import QcR0 Qa14 Q1j Qh6 QEZ Q0E Qad Qbk Qbs Qbg.
+Import QcR1 QczA Qbpn Qbsp QbWq Qa4E QaBi Qbpg QK8 Qdo Qqc QZ QY QqI Qac1.
+Import QmQ QU5 Qag.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -8250,9 +9872,9 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial 
 let boot:=set_clock k initial in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
-reached Qz15.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
+reached QG.entry_call boot main sys ->reached main sys frame_dispatch_call d ->
 reached frame_dispatch_call d(creation_body second)h ->
-unpaired_releases_from Qz15.entry_call boot lower ->saved_pair_words Qz15.entry_call boot lower ->
+unpaired_releases_from QG.entry_call boot lower ->saved_pair_words QG.entry_call boot lower ->
 lower<=clock(snd(evaluate(main,sys))) ->lower<=clock(snd(evaluate(frame_dispatch_call,d))) ->
 storage_layout boot s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 state_frame d=state_frame s ->mapped h ->
@@ -8318,9 +9940,9 @@ intros b c L8 L232;apply(Apart b c);unfold gas_cell in *.
 + rewrite <-Hi;[exact L232|rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia].
 - rewrite Hi;[exact Eq|exact(proj1(proj2(proj2 Clear)))].
 Qed.
-End Qz25d1.
+End QczB.
 
-Module Qz25d2.
+Module QdlS.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8330,10 +9952,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz2378 Qz22cc Qz2416 Qz2414 Qz25c0 Qz25c1 Qz25b9 Qz2413 Qz21ce Qz246b Qz2462 Qz246c Qz244b Qz1a70 Qz1f5d Qzd77 Qz12c Qz2d4 Qzb Qz1b30 Qz200 Qzd6c Qz1e Qz13b8 Qz2ef Qz1d0 Qza0 Qz1ba7 Qzf Qz819 Qz1197.
-Import Qz25c3 Qz2346 Qze13 Qz15 Qz13e3 Qzd9f Qz1e3.
-Import Qz25c6 Qza01 Qz26 Qz45f.
-Import Qzd Qz25d1 Qz257f Qz254f Qz25cc Qz7ca Qz45e.
+Import Qac1 QjH QaDs QbaD Qczw Qczx Qbso Qa4D QS1 QbHn QaDW QaWM QVJ Qdd Qrq Qas QY Qhb QU QiN QaU QaE QQ QcW Qab QJ Qac Qhl QN Qam Qhr.
+Import Qczy Q9X Qa7 QG Qdo QaK Qaa.
+Import Qczz Qaz Qak Qav.
+Import QT QczB Qa14 QbQL Qbsp Qai Qap.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -8346,8 +9968,8 @@ Context (bs pl rows n bo arr tx log buf address msg fence first:word 64)(lo:N).
 Theorem creation_terminal_at (s d y:S) op input ctxt s0 k kb root stack parent cont tail l sys lower:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call d ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call d ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->lower<=clock(snd(evaluate(frame_dispatch_call,d))) ->
 state_frame d=state_frame s ->w2n sponge_frontier<=w2n bs ->storage_key_order bs tx ->
 w2n(block_key_address bs)+64<=w2n log ->mapped d ->
@@ -8403,9 +10025,9 @@ Before After Nest X Chain Layout Old
 (mapped_preserved _ _ _ _ Run Mh) Z LocalErr Catch Y) Watch Step).
 Qed.
 End Loss.
-End Qz25d2.
+End QdlS.
 
-Module Qz25d3.
+Module QdlT.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8413,7 +10035,7 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import Parameters.
-Import Qz22f2 Qz22f6 Qz22f7 Qz1c02 Qz1d0 Qz15 Qz274 Qzc4 Qz207e Qz22f4 Qz22f5 Qz2233 Qz12c Qz1418 Qz13eb Qz96 Qz206 Qz203 Qzd9f Qz1e Qz13b8 Qzfa Qzeb Qz1928 Qz1c06 Qza0 Qzd81 Qzf Qz6f.
+Import Qclr Qcyw Qcls QrG QJ QG Qfs Qaj QBX QbvD QbCG QaWI QY QiE Qij QZ Qbf Qc5 QaK QQ QcW QbO QaO QeI QwH Qac QaH QN QaF.
 Open Scope N_scope.
 Import Ast.
 Local Opaque evaluate guest_table dispatcher guestAst.
@@ -8424,7 +10046,7 @@ Local Abbreviation S:=(state 64 HostMemory.HostMemory).
 
 Lemma target_unplaced input ctxt s0 k (s t:S)bs pl rows n bo arr tx log builder msg fence first buf address lo:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start frame_iteration s ->
+reached QG.entry_call start frame_iteration s ->
 mapped s ->separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
 runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
 evaluate(frame_iteration,s)=(None,t) ->located_target s msg bs ->~located_target t msg bs ->
@@ -8465,9 +10087,9 @@ destruct(priced_dispatch_footprint en u ev rec hp op
 Price Fetch M Fr Low Gap(proj1(proj1 Xs)) H Max Call)as(_ & _ & Keep).
 rewrite Keep by(rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia);exact Field.
 Qed.
-End Qz25d3.
+End QdlT.
 
-Module Qz25d4.
+Module QdlU.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8476,7 +10098,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import BBCopy Qz2301 Qz23ab Qz20e3 Qz22e4 Qz21e0 Qz232f Qz232e Qz2492 Qz1d88 Qz207f Qz207e Qz2499 Qz2233 Qz1f71 Qzd77 Qz12c Qzd Qz362 Qz1418 Qz13e3 Qz45e Qz200 Qz96 Qz206 Qz136 Qz203 Qzd9f Qz1bc3 Qzd6c Qz1ae7 Qz1c07 Qz1cb5 Qzfa Qz7ca Qz1d0 Qza0 Qz1e3 Qzf Qz15 Qz1b2b Qza01.
+Import BBCopy Qb2M QbhO Q1L Qb2K QK8 QbQs QaP1 Qca1 QMy Qatj QBX Qbj6 QaWI QgR Qas QY QT QfH QiE Qdo Qap QaU QZ Qbf Qaq Qc5 QaK Qts QaE QpV QlI QqJ QbO Qai QJ Qac Qaa QN QG Qqt Qaz.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters.
@@ -8491,15 +10113,15 @@ Local Opaque dispatcher.
 
 
 
-Import Qz2331.
+Import Q6E.
 
 Theorem creation_query input ctxt s0 k sys s t op lower bs pl rows n bo arr tx log buf address msg fence first lo:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 copy_ready s ->located_target s msg bs ->((op=49 \/op=63 \/op=59) \/op=60 \/op=71) ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
@@ -8558,8 +10180,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 (forall en:S,state_frame en=state_frame s ->copy_ready en) ->located_target s msg bs ->
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
@@ -8580,9 +10202,9 @@ D (Copy en eq_refl) Loc Hit Root (reached_trans _ _ _ _ _ _ At Site) U P Time Fl
 (joint_frame bs pl rows n bo arr tx log builder msg fence first s en eq_refl Live)
 Fetch Call (creation_frame s en eq_refl Old)).
 Qed.
-End Qz25d4.
+End QdlU.
 
-Module Qz25d5.
+Module QdlV.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8591,7 +10213,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import BBCopy Qz232f Qz232e Qz2492 Qz20cb Qz20ce Qz20d3 Qz20d2 Qz207f Qz207e Qz1f71 Qzfc2 Qzda6 Qz206 Qz203 Qzd9f Qzfc5 Qz1e Qz13b8 Qzfa Qz2ef Qz1b27 Qz1d0 Qza0 Qz1e3 Qzf Qz15 Qzaf.
+Import BBCopy QbQs QaP1 Qca1 Qar6 Qarw QSs QSh Qatj QBX QgR QkY QdT Qbf Qc5 QaK Qct QQ QcW QbO Qab Qq8 QJ Qac Qaa QN QG Qax.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque evaluate guest_table guestAst.
@@ -8607,7 +10229,7 @@ Local Opaque dispatcher.
 
 
 Theorem creation_after_log (start s t:S) bs pl rows n bo arr tx log buf address msg fence first lo (R:S->word 8->Prop):
-mapped start ->reached Qz15.entry_call start frame_iteration s ->
+mapped start ->reached QG.entry_call start frame_iteration s ->
 guest_arenas s ->log_ready s bs tx msg fence first ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
 banked_buffer_head start s ->
@@ -8650,10 +10272,10 @@ destruct(log_protected_dispatch start en u root stack ev rec tail l (w2n op) _ _
 M Reach Hit Fetch Men N X Buf Arena H16 H64 Gas Al Call)as(_ & _ & _ & _ & Slots & _).
 exact(Slots 112(or_introl eq_refl)).
 Qed.
-End Qz25d5.
+End QdlV.
 
-Module Qz25d6.
-Import Qzeba Qz1a6c.
+Module QdlW.
+Import QjM QpX.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8662,7 +10284,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import BBCopy Qz21dd Qz232f Qz232e Qz2492 Qz2331 Qz22a9 Qz1a5b Qz22d4 Qz22ad Qz20d3 Qz20d2 Qz21fe Qz1d97 Qz207f Qz207e Qz1a82 Qz2471 Qz250a Qz23b0 Qz232d Qz24d0 Qz2497 Qz2310 Qz20e8 Qz22d8 Qz22d9 Qz1f5d Qz21c9 Qz2233 Qz1f5e Qz230f Qz1f71 Qzd77 Qz12c Qzd Qz45f Qz1622 Qz1418 Qz45e Qzda6 Qz200 Qz96 Qz206 Qz203 Qzd9f Qz26 Qz1bc3 Qzd6c Qz1ae7 Qz1cb5 Qz1e Qz19b9 Qzfa Qz2ef Qz7ca Qz1d0 Qza0 Qz1e3 Qzf Qz15 Qza01 Qz118b Qz1847.
+Import BBCopy QlL QbQs QaP1 Qca1 Q6E Qcyo Qaow Qby1 Qapd QSs QSh QaIL QQo Qatj QBX QmN QaX5 QcRG Qayw Qajj QclS QbmJ Qbpc QOm Qby2 QbmF Qrq Q0E QaWI QNd Qclt QgR Qas QY QT Qav QL1 QiE Qap QdT QaU QZ Qbf Qc5 QaK Qak Qts QaE QpV QqJ QQ QkA QbO Qab Qai QJ Qac Qaa QN QG Qaz Qgz QdJ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters SourceSemantics.
@@ -8674,8 +10296,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 copy_ready s ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock sys ->w2n log+journal_bytes<=w2n tx ->
 transaction_fields_after_record s tx ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
 w2n kb+128<=w2n pl ->w2n pl+64<=w2n bs ->
@@ -8698,7 +10320,7 @@ unfold active_child in E,Ev,Ee;rewrite Ev in E,Ee;injection E as Ec;subst c;inje
 rewrite Cur in R;injection R as Er;subst cr.
 destruct(Xs ev rec tail(conj Ev(conj Cur Spill)))as((l & X) & _).
 assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(Qz45f.declaration_base guestAst _ s0 D)as Base.
+pose proof(Qav.declaration_base guestAst _ s0 D)as Base.
 assert(Align:aligned_stack s ev rec).
 { split;[exact Live|].
 specialize(Copy ev Ev);unfold copy_range_check in Copy;apply andb_true_iff in Copy as(A & _);apply N.eqb_eq in A.
@@ -8728,8 +10350,8 @@ Qed.
 Theorem creation_after_tstore input ctxt s0 k sys lower (s t:S) bs pl rows n bo arr tx log buf address msg fence first lo kb (R:S->word 8->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 transaction_fields_after_record s tx ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
@@ -8766,8 +10388,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 copy_ready s ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->w2n(block_key_address bs)+64<=w2n log ->
 located_target s msg bs ->remaining_links s tx ->message_warm_order s msg ->
@@ -8794,7 +10416,7 @@ unfold active_child in E,Ev,Ee;rewrite Ev in E,Ee;injection E as Ec;subst c;inje
 rewrite Cur in R;injection R as Er;subst cr.
 destruct(Xs ev rec tail(conj Ev(conj Cur Spill)))as((l & X) & _).
 assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(Qz45f.declaration_base guestAst _ s0 D)as Base.
+pose proof(Qav.declaration_base guestAst _ s0 D)as Base.
 assert(Align:aligned_stack s ev rec).
 { split;[exact Live|].
 specialize(Copy ev Ev);unfold copy_range_check in Copy;apply andb_true_iff in Copy as(A & _);apply N.eqb_eq in A.
@@ -8812,8 +10434,8 @@ Qed.
 Theorem creation_after_sload input ctxt s0 k sys lower (s t:S) bs pl rows n bo arr tx log buf address msg fence first lo kb (R:S->word 8->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->w2n(block_key_address bs)+64<=w2n log ->
 located_target s msg bs ->remaining_links s tx ->message_warm_order s msg ->
@@ -8854,8 +10476,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 copy_ready s ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->w2n(block_key_address bs)+64<=w2n log ->
 located_target s msg bs ->remaining_links s tx ->
@@ -8882,7 +10504,7 @@ unfold active_child in E,Ev,Ee;rewrite Ev in E,Ee;injection E as Ec;subst c;inje
 rewrite Cur in R;injection R as Er;subst cr.
 destruct(Xs ev rec tail(conj Ev(conj Cur Spill)))as((l & X) & _).
 assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(Qz45f.declaration_base guestAst _ s0 D)as Base.
+pose proof(Qav.declaration_base guestAst _ s0 D)as Base.
 assert(Align:aligned_stack s ev rec).
 { split;[exact Live|].
 specialize(Copy ev Ev);unfold copy_range_check in Copy;apply andb_true_iff in Copy as(A & _);apply N.eqb_eq in A.
@@ -8922,8 +10544,8 @@ Qed.
 Theorem creation_after_sstore input ctxt s0 k sys lower (s t:S) bs pl rows n bo arr tx log buf address msg fence first lo kb (R:S->word 8->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->w2n(block_key_address bs)+64<=w2n log ->
 located_target s msg bs ->remaining_links s tx ->
@@ -8963,8 +10585,8 @@ Theorem creation_destruct_dispatch input ctxt s0 k sys s t lower bs pl rows n bo
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 located_target s msg bs ->remaining_links s tx ->head_orders msg tx s ->
 log_ready s bs tx msg fence first ->
@@ -9007,8 +10629,8 @@ Qed.
 Theorem creation_after_destruct input ctxt s0 k sys lower (s t:S) bs pl rows n bo arr tx log buf address msg fence first lo kb (R:S->word 8->Prop):
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n bs ->located_target s msg bs ->remaining_links s tx ->head_orders msg tx s ->
 log_ready s bs tx msg fence first ->
@@ -9038,20 +10660,20 @@ D Sys (reached_trans _ _ _ _ _ _ At Site) U P Time Floor Loc (mark_links_data s 
 (joint_frame bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first s en eq_refl Live)
 Fetch Call (creation_frame s en eq_refl Saved)).
 Qed.
-End Qz25d6.
+End QdlW.
 
-Module Qz25d7.
+Module Qcbr.
 
-Import Qzeba.
-Import Qz2470 Qz2461 Qz244c Qz24ec Qz20d2.
-Import Qz207f Qz232d Qz24fc Qz24fd Qz24ff Qz2501 Qz2503 Qz2505 Qz2507 Qz2508 Qz250b Qz250c Qz2487 Qz254c Qz2328 Qz36a Qz2327 Qz1a6c.
-Import Qz1a0 Qz1928.
-Import Qz254d Qz1990 Qz280.
-Import Qz2311.
-Import Qz19b9 Qz1847 Qz1622.
-Import Qz254e.
-Import Qz1d89.
-Import Qz2310.
+Import QjM.
+Import QdkF Qcza QcaX Qdk4 QSh.
+Import Qatj Qajj Qdk9 Qbsk QbfO QbhR QbfP QbQI QbQJ QbdX Qbj8 Qca8 Q1k QcRM Qapv Qdm QcyI QpX.
+Import Qad QeI.
+Import Qbpl QFm Qu4.
+Import Qa0M.
+Import QkA QdJ QL1.
+Import Qdlm.
+Import QEV.
+Import Qbpc.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9060,33 +10682,33 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qzd Qz238d Qz45e Qz1bc3 Qza01 Qz2271 Qzd77 Qz45f Qz7cd Qz1f71 Qzd9f Qz226a Qz254f Qz2263 Qz21c9 Qzd6c Qz2261 Qz95b Qz7ca Qz207e Qz13b8 Qz2df Qz26 Qz2ef Qz1e Qz15 Qz13d6 Qz2c4 Qz1c02 Qz1e3 Qz1d0 Qza1.
-Import Qz24f2 Qz21d1 Qz21ce Qz1f5d Qz200 Qz274 Qz206 Qz207 Qz203 Qzc4 Qzf58 Qz70 Qzfa Qzeb Qzf Qz6f.
-Import Qz238f.
-Import Qza0 Qz2259 Qz490 Qz23e3 Qz2550 Qz1cbe Qz24e Qz487.
-Import Qz23bf Qz2349 Qz21e3 Qz2275 Qz21db Qz1f5e Qz2552 Qz2551 Qz21d8.
-Import Qz23c0 Qz23c1 Qz23c2.
-Import Qz21fd Qz21fe Qz22f6 Qz21fc Qz12c.
-Import Qz2406.
-Import Qz23e2 Qz2407 Qz2408 Qz2411.
-Import Qz2447 Qz2449.
-Import Qz2554 Qz244d Qz245a Qz2448 Qz21e0 Qz2331 Qzb4.
-Import Qz2475 Qz244b.
-Import Qz2493.
-Import Qz2559 Qz21cf Qz120e Qzf38 Qz1c4a Qz1b30 Qz118b.
-Import Qz255d Qz1a82 Qz1ae7.
-Import Qz257b.
-Import Qz25b3 Qz1d87 Qz1cb5.
-Import Qz25c0 Qz25d2 Qza14 Qz2450.
+Import QT QbhN Qap Qts Qaz QbdS Qas Qav Qdy QgR QaK Q5E QbQL QaBg Q0E QaE QcQF QcZ Qai QBX QcW QdL Qak Qab QQ QG QeE QaS QrG Qaa QJ Qag.
+Import Qbpi Qapu QS1 Qrq QaU Qfs Qbf QbM Qc5 Qaj Qb4 QbB QbO QaO QN QaF.
+Import Qa8N.
+Import Qac Qaxe Qjp QbhQ Qdln QDk Qbu QbC.
+Import QbhP Qakw Q8Y QPO QbmE QNd Qdlo Qczr Qbpb.
+Import Qbj1 QcaO Qbpe.
+Import Qclb QaIL Qcyw QbLC QY.
+Import QcRe.
+Import QcaS QcRf QcRg QbCO.
+Import QcaW Qcy7.
+Import Qdlp QauU QbdV Qjm QK8 Q6E Qa6.
+Import QcRr QVJ.
+Import QcRt.
+Import Qdlq QaBe Qmd QgV QGx QiN Qgz.
+Import Qdlr QmN QpV.
+Import QdlD.
+Import QdlN QpU QqJ.
+Import Qczw QdlS QaY Qa11.
 Open Scope N_scope.
 Import Parameters.
 Import SourceSemantics.
 Local Opaque evaluate guest_table dispatcher guestAst.
 Import ListNotations.
 
-Import Qz20d3 Qz20b2 Qz2119 Qz2233 Qz25d3 Qz2300 Qz2303 Qz2304 Qz21ff Qzfc5.
-Import Qze13 Qz232e Qz232f Qz2492 Qz20af Qz25d4 Qz25d5 Qz25d6 Qz233a Qz2330 Qz1928 Qz1414 Qz1417 Qzeeb Qzeec.
-Import Qz2405 Qz23f9 Qz23f5 Qz23f4 Qz23f3 Qz23ee Qz2260 Qz982 Qzaf Qz95b Qz7d9.
+Import QSs QrB Qt9 QaWI QdlT QcyA QcQT QcQU QFT Qct.
+Import Qa7 QaP1 QbQs Qca1 QnJ QdlU QdlV QdlW QaWL Qa1Z QeI Qql QxP Qea QdV.
+Import Qcy3 QclH Qb20 QcaU QbWl QbHl QaxX Qlm Qax QcZ QfE.
 
 Section LogCases.
 Context (bs pl rows n bo arr tx log buf address msg fence first:word 64)(lo:N).
@@ -9147,7 +10769,7 @@ destruct Paid as[Test|[A|[A|[A|[([] & J)|([] & Sw)]]]]];try (cbn[jump_byte exten
 exact(launch_outside_stack_effect op Launch Test).
 Qed.
 
-(* A return preserves all four properties. Only dispatch can break one. *)
+ 
 Definition paid_record_loss (head:S) cut C G:Prop:=
 creation_loss head msg bs tx fence first record_launch cut C G \/
 saved_loss bs tx msg fence first head (fun s t=>record_launch s t /\creation_links s) cut C G \/
@@ -9156,15 +10778,14 @@ saved_callers bs tx msg fence first s /\creation_links s) cut C G \/
 mark_loss head tx (fun s t=>record_launch s t /\located_target s msg bs /\
 saved_callers bs tx msg fence first s /\creation_links s) cut C G.
 
-(* The launcher proof can use all four facts at once, independently of
-   which fact was lost. Keep the actual handler return or exception. *)
+ 
 Local Abbreviation launch_facts:=(launcher_state bs tx msg fence first).
 Definition launch_head (start x:S):Prop:=
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo x /\
 banked_buffer_head start x /\joint_live bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first (dec_clock x).
 
 Definition launch_loss (start head:S) cut (C G:S->Prop):Prop:=
-exists x y,Qzf58.driver_prefix head x /\enters_loop frame_guard x=true /\
+exists x y,Qb4.driver_prefix head x /\enters_loop frame_guard x=true /\
 evaluate(frame_iteration,dec_clock x)=(None,y) /\enters_loop frame_guard y=true /\
 cut<=clock y /\clock y<clock x /\C x /\G x /\C y /\G y /\
 launch_head start x /\launch_head start y /\metered_head x /\Good x /\
@@ -9173,13 +10794,13 @@ readable_head bs tx msg fence first y /\~located_target y msg bs.
 
 Lemma launch_loss_at input ctxt s0 k lower (head:S) cut C G:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=cut ->mapped head ->reached Qz15.entry_call start driver head ->
-(forall en,reached Qz15.entry_call start begin_generic en ->cut<=clock en ->guest_arenas en) ->
-(forall x,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->cut<=clock x ->launch_head start x) ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+lower<=cut ->mapped head ->reached QG.entry_call start driver head ->
+(forall en,reached QG.entry_call start begin_generic en ->cut<=clock en ->guest_arenas en) ->
+(forall x,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->cut<=clock x ->launch_head start x) ->
 past_meter head cut ->
-(forall x,Qzf58.driver_prefix head x ->cut<clock x ->Good x) ->
-(forall x,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->
+(forall x,Qb4.driver_prefix head x ->cut<clock x ->Good x) ->
+(forall x,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->
 C x ->G x ->launch_head start x ->launch_facts (dec_clock x) ->launch_setup bs pl rows n bo arr tx log buf address msg fence first lo (dec_clock x) /\
 paid_setup bs pl rows n bo arr tx log buf address msg fence first lo (dec_clock x) /\
 creation_setup bs pl rows n bo arr tx log buf address msg fence first lo (dec_clock x) /\
@@ -9189,7 +10810,7 @@ launch_handler (dec_clock x) y (created_residual (dec_clock x) bs pl rows n bo a
 paid_record_loss head cut C G ->launch_loss start head cut C G.
 Proof.
 intros D start U P Floor M At Arena Past Credit Earlier Setup Loss.
-assert(Build:forall x y,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->
+assert(Build:forall x y,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->
 cut<=clock y ->clock y<clock x ->C x ->G x ->C y ->G y ->
 located_target (dec_clock x) msg bs ->remaining_links (dec_clock x) tx ->
@@ -9197,7 +10818,7 @@ saved_callers bs tx msg fence first (dec_clock x) ->creation_links(dec_clock x) 
 record_launch (dec_clock x) y ->~launch_facts y ->launch_loss start head cut C G).
 { intros x y Tr On Run Next Bound Less Cx Gx Cy Gy Loc Marks Saved Links Launch Bad.
 pose proof(Past x Tr On ltac:(lia))as Pre.
-pose proof(Past y (Qzf58.prefix_next head x y Tr On Run) Next Bound)as Post.
+pose proof(Past y (Qb4.prefix_next head x y Tr On Run) Next Bound)as Post.
 pose proof(Credit x Tr On ltac:(lia))as Meter.
 pose proof(Earlier x Tr ltac:(lia))as Packet.
 pose proof(reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head x Tr))as Loop.
@@ -9210,9 +10831,9 @@ pose proof(launch_handler_loss start (dec_clock x) y bs pl rows n bo arr tx log 
 (path_mapped _ _ _ _ M (buffer_prefix_reached head x Tr)) Launch (proj1 Post) Arenas
 (conj Loc(conj Marks(conj Saved Links))) Bad)as Handler.
 pose proof(Setup x Tr On ltac:(lia) Cx Gx Pre (conj Loc(conj Marks(conj Saved Links))))as(Ready & PaidReady & CreateReady & Bridge & Success).
-pose proof(Qz23f3.launch_switch x (dec_clock x) y bs pl rows n bo arr tx log buf address msg fence first lo
+pose proof(QbWl.launch_switch x (dec_clock x) y bs pl rows n bo arr tx log buf address msg fence first lo
 (path_mapped _ _ _ _ M (buffer_prefix_reached head x Tr)) Meter eq_refl
-(Qz121d.indexed_handles_frame (dec_clock y) y _ _ _ _ _ _ _ _ _ _ _ _ eq_refl (proj1(proj2(proj2 Post))))
+(QI3.indexed_handles_frame (dec_clock y) y _ _ _ _ _ _ _ _ _ _ _ _ eq_refl (proj1(proj2(proj2 Post))))
 Arenas Ready Handler)as Gap.
 pose proof(exclude_quiet_launch input ctxt s0 k (dec_clock x) y bs tx msg fence first D Iter Gap)as Rest.
 pose proof(paid_or_create_at start (dec_clock x) y bs pl rows n bo arr tx log buf address msg fence first lo
@@ -9246,20 +10867,20 @@ Qed.
 
 Lemma paid_mark_trace input ctxt s0 k sys lower bound head kb (G:S->Prop) dst x:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start driver head ->
-reached Qz15.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
+reached QG.entry_call start driver head ->
+reached QG.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
 reached(function_body guestFn_process_unchecked_system_transaction)sys driver head ->
 lower<=clock(snd(evaluate(function_body guestFn_process_unchecked_system_transaction,sys))) ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 past_meter head bound ->lower<=bound ->bound<clock x ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n(block_key_address bs)+64<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 gas_cell head msg 32=panSem.Word dst ->w2n dst+20<=w2n bs ->
 (forall ev,active_child head ev ->gas_cell head ev 112=panSem.Word msg) ->remaining_links head tx ->
 creation_links (dec_clock(initial_frames head)) ->
 saved_callers bs tx msg fence first (dec_clock(initial_frames head)) ->
-Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->
-(forall z,Qzf58.driver_prefix head z ->clock x<=clock z ->Layout start kb z /\G z) ->
-(forall z,Qzf58.driver_prefix head z ->clock x<=clock z ->Good z) ->
+Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall z,Qb4.driver_prefix head z ->clock x<=clock z ->Layout start kb z /\G z) ->
+(forall z,Qb4.driver_prefix head z ->clock x<=clock z ->Good z) ->
 (forall z,G z ->transaction_fields_after_record z tx) ->
 (forall v,G v ->message_warm_order v msg) ->
 w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
@@ -9270,7 +10891,7 @@ beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor 
 (forall v,G v ->record_storage_context (dec_clock v) bs pl rows n bo arr tx log buf address msg fence first) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->w2n kb+128<=w2n pl ->w2n pl+64<=w2n bs ->
 (forall p v,reached driver head p v ->FLOOKUP(globals v)evm_key_name=Some(ValWord kb)) ->mapped head ->
-(forall z,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
+(forall z,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo z /\banked_buffer_head start z /\
 joint_live bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first (dec_clock z)) ->
 ~readable_launcher bs tx msg fence first (dec_clock x) ->
@@ -9278,7 +10899,7 @@ storage_key_order bs tx ->paid_record_loss head (clock x) (Layout start kb) G /\
 readable_boundary bs tx msg fence first head (clock x).
 Proof.
 intros D start At Sys Route Time U P Credit LeBound Lt Sponge LogStart KeyGap JournalEnd To End HeadSlot SeedMarks CreationSeed SavedSeed Prefix On States Earlier Orders WarmOrd PlFence BoFence PopState Storage SP Nib Kpl PL StableKey M Past Fail StorageOrder.
-assert(Filter:forall z out,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
+assert(Filter:forall z out,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
 evaluate(frame_iteration,dec_clock z)=(None,out) ->remaining_links (dec_clock z) tx ->
 ((located_target (dec_clock z) msg bs /\~located_target out msg bs) \/mark_damage (dec_clock z) out tx) ->
 residual_call_damage (dec_clock z) out /\
@@ -9296,7 +10917,7 @@ pose proof(path_mapped _ _ _ _ M (buffer_prefix_reached head z Path))as MapZ.
 pose proof(separated_tick start bs pl rows n bo arr tx log buf address msg fence first lo z Sep)as Tick.
 pose proof(proj1(proj1(proj1 J)))as Rt.
 assert(M0:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(consumer_arenas start z frame_loop lower M0 (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
+pose proof(consumer_arenas start z frame_loop lower M0 (Qav.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
 assert(Buffer:forall e,active_child (dec_clock z) e ->placed_frame_buffer (dec_clock z) e).
 { intros e Active;destruct Bank as(ev & rec & tail & root & stack & Live & _ & _ & _ & _ & Buf & _).
 change(active_child z e)in Active;unfold active_child in Active;rewrite(proj1(proj1 Live))in Active;injection Active as <-;exact Buf. }
@@ -9328,7 +10949,7 @@ destruct Loss as[(Before & After)|Damage].
 D Iter MapZ Tick Rt Run Before After).
 - exact(damage_unpriced start (dec_clock z) out bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first buf address lo
 MapZ Tick Rt Run Damage). }
-assert(Restore:forall z,Qzf58.driver_prefix head z ->clock x<=clock z ->
+assert(Restore:forall z,Qb4.driver_prefix head z ->clock x<=clock z ->
 forall mid ep,state_frame mid=state_frame(dec_clock z) ->evaluate(epilogue_call,mid)=(None,ep) ->call_records mid ep tx msg).
 { intros z Path Bound mid ep Frame Epi.
 destruct(States z Path Bound)as((ws & item & items & _ & _ & _ & _ & _ & _ & prior & (rn & Data) & Base) & Gz).
@@ -9340,17 +10961,17 @@ assert(Live:beacon_live bs pl rows n bo arr tx log buf address msg fence first l
 exact(beacon_epilogue_records bs pl rows n bo arr tx log buf msg fence first address lo mid ep Mid
 (beacon_live_frame bs pl rows n bo arr tx log buf address msg fence first lo z mid Frame Live)
 LogStart JournalEnd ltac:(change(2701132496<=w2n bs)in Sponge;lia) Addr Epi). }
-assert(Boundary:forall z out,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
+assert(Boundary:forall z out,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
 evaluate(frame_iteration,dec_clock z)=(None,out) ->enters_loop frame_guard out=true ->clock x<=clock out ->
 remaining_record_damage (dec_clock z) out ->record_pop (dec_clock z) out tx msg bs \/record_launch (dec_clock z) out).
 { intros z out Path Guard Cut Run Next TimeOut.
-destruct(Past out (Qzf58.prefix_next head z out Path Guard Run) Next TimeOut)as(_ & _ & J).
+destruct(Past out (Qb4.prefix_next head z out Path Guard Run) Next TimeOut)as(_ & _ & J).
 apply(record_boundary (dec_clock z) out tx msg bs (path_mapped _ _ _ _ M (buffer_prefix_reached head z Path)) Run Next (Restore z Path Cut)).
 - destruct J as(_ & (ev & rec & aa & ak & Fr & Lo & Gap & Stack & _) & _).
 exists ev,rec;exact(conj Fr(conj Lo(conj Gap Stack))).
 - destruct(proj1(proj1(proj1 J)))as(hp & old & fresh & warm & Hp & _ & Cap & _ & T & F & A & B & _).
 exists hp;split;[exact Hp|split;[exact Cap|split;lia]]. }
-assert(BothLoss:forall z out,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
+assert(BothLoss:forall z out,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
 evaluate(frame_iteration,dec_clock z)=(None,out) ->enters_loop frame_guard out=true ->clock x<=clock out ->
 readable_launcher bs tx msg fence first (dec_clock z) ->
 ((saved_callers bs tx msg fence first (dec_clock z) /\
@@ -9374,14 +10995,14 @@ pose proof(reached_child _ _ _ _ _ _ SysLoop(while_body_run _ _ _ w Enter Pos Cl
 assert(M0:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
 refine(saved_finish_creation input ctxt s0 k lower sys head (dec_clock z) out
 bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address
-D M0 (Qz45f.declaration_base guestAst _ s0 D) Sys SysIter U P Time PL LogStart JournalEnd
+D M0 (Qav.declaration_base guestAst _ s0 D) Sys SysIter U P Time PL LogStart JournalEnd
 Output Array Height SP Nib (initialized_system_nibble_origin input ctxt s0 k sys driver head D Sys Route) StorageOrder
 (selected_buffer start z (dec_clock z) eq_refl ltac:(change(clock z-1<=clock z);lia) Bank)
 Located _).
 assert(Limit:w2n msg+176<=scratchStart).
 { destruct(proj1(proj1(proj1 J)))as(hp & old & fresh & warm & Hp & _ & Cap & _ & T & F & A & B & _);change(w2n hp<=scratchStart)in Cap;lia. }
 assert(Placed:driver_stack_placed out).
-{ destruct(Past out (Qzf58.prefix_next head z out Path Guard Run) Next TimeOut)
+{ destruct(Past out (Qb4.prefix_next head z out Path Guard Run) Next TimeOut)
 as(_ & _ & _ & (ev & rec & aa & ak & Fr & Lo & Gap & Stack & _) & _).
 exists ev,rec;exact(conj Fr(conj Lo(conj Gap Stack))). }
 destruct Loss as[(Saved & Lost)|Lost].
@@ -9394,7 +11015,7 @@ ltac:(change(2701132496<=w2n bs)in Sponge;lia) Addr PlFence BoFence Sep Bank J L
 split.
 2:{ intros z out Path Guard Bound Run Next TimeOut Live Lost.
 exact(BothLoss z out Path Guard Bound Run Next TimeOut Live (or_intror Lost)). }
-assert(AtLoss:forall z out,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
+assert(AtLoss:forall z out,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->
 evaluate(frame_iteration,dec_clock z)=(None,out) ->enters_loop frame_guard out=true ->clock x<=clock out ->
 located_target (dec_clock z) msg bs ->remaining_links (dec_clock z) tx ->saved_callers bs tx msg fence first (dec_clock z) ->
 creation_links (dec_clock z) ->
@@ -9432,7 +11053,7 @@ destruct(Past z Path Guard Bound)as(Sep & Bank & J).
 pose proof(separated_tick start bs pl rows n bo arr tx log buf address msg fence first lo z Sep)as Live.
 pose proof(reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head z Path))as Loop.
 assert(M0:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(consumer_arenas start z frame_loop lower M0 (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
+pose proof(consumer_arenas start z frame_loop lower M0 (Qav.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
 destruct(source_work_total statement_steps frame_iteration (dec_clock z))as(j & W).
 enough(Pending:saved_pending (dec_clock z) out j saved_destruct_left).
 { destruct(saved_boundary _ _ _ Pending)as[Finish|Launch];[|exact Launch].
@@ -9442,7 +11063,7 @@ destruct(frame_loop_enter z Guard)as(w & Enter & Pos & Cl).
 pose proof(reached_child _ _ _ _ _ _ Loop(while_body_run _ _ _ w Enter Pos Cl))as Iter.
 pose proof(reached_trans _ _ _ _ _ _ Route(buffer_prefix_reached head z Path))as SysLoop.
 pose proof(reached_child _ _ _ _ _ _ SysLoop(while_body_run _ _ _ w Enter Pos Cl))as SysIter.
-pose proof(Qzf58.prefix_next head z out Path Guard Run)as Follow.
+pose proof(Qb4.prefix_next head z out Path Guard Run)as Follow.
 pose proof(proj2(proj2(Past out Follow Next TimeOut)))as Jout.
 pose proof(storage_layout_frame start z (dec_clock z) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ LogStart JournalEnd eq_refl (proj1(States z Path Bound)))as LayoutZ.
 pose proof(selected_buffer start z (dec_clock z) eq_refl ltac:(change(clock z-1<=clock z);lia) Bank)as BankZ.
@@ -9487,7 +11108,7 @@ destruct(Past z Path Guard Bound)as(Sep & Bank & J).
 pose proof(separated_tick start bs pl rows n bo arr tx log buf address msg fence first lo z Sep)as Live.
 pose proof(reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head z Path))as Loop.
 assert(M0:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(consumer_arenas start z frame_loop lower M0 (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
+pose proof(consumer_arenas start z frame_loop lower M0 (Qav.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
 destruct(creation_after_short start (dec_clock z) out bs pl rows n bo arr tx log buf address msg fence first lo j
 (path_mapped _ _ _ _ M (buffer_prefix_reached head z Path))
 (separated_tick start bs pl rows n bo arr tx log buf address msg fence first lo z
@@ -9498,7 +11119,7 @@ pose proof(selected_buffer start z (dec_clock z) eq_refl ltac:(change(clock z-1<
 pose proof(reached_trans _ _ _ _ _ _ Route(buffer_prefix_reached head z Path))as SysLoop.
 pose proof(reached_child _ _ _ _ _ _ SysLoop(while_body_run _ _ _ w Enter Pos Cl))as SysIter.
 apply creation_boundary.
-pose proof(Qzf58.prefix_next head z out Path Guard Run)as Follow.
+pose proof(Qb4.prefix_next head z out Path Guard Run)as Follow.
 pose proof(proj2(proj2(Past out Follow Next TimeOut)))as Jout.
 pose proof(storage_layout_frame start z (dec_clock z) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ LogStart JournalEnd eq_refl (proj1(States z Path Bound)))as LayoutZ.
 pose proof(proj2(States z Path Bound))as Gz.
@@ -9535,10 +11156,9 @@ exact(AtLoss z out Path Guard Bound Run Next TimeOut Loc Marks Saved Matched (fu
 exact(conj Loc(conj (mark_links_data x (dec_clock x) tx eq_refl eq_refl eq_refl Links)(conj Saved Matched))).
 Qed.
 
-(* For a post-CREATE loss, the failing handler itself must lose the
-   readable packet, even when the dispatcher catches its exception. *)
+ 
 Definition readable_launch_failure (start head:S) hi cut:Prop:=
-exists x y,Qzf58.driver_prefix head x /\enters_loop frame_guard x=true /\
+exists x y,Qb4.driver_prefix head x /\enters_loop frame_guard x=true /\
 evaluate(frame_iteration,dec_clock x)=(None,y) /\enters_loop frame_guard y=true /\
 cut<=clock y /\clock y<clock x /\clock x<=hi /\
 launch_head start x /\launch_head start y /\
@@ -9548,22 +11168,22 @@ launch_handler (dec_clock x) y (readable_creation_only bs tx msg fence first).
 Lemma readable_launch_at input ctxt s0 k sys lower kb head hi cut:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys driver head ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys driver head ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
-(forall en,reached Qz15.entry_call start frame_loop en ->cut<=clock en ->guest_arenas en) ->
+(forall en,reached QG.entry_call start frame_loop en ->cut<=clock en ->guest_arenas en) ->
 past_meter head cut ->
-(forall z,Qzf58.driver_prefix head z ->cut<clock z ->
+(forall z,Qb4.driver_prefix head z ->cut<clock z ->
 transaction_fields_after_record z tx /\
 log_ready z bs tx msg fence first /\Layout start kb z) ->
-(forall z,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->cut<=clock z ->launch_head start z) ->
+(forall z,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->cut<=clock z ->launch_head start z) ->
 readable_writer_loss bs tx msg fence first head hi cut ->readable_launch_failure start head hi cut.
 Proof.
 intros D start main Sys Route U P Time Floor Before After Key Arena Credit Earlier Past (x & y & pc & op & u & Path & On & Run & Next & Low & Less & High & Old & Bad &
 Pc & Fetch & Site & Call & End & Long & Bytes).
 pose proof(Past x Path On ltac:(lia))as Pre.
-pose proof(Past y (Qzf58.prefix_next head x y Path On Run) Next Low)as Post.
+pose proof(Past y (Qb4.prefix_next head x y Path On Run) Next Low)as Post.
 exists x,y;refine(conj Path(conj On(conj Run(conj Next(conj Low(conj Less(conj High
 (conj Pre(conj Post(conj Old(conj Bad _))))))))))).
 refine(readable_paid_step input ctxt s0 k sys head cut lower bs pl rows n bo arr tx log buf address msg fence first lo kb x y
@@ -9577,23 +11197,23 @@ Qed.
 
 Lemma paid_launch_between input ctxt s0 k sys lower kb head x C G:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-reached Qz15.entry_call start driver head ->w2n sponge_frontier<=w2n bs ->
-(forall en,reached Qz15.entry_call start frame_loop en ->clock x<=clock en ->guest_arenas en) ->past_meter head (clock x) ->
-Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->
+reached QG.entry_call start driver head ->w2n sponge_frontier<=w2n bs ->
+(forall en,reached QG.entry_call start frame_loop en ->clock x<=clock en ->guest_arenas en) ->past_meter head (clock x) ->
+Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->
 ~readable_launcher bs tx msg fence first (dec_clock x) ->
 mapped head ->readable_boundary bs tx msg fence first head (clock x) ->
-(forall z,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->launch_head start z) ->
-reached Qz15.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
+(forall z,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->clock x<=clock z ->launch_head start z) ->
+reached QG.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
 reached(function_body guestFn_process_unchecked_system_transaction)sys driver head ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(function_body guestFn_process_unchecked_system_transaction,sys))) ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
 w2n kb+128<=w2n pl ->w2n pl+64<=w2n bs ->
 (forall p v,reached driver head p v ->FLOOKUP(globals v)evm_key_name=Some(ValWord kb)) ->
-(forall z,Qzf58.driver_prefix head z ->clock x<clock z ->
+(forall z,Qb4.driver_prefix head z ->clock x<clock z ->
 transaction_fields_after_record z tx /\log_ready z bs tx msg fence first /\Layout start kb z) ->
 w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->
-(forall z,Qzf58.driver_prefix head z ->clock x<clock z ->
+(forall z,Qb4.driver_prefix head z ->clock x<clock z ->
 message_warm_order z msg /\record_storage_context (dec_clock z) bs pl rows n bo arr tx log buf address msg fence first) ->
 launch_loss start head (clock x) C G ->storage_key_order bs tx ->False.
 Proof.
@@ -9609,19 +11229,19 @@ refine(writer_loss_at bs tx msg fence first input ctxt s0 k sys head (clock x) (
 D Sys Route U P Time Sponge Before After Key Arena MeterPast Past Kpl PL Stable Earlier SP Nib Storage _).
 refine(dispatch_loss_at bs tx msg fence first head (clock out) (clock x) Map Boundary input ctxt s0 k pl rows n bo arr log buf address lo D Root Sponge Arena MeterPast Past _).
 refine(readable_loss_between bs tx msg fence first head out x
-(Qzf58.prefix_next head z out Pz Guard Run) Path Bound On Ready _).
+(Qb4.prefix_next head z out Pz Guard Run) Path Bound On Ready _).
 exact Fail.
 Qed.
 
 Definition cleanup_packet_loss (head:S) cut (C G:S->Prop):Prop:=
-exists x y j,Qzf58.driver_prefix head x /\enters_loop frame_guard x=true /\
+exists x y j,Qb4.driver_prefix head x /\enters_loop frame_guard x=true /\
 evaluate(frame_iteration,dec_clock x)=(None,y) /\enters_loop frame_guard y=true /\
 cut<=clock y /\C x /\G x /\C y /\G y /\packet_loss_shape y /\Good(dec_clock x) /\~Good y /\
 source_work statement_steps frame_iteration(dec_clock x)=Some j /\
 cleanup_step(dec_clock x)y j /\readable_launcher bs tx msg fence first x.
 
 Definition log_loss_between (head:S) cut (C G:S->Prop)(R:S->word 8->Prop):Prop:=
-exists x y j,Qzf58.driver_prefix head x /\enters_loop frame_guard x=true /\
+exists x y j,Qb4.driver_prefix head x /\enters_loop frame_guard x=true /\
 evaluate(frame_iteration,dec_clock x)=(None,y) /\enters_loop frame_guard y=true /\
 cut<=clock y /\C x /\G x /\C y /\G y /\packet_loss_shape y /\Good(dec_clock x) /\~Good y /\
 source_work statement_steps frame_iteration(dec_clock x)=Some j /\
@@ -9638,18 +11258,18 @@ w2n b<>85 /\ w2n b<>84 /\ w2n b<>71 /\ (w2n b<>244 /\w2n b<>250) /\
 
 Lemma loss_between input ctxt s0 k sys head lower bound cut final kb (G:S->Prop) R dst:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-reached Qz15.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
+reached QG.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
 reached(function_body guestFn_process_unchecked_system_transaction)sys driver head ->
 lower<=clock(snd(evaluate(function_body guestFn_process_unchecked_system_transaction,sys))) ->
 w2n sponge_frontier<=w2n bs ->w2n(block_key_address bs)+64<=w2n log ->
-reached Qz15.entry_call start driver head ->lower<=bound ->bound<cut ->final<=cut ->past_meter head bound ->
+reached QG.entry_call start driver head ->lower<=bound ->bound<cut ->final<=cut ->past_meter head bound ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-(forall x,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->bound<clock x ->
+(forall x,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->bound<clock x ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo x /\banked_buffer_head start x /\
 joint_live bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first (dec_clock x)) ->
-(forall x,Qzf58.driver_prefix head x ->cut<=clock x ->Layout start kb x /\G x) ->
-(forall x,Qzf58.driver_prefix head x ->cut<clock x ->Good x) ->
+(forall x,Qb4.driver_prefix head x ->cut<=clock x ->Layout start kb x /\G x) ->
+(forall x,Qb4.driver_prefix head x ->cut<clock x ->Good x) ->
 (forall x,G x ->transaction_fields_after_record x tx) ->
 (forall v,G v ->message_warm_order v msg) ->
 w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
@@ -9666,7 +11286,7 @@ creation_links (dec_clock(initial_frames head)) ->
 saved_callers bs tx msg fence first (dec_clock(initial_frames head)) ->
 storage_key_order bs tx ->
 log_remaining bs pl rows n bo arr tx log buf address msg fence first lo head cut (Layout start kb) R ->
-(forall z,Qzf58.driver_prefix head z ->enters_loop frame_guard z=true ->cut<clock z ->
+(forall z,Qb4.driver_prefix head z ->enters_loop frame_guard z=true ->cut<clock z ->
 readable_launcher bs tx msg fence first z) /\
 log_loss_between head final (Layout start kb) G R.
 Proof.
@@ -9674,16 +11294,16 @@ intros D start U P Sys Path Time Sponge KeyGap At LeBound EarlyClock Bound Credi
 pose proof(evaluate_clock _ _ _ _ Iter)as Le;change(clock y<=clock x-1)in Le.
 pose proof(proj2(States x Trace ltac:(lia)))as Gx.
 assert(TxOrder:transaction_fields_after_record (dec_clock x) tx)by exact(Orders x Gx).
-destruct(States y (Qzf58.prefix_next head x y Trace On Iter) End)as(Cy & Gy).
+destruct(States y (Qb4.prefix_next head x y Trace On Iter) End)as(Cy & Gy).
 pose proof(loss_shape bs pl rows n bo arr tx log buf address msg fence first lo start y kb Cy Bad)as Shape.
 assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(declaration_domain guestAst _ s0 D)]).
-assert(Ready:forall pre,Qzf58.driver_prefix head pre ->enters_loop frame_guard pre=true ->cut<clock pre ->readable_launcher bs tx msg fence first (dec_clock pre)).
+assert(Ready:forall pre,Qb4.driver_prefix head pre ->enters_loop frame_guard pre=true ->cut<clock pre ->readable_launcher bs tx msg fence first (dec_clock pre)).
 { intros pre TracePre OnPre CutPre;apply NNPP;intro Paid.
 destruct(paid_mark_trace input ctxt s0 k sys lower bound head kb G dst pre D At Sys Path Time U P Credit LeBound ltac:(lia) Sponge Before KeyGap After ToDst DstEnd HeadSlot SeedMarks CreationSeed SavedSeed TracePre OnPre
 (fun z Pz BoundZ=>States z Pz ltac:(lia)) (fun z Pz BoundZ=>Earlier z Pz ltac:(lia)) Orders WarmOrd PlFence BoFence PopState Storage SP Nib Kpl PL StableKey (path_mapped _ _ _ _ M At)
 (fun z Pz GuardZ BoundZ=>Past z Pz GuardZ ltac:(lia)) Paid Order)as(TraceLoss & Boundary).
 refine(paid_launch_between input ctxt s0 k sys lower kb head pre (Layout start kb) G D At Sponge
-(fun en PathEn BoundEn=>consumer_arenas start en frame_loop lower M (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl PathEn ltac:(lia))
+(fun en PathEn BoundEn=>consumer_arenas start en frame_loop lower M (Qav.declaration_base guestAst _ s0 D) U P eq_refl PathEn ltac:(lia))
 (fun z Pz GuardZ BoundZ=>Credit z Pz GuardZ ltac:(lia)) TracePre OnPre Paid (path_mapped _ _ _ _ M At) Boundary
 (fun z Pz GuardZ BoundZ=>Past z Pz GuardZ ltac:(lia)) Sys Path U P Time Before After KeyGap Kpl PL StableKey
 (fun z Pz BoundZ=>conj (Orders z (proj2(States z Pz ltac:(lia))))
@@ -9702,19 +11322,19 @@ pose proof(reached_child _ _ _ _ _ _ SL(while_body_run _ _ _ wz EnterZ PosZ ClZ)
 split.
 + exact(reached_launch_setup bs pl rows n bo arr tx log buf address msg fence first lo
 input ctxt s0 k sys lower z kb D U P Sys SI Time Sponge KeyGap Before After
-(consumer_arenas start z frame_loop lower M (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl
+(consumer_arenas start z frame_loop lower M (Qav.declaration_base guestAst _ s0 D) U P eq_refl
 (reached_trans _ _ _ _ _ _ Sys SL) ltac:(lia)) LayoutZ Separated Banked JointZ (Orders z Gz) OldZ
 (proj1(proj1(Earlier z Pz ltac:(lia))))).
 + split.
 * exact(reached_paid_setup bs pl rows n bo arr tx log buf address msg fence first lo
 input ctxt s0 k sys lower z kb D U P Sys SI Time Sponge KeyGap Before After
-(consumer_arenas start z frame_loop lower M (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl
+(consumer_arenas start z frame_loop lower M (Qav.declaration_base guestAst _ s0 D) U P eq_refl
 (reached_trans _ _ _ _ _ _ Sys SL) ltac:(lia)) LayoutZ Separated Banked JointZ (Orders z Gz) OldZ
 (proj1(proj1(Earlier z Pz ltac:(lia)))) (fun h Eq=>proj1(meter_ranges z h (Credit z Pz GuardZ ltac:(lia)) Eq))).
 * split.
 -- exact(reached_creation_setup bs pl rows n bo arr tx log buf address msg fence first lo
 input ctxt s0 k sys lower z kb D U P Sys SI Time Sponge KeyGap Before After
-(consumer_arenas start z frame_loop lower M (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl
+(consumer_arenas start z frame_loop lower M (Qav.declaration_base guestAst _ s0 D) U P eq_refl
 (reached_trans _ _ _ _ _ _ Sys SL) ltac:(lia)) LayoutZ Separated Banked JointZ (Orders z Gz) OldZ
 (proj1(proj1(Earlier z Pz ltac:(lia))))).
 -- split.
@@ -9735,9 +11355,9 @@ destruct Rest as(W & [Clean|(NC & pc & b & Pc & Fetch & Other)]);split;try exact
 { left;split;[exact Clean|exact(readable_same bs tx msg fence first (dec_clock x) x eq_refl ReadyAtLoss)]. }
 exists pc,b;split;[exact Pc|split;[exact Fetch|split;[exact Other|]]].
 
-assert(Loop:reached Qz15.entry_call start frame_loop x)by exact(reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head x Trace)).
+assert(Loop:reached QG.entry_call start frame_loop x)by exact(reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head x Trace)).
 destruct(frame_loop_enter x On)as(w & Guard & Pos & Cl).
-assert(ReachedIter:reached Qz15.entry_call start frame_iteration(dec_clock x))by exact(reached_child _ _ _ _ _ _ Loop(while_body_run _ _ _ w Guard Pos Cl)).
+assert(ReachedIter:reached QG.entry_call start frame_iteration(dec_clock x))by exact(reached_child _ _ _ _ _ _ Loop(while_body_run _ _ _ w Guard Pos Cl)).
 pose proof(path_mapped _ _ _ _ M ReachedIter)as Mx.
 pose proof(reached_iteration_dispatch _ _ _ _ j pc(proj1 Mx)ReachedIter Iter W NC Pc)as Site.
 
@@ -9746,7 +11366,7 @@ rewrite Pc in P0;injection P0 as <-.
 pose proof(reached_iteration_dispatch _ _ _ _ j pc(proj1 Mx)(reached_root _ _) Iter W NC Pc)as LocalSite.
 pose proof(reached_subrun_clock _ _ _ _ _ _ _ _ LocalSite Iter Call)as Tick.
 destruct(Past x Trace On ltac:(lia))as(Sep0 & (e0 & bankrec & t0 & b0 & st0 & Bank & _ & _ & _ & _ & Buf & _) & Joint).
-pose proof(consumer_arenas start x frame_loop lower M (Qz45f.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
+pose proof(consumer_arenas start x frame_loop lower M (Qav.declaration_base guestAst _ s0 D) U P eq_refl Loop ltac:(lia))as Arena.
 pose proof(separated_tick start bs pl rows n bo arr tx log buf address msg fence first lo x Sep0)as Sep.
 destruct Sep as((((ev & rec & tail & root & stack & Live & Nest & Spill & _) & X) & CR) & Owned & _).
 pose proof(proj1 Live)as(Ev & Cur & _).
@@ -9820,7 +11440,7 @@ destruct(Storage x Gx)as(_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & AddressBound).
 destruct(PopState x Gx)as(cell & dir & floor & packet & stop & Len & Fit & LimitStop & Out & Arr & Low & State).
 refine(log_head_frame bs pl rows n bo arr tx log buf address msg fence first lo u y Last _).
 exact(readable_sstore_log input ctxt s0 k lower sys head en u bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l
-D M (Qz45f.declaration_base guestAst _ s0 D) U P Sys (reached_trans _ _ _ _ _ _ SysIter LocalSite) Time
+D M (Qav.declaration_base guestAst _ s0 D) U P Sys (reached_trans _ _ _ _ _ _ SysIter LocalSite) Time
 Nest (xinv_data(dec_clock x)en root stack ev rec tail l Nest eq_refl eq_refl Xs)
 (reserved_chain_mg(dec_clock x)en _ _ _ _ _ _ eq_refl eq_refl eq_refl eq_refl (CR ev rec tail(conj Ev(conj Cur Spill))))
 (proj1(meter_ranges x en (Credit x Trace On ltac:(lia)) eq_refl))
@@ -9839,7 +11459,7 @@ unfold w2w in Fetch;rewrite Kind in Fetch.
 destruct(PopState x Gx)as(cell & dir & floor & packet & stop & _ & _ & _ & Out & Arr & Low & State).
 refine(log_head_frame bs pl rows n bo arr tx log buf address msg fence first lo u y Last _).
 exact(readable_sload_log input ctxt s0 k lower sys head en u bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address lo kb root stack ev rec tail l
-D M (Qz45f.declaration_base guestAst _ s0 D) U P Sys (reached_trans _ _ _ _ _ _ SysIter LocalSite) Time
+D M (Qav.declaration_base guestAst _ s0 D) U P Sys (reached_trans _ _ _ _ _ _ SysIter LocalSite) Time
 Nest (xinv_data(dec_clock x)en root stack ev rec tail l Nest eq_refl eq_refl Xs)
 (reserved_chain_mg(dec_clock x)en _ _ _ _ _ _ eq_refl eq_refl eq_refl eq_refl (CR ev rec tail(conj Ev(conj Cur Spill))))
 (proj1(meter_ranges x en (Credit x Trace On ltac:(lia)) eq_refl))
@@ -9933,7 +11553,7 @@ pose proof(readable_paid_missing (dec_clock x) bs pl rows n bo arr tx log buf ad
 input ctxt s0 k lower _ u kb _ h pre t r ev D U P Site Call ltac:(lia) Local K Mh Fr Eh LayoutTick Exec Ok Tr)as LostRows.
 destruct(creation_site (dec_clock x) ev rec 112 Fr Gap (proj1 Xs) eq_refl)as(K0 & Hand & Unt & Lev & Cell).
 assert(Cls:copy_clear ev rec (ev+n2w 112)%w).
-{ refine(conj K0(conj Unt(conj Lev _)));split;intro Eq;apply Qzb4.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;lia. }
+{ refine(conj K0(conj Unt(conj Lev _)));split;intro Eq;apply Qa6.offset_equal in Eq;change(dimword 64)with 18446744073709551616 in *;lia. }
 pose proof(proj1(proj1 Ok rec _ Fr Gap Cls Hand Cell))as Pass.
 split;[exact Missing|intros Links Key];apply NoAlive;apply(Sender (conj Ix(conj TxOrder Links)) Key);apply Get;apply Accounts;apply Reduce.
 refine(paid_loss (dec_clock x) bs pl rows n bo arr tx log buf address msg fence first lo
@@ -9966,9 +11586,9 @@ refine(quiet_loss_dispatch input ctxt s0 k (frame_call_state(before_selection(de
 Ev Fr Gap (ex_intro _ top(conj Top TR)) Kind Site Mx Fetch Call W' Last Shape Reject Catch).
 Qed.
 End LogCases.
-End Qz25d7.
+End Qcbr.
 
-Module Qz25d8.
+Module QaCR.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9977,8 +11597,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz2231 Qz20d0 Qz25d7 Qz21d1 Qz21ce Qz207e Qz1f71 Qzd77 Qz206 Qz207 Qz13d6 Qz1ae7 Qzf58 Qz70 Qz1e Qzfa Qz2ef Qzf.
-Import Qz244b.
+Import Qa3a QFS Qcbr Qapu QS1 QBX QgR Qas Qbf QbM QeE QpV Qb4 QbB QQ QbO Qab QN.
+Import QVJ.
 Open Scope N_scope.
 Import Parameters.
 Import SourceSemantics.
@@ -9997,7 +11617,7 @@ banked_buffer_head start x /\
 joint_live bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first (dec_clock x).
 
 Definition child_packet_loss (start head:S) cut (C G:S->Prop):Prop:=
-exists x y,Qzf58.driver_prefix head x /\enters_loop frame_guard x=true /\
+exists x y,Qb4.driver_prefix head x /\enters_loop frame_guard x=true /\
 evaluate(frame_iteration,dec_clock x)=(None,y) /\enters_loop frame_guard y=true /\
 cut<=clock y /\C x /\G x /\C y /\G y /\packet_loss_shape y /\Good(dec_clock x) /\~Good y /\
 packet_boundary start x /\packet_boundary start y /\readable_launcher bs tx msg fence first x /\child_cleanup (dec_clock x) y.
@@ -10012,14 +11632,14 @@ pose proof(evaluate_clock _ _ _ _ Iter)as Le;change(clock y<=clock x-1)in Le.
 pose proof(path_mapped _ _ _ _ M(buffer_prefix_reached head x Trace))as Mx.
 exists x,y;do 12 (split;[assumption|]).
 split;[exact(Prior x Trace On ltac:(lia))|].
-split;[exact(Prior y (Qzf58.prefix_next head x y Trace On Iter) Next ltac:(lia))|].
+split;[exact(Prior y (Qb4.prefix_next head x y Trace On Iter) Next ltac:(lia))|].
 split;[exact Ready|].
 exact(continuing_cleanup (dec_clock x) y j Mx Iter Next Clean).
 Qed.
 End LogCases.
-End Qz25d8.
+End QaCR.
 
-Module Qz25d9.
+Module QbfQ.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -10035,7 +11655,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz1cd5 Qz1f6f Qz21cb Qz1a82 Qz12c Qz96 Qz136 Qz1b20 Qzd9f Qz497 Qza0 Qz1ba7 Qzf Qz9b.
+Import QcA QaTQ QbhK QmN QY QZ Qaq Qip QaK QIf Qac Qhl QN Qae.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -10074,9 +11694,9 @@ rewrite <-High by lia;apply NNPP;intro Wide;apply Tiny.
 intros e Ev g d P Data;unfold active_child in Active,Ev;rewrite Active in Ev;injection Ev as <-.
 rewrite L in P;injection P as <-;exact Wide.
 Qed.
-End Qz25d9.
+End QbfQ.
 
-Module Qz25da.
+Module QaJ0.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10084,12 +11704,12 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import HostMemory.
-Import Qz231f Qz21e3 Qz2233 Qz2327 Qz1f5e Qz1c59 Qz20d3 Qzf1f Qza0 Qz36a Qz352 Qz12c Qz111c Qz774 Qz2df Qzf58 Qz206 Qz70 Qz207 Qzd9f.
+Import QNy Q8Y QaWI QcyI QNd Qte QSs Qc6 Qac Qdm QbD QY Qpk Qv4 QdL Qb4 Qbf QbB QbM QaK.
 Open Scope N_scope.
 Local Opaque evaluate.
 Local Abbreviation S:=(state 64 HostMemory.HostMemory).
 
-Import Qz2328 Qz25d9.
+Import Qapv QbfQ.
 
 Definition suspended_clear (x:S) msg:Prop:=
 forall rec parent,parked_edge x rec parent ->~suspended_loss x parent msg.
@@ -10107,17 +11727,16 @@ injection Eq as ->;exfalso;exact Edge.
 Qed.
 
 
-(* The first damage to a suspended caller predates the cleanup that
-   observed it. Both endpoints still satisfy the active packet invariant. *)
+ 
 Definition suspended_transition head msg (cut:N) (Valid:S->Prop):Prop:=
-exists a b r p,Qzf58.driver_prefix head a /\enters_loop frame_guard a=true /\
+exists a b r p,Qb4.driver_prefix head a /\enters_loop frame_guard a=true /\
 evaluate(frame_iteration,dec_clock a)=(None,b) /\enters_loop frame_guard b=true /\
 cut<clock b /\Valid a /\Valid b /\suspended_clear a msg /\parked_edge b r p /\suspended_loss b p msg.
 
 Lemma suspended_history head msg cut (Valid:S->Prop) n:
 reflected_potential 1 head=Some n ->
-(forall x,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->Valid x) ->
-forall x,Qzf58.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->
+(forall x,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->Valid x) ->
+forall x,Qb4.driver_prefix head x ->enters_loop frame_guard x=true ->cut<clock x ->
 ~suspended_clear x msg ->suspended_transition head msg cut Valid.
 Proof.
 intros Meter Prior x Trace;induction Trace as[|a b P IH On Iter];intros Next After Bad.
@@ -10129,12 +11748,12 @@ destruct(classic(suspended_clear a msg))as[Clear|Lost].
 destruct Fail as(r & p & Edge & Loss).
 exists a,b,r,p;refine(conj P(conj On(conj Iter(conj Next(conj After(conj _ (conj _ (conj Clear(conj Edge Loss))))))))).
 * exact(Prior a P On ltac:(lia)).
-* exact(Prior b (Qzf58.prefix_next head a b P On Iter) Next After).
+* exact(Prior b (Qb4.prefix_next head a b P On Iter) Next After).
 + exact(IH On ltac:(lia) Lost).
 Qed.
-End Qz25da.
+End QaJ0.
 
-Module Qz25db.
+Module QaJo.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -10142,13 +11761,13 @@ Import finite_map.
 Import panSem.
 Import HostMemory.
 Import Parameters.
-Import Qzf76 Qz22cc Qz20d3 Qz2448 Qz1a70 Qz2328 Qz2329 Qz231f Qz23a2 Qzf1f Qz12c Qz96 Qz1b20 Qz36a Qz3c6 Qz13b8 Qz1c59 Qza0 Qz769 Qz352 Qz122e Qz1b1f.
+Import QmQ QjH QSs Qjm Qdd Qapv Qa1Y QNy QaBh Qc6 QY QZ Qip Qdm QaG QcW Qte Qac QbE QbD Qr0 Ql3.
 Open Scope N_scope.
 Local Abbreviation S:=(state 64 HostMemory.HostMemory).
 
 
-Import Qz1cd5 Qz21cc Qz21cb Qz2117 Qz1f6b Qz1f55 Qz1f6e Qz1ba7 Qzf20 Qza12 Qz1a0.
-Import Qz255a Qz244a Qz25da Qz25d9 Qz207c.
+Import QcA Qh6 QbhK QaSW QF6 Q8F QyY Qhl QaQ Qar Qad.
+Import QbCV Qa8P QaJ0 QbfQ QauH.
 
 Theorem suspended_carry (s t:S) ev top tail root stack r p bs pl tx msg fence first hp ws item next:
 current_chain s ev top tail ->nested_frames root stack ((ev,top)::tail) ->tail_full s tail ->
@@ -10182,7 +11801,7 @@ rewrite High in L by lia;rewrite V in L;injection L as <-.
 rewrite High in Tiny by lia;apply(Clear r p Park);right;exists v;auto.
 Qed.
 
-Import Qz1cb4 Qzd9f.
+Import QMK QaK.
 
 Definition cache_step (s t:S) pl bs msg:Prop:=
 exists hp ws item next,heap_ptr_at s hp /\live_cache s ws item /\cache_locations pl bs msg item /\
@@ -10207,9 +11826,9 @@ destruct(Full e top tail Cs)as((_ & _ & (_ & Tf & _) & _) & _).
 exact(suspended_carry s t e top tail root stack r p bs pl tx msg fence first hp ws item next Cs N Tf Edge Hi
 (Chain e top tail Cs) Read Clear Ptr Live Loc Carry New Loss).
 Qed.
-End Qz25db.
+End QaJo.
 
-Module Qz25dc.
+Module QdlX.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10219,14 +11838,14 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 Import panLang.
-Import Qzd80 Qzef2 Qzeec Qz505 Qz21dd Qz2266 Qz21e0 Qz1f2f Qz1d9b Qz1d8a Qz1f2d Qz1d89 Qz1db0 Qz230a Qz2496 Qz1f2c Qz1db3 Qz1f50 Qz1db2 Qzd77 Qz12c Qzd Qz1c13 Qz258 Qz170c Qz1a9c Qz96 Qz136 Qz1ccc Qz169f Qzd6c Qz483 Qz1c07 Qz1033 Qz1e Qze13 Qz1bf6 Qz959 Qz1ac2 Qz2ef Qzd78 Qz95a Qz1257 Qz1d0 Qza1 Qz1248 Qz2495 Qz1967 Qz1e3 Qz1a68 Qzf20 Qzf Qz819 Qz13c1 Qz1029 Qz15 Qz13fe Qz1b2b Qza01 Qz84f Qz1a0 Qz9b.
+Import Qaw Qhp QdV Qbp QlL QaVA QK8 Qa4u QJf QVz QaO4 QEV Qan6 QaP0 Qczb Qbo4 QaEs Qa1U QaRM Qas QY QT QQm QaW Qvo QpG QZ Qaq QKO Qlb QaE Qa4 QlI Qls QQ Qa7 QPe QeK Qye Qab Qbd QeM Qg9 QJ Qag Qmg Qca2 QaL0 Qaa QqI QaQ QN Qam Qqy Qa9 QG Qw3 Qqt Qaz Qbv Qad Qae.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 Theorem tstore_watch {F}(start h t:state 64 F) bs pl rows n bo arr tx floor log kbuf address buf msg fence first lo L ev rec kb r addr:
 let builder:=BuilderKeyBuffer buf in
 let Q:=fun x=>floored_rows x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L in
-mapped start ->reached Qz15.entry_call start(function_body guestFn_op_tstore)h ->
+mapped start ->reached QG.entry_call start(function_body guestFn_op_tstore)h ->
 rfq h bs pl rows n bo arr tx log builder msg fence first(tstore_side ev kb) ->
 FLOOKUP(globals h)(strlit "ev")=Some(ValWord ev) ->frame_record ev ->w2n rec+104<=w2n ev ->
 FLOOKUP(globals h)(strlit "evm_key_buf")=Some(ValWord kb) ->88<=w2n kb ->w2n kb+32<=w2n bs ->
@@ -10332,12 +11951,12 @@ pose proof(high_cell_step x z ev rec addr _ Fr Gap (proj1(proj2(proj2 Clear))) C
 (executing_stack_high_keys x z ev rec Fr Gap (transient_frame_keys x z args b ls rt o C En Body) High (proj1 Current)) High)as End.
 assert(Quiet:evm_quiet_fn(strlit "set_transient_storage")=true)by(vm_compute;reflexivity).
 destruct(quiet_call_finishes_as_return _ _ _ _ _ _ _ _ C Quiet En Body Flow)as(ret & ->).
-pose proof(Qz13c1.entry_sok _ _ _ _ _ _ C En)as So.
-pose proof(Qz169f.lookup_body _ _ _ _ _ _ _ _ _ C En st_lookup)as ->.
+pose proof(Qqy.entry_sok _ _ _ _ _ _ C En)as So.
+pose proof(Qlb.lookup_body _ _ _ _ _ _ _ _ _ C En st_lookup)as ->.
 set(en:=set_locals ls(dec_clock x))in *.
 pose proof(reached_trans _ _ _ _ _ _ Site(lreach_reached _ _ _ _ At))as Hit.
 destruct(transient_rows start en z bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L ret
-M0 (reached_child _ _ _ _ _ _ Hit(Qz1257.call_child _ _ _ _ _ _ _ Here En))
+M0 (reached_child _ _ _ _ _ _ Hit(Qg9.call_child _ _ _ _ _ _ _ Here En))
 Order KeyGap After ltac:(rewrite G;exact Sk) (fun tab F0=>Floor tab(eq_trans(eq_sym(Slot (tx+n2w 64)%w (tstore_record_word bs pl rows n bo arr tx log builder fence first kb _ Kgap Before KeyGap After TxEnd (or_introl Adr))))F0)) So
 (rows_frame_step x en bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L Before After eq_refl Rx) Body)as(Rz & PairEn & Keep).
 split;[exact Rz|split].
@@ -10345,16 +11964,16 @@ split;[exact Rz|split].
 refine(regions_compose x en z _ _ _ _ _ _ _).
 { intros owns Rt;exists owns;split;[exact(beacon_runtime_frame_only x en _ _ _ _ _ owns eq_refl Rt)|auto]. }
 exact(transient_regions start en z bs pl rows n bo arr tx floor log kbuf address buf msg fence first lo L ret
-M0 (reached_child _ _ _ _ _ _ Hit(Qz1257.call_child _ _ _ _ _ _ _ Here En))
+M0 (reached_child _ _ _ _ _ _ Hit(Qg9.call_child _ _ _ _ _ _ _ Here En))
 Order KeyGap After ltac:(rewrite G;exact Sk) So
 (rows_frame_step x en bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L Before After eq_refl Rx) Body).
 + split;[|exact End].
 intros i Hi;pose proof Hi as(_ & KeyAway & Away & b0 & len & Rg & Cell).
 exact(eq_trans(Keep b0 len i Rg Cell Away KeyAway)(Slot i Hi)).
 Qed.
-End Qz25dc.
+End QdlX.
 
-Module Qz25dd.
+Module Qbpo.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10365,7 +11984,7 @@ Import panSem panProps.
 Import Ast.
 Import Parameters.
 Import SourceSemantics.
-Import Qz21dd Qz21df Qz1cd1 Qz1cd5 Qz1f0e Qz1f0d Qz1cdf Qz21e0 Qz1f5c Qz2118 Qz1f0f Qz1d89 Qz1f5d Qz218f Qz1f50 Qz25dc Qzd77 Qz12c Qzd Qz257 Qzb Qz1622 Qz2e8 Qz362 Qz1710 Qz171b Qz1717 Qz1715 Qz170c Qz1716 Qz1a9c Qz200 Qz136 Qz171a Qz1bc3 Qzd6c Qz1624 Qz483 Qz1c07 Qz1e Qzfa Qz1ac2 Qz2ef Qz7ca Qzeb Qzf0e Qz1dd Qz9ab Qz1d0 Qza0 Qza1 Qz13fd Qz1930 Qz1e3 Qz1623 Qzf Qz1ced Qze74 Qz15 Qz6f Qz848 Qzee5 Qz1a0 Qz118b.
+Import QlL Qano Qiq QcA QQY Q1j QkH QK8 QhR Qu2 Qazz QEV Qrq Qck2 Qa1U QdlX Qas QY QT Qah QU QL1 Qee QfH QMJ QBi Qazj QaxS Qvo QAe QpG QaU Qaq Qaso Qts QaE Q7W Qa4 QlI QQ QbO Qye Qab Qai QaO Qcu Qaf QcC QJ Qac Qag Qlj QmR Qaa Q0L QN QEz QeP QG QaF QaJ Qjy Qad Qgz.
 Open Scope N_scope.
 Import ListNotations.
 Local Opaque guest_table guestAst evaluate dispatcher.
@@ -10378,8 +11997,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 mapped start ->base_addr start=n2w sourceBase ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-lower<=clock sys ->unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+lower<=clock sys ->unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 w2n log+journal_bytes<=w2n tx ->
 frame_record ev ->w2n rec+104<=w2n ev ->scratchStart<=w2n rec ->startup_stack s ev rec ->
 transaction_fields_after_record s tx ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
@@ -10407,9 +12026,9 @@ rewrite Journal in J;injection J as <-.
 destruct(All _ _ Path)as(_ & K0);rewrite K0 in Sk;injection Sk as <-.
 assert(Before:w2n bs+80<=w2n log)by(destruct Order;lia).
 pose proof(path_mapped _ _ _ _ M Site)as Ms.
-assert(Fresh:reached Qz15.entry_call start Qz9ab.fresh_tx_call sys).
+assert(Fresh:reached QG.entry_call start QcC.fresh_tx_call sys).
 { eapply reached_child;[exact Sys|unfold main;rewrite sys_shape;constructor]. }
-destruct(initialized_storage_key_buffer start sys Qz9ab.fresh_tx_call M Base ltac:(vm_compute;reflexivity)Fresh)
+destruct(initialized_storage_key_buffer start sys QcC.fresh_tx_call M Base ltac:(vm_compute;reflexivity)Fresh)
 as(kb0 & Low & _ & Init & Ksys & _).
 destruct evm_startup_checks as(_ & _ & Stable & _).
 destruct fresh_checks as(_ & _ & Keep).
@@ -10535,9 +12154,9 @@ apply Keys;apply in_or_app;left;cbn;tauto|apply Keys;apply in_or_app;left;cbn;ta
 intros loc EndA;apply Words;change(w2n hp<=scratchStart)in Max;lia.
 + rewrite(f_equal(@memory 64 _)End:memory t=memory u),(Keep2 addr Hand);exact Az.
 Qed.
-End Qz25dd.
+End Qbpo.
 
-Module Qz25de.
+Module QczC.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10546,7 +12165,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import BBCopy Qz23ab Qz21dd Qz21b4 Qz1cd5 Qz21ff Qz20e3 Qz21e0 Qz2580 Qz25a4 Qz1a5b Qz21cf Qz21cc Qz24f7 Qz21ce Qz2331 Qz20b2 Qz1d97 Qz207f Qz207e Qz2257 Qz21c2 Qz24e4 Qz24ea Qz244b Qz2558 Qz24fd Qz2471 Qz250b Qz24ff Qz2508 Qz23b0 Qz2503 Qz2499 Qz232d Qz2501 Qz2497 Qz2308 Qz249d Qz1f5d Qz21c9 Qz25db Qz25dd Qz1f71 Qzd77 Qz12c Qzd Qz45f Qz1622 Qz362 Qz13e7 Qz1418 Qz1b30 Qz45e Qzda6 Qz200 Qz96 Qz206 Qz203 Qzd9f Qz26 Qz1bc3 Qzd6c Qz1ae7 Qz1c07 Qz1cb5 Qz1e Qzfa Qz1b17 Qz2ef Qz7ca Qz1d0 Qza0 Qz1e3 Qzf Qz15 Qza01 Qz118b.
+Import BBCopy QbhO QlL Qbpa QcA QFT Q1L QK8 QaaH QbhT Qaow QaBe Qh6 QbaE QS1 Q6E QrB QQo Qatj QBX Qamq Qbr9 Qa4G Qbj7 QVJ QbmL Qbsk QaX5 Qbj8 QbfO QbdX Qayw QbfP Qbj6 Qajj QbhR QbmJ QbjU Qbph Qrq Q0E QaJo Qbpo QgR Qas QY QT Qav QL1 QfH QhB QiE QiN Qap QdT QaU QZ Qbf Qc5 QaK Qak Qts QaE QpV QlI QqJ QQ QbO Qo6 Qab Qai QJ Qac Qaa QN QG Qaz Qgz.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Parameters.
@@ -10578,8 +12197,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 ((op=49 \/op=63 \/op=59) \/ (op=60 /\copy_ready s)) ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
@@ -10604,7 +12223,7 @@ pose proof(Chain ev rec tail(conj Ev(conj Cur Spill)))as C.
 assert(J:rj_inv s ev rec tail l bs tx msg fence first s)by exact(conj X(conj C(fun _ _=>eq_refl))).
 pose proof(proj1 L)as(hp & _ & _ & _ & Hp & _ & Hi & BT & TF & FM & MF & FH & Bs & Ts & _).
 pose proof(initialized_dispatch_key_order input ctxt s0 k s bs tx D (reached_trans _ _ _ _ _ _ Root Site) Bs Ts BT ltac:(lia))as Order.
-assert(Both:Qz1b30.xinv ev rec tail l t /\observed_equal s t ev rec /\live_cache t ws item).
+assert(Both:QiN.xinv ev rec tail l t /\observed_equal s t ev rec /\live_cache t ws item).
 { destruct Kind as[Kind|(-> & Copy)].
 - destruct(account_dispatch_packet input ctxt s0 k sys s t op lower root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first aa ak
 D Kind Root Site U P Time Floor Order N Lo J Ix L Buf Fetch Call)as(((Xt & _ & Obs) & _) & _).
@@ -10624,8 +12243,8 @@ Theorem scan_after_accounts input ctxt s0 k sys lower (x t:S) bs pl rows n bo ar
 let s:=dec_clock x in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
 separated_head start bs pl rows n bo arr tx log buf address msg fence first lo x ->
@@ -10660,8 +12279,8 @@ evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
 copy_ready s ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock sys ->w2n log+journal_bytes<=w2n tx ->
 transaction_fields_after_record s tx ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
 w2n kb+128<=w2n pl ->w2n pl+64<=w2n bs ->
@@ -10684,7 +12303,7 @@ unfold active_child in E,Ev,Ee;rewrite Ev in E,Ee;injection E as Ec;subst c;inje
 rewrite Cur in R;injection R as Er;subst cr.
 destruct(Xs ev rec tail(conj Ev(conj Cur Spill)))as((l & X) & _).
 assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain guestAst _ s0 D)).
-pose proof(Qz45f.declaration_base guestAst _ s0 D)as Base.
+pose proof(Qav.declaration_base guestAst _ s0 D)as Base.
 assert(Align:aligned_stack s ev rec).
 { split;[exact Live|].
 specialize(Copy ev Ev);unfold copy_range_check in Copy;apply andb_true_iff in Copy as(A & _);apply N.eqb_eq in A.
@@ -10724,8 +12343,8 @@ Theorem scan_after_tstore input ctxt s0 k sys lower (x t:S) bs pl rows n bo arr 
 let s:=dec_clock x in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 transaction_fields_after_record s tx ->FLOOKUP(globals s)evm_key_name=Some(ValWord kb) ->
@@ -10759,8 +12378,8 @@ Theorem scan_self input ctxt s0 k sys s t lower bs pl rows n bo arr tx log buf a
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 transaction_fields_after_record s tx ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
@@ -10817,8 +12436,8 @@ Theorem scan_after_self input ctxt s0 k sys lower (x t:state 64 HostMemory.HostM
 let s:=dec_clock x in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 transaction_fields_after_record x tx ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 storage_layout start x bs pl rows n bo arr tx log buf address msg fence first lo kb ->
@@ -10847,8 +12466,8 @@ Theorem scan_destruct_dispatch input ctxt s0 k sys s t lower bs pl rows n bo arr
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
 let builder:=BuilderKeyBuffer buf in
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_dispatch_call s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->head_orders msg tx s ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
@@ -10905,8 +12524,8 @@ Theorem scan_after_destruct input ctxt s0 k sys lower (x t:S) bs pl rows n bo ar
 let s:=dec_clock x in
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+reached QG.entry_call start main sys ->reached main sys frame_iteration s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 lower<=clock(snd(evaluate(main,sys))) ->
 w2n sponge_frontier<=w2n bs ->readable_launcher bs tx msg fence first s ->head_orders msg tx s ->
 log_packet_head s bs pl rows n bo arr tx log buf address msg fence first lo ->
@@ -10937,9 +12556,9 @@ D Sys (reached_trans _ _ _ _ _ _ At Site) U P Time Floor Before After
 (joint_frame bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first s en eq_refl Live)
 Fetch Call (readable_same bs tx msg fence first s en eq_refl Ready)).
 Qed.
-End Qz25de.
+End QczC.
 
-Module Qz25df.
+Module QdlY.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -10955,14 +12574,13 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz25d8 Qz21cf Qz21cd Qz20d5 Qz21ce Qz1a82 Qz12c Qz474 Qz18e Qz96 Qzc4 Qz36a Qzd9f Qza0 Qzf Qz204d Qz9b.
+Import QaCR QaBe QbdQ Qb2s QS1 QmN QY QpT QcY QZ Qaj Qdm QaK Qac QN QIy Qae.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
 Local Abbreviation S:=(state 64 HostMemory.HostMemory).
 
-(* The suspended parent is in the separated tail. Meet the two row
-   witnesses before the epilogue, without choosing a global list. *)
+ 
 Lemma cleanup_parent_rows (start x ep:S) bs pl rows n bo arr tx log buf address msg fence first lo:
 packet_boundary bs pl rows n bo arr tx log buf address msg fence first lo start x ->
 log_packet_head (dec_clock x) bs pl rows n bo arr tx log buf address msg fence first lo ->
@@ -10999,9 +12617,9 @@ refine(conj Chain(conj Link(conj Nk(conj Gap(conj Cs(conj _ _)))))).
 - exact(joint_log_from_packets x bs pl rows n bo arr tx log buf address msg fence first lo child parent
 (Active child Act)(Sep child rec _ Chain parent prev(or_introl eq_refl))).
 Qed.
-End Qz25df.
+End QdlY.
 
-Module Qz25e0.
+Module QbQQ.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11017,8 +12635,8 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz25d8 Qz25df Qz1990 Qz21cf Qz20d5 Qz21ce Qz1a6c Qz1a70 Qz1a82 Qz1f5d Qz21c9 Qz2312 Qz12c Qz474 Qz280 Qz18e Qz36a Qzd6c Qz1e Qza0 Qzf.
-Import Qz1cd5 Qza1.
+Import QaCR QdlY QFm QaBe Qb2s QS1 QpX Qdd QmN Qrq Q0E Qa5U QY QpT Qu4 QcY Qdm QaE QQ Qac QN.
+Import QcA Qag.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11078,9 +12696,9 @@ exists c,r,p,prev,kind,m,rest;refine(conj Chain(conj Link(conj Nk(conj Ahead(con
 - change(gas_cell(state_frame en)r 16=panSem.Word kind);rewrite Same;exact Tag.
 Qed.
 End Cleanup.
-End Qz25e0.
+End QbQQ.
 
-Module Qz25e1.
+Module Qb3h.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11096,7 +12714,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz25d8 Qz21cf Qz21ce Qz1a6c Qz1a82 Qz1f5d Qz12c Qzb Qz13eb Qz33d Qz18f Qz18e Qz96 Qz36a Qzd9f Qz1e Qz206e Qz497 Qz13b8 Qz1d0 Qza0 Qzf Qz9b.
+Import QaCR QaBe QS1 QpX QmN Qrq QY QU Qij Qc2 QlY QcY QZ Qdm QaK QQ Qafi QIf QcW QJ Qac QN Qae.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11109,7 +12727,7 @@ Local Abbreviation Layout:=(fun x=>storage_layout start x bs pl rows n bo arr tx
 
 Local Abbreviation Good:=(fun x:S=>log_packet_head x bs pl rows n bo arr tx log buf address msg fence first lo).
 Local Abbreviation Boundary:=(packet_boundary bs pl rows n bo arr tx log buf address msg fence first lo start).
-Local Abbreviation body:=(Qz33d.finish_body).
+Local Abbreviation body:=(Qc2.finish_body).
 
 Lemma protected_continuation x en child rec tail parent prev kind message:
 Boundary x ->epilogue_protected x en ->
@@ -11132,9 +12750,9 @@ Qed.
 
 
 End Cleanup.
-End Qz25e1.
+End Qb3h.
 
-Module Qz25e2.
+Module Qcbs.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11150,8 +12768,8 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz193b Qz1a94 Qz1990 Qz207f Qz207e Qz1a6c Qz206a Qz244b Qz1a70 Qz1a82 Qz1a6e Qz1f71 Qz12c Qz474 Qz280 Qzd6c Qz1ae7 Qz1e Qza0 Qzf20 Qzf.
-Import Qz25e1 Qz2033 Qz2031 Qzd80 Qzd77.
+Import QaeL QalS QFm Qatj QBX QpX QaQV QVJ Qdd QmN QboV QgR QY QpT Qu4 QaE QpV QQ Qac QaQ QN.
+Import Qb3h QbjO QamV Qaw Qas.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11213,9 +12831,9 @@ M ltac:(lia) Addr Low Reg Before After Epi Same (pass_end x ep en log Same Pass)
 
 Qed.
 End Entry.
-End Qz25e2.
+End Qcbs.
 
-Module Qz25e3.
+Module Qb3i.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11231,7 +12849,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz193b Qz1a94 Qz1990 Qz207f Qz207e Qz2033 Qz1a6c Qz206a Qz2479 Qz244b Qz1a70 Qz1a82 Qz1a6e Qz1f71 Qzd77 Qz474 Qz280 Qzd6c Qz1ae7 Qz1e Qza0 Qzf20 Qzf.
+Import QaeL QalS QFm Qatj QBX QbjO QpX QaQV Q5U QVJ Qdd QmN QboV QgR Qas QpT Qu4 QaE QpV QQ Qac QaQ QN.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11280,9 +12898,9 @@ exact(parked_return bs pl rows n bo arr tx log buf msg fence first start x ep en
 (proj1(proj1(proj2 Gen))) ReservedWords (pass_end x ep en log Same Pass) Seed Saved).
 Qed.
 End Entry.
-End Qz25e3.
+End Qb3i.
 
-Module Qz25e4.
+Module QcR2.
 Import asm.
 Import Base Classical.
 Import words.
@@ -11294,7 +12912,7 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import alignment.
-Import Qz2321 Qz2487 Qzd77 Qz12c Qz4a2 Qz973 Qz1222 Qz1223 Qz2d9 Qz136 Qz120a Qz120e Qz487 Qz1212 Qz1e Qz1226 Qz4a4 Qzee9 Qz49c Qz1227 Qz1c6a Qzf Qz13fe Qz1a0 Qz122c Qz9b.
+Import Qb2N Q1k Qas QY QtP QNF QZm Qwf QqX Qaq QaaX Qmd QbC QJE QQ QNH QsD Qf2 Qnz QLR Qafw QN Qw3 Qad QK6 Qae.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
@@ -11356,9 +12974,9 @@ intros a Early;rewrite (Keep a).
 change(w2n h<=scratchStart)in Max;lia.
 Qed.
 End Result.
-End Qz25e4.
+End QcR2.
 
-Module Qz25e5.
+Module QdlZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11374,7 +12992,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz1f0b Qz1cd5 Qz1f0e Qz1cdf Qzf11 Qzf1f Qz49b Qzd Qzb Qzf2b Qz136 Qz1e Qz49c Qz1c49 Qzeb Qzf Qz819 Qz6f.
+Import Qkz QcA QQY QkH Qf8 Qc6 QAl QT QU Qqf Qaq QQ Qnz Qa8E QaO QN Qam QaF.
 Open Scope N_scope.
 
 Local Opaque evaluate guest_table guestAst.
@@ -11407,9 +13025,9 @@ destruct(owned_access_rollback en last bs tx msg fence first O child bound accou
 as(_ & Own & Keep & _).
 exact(Keep b len a (or_intror Seg) Within).
 Qed.
-End Qz25e5.
+End QdlZ.
 
-Module Qz25e6.
+Module QbfR.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11420,7 +13038,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qz1b7f Qz25d8 Qz1a6c Qz1a82 Qz2487 Qz250d Qz1f69 Qz1f6a Qzd77 Qzf1f Qz12c Qz4a2 Qz1adf Qzb Qz1223 Qz2d9 Qz2d7 Qz96 Qz136 Qz1b20 Qz36a Qzd9f Qzfc5 Qz120e Qz1ae7 Qz1e Qz4a4 Qz49c Qzeb Qz1b0f Qz1ba7 Qzf Qz6f Qz1af0 Qz496 Qz981 Qz1aeb Qz122c Qz9b.
+Import QkG QaCR QpX QmN Q1k Q6F Q43 Q2B Qas Qc6 QY QtP QQa QU Qwf QqX Qnu QZ Qaq Qip Qdm QaK Qct Qmd QpV QQ QsD Qnz QaO QMP Qhl QN QaF Q1d QEQ QvL QPC QK6 Qae.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 Import asm.
@@ -11532,9 +13150,9 @@ assert(Bc:return_bank c parent previous).
 intros i Hit;apply Fields;unfold success_parent_fields;cbn in Hit |- *;tauto. }
 exists c;exact(conj Succ(conj Tail(conj(mapped_preserved _ _ _ _ Succ Mu)(conj Bc(conj Ic ZeroC))))).
 Qed.
-End Qz25e6.
+End QbfR.
 
-Module Qz25e7.
+Module Qdl0.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11550,7 +13168,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz1cd5 Qz25d8 Qz25e4 Qz25e5 Qz21cc Qz1a6c Qz206a Qz1a82 Qz25e6 Qz2511 Qz1f5d Qz21ca Qz1f6a Qz2319 Qz13fc Qzd77 Qzf11 Qzf1f Qz12c Qzb Qz1223 Qz2d9 Qz18e Qz1b20 Qz36a Qzd9f Qzfc5 Qz120e Qzd6c Qz1212 Qz1e Qz121e Qz497 Qz4a4 Qzee9 Qz49c Qz1b0f Qza0 Qz13fd Qz769 Qz1ba7 Qzf Qz819 Qz1207 Qze74 Qz11ad Qz1a0 Qze32.
+Import QcA QaCR QcR2 QdlZ Qh6 QpX QaQV QmN QbfR QclT Qrq QaXY Q2B QbhM Qby Qas Qf8 Qc6 QY QU Qwf QqX QcY Qip Qdm QaK Qct Qmd QaE QJE QQ QED QIf QsD Qf2 Qnz QMP Qac Qlj QbE Qhl QN Qam QLb QeP QgK Qad Qb0.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11666,9 +13284,9 @@ Cu (or_introl eq_refl) Pu Mu Fr Above Ch Iu
 left;right;lia.
 Qed.
 End Return.
-End Qz25e7.
+End Qdl0.
 
-Module Qz25e8.
+Module QczD.
 Import asm.
 Import Base Classical.
 Import words.
@@ -11683,7 +13301,7 @@ Import Parameters.
 
 Import SourceSemantics.
 
-Import Qz4a2 Qz257 Qzb Qz37d Qz18f Qz2d9 Qz2d7 Qz96 Qz136 Qz2da Qz256 Qzd9f Qz49a Qz1e Qz4a4 Qz49c Qz1d0 Qzf Qz499 Qz1207 Qz255 Qz171.
+Import QtP Qah QU Qcn QlY QqX Qnu QZ Qaq Qb5 Qbo QaK QEv QQ QsD Qnz QJ QN Qug QLb QbH Qcs.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -11781,9 +13399,9 @@ Mu Fr Ev Run (Keep u None Prefix(or_introl eq_refl))).
 Qed.
 
 End Dispatch.
-End Qz25e8.
+End QczD.
 
-Module Qz25e9.
+Module QaCS.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11798,13 +13416,12 @@ Import SourceSemantics Parameters.
 Import asm.
 Import extra.
 Import HostMemory.
-Import Qz1cd1 Qz1cd5 Qz21cc Qz1f5d Qz25db Qz12c Qz257 Qz96 Qz206 Qz1e Qzf0f Qza0f Qzf Qza12.
+Import Qiq QcA Qh6 Qrq QaJo QY Qah QZ Qbf QQ QbK Qef QN Qar.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Local Abbreviation S:=(state 64 HostMemory.HostMemory).
 
-(* Even if the witness table has grown, only its descriptor is needed
-   to compare the array extents of two independently valid layouts. *)
+ 
 Definition descriptor_change (x y:S) ws tab:Prop:=
 gas_cell y ws 32<>gas_cell x ws 32 \/
 exists i,List.In i [0;8;32;40;48;80] /\gas_cell y tab i<>gas_cell x tab i.
@@ -11866,9 +13483,9 @@ destruct Changed as[Slot|(i & I & Diff)].
 - left;rewrite <-Keep by lia;exact Slot.
 - right;exists i;split;[exact I|];rewrite <-Keep by(cbn in I;lia);exact Diff.
 Qed.
-End Qz25e9.
+End QaCS.
 
-Module Qz25ea.
+Module QcR3.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -11884,7 +13501,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz1cd5 Qz25d8 Qz25e7 Qz25e8 Qz1a6c Qz206a Qz1a82 Qz1f5d Qz25e9 Qzd77 Qz12c Qz33d Qz18e Qz96 Qz36a Qzd9f Qzd6c Qz1e Qz206e Qzf Qz819 Qza12.
+Import QcA QaCR Qdl0 QczD QpX QaQV QmN Qrq QaCS Qas QY Qc2 QcY QZ Qdm QaK QaE QQ Qafi QN Qam Qar.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
@@ -11904,7 +13521,7 @@ w2n bs<=w2n fence ->w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
 storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
 kind<>n2w 2 ->
 ((exists rv,result=panSem.Return rv) \/exists exn,result=Exception(strlit "EvmErr")exn) ->
-evaluate(Qz33d.finish_body,s)=(Some result,t) ->
+evaluate(Qc2.finish_body,s)=(Some result,t) ->
 ~cache_header_write s t pl bs.
 Proof.
 intros builder G Bx Chain Prot Before After M Gs Entry Act Cur Link Ahead Fence Pl Bo Layout Kind Flow Run
@@ -11926,7 +13543,7 @@ assert(Keep:forall b len q,cache_regions ws item b len ->contained_word b len q 
 memory t q=memory s q).
 { intros b len q Region Within Bound.
 rewrite <-(f_equal memory End:memory last=memory t).
-refine(descriptor_message_dispatch s parent previous q Gap ltac:(lia) Qz33d.finish_body s u last kind result Mu Ki Kind At Fr Ev
+refine(descriptor_message_dispatch s parent previous q Gap ltac:(lia) Qc2.finish_body s u last kind result Mu Ki Kind At Fr Ev
 ltac:(change(dimword 64)with 18446744073709551616;lia) _ Flow Dispatch).
 intros p v o Which Site Arm Good.
 destruct(message_descriptor bs pl rows n bo arr tx log buf address msg fence first lo
@@ -11940,9 +13557,9 @@ unfold contained_word;rewrite frame_slot_offset by(pose proof(w2n_lt bs);lia);li
 unfold contained_word;cbn in I;rewrite frame_slot_offset by(pose proof(w2n_lt bs);lia);lia.
 Qed.
 End Return.
-End Qz25ea.
+End QcR3.
 
-Module Qz25eb.
+Module Qdl1.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11952,7 +13569,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import lemmas.
-Import Qzd80 Qz247f Qz2206 Qz2205 Qz2481 Qz2482 Qz247e Qz193b Qz1990 Qz1a6c Qz2312 Qzd77 Qz12c Qzd Qzb Qz1a86 Qz247d Qz4a9 Qz4a3 Qz477 Qz33d Qz136 Qzd9f Qz314 Qz15fd Qzd6c Qz1e Qz1d0 Qza0 Qzf0f Qzd81 Qzf Qz819 Qza12 Qz1a0.
+Import Qaw QaCj QaFN QbjR Q70 Qacz QWj QaeL QFm QpX Qa5U Qas QY QT QU QJt Q2P QxK QOc QjA Qc2 Qaq QaK Ql7 QoH QaE QQ QJ Qac QbK QaH QN Qam Qar Qad.
 Open Scope N_scope.
 Import alignment.
 
@@ -12051,9 +13668,9 @@ destruct(deposit_frames _ _ _ _ _ _ Path Code K Ch Ms Zero Pre)as(d & done & Sit
 - right;exact(caught_deposit_early en d done h last mid child err empty Me Ge Le Fit Before After Low Ord Fr A E Same Run H Err Handler End Bound).
 Qed.
 End Handler.
-End Qz25eb.
+End Qdl1.
 
-Module Qz25ec.
+Module Qdl2.
 Import asm.
 Import Base Classical.
 Import words.
@@ -12068,7 +13685,7 @@ Import Parameters.
 
 Import SourceSemantics.
 
-Import Qz25e8 Qz12c Qz12a Qz257 Qzb Qz4a5 Qz37d Qz18f Qz2d9 Qz136 Qzd9f Qz49a Qz1e Qz49c Qza0 Qzf Qz171.
+Import QczD QY Qmy Qah QU QMv Qcn QlY QqX Qaq QaK QEv QQ Qnz Qac QN Qcs.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12104,7 +13721,7 @@ rewrite(proj2 create_choice_shape),evaluate_eqn in Choice;cbn [evaluate_body] in
 assert(Read:exists err,eval x(child_gas_load 160)=Some(ValWord err)).
 { unfold test in Choice;cbn [eval] in Choice;destruct(eval x(child_gas_load 160)) as[[[w]| | ]|] eqn:R;try(eexists;reflexivity);injection Choice as <- <-;destruct GoodFlow as[Bad|[val Bad]];discriminate Bad. }
 destruct Read as(err & E).
-pose proof(read_cell_word _ _ _ _ (Qzb.increment_eval x _ _ (n2w 160) Cx) E) as Cell.
+pose proof(read_cell_word _ _ _ _ (QU.increment_eval x _ _ (n2w 160) Cx) E) as Cell.
 assert(NZ:err<>n2w 0)by(intro Z;subst err;exact(Flag Cell)).
 assert(T:eval x test=Some(ValWord(n2w 1)))by(unfold test;cbn [eval];rewrite E;cbn [ValWord word_cmp];unfold bool_decide;destruct(decide _);congruence || reflexivity).
 rewrite T in Choice.
@@ -12140,9 +13757,9 @@ assert(Ev:active_child u parent).
 exact(descriptor_release base parent prev q Gap Limit u t _ Mu Fr Ev Run (Keep u None Prefix(or_introl eq_refl))).
 Qed.
 End Dispatch.
-End Qz25ec.
+End Qdl2.
 
-Module Qz25ed.
+Module Qdl3.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12158,7 +13775,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qzd80 Qzf11 Qzf1f Qz49b Qzd Qzb Qzf2b Qz136 Qz1e Qz49c Qz1c49 Qz1abe Qzeb Qzd81 Qzf Qz819 Qz6f.
+Import Qaw Qf8 Qc6 QAl QT QU Qqf Qaq QQ Qnz Qa8E QJn QaO QaH QN Qam QaF.
 Open Scope N_scope.
 
 Local Opaque evaluate guest_table guestAst.
@@ -12190,9 +13807,9 @@ as(_ & Own & Keep & _).
 refine(Keep _ _ a E _).
 unfold contained_word;change(w2n(n2w 88:word 64))with 88;lia.
 Qed.
-End Qz25ed.
+End Qdl3.
 
-Module Qz25ee.
+Module QcR4.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -12208,7 +13825,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz247a Qz2484 Qz2482 Qz25eb Qz25e4 Qz25ec Qz1990 Qz1a6c Qz2479 Qz202f Qz2483 Qz1a82 Qz25e6 Qz25ed Qz2487 Qz250d Qz231f Qzd77 Qzf11 Qzf1f Qz12c Qz1223 Qz33d Qz96 Qzd9f Qzfc5 Qz120e Qzd6c Qz1ae7 Qz1e Qz121e Qz497 Qzee9 Qz49c Qzf0e Qza0 Qzf20 Qzf Qz11ad Qze32.
+Import QajJ QaWO Qacz Qdl1 QcR2 Qdl2 QFm QpX Q5U Q8G Q0R QmN QbfR Qdl3 Q1k Q6F QNy Qas Qf8 Qc6 QY Qwf Qc2 QZ QaK Qct Qmd QaE QpV QQ QED QIf Qf2 Qnz Qcu Qac QaQ QN QgK Qb0.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Local Abbreviation S:=(state 64 HostMemory.HostMemory).
@@ -12224,7 +13841,7 @@ return_bank s parent prev ->
 parked_return_entry bs pl rows n bo arr tx log buf msg fence first s ->
 return_parent before s child rec parent prev (n2w 2) message rest ->
 ((exists rv,result=panSem.Return rv) \/ (exists ex,result=Exception(strlit "EvmErr")ex)) ->
-evaluate(Qz33d.finish_body,s)=(Some result,z) ->
+evaluate(Qc2.finish_body,s)=(Some result,z) ->
 ~normal_creation head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
 s z child rec parent prev message result ->
 forall q,88<=w2n q ->w2n q+8<=w2n bs ->memory z q=memory s q.
@@ -12340,9 +13957,9 @@ rewrite(rollback_early_word x a child limit aa ak bs pl rows n bo arr tx log bui
 Mx Name Fc Ru (child_message_links_frame mid x child msg MemX Links) Roll (proj1(proj1(proj2 Ix))) q Lq Bound).
 rewrite MemX,Early by assumption;now rewrite Men.
 Qed.
-End Qz25ee.
+End QcR4.
 
-Module Qz25ef.
+Module QafN.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12358,7 +13975,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qzd80 Qz1f0c Qz1f0a Qzd Qzb Qz45e Qz1abf Qz1abb Qz7ca Qz1d0 Qz130e Qz1e3 Qzd81 Qzf20 Qzf Qz819 Qz15.
+Import Qaw Qa8I Q2A QT QU Qap Qtp Qp6 Qai QJ Qde Qaa QaH QaQ QN Qam QG.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
@@ -12385,9 +14002,9 @@ Qed.
 Theorem get_account_band input ctxt initial k sys s t ret lower ws bs pl rows n bo arr tx log builder msg fence first:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 let start:=set_clock k initial in
-reached Qz15.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
+reached QG.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
 reached (function_body guestFn_process_unchecked_system_transaction)sys(function_body guestFn_get_account)s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 evaluate(function_body guestFn_get_account,s)=(Some(panSem.Return ret),t) ->lower<=clock t ->
 witness_cache_after_workspaces start ws ->w2n sponge_frontier<=w2n bs ->
 forall key,account_key_phase true s tx key ->account_block_key s bs key ->has_word s(strlit "addr")key ->
@@ -12396,7 +14013,7 @@ runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
 setter_band s t ws bs.
 Proof.
 intros D start Sys At U P Run Time Work Sponge key Kp Kb Ka Low End RM.
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Sys At)as Visit.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Sys At)as Visit.
 pose (O:=fun b len=>message_table_regions bs pl rows n bo arr tx log builder fence first b len \/ (b=ws /\len=40)).
 assert(BsR:O bs 80)by(left;left;left;left;split;reflexivity).
 assert(TxR:O tx 72)by(left;left;right;split;reflexivity).
@@ -12404,7 +14021,7 @@ assert(MsgR:O fence(w2n first-w2n fence))by(left;right;split;reflexivity).
 assert(P88:O(n2w 88)(w2n bs+80-88))by(left;left;left;right;right;right;right;right;split;reflexivity).
 assert(WsR:O ws 40)by(right;split;reflexivity).
 pose proof(band_owns s ws bs pl rows n bo arr tx log builder msg fence first Low End RM)as Tables.
-destruct(ProofBatch0089.Qz1f0c.tracked_account ws input ctxt initial k(function_body guestFn_get_account)s s t ret bs pl rows n bo arr tx log builder msg fence first O
+destruct(ProofBatch0089.Qa8I.tracked_account ws input ctxt initial k(function_body guestFn_get_account)s s t ret bs pl rows n bo arr tx log builder msg fence first O
 D Visit(reached_root _ _)RM Tables BsR TxR MsgR Sponge key Kp Kb Ka
 (cache_witness_tri ws input ctxt initial k sys s t ret lower bs pl rows n bo arr tx log builder msg fence first O s
 D Visit U P Run Time Sys At Work WsR Sponge P88)Run)
@@ -12413,9 +14030,9 @@ intros q L H;apply Keep;split;[exact L|].
 exists (n2w 88),(w2n bs+80-88);split;[exact P88|].
 unfold contained_word;change(w2n(n2w 88:word 64))with 88;lia.
 Qed.
-End Qz25ef.
+End QafN.
 
-Module Qz25f0.
+Module QcR5.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -12424,7 +14041,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qz1e76 Qz9a8 Qzd80 Qz2540 Qz1990 Qz1a6c Qz1a80 Qz25ef Qzd77 Qz12c Qzd Qzb Qz1b8 Qz170b Qzd6c Qz1e Qze13 Qz2ef Qz1d0 Qza0 Qzf0f Qze00 Qz1e97 Qz1607 Qz11b7 Qzf Qz819 Qz123c Qza12 Qz15 Qza01 Qz1629 Qz84f Qz848 Qz1a0 Qzd7b Qz89e Qze6a Qze32.
+Import QXt Qdp Qaw Qcl2 QFm QpX QbPX QafN Qas QY QT QU QcP QnM QaE QQ Qa7 Qab QJ Qac QbK Qh4 QaGm Qht Qauy QN Qam QsA Qar QG Qaz Qtd Qbv QaJ Qad Qbe QaR Qd1 Qb0.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12485,7 +14102,7 @@ mapped start ->G s ->Live s ->
 w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
 gas_cell s tx 32=Word tab ->has_word s(strlit "t")tab ->has_word s(strlit "key")key ->
-reached Qz15.entry_call start(function_body guestFn_jdel)s ->
+reached QG.entry_call start(function_body guestFn_jdel)s ->
 evaluate(function_body guestFn_jdel,s)=(Some(panSem.Return ret),t) ->
 88<=w2n ws ->setter_band s t ws bs.
 Proof.
@@ -12510,7 +14127,7 @@ assert(Bound:w2n tx+72<=w2n address)by congruence.
 assert(FitLog:w2n log+journal_bytes<=dimword 64)by(pose proof(w2n_lt tx);lia).
 pose proof(path_mapped _ _ _ _ Ms At)as M.
 destruct(evaluate_invariants _ _ _ _ Run)as(Dom & _ & Byte & _).
-destruct(returning_jdel_writer_frame Qz15.entry_call start s t hp log (table_address outer) key rn ret M H Lim FitLog J Cap T K N At Run)
+destruct(returning_jdel_writer_frame QG.entry_call start s t hp log (table_address outer) key rn ret M H Lim FitLog J Cap T K N At Run)
 as[Same|(en & fin & rv & next & AtE & Ev & Ft & Te & Ke & Aln & Span & Ge & De & Be & Jf)].
 { intros _ q _ _;now rewrite(f_equal fst Same:memory t=memory s). }
 pose proof(path_mapped _ _ _ _ Ms AtE)as Me.
@@ -12535,9 +14152,9 @@ pose proof(Apart (n2w 88)(w2n bs+80-88) c k (or_introl Early) Hit)as Clear.
 unfold contained_word,segment_apart in *;change(w2n(n2w 88:word 64))with 88 in Clear;lia.
 - apply Jf;[left;lia|lia].
 Qed.
-End Qz25f0.
+End QcR5.
 
-Module Qz25f1.
+Module QcR6.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12553,7 +14170,7 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz9a8 Qz25f0 Qz253e Qz2544 Qz253b Qz2541 Qz253c Qz2524 Qz1990 Qz1a6c Qz25ef Qz2523 Qz12c Qzd Qzb Qzd6c Qz1e Qze13 Qz1d0 Qza1 Qz1e3 Qzf Qz15 Qza01 Qz84f.
+Import Qdp QcR5 Qcl0 QbWp QaUF QbWo QclZ Qbpj QFm QpX QafN QaWR QY QT QU QaE QQ Qa7 QJ Qag Qaa QN QG Qaz Qbv.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12565,7 +14182,7 @@ let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first
 let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
 let Step:=setter_effect head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address in
 let Write:=fun x y=>Step x y /\gas_cell y tx 32=gas_cell x tx 32 /\setter_band x y ws bs in
-mapped start ->mapped s ->reached Qz15.entry_call start clear s ->G s ->Live s ->
+mapped start ->mapped s ->reached QG.entry_call start clear s ->G s ->Live s ->
 w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->storage_key_order bs tx ->
 evaluate(clear,s)=(Some(panSem.Return ret),t) ->
@@ -12584,7 +14201,7 @@ evaluate(mark_read_call 24 "k",x)=(None,y) ->Write x y).
 { intros x y Mx Gx Lx K Run.
 destruct(clear_mark head x y bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address Mx Gx Lx After Order K Run)as(A & B & _).
 exact(conj A(conj B(clear_mark_band ws head x y bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address Mx Gx Lx After Order K Run Base))). }
-assert(Delete:forall x y v tab key,reached Qz15.entry_call start(function_body guestFn_jdel)x ->
+assert(Delete:forall x y v tab key,reached QG.entry_call start(function_body guestFn_jdel)x ->
 mapped x ->G x ->Live x ->gas_cell x tx 32=Word tab ->
 has_word x(strlit "t")tab ->has_word x(strlit "key")key ->
 evaluate(function_body guestFn_jdel,x)=(Some(panSem.Return v),y) ->Write x y).
@@ -12615,9 +14232,9 @@ exact(Lift y(mapped_preserved _ _ _ _ Run Mx)(Join x y W(Delete x y v tab key (r
 - exact(Lift s M(conj(setter_effect_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address s s eq_refl Gs Ls)(conj eq_refl (fun _ _ _=>eq_refl)))). }
 destruct(Pt t eq_refl eq_refl eq_refl)as(S & _ & W);exact(conj S W).
 Qed.
-End Qz25f1.
+End QcR6.
 
-Module Qz25f2.
+Module QcR7.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -12633,7 +14250,7 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import Qz2524 Qz1990 Qz1a6c Qz25ef Qz2523 Qzd77 Qz12c Qzd Qz1908 Qz1909 Qzb Qzd6c Qz1e Qz2ef Qz1d0 Qza0 Qza1 Qz1ed0 Qzf.
+Import Qbpj QFm QpX QafN QaWR Qas QY QT QAf Qzt QU QaE QQ Qab QJ Qac Qag Qay5 QN.
 Open Scope N_scope.
 Local Abbreviation commit := (function_body guestFn_modify_state_commit).
 Local Abbreviation clear_storage := (function_body guestFn_destroy_storage).
@@ -12700,9 +14317,9 @@ exact(Destroy x y v Site Mx Sx Eval).
 exact(Pt t eq_refl eq_refl eq_refl).
 Qed.
 End Effects.
-End Qz25f2.
+End QcR7.
 
-Module Qz25f3.
+Module QcR8.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -12711,7 +14328,7 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qzd80 Qz1990 Qz1a80 Qzd77 Qz12c Qzd Qzb Qzd6c Qz1e Qz2ef Qz1d0 Qza0 Qzf0f Qzdf4 Qz1607 Qz11b7 Qzf Qz819 Qz123c Qza12 Qz15 Qz1a0 Qze6a Qze32.
+Import Qaw QFm QbPX Qas QY QT QU QaE QQ Qab QJ Qac QbK Qhq Qht Qauy QN Qam QsA Qar QG Qad Qd1 Qb0.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12721,7 +14338,7 @@ mapped start ->beacon_live bs pl rows n bo arr tx log buf address msg fence firs
 w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
 List.In off [16;48;64] ->gas_cell s tx off=Word tab ->
 has_word s(strlit "t")tab ->has_word s(strlit "key")key ->has_word s(strlit "value")value ->
-reached Qz15.entry_call start(function_body guestFn_jset)s ->
+reached QG.entry_call start(function_body guestFn_jset)s ->
 evaluate(function_body guestFn_jset,s)=(Some(panSem.Return ret),t) ->
 forall a,88<=w2n a ->w2n a+8<=w2n bs ->memory t a=memory s a.
 Proof.
@@ -12731,7 +14348,7 @@ pose proof Lay as(H & Al & Lim & BsTx & TxF & FM & MF & FH & _ & _ & _ & _ & _ &
 pose proof D as(_ & _ & _ & _ & _ & _ & (_ & _ & _ & _ & _ & _ & Journal & Cap & _) & _).
 assert(Fit:w2n log+journal_bytes<=dimword 64)by(pose proof(w2n_lt tx);lia).
 pose proof(path_mapped _ _ _ _ Ms At)as M.
-destruct(returning_jset_writer_frame Qz15.entry_call start s t hp log tab key value ret M H Lim Fit Journal Cap T K V At Run)
+destruct(returning_jset_writer_frame QG.entry_call start s t hp log tab key value ret M H Lim Fit Journal Cap T K V At Run)
 as(en & fin & rv & next & nj & AtE & Ev & Ft & _ & Te & Ke & Ve & Aln & Span & _ & Ge & De & Be & Jf).
 pose proof(path_mapped _ _ _ _ Ms AtE)as Me.
 destruct(replay_target_separation s bs pl rows n bo arr tx log builder msg fence first hp old fresh warm prior L tab
@@ -12760,9 +14377,9 @@ refine(conj _ (conj _ (conj _ (conj (proj1(apart_as_segments _ r)Apart (n2w 88) 
 unfold contained_word;change(w2n(n2w 88:word 64))with 88;lia.
 - apply Jf;[left;lia|lia].
 Qed.
-End Qz25f3.
+End QcR8.
 
-Module Qz25f4.
+Module QaX6.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12778,16 +14395,16 @@ Import SourceSemantics.
 Import HostMemory.
 Import asm.
 Import extra.
-Import Qz1cd0 Qzd80 Qz2e9 Qz2c1 Qz1f0a Qz2350 Qz25ef Qz9cc Qzd Qzb Qz2529 Qz45f Qz45e Qz26 Qzeba Qz1886 Qz1e Qz95b Qz1abf Qz1d5 Qz1ac4 Qz2ef Qz7ca Qzb1 Qz1d0 Qz130e Qzf2c Qza0 Qzc41 Qza27 Qz205c Qz1e3 Qz1187 Qzd81 Qzf20 Qz1199 Qzf Qz819 Qzafe Qz15 Qz1a0 Qz1ccd.
+Import Qk6 Qaw QbP QaA Q2A Q33 QafN Qb6 QT QU QaSZ Qav Qap Qak QjM QGw QQ QcZ Qtp Qcy QNi Qab Qai QbQ QJ Qde Qg6 Qac Qeu Qfx Qpr Qaa QFE QaH QaQ QFu QN Qam Qmw QG Qad QsX.
 Open Scope N_scope.
 Local Opaque evaluate guestAst guest_table.
 
 Theorem optional_band input ctxt initial k sys s t ret lower ws bs pl rows n bo arr tx log builder msg fence first:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 let start:=set_clock k initial in
-reached Qz15.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
+reached QG.entry_call start(function_body guestFn_process_unchecked_system_transaction)sys ->
 reached (function_body guestFn_process_unchecked_system_transaction)sys(function_body guestFn_get_account_optional)s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 evaluate(function_body guestFn_get_account_optional,s)=(Some(panSem.Return ret),t) ->lower<=clock t ->
 witness_cache_after_workspaces start ws ->w2n sponge_frontier<=w2n bs ->
 forall key,table_resident_key_at s tx 8 20 key ->table_resident_key_at s bs 72 20 key ->has_word s(strlit "addr")key ->
@@ -12796,7 +14413,7 @@ runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
 runtime_message_tables t bs pl rows n bo arr tx log builder msg fence first /\setter_band s t ws bs.
 Proof.
 intros D start Sys At U P Run Time Work Sponge key Kp Kb Ka Low End RM.
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Sys At)as Visit.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Sys At)as Visit.
 pose (O:=fun b len=>message_table_regions bs pl rows n bo arr tx log builder fence first b len \/ (b=ws /\len=40)).
 assert(BsR:O bs 80)by(left;left;left;left;split;reflexivity).
 assert(TxR:O tx 72)by(left;left;right;split;reflexivity).
@@ -12804,14 +14421,14 @@ assert(MsgR:O fence(w2n first-w2n fence))by(left;right;split;reflexivity).
 assert(P88:O(n2w 88)(w2n bs+80-88))by(left;left;left;right;right;right;right;right;split;reflexivity).
 assert(WsR:O ws 40)by(right;split;reflexivity).
 pose proof(band_owns s ws bs pl rows n bo arr tx log builder msg fence first Low End RM)as Tables.
-assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst initial D)(Qz26.declaration_domain guestAst _ initial D)).
+assert(M:mapped start)by exact(conj(evaluate_decls_functions _ guestAst initial D)(Qak.declaration_domain guestAst _ initial D)).
 assert(W: returning_witness_tables(function_body guestFn_get_account_optional)s
 (fun u=>runtime_message_tables u bs pl rows n bo arr tx log builder msg fence first /\runtime_tables_owning u bs tx msg fence first O /\frozen O ws s u)).
 { intros en last v AtW (Rm & Ro & Fz) Read.
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Visit AtW)as Where.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Visit AtW)as Where.
 destruct Work as(Front & _ & _ & nib & Nib & Before).
 pose proof(eq_trans(initialized_system_nibble_origin input ctxt initial k sys after_block_read en D Sys
-(Qz1e3.reached_trans _ _ _ _ _ _ At AtW))Nib)as NibNow.
+(Qaa.reached_trans _ _ _ _ _ _ At AtW))Nib)as NibNow.
 pose proof Rm as(q & os & fs & warm' & Hq & Aq & Hi & BsTx & TxF & Fence & Msg & First & Bs & _).
 pose proof Ro as(q' & oo & ff & ww & Hh & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bounds).
 unfold heap_ptr_at in Hh,Hq;rewrite Hq in Hh;injection Hh as <-.
@@ -12819,7 +14436,7 @@ pose proof(Bounds ws 40 WsR)as Fit.
 pose proof(reached_subrun_clock _ _ _ _ _ _ _ _ AtW Run Read)as Tl.
 destruct(returning_witness_block_heap_effect input ctxt initial k en last lower ws q nib v D Where U P ltac:(lia) Hq Aq ltac:(lia) Front NibNow Before Read)
 as(next & Hn & Aln & Span & BG & TG & Dom & Be & Keep).
-destruct(Qz1886.indexed_witness_nibble_order input ctxt initial k en D Where)as(bs' & nb & B & Nb & Prior).
+destruct(QGw.indexed_witness_nibble_order input ctxt initial k en D Where)as(bs' & nb & B & Nb & Prior).
 rewrite Bs in B;injection B as <-.
 destruct(returning_witness_block_heap_effect input ctxt initial k en last lower bs q nb v D Where U P ltac:(lia) Hq Aq ltac:(lia) Sponge Nb Prior Read)
 as(other & Hother & _ & _ & _ & _ & _ & _ & BK).
@@ -12841,14 +14458,14 @@ Theorem resident_getter_band input ctxt s0 k lower sys s t ws bs pl rows n bo ar
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 let G:=fun x=>runtime_message_tables x bs pl rows n bo arr tx log builder msg fence first in
 let main:=function_body guestFn_process_unchecked_system_transaction in
-mapped start ->reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account)s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
+mapped start ->reached QG.entry_call start main sys ->reached main sys(function_body guestFn_get_account)s ->
+unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
 88<=w2n ws ->w2n ws+40<=w2n bs ->G s ->witness_cache_after_workspaces start ws ->w2n sponge_frontier<=w2n bs ->
 table_resident_key_at s tx 8 20 key ->table_resident_key_at s bs 72 20 key ->has_word s(strlit "addr")key ->
 evaluate(function_body guestFn_get_account,s)=(Some(panSem.Return ret),t) ->lower<=clock t ->setter_band s t ws bs.
 Proof.
 intros D start G main Map Sys Path U P Low EndWs Tables Work Sponge Phase Block Addr Run Time.
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Sys Path)as Root.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Sys Path)as Root.
 pose proof(path_mapped _ _ _ _ Map Root)as Ms.
 assert(Same:forall a b,state_frame b=state_frame a ->G a ->G b).
 { intros a b E;exact(runtime_msg_state_frame a b bs pl rows n bo arr tx log builder msg fence first E). }
@@ -12860,7 +14477,7 @@ pose proof(table_resident_key_frame s en tx 8 20 key E Phase)as Tx.
 pose proof(table_resident_key_frame s en bs 72 20 key E Block)as Bs.
 pose proof(reached_subrun_clock _ _ _ _ _ _ _ _ At Run Get)as Cut.
 exact(optional_band input ctxt s0 k sys en last v lower ws bs pl rows n bo arr tx log builder msg fence first
-D Sys (Qz1e3.reached_trans _ _ _ _ _ _ Path At) U P Get ltac:(lia) Work Sponge key Tx Bs (Ad _ Addr) Low EndWs GE). }
+D Sys (Qaa.reached_trans _ _ _ _ _ _ Path At) U P Get ltac:(lia) Work Sponge key Tx Bs (Ad _ Addr) Low EndWs GE). }
 pose proof(reached_root (function_body guestFn_get_account)s)as Visit.
 rewrite get_account_shape in Visit,Run.
 destruct(binding_returns_with_clock _ _ _ _ _ _ _ _ _ _ Visit Run)
@@ -12885,1219 +14502,10 @@ assert(At:reached (function_body guestFn_get_account)s empty_sender_call b).
 pose proof(branch_run empty_sender_test empty_sender_call panLang.Skip b bit Cond)as Edge.
 destruct(bool_decide(bit=n2w 0))eqn:Zero;[apply bool_decide_spec in Zero;contradiction|exact Edge]. }
 pose proof Tb as(hp & os & fs & warm & Ptr & A & Hi & BT & TF & FM & MF & FH & _).
-pose proof(Qz1e3.reached_trans _ _ _ _ _ _ Root At)as Site.
+pose proof(Qaa.reached_trans _ _ _ _ _ _ Root At)as Site.
 destruct(returning_empty_account_heap_frame_keys5 start b u hp Map (declaration_base _ _ _ D)
 Site Ptr A Hi ltac:(lia) Empty)as(next & Alloc & Keys).
 destruct Alloc as[_ Pt Al Span BG TG Dom By Keep].
 exact(Keep q ltac:(lia)).
 Qed.
-End Qz25f4.
-
-Module Qz25f5.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import lemmas.
-Import panLang.
-Import Parameters.
-Import alignment.
-Import SourceSemantics.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz1cd0 Qz22cc Qz2276 Qz1a7f Qz25f4 Qz25ef Qzd Qzb Qz45e Qz1eda Qz11a8 Qz1e Qz7ca Qz1d0 Qz130e Qzd81 Qzf Qz15.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Theorem readable_band input ctxt s0 k lower sys s t bs pl rows n bo arr tx log builder msg fence first ws key ret:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-mapped start ->reached Qz15.entry_call start main sys ->reached main sys(function_body guestFn_get_account)s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-runtime_message_tables s bs pl rows n bo arr tx log builder msg fence first ->
-beacon_reads s bs tx msg ->
-88<=w2n ws ->w2n ws+40<=w2n bs ->witness_cache_after_workspaces start ws ->
-(separated_block_account_key bs key \/created_key s bs tx msg fence first key) ->has_word s(strlit "addr")key ->
-evaluate(function_body guestFn_get_account,s)=(Some(panSem.Return ret),t) ->lower<=clock t ->setter_band s t ws bs.
-Proof.
-intros D start main Map Sys Path U P RM Reads Low End Work [Sep|Held] Addr Body Time;
-assert(SB:w2n sponge_frontier<=w2n bs)by(pose proof(proj1 Work);lia).
-- destruct Reads as(Cache & Idx & _).
-assert(Mode:lookup_key s bs tx key).
-{ destruct Sep as[L|H];[exact(paid_low_key s bs pl rows n bo arr tx log builder msg fence first key (conj RM(conj Cache Idx)) L)|now left]. }
-destruct(key_facts_of_lookup s bs tx key Idx Mode)as(Kp & Kb).
-exact(get_account_band input ctxt s0 k sys s t ret lower ws bs pl rows n bo arr tx log builder msg fence first
-D Sys Path U P Body Time Work SB key Kp Kb Addr Low End RM).
-- destruct(created_key_reads s bs tx msg fence first key Held (proj1(proj2 Reads)))as(Tk & Bk).
-exact(resident_getter_band input ctxt s0 k lower sys s t ws bs pl rows n bo arr tx log builder msg fence first key ret
-D Map Sys Path U P Low End RM Work SB Tk Bk Addr Body Time).
-Qed.
-End Qz25f5.
-
-Module Qz25f6.
-Import Qz96.
-Import Qz45e Qz1a61.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import asm.
-Import alignment.
-Import Parameters SourceSemantics.
-Import SourceAllocation.
-Import extra.
-Import alist.
-Import Qz80b Qz21ff Qz252d Qz252e Qz251d Qz1990 Qz1a6c Qz2148 Qz1a82 Qz25ef Qz2523 Qz2530 Qzd77 Qz12c Qzd Qzb Qz186a Qz170b Qzd6c Qz428 Qz1e Qz2ef Qz1d0 Qza14 Qza0 Qz1e3 Qzf20 Qzf Qz819 Qz1ea1 Qzdfe Qz9b.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Section Hash.
-Context {F:Type}(head:state 64 F)(bs pl rows n bo arr tx log buf cell dir msg fence first:word 64)(floor:N)(packet stop address:word 64).
-Let builder:=BuilderKeyBuffer buf.
-Let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop.
-Let Live:=@beacon_live F bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96).
-Hypothesis PL:w2n pl+64<=w2n bs.
-Hypothesis Before:w2n bs+80<=w2n log.
-Hypothesis After:w2n log+journal_bytes<=w2n tx.
-Hypothesis Output:w2n log<=w2n bo.
-Hypothesis Array:w2n bo+88<=w2n arr.
-Hypothesis Floor:w2n log<=floor.
-
-Theorem hash_entry_band (s t:state 64 F)ptr len key st pad frontier ret:
-mapped s ->G s ->Live s ->has_word s(strlit "code")ptr ->
-has_word s(strlit "code_len")len ->has_word s(strlit "addr")key ->
-keccak_scratch_layout s st pad frontier ->w2n frontier<=w2n pl /\w2n frontier<=w2n sponge_frontier ->
-evaluate(function_body guestFn_set_code,s)=(Some(panSem.Return ret),t) ->
-exists en fin hp,
-reached(function_body guestFn_set_code)s set_code_updates en /\
-mapped en /\G en /\Live en /\
-has_word en(strlit "h")hp /\has_word en(strlit "code_len")len /\
-has_word en(strlit "code")ptr /\has_word en(strlit "addr")key /\
-(forall a,query_words hp 32 a ->contained_word hp 32 a) /\
-hash_reservations s en bs tx msg fence first hp /\call_records s en tx msg /\replay_extension s en bs tx msg /\
-epilogue_protected s en /\setter_band s en pl bs /\
-evaluate(set_code_updates,en)=(Some(panSem.Return ret),fin) /\state_frame t=state_frame fin.
-Proof.
-intros M Gs Ls Code Len Addr Scratch Low Run.
-pose proof(proj1(proj1 Gs))as(hp & os & fs & ws & H & Al & Cap & BT & TF & FM & MF & FH & _).
-destruct(hash_before_updates s t hp len st pad frontier ret M H Cap Len Scratch Run)
-as(en & fin & Visit & Hash & Narg & Loc & Top & Span & Gl & D & B & W & Updates & End).
-set(next:=heap_next hp(n2w 32))in *.
-assert(Align:aligned 3 next)by exact(aligned_heap_next _ _).
-assert(Band:forall a,w2n pl<=w2n a ->w2n a+8<=w2n hp ->memory en a=memory s a)
-by(intros a L U;apply W;[lia|now left]).
-assert(Ge:G en).
-{ refine(beacon_read_heap head s en bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first hp next
-M Gs PL Before ltac:(lia) Output Array Floor H Top Align ltac:(lia) _ _ _ _ D B _).
-5:{ intros a [Lo|[E|(_ & _ & Sfront & _)]] EndA.
-- exact(Band a Lo EndA).
-- apply Band;[|exact EndA];pose proof(w2n_lt arr);destruct E as[<-|[<-|[<-|[<-|[]]]]];rewrite frame_slot_offset by lia;lia.
-- apply W;[lia|now left]. }
-all:try intros [];rewrite Gl,FLOOKUP_UPDATE;reflexivity. }
-assert(Above:forall a,w2n bs<=w2n a ->w2n a+8<=w2n hp ->memory en a=memory s a)
-by(intros a L;apply Band;lia).
-pose proof(hash_live s en bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) hp next
-Before After H Align ltac:(lia) Gl D B Above Ls)as Le.
-destruct(hash_resources s en bs pl rows n bo arr tx log builder msg fence first hp next
-(runtime_tables_with_packet s bs pl rows n bo arr tx log builder msg fence first packet stop(proj1(proj1 Gs)))
-(runtime_tables_with_packet en bs pl rows n bo arr tx log builder msg fence first packet stop(proj1(proj1 Ge)))
-H Top Align Span Gl D B Above)as(P & C & R).
-exists en,fin,hp;refine(conj Visit(conj(path_mapped _ _ _ _ M Visit)(conj Ge(conj Le(conj Hash(conj Narg
-(conj _(conj _(conj _(conj P(conj C(conj R(conj _(conj (fun q L (U:w2n q+8<=w2n bs)=>Band q L ltac:(lia))(conj Updates End))))))))))))))).
-- unfold has_word;rewrite Loc by discriminate;exact Code.
-- unfold has_word;rewrite Loc by discriminate;exact Addr.
-- intros x(j & Jj & ->);unfold contained_word.
-assert(Fit:w2n hp+32<=dimword 64)by(pose proof(w2n_lt heap_limit);lia).
-rewrite(query_cell_address hp 32 j Fit Jj).
-apply aligned_w2n in Al;change(w2n hp mod 8=0)in Al.
-pose proof(N.div_mod(w2n hp)8 ltac:(discriminate));lia.
-- split;[intros a High;apply W;[lia|right;lia]|split].
-+ intros k I;rewrite Gl;destruct I as[<-|[<-|[<-|[<-|[<-|[]]]]]];rewrite FLOOKUP_UPDATE;reflexivity.
-+ split;[exact D|intros low(p & Ptr & Bound)].
-exists next;split;[exact Top|rewrite(heap_fold s hp p H Ptr)in Bound;lia].
-Qed.
-End Hash.
-
-Section Rule.
-Context {F:Type}(head:state 64 F)(bs pl rows n bo arr tx log buf cell dir msg fence first:word 64)(floor:N)(packet stop address:word 64).
-Let builder:=BuilderKeyBuffer buf.
-Let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop.
-Let Live:=@beacon_live F bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96).
-Hypothesis PL:w2n pl+64<=w2n bs.
-Hypothesis Before:w2n bs+80<=w2n log.
-Hypothesis After:w2n log+journal_bytes<=w2n tx.
-Hypothesis Output:w2n log<=w2n bo.
-Hypothesis Array:w2n bo+88<=w2n arr.
-Hypothesis Floor:w2n log<=floor.
-
-Let Step:=setter_effect head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address.
-Let Progress:=setter_progress head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address.
-Local Abbreviation root:=(function_body guestFn_set_code).
-
-Context (ws:word 64).
-Let Q:=(fun x y:state 64 F=>setter_band x y ws bs).
-Theorem setter_band_rule (Start:w2n pl<=w2n ws) (s t:state 64 F)ptr len key st pad frontier ret lower:
-mapped s ->G s ->Live s ->has_word s(strlit "code")ptr ->
-has_word s(strlit "code_len")len ->has_word s(strlit "addr")key ->
-keccak_scratch_layout s st pad frontier ->w2n frontier<=w2n pl /\w2n frontier<=w2n sponge_frontier ->
-evaluate(root,s)=(Some(panSem.Return ret),t) ->lower<=clock t ->
-(forall x y v tab desc hash,reached root s(function_body guestFn_jset)x ->
-mapped x ->Progress s x hash ->(forall a,query_words hash 32 a ->contained_word hash 32 a) ->
-has_word x(strlit "t")tab ->has_word x(strlit "key")hash ->has_word x(strlit "value")desc ->
-gas_cell x tx 48=panSem.Word tab ->evaluate(function_body guestFn_jset,x)=(Some(panSem.Return v),y) ->
-lower<=clock y ->Step x y /\Q x y) ->
-(forall b x y v hash,(b=function_body guestFn_get_account \/b=function_body guestFn_modify_state_commit) ->
-reached root s b x ->mapped x ->Progress s x hash ->has_word x(strlit "addr")key ->
-evaluate(b,x)=(Some(panSem.Return v),y) ->lower<=clock y ->Step x y /\Q x y) ->
-Step s t /\Q s t.
-Proof.
-intros M Gs Ls Code Len Addr Scratch Low Run Time Publish Account.
-destruct(hash_entry_band head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-PL Before After Output Array Floor s t ptr len key st pad frontier ret M Gs Ls Code Len Addr Scratch Low Run)
-as(en & fin & hp & Visit & Me & Ge & Le & Hash & Narg & Ptr & Key & Words & Own & C & R & High & Preserved & Updates & Back).
-pose proof(setter_hash_progress head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-s en hp Ge Le High Own C R)as Initial.
-assert(Ts:FLOOKUP(globals en)(strlit "ts")=Some(ValWord tx)).
-{ destruct(proj1(proj1 Ge))as(_ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & T & _);exact T. }
-assert(AfterCall:forall b x y v,reached set_code_updates en b x ->
-evaluate(b,x)=(Some(panSem.Return v),y) ->reached root s b x /\mapped x /\lower<=clock y).
-{ intros b x y v Hit Body;pose proof(reached_trans _ _ _ _ _ _ Visit Hit)as Site.
-pose proof(reached_return_time _ _ _ _ Site)as H;rewrite Run,Body in H;cbn[snd]in H.
-exact(conj Site(conj(path_mapped _ _ _ _ M Site)(N.le_trans _ _ _ Time H))). }
-pose (I:=fun x=>Progress s x hp /\Q s x).
-assert(Next:forall x y,I x ->Step x y /\Q x y ->I y).
-{ intros x y (Px & X) (E & Y).
-exact(conj(setter_advance head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address s x y hp Px E)(fun q L U=>eq_trans(Y q L U)(X q L U))). }
-assert(Move:forall x y,mapped y ->state_frame y=state_frame x ->I x ->I y).
-{ intros x y My E Px;pose proof Px as(((Gx & Lx & _) & _) & _).
-apply(Next x y Px);split.
-- exact(setter_effect_frame head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address x y E Gx Lx).
-- intros a L W;exact(f_equal(fun z:state 64 F=>memory z a)E). }
-assert(Pfin:I fin).
-{ refine(setter_updates en I tx ptr len hp Me Move _ _ _ _ fin ret Ts Hash Ptr Narg Updates (conj Initial(fun q (L:w2n ws<=w2n q) U=>Preserved q ltac:(lia) U))).
-- intros x (((Gx & _) & _) & _);destruct(proj1(proj1 Gx))as(h & _ & _ & _ & H & A & Cap & _);exists h;auto.
-- intros x y p top Mx Frame Keys Keep Px;pose proof Px as(((Gx & Lx & _) & _) & _).
-apply(Next x y Px);split.
-+ exact(setter_effect_alloc head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-PL Before After Output Array Floor x y p top Mx Gx Lx Frame Keys Keep).
-+ intros q _ Bound;apply(table_older_words _ _ _ _ Frame).
-destruct(proj1(proj1 Gx))as(h & _ & _ & _ & H & _ & _ & BT & TF & FM & MF & FH & _).
-pose proof(table_heap_before _ _ _ _ Frame)as PtrHeap.
-rewrite (heap_fold x h p H PtrHeap);lia.
-- intros x y v tab desc Hit T K V Slot Px Body.
-destruct(AfterCall _ x y v Hit Body)as(Site & Mx & Ty).
-exact(Next x y Px (Publish x y v tab desc hp Site Mx (proj1 Px) Words T K V Slot Body Ty)).
-- intros b x y v Which Hit Inh Px Body.
-destruct(AfterCall _ x y v Hit Body)as(Site & Mx & Ty).
-exact(Next x y Px (Account b x y v hp Which Site Mx (proj1 Px) (Inh key Key) Body Ty)). }
-destruct(Move fin t (mapped_preserved _ _ _ _ Run M) Back Pfin)as((Eff & _) & Last);auto.
-Qed.
-
-End Rule.
-End Qz25f6.
-
-Module Qz25f7.
-Import Qz9f8 Qz8a6.
-Import Qz45e Qz1a61.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import lemmas.
-Import panLang.
-Import Parameters.
-Import alignment.
-Import SourceSemantics.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz80b Qz22cc Qz1990 Qz1a6c Qz25f5 Qz2533 Qz25ef Qz25f6 Qz251a Qz2523 Qzd77 Qz12c Qzd Qzb Qz45e Qz136 Qz1eda Qzd6c Qz428 Qz1e Qze13 Qz2ef Qz7ca Qz1d0 Qza14 Qz130e Qz1e3 Qzf20 Qzf Qz819 Qz15 Qz1847.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Local Abbreviation root:=(function_body guestFn_set_code).
-Theorem setter_band_writers ws input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec ptr len key st pad frontier ret:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-let Step:=setter_effect head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address in
-let Progress:=setter_progress head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->reached Qz15.entry_call start main sys ->reached main sys root s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-G s ->Live s ->setter_child s child rec bs tx msg ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log<=w2n bo ->w2n bo+88<=w2n arr ->w2n log<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-(separated_block_account_key bs key \/created_key s bs tx msg fence first key) ->frame_record child ->scratchStart<=w2n rec ->w2n rec+104<=w2n child ->
-has_word s(strlit "code")ptr ->has_word s(strlit "code_len")len ->has_word s(strlit "addr")key ->
-keccak_scratch_layout s st pad frontier ->w2n frontier<=w2n pl /\w2n frontier<=w2n sponge_frontier ->
-evaluate(root,s)=(Some(panSem.Return ret),t) ->
-(forall x y v tab desc hash,reached main sys(function_body guestFn_jset)x ->
-mapped x ->Progress s x hash ->setter_child x child rec bs tx msg ->
-(forall a,query_words hash 32 a ->contained_word hash 32 a) ->
-has_word x(strlit "t")tab ->has_word x(strlit "key")hash ->has_word x(strlit "value")desc ->
-gas_cell x tx 48=panSem.Word tab ->evaluate(function_body guestFn_jset,x)=(Some(panSem.Return v),y) ->
-lower<=clock y ->Step x y /\setter_band x y ws bs) ->
-(forall x y v hash,reached main sys(function_body guestFn_modify_state_commit)x ->
-mapped x ->Progress s x hash ->setter_child x child rec bs tx msg ->has_word x(strlit "addr")key ->
-evaluate(function_body guestFn_modify_state_commit,x)=(Some(panSem.Return v),y) ->lower<=clock y ->Step x y /\setter_band x y ws bs) ->
-Step s t /\setter_band s t ws bs.
-Proof.
-intros D start G Live main Step Progress Work Base Prior Fit Map Sys Path U P Time Gs Ls Child PL Before After Output Array Floor Sponge Nibble OriginHead Order
-Sep Fr Rlo Gap Code Len Addr Scratch Low Body Publish Commit.
-pose proof(path_mapped _ _ _ _ Map (reached_trans _ _ _ _ _ _ Sys Path))as M.
-pose proof(reached_return_time _ _ _ _ Path)as End;rewrite Body in End;cbn[snd]in End.
-assert(Keep:forall x h,Progress s x h ->setter_child x child rec bs tx msg).
-{ intros x h ((_ & _ & Safe & _ & _ & Replay) & _);exact(setter_child_frame s x child rec bs tx msg Fr Safe Replay Child). }
-refine(setter_band_rule head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-PL Before After Output Array Floor ws Prior s t ptr len key st pad frontier ret lower M Gs Ls Code Len Addr Scratch Low Body (N.le_trans _ _ _ Time End) _ _).
-- intros x y v tab desc h Hit Mx Px.
-exact(Publish x y v tab desc h (reached_trans _ _ _ _ _ _ Path Hit) Mx Px (Keep x h Px)).
-- intros b x y v h Which Hit Mx Px Key Run Ty.
-pose proof(reached_trans _ _ _ _ _ _ Path Hit)as Site.
-pose proof(Keep x h Px)as Cx.
-destruct Which as[->| ->];[|exact(Commit x y v h Site Mx Px Cx Key Run Ty)].
-destruct Cx as(St & Buf & Links & Reads);destruct Px as((Gx & Lx & _ & Pass & _) & _).
-assert(Ready:separated_block_account_key bs key \/created_key x bs tx msg fence first key).
-{ destruct Sep as[K|K];[now left|right;exact(created_key_keep s x bs tx msg fence first key Pass K)]. }
-split;[exact(proj1(readable_setter_get_account input ctxt s0 k lower sys head x y bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec key v
-D Map Sys Site U P Time Gx Lx Reads PL Before After Output Array Floor Sponge Nibble OriginHead Order Ready Key Fr Rlo Gap St Buf Links Run))|].
-exact(readable_band input ctxt s0 k lower sys x y bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first ws key v
-D Map Sys Site U P (runtime_tables_with_packet x bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first packet stop (proj1(proj1 Gx)))
-Reads Base Fit Work Ready Key Run Ty).
-Qed.
-End Qz25f7.
-
-Module Qz25f8.
-Import Qz9f8 Qz8a6.
-Import Qz45e Qz1a61.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import lemmas.
-Import panLang.
-Import Parameters.
-Import alignment.
-Import SourceSemantics.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz2539 Qz25f1 Qz25f2 Qz22cc Qz2526 Qz2528 Qz1990 Qz25f3 Qz2519 Qz1a6c Qz25ef Qz25f7 Qz251a Qz2523 Qz2465 Qzd Qzb Qz45e Qz136 Qz1eda Qzd6c Qz428 Qz1e Qze13 Qz7ca Qz1d0 Qz130e Qz1e3 Qzf Qz15 Qz1847.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Local Abbreviation root:=(function_body guestFn_set_code).
-Theorem setter_band_complete ws input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec ptr len key st pad frontier ret:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-let Step:=setter_effect head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address in
-let Progress:=setter_progress head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->reached Qz15.entry_call start main sys ->reached main sys root s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-G s ->Live s ->setter_child s child rec bs tx msg ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-(separated_block_account_key bs key \/created_key s bs tx msg fence first key) ->frame_record child ->scratchStart<=w2n rec ->w2n rec+104<=w2n child ->
-has_word s(strlit "code")ptr ->has_word s(strlit "code_len")len ->has_word s(strlit "addr")key ->
-keccak_scratch_layout s st pad frontier ->w2n frontier<=w2n pl /\w2n frontier<=w2n sponge_frontier ->
-evaluate(root,s)=(Some(panSem.Return ret),t) ->
-Step s t /\setter_band s t ws bs.
-Proof.
-intros D start G Live main Step Progress Work Base Prior Fit Map Sys Path U P Time Gs Ls Child PL Before After Output Array Floor Sponge Nibble OriginHead Order
-Sep Fr Rlo Gap Code Len Addr Scratch Low Body.
-refine(setter_band_writers ws input ctxt s0 k lower sys head s t bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec ptr len key st pad frontier ret
-D Work Base Prior Fit Map Sys Path U P Time Gs Ls Child PL Before After ltac:(lia) Array ltac:(lia) Sponge Nibble OriginHead Order Sep Fr Rlo Gap Code Len Addr Scratch Low Body _ _).
-{ intros x y v tab desc hash Site Mx ((Gx & Lx & _) & Hash) _ Q T K V Slot Run _.
-pose proof(reached_trans _ _ _ _ _ _ Sys Site)as At.
-destruct(hash_publication start head s x y bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop address tab hash desc v
-Map Ls Gx Lx Hash Q PL Before After Output Array Floor Slot T K V At Run)as(Gy & Regions & Records).
-pose proof(hash_history start head s x y bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop address tab hash desc v
-Map Ls Gx Lx Hash Q Before After Slot T K V At Run)as Ly.
-destruct(owner_replay start x y bs pl rows n bo arr tx log buf msg fence first packet address 48 tab hash desc v
-Map Lx Before After ltac:(cbn;tauto) Slot T K V At Run)as(Safe & Replay & Preserved).
-split;[|intros q L H;exact(owner_band start x y bs pl rows n bo arr tx log buf msg fence first packet address 48 tab hash desc v
-Map Lx Before After ltac:(cbn;tauto) Slot T K V At Run q ltac:(lia) H)].
-exact(conj Gy(conj Ly(conj(setter_full x y Safe)(conj Regions(conj Records Replay))))).
-}
-intros en fin rv hash Site Me ((Ge & Le & _ & ToEntry & _) & _) Ce Ke Run _.
-assert(Keep:forall x,Step en x ->setter_child x child rec bs tx msg).
-{ intros x (_ & _ & Safe & _ & _ & Replay);exact(setter_child_frame en x child rec bs tx msg Fr Safe Replay Ce). }
-refine(commit_band head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-PL Before After ltac:(lia) Array ltac:(lia) ws en fin key rv Me Ge Le Ke Run _ _).
-- intros x y v tab value Hit Mx Sx Slot T K V Eval.
-pose proof Sx as(Gx & Lx & _ & ToJournal & _).
-assert(Ready:separated_block_account_key bs key \/created_key x bs tx msg fence first key).
-{ destruct Sep as[K0|K0];[now left|right].
-exact(created_key_keep en x bs tx msg fence first key ToJournal
-(created_key_keep s en bs tx msg fence first key ToEntry K0)). }
-pose proof(reached_trans _ _ _ _ _ _ Site Hit)as Here.
-destruct(account_publication start head x y bs pl rows n bo arr tx log buf cell dir floor msg fence first packet stop address tab key value v
-Map Gx Lx Ready PL Before After Output Array Floor Slot T K V(reached_trans _ _ _ _ _ _ Sys Here)Eval)as(Gy & Ly & Regions & Records).
-destruct(owner_replay start x y bs pl rows n bo arr tx log buf msg fence first packet address 16 tab key value v
-Map Lx Before After ltac:(cbn;tauto) Slot T K V (reached_trans _ _ _ _ _ _ Sys Here) Eval)as(Safe & Replay & Preserved).
-split;[|intros q L H;exact(owner_band start x y bs pl rows n bo arr tx log buf msg fence first packet address 16 tab key value v
-Map Lx Before After ltac:(cbn;tauto) Slot T K V (reached_trans _ _ _ _ _ _ Sys Here) Eval q ltac:(lia) H)].
-exact(conj Gy(conj Ly(conj(setter_full x y Safe)(conj Regions(conj Records Replay))))).
-- intros x y v Hit Mx Sx Eval;pose proof Sx as(Gx & Lx & _).
-exact(clear_band_effects ws input ctxt s0 k head x y bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address v
-D Map Mx (reached_trans _ _ _ _ _ _ Sys (reached_trans _ _ _ _ _ _ Site Hit)) Gx Lx PL Before After Output Array Floor Order Eval Base).
-Qed.
-End Qz25f8.
-
-Module Qz25f9.
-Import Qz9f8 Qz8a6.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panSem panProps.
-Import Ast.
-Import lemmas.
-Import panLang.
-Import Parameters.
-Import alignment.
-Import SourceSemantics.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz22cc Qz2547 Qz2482 Qz1990 Qz1a6c Qz2448 Qz2483 Qz25ef Qz25f8 Qz251a Qz2546 Qz12c Qzd Qz33d Qz45e Qz136 Qzd6c Qz1e Qze13 Qz7ca Qz1d0 Qz130e Qz1e3 Qzf Qz15 Qz1a0 Qzdfe Qz1847.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Theorem deposit_band ws input ctxt s0 k lower sys head s en mid bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec message:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->base_addr start=n2w sourceBase ->reached Qz15.entry_call start main sys ->reached main sys finish_body s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-mapped en ->G en ->Live en ->setter_child en child rec bs tx msg ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-readable_target bs tx msg fence first en child ->gas_cell en child 112=panSem.Word message ->
-frame_record child ->scratchStart<=w2n rec ->w2n rec+104<=w2n child ->
-
-returned_deposit s en mid child message ->
-setter_band en mid ws bs.
-Proof.
-intros D start G Live main Work LowWs Prior FitWs Map Base Sys Path U P Time M Ge Le Child PL Before After Output Array Floor Sponge Nibble OriginHead Order
-Loc Msg Fr Rlo Gap Ret.
-destruct Child as((A & Cur & (ew & Empty) & Stack) & Buf & Links & Reads).
-destruct(deposit_heap_entry head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-PL Before After ltac:(lia) Array ltac:(lia) s en mid child message M A Fr Ge Le Ret)
-as(x & y & rv & hp & len & key & At & Heap & Mx & Gx & Lx & Ax & H & Code & Len & Addr & Cell & _ & _ & Res & Calls & R & Safe & Zero & Body & Back & Dom & Byte).
-assert(Sep:readable_key bs tx msg fence first x key).
-{ destruct Loc as(pm & addr & Ptr & Field & Held & Where).
-rewrite Msg in Ptr;injection Ptr as <-.
-assert(E:gas_cell x message 32=gas_cell en message 32).
-{ destruct Where as[->|Above];[exact(proj1 Calls)|].
-unfold gas_cell;apply(proj1 Safe);[pose proof(proj1 Fr);lia|exact(recovery_away _ _ Fr(or_intror Above))]. }
-rewrite E,Field in Cell;injection Cell as <-.
-destruct Held as[K|K];[now left|right;exact(created_key_keep en x bs tx msg fence first addr Res K)]. }
-pose proof(reached_trans _ _ _ _ _ _ Path At)as Hit.
-pose proof(setter_sponge start x y rv Map Base (reached_trans _ _ _ _ _ _ Sys Hit) Body)as Scratch.
-destruct(R Reads)as(Rx & Cells).
-assert(Cx:setter_child x child rec bs tx msg).
-{ split;[split;[exact Ax|split;[rewrite(proj2 Safe)by(cbn;tauto);exact Cur|split]]|split].
-- exists ew;rewrite(proj2 Safe)by(cbn;tauto);exact Empty.
-- exact(recovery_stack en x child child Safe Fr(or_introl eq_refl) Stack).
-- exact(recovery_buffer en x child child Safe Fr(or_introl eq_refl) Buf).
-- split;[exact(recovery_links en x child child Safe Fr(or_introl eq_refl) msg Cells Links)|exact Rx]. }
-pose proof(setter_band_complete ws input ctxt s0 k lower sys head x y bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec hp len key
-sponge_state_address sponge_pad_address sponge_frontier rv D Work LowWs Prior FitWs Map Sys Hit U P Time Gx Lx Cx PL Before After Output Array Floor Sponge Nibble OriginHead Order
-Sep Fr Rlo Gap Code Len Addr Scratch (conj Sponge (N.le_refl _)) Body)as(Effect & Wxy).
-intros q L Uq;rewrite(f_equal fst Back:memory mid=memory y),(Wxy q L Uq).
-apply(table_older_words _ _ _ _ Heap).
-destruct(proj1(proj1 Ge))as(h & _ & _ & _ & Ptr & _ & _ & BT & TF & FM & MF & FH & _).
-pose proof(table_heap_before _ _ _ _ Heap)as H0.
-unfold heap_ptr_at in Ptr,H0;rewrite Ptr in H0;injection H0 as <-;lia.
-Qed.
-End Qz25f9.
-
-Module Qz25fa.
-Import asm.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import alignment.
-Import Qz2344 Qz25e8 Qz1a6c Qz2487 Qz250d Qz1f69 Qz1f6a Qz2319 Qzd77 Qz12c Qz12a Qz4a2 Qz257 Qzb Qz1223 Qz4a5 Qz37d Qz18f Qz2d9 Qz2d7 Qz96 Qz136 Qz1b20 Qzd9f Qz120e Qz487 Qz49a Qz1212 Qz1e Qz1b0f Qzf0e Qza0 Qz1ba7 Qzf Qz13fe Qz1af0 Qz2343 Qz171.
-Open Scope N_scope.
-Local Opaque evaluate guest_table.
-
-Local Abbreviation S:=(state 64 HostMemory.HostMemory).
-Theorem creation_tail_early (s t:S) ev rec r:
-mapped s ->frame_record ev ->startup_stack s ev rec ->
-scratchStart<=w2n rec ->w2n rec+104<=w2n ev ->return_bank s ev rec ->
-evaluate(create_success_tail,s)=(r,t) ->
-(r=None \/exists exn,r=Some(Exception(strlit "EvmErr")exn)) ->
-forall q,w2n q+8<=scratchStart ->memory t q=memory s q.
-Proof.
-intros M Fr (Act & Cur & (empty & Emp) & Stack) Low Gap Bank Run Flow.
-destruct(creation_tail_run s t r ev empty (proj1 M) Act Emp Run Flow M)
-as(x & z & Mx & G & Dx & Bx & Clear & Push & End).
-pose proof Fr as(Pf & Roof & _);change scratchEnd with 2965299200 in Roof.
-assert(Dim:2965299200<dimword 64)by(vm_compute;reflexivity).
-assert(Slots:forall i,List.In i [8;16;232] ->gas_cell x ev i=gas_cell s ev i).
-{ intros i I;apply Clear;intros j J Eq;apply(f_equal w2n)in Eq;cbn in I,J;rewrite !frame_slot_offset in Eq by lia;lia. }
-pose proof(return_bank_frame s x ev rec Slots Bank)as Bk.
-assert(Sx:startup_stack x ev rec).
-{ split;[unfold active_child;now rewrite G|split;[now rewrite G|split;[exists empty;now rewrite G|]]].
-destruct Stack as(base & sp & cap & fp & top & L);exists base,sp,cap,fp,top;rewrite !Slots by(cbn;tauto);now rewrite G. }
-assert(Flow':launch_flow r)by(destruct Flow as[->|(exn & ->)];[exact Logic.I|reflexivity]).
-destruct(stack_phrase_catalog_footprint push_address x z ev rec 1 r ltac:(vm_compute;reflexivity)
-Mx Fr Sx Push Flow')as((Ez & Cz & _) & Keys & Keep).
-destruct(evaluate_invariants _ _ _ _ Push)as(D & _ & B & _).
-assert(W:forall a,w2n a+8<=scratchStart ->memory z a=memory s a).
-{ intros a A;rewrite(Keep a A);apply Clear;intros i I Eq;subst a;cbn in I;rewrite frame_slot_offset in A by lia;lia. }
-intros q L;rewrite(f_equal (@memory _ _) End:memory t=memory z);exact(W q L).
-Qed.
-Theorem normal_arm_early (head u v:state 64 HostMemory.HostMemory) child parent previous o
-bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop:
-let builder:=BuilderKeyBuffer buf in
-mapped u ->frame_record parent ->scratchStart<=w2n previous ->w2n previous+104<=w2n parent ->
-w2n child+280<=w2n parent ->has_word u(strlit "child")child ->
-indexed_stack_state u parent previous bs pl rows n bo arr tx log builder msg fence first ->
-return_bank u parent previous ->
-w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
-beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop u ->
-reserved_chain u bs tx msg fence first [(parent,previous)] ->full_packet u parent previous ->
-parent_log_owned u parent bs pl rows n bo arr tx log builder msg fence first ->log_above u parent fence ->
-evaluate(successful_create_result,u)=(o,v) ->(o=None \/exists exn,o=Some(Exception(strlit "EvmErr")exn)) ->
-forall q,w2n q+8<=w2n fence ->w2n q+8<=scratchStart ->memory v q=memory u q.
-Proof.
-intros builder Mu Fr Low Gap Above Ch Iu Bank Pl Bo Gu Cu Pu Logs Fu Arm Ok.
-pose proof(beacon_success_sites u child parent previous bs pl rows n bo arr tx log builder msg fence first [(parent,previous)]
-Cu (or_introl eq_refl) Pu Mu Fr Above Ch Iu Logs Fu)as Sites.
-rewrite create_success_structure in Arm.
-destruct(cleanup_step_then incorporate_success_call create_success_tail _ _ _ ltac:(apply cleanup_helpers_avoid_evm;unfold checked_cleanup_helpers;cbn[List.In];tauto) (proj1 Mu) Arm Ok)as(c & Succ & Tail).
-destruct(beacon_success_merge head u c child parent previous bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
-Mu Fr Above Ch Iu Pl Bo Gu Sites Succ)as(_ & Ic & Fields).
-assert(Bc:return_bank c parent previous).
-{ apply(return_bank_frame u c parent previous);[|exact Bank].
-intros i Hit;apply Fields;unfold success_parent_fields;cbn in Hit |- *;tauto. }
-intros q L Cap.
-rewrite(creation_tail_early c v parent previous o (mapped_preserved _ _ _ _ Succ Mu)
-Fr (proj1 Ic) Low Gap Bc Tail Ok q Cap).
-destruct(lookup_layout_exists u _ _ _ _ _ _ _ _ _ _ _ _ (proj2 Iu))as(hp & old & fresh & warm & L0).
-apply(protected_success_word u c child parent previous bs pl rows n bo arr tx log builder msg fence first [(parent,previous)]
-Cu (or_introl eq_refl) Pu Mu Fr Above Ch Iu Logs Fu hp old fresh warm
-(conj (proj1 L0)(proj2 Iu)) Succ).
-left;right;lia.
-Qed.
-Section Dispatch.
-Context (base:S)(parent prev q:word 64).
-Context (Gap:w2n prev+104<=w2n parent)(Limit:w2n q+8<=scratchStart).
-Let Good:=fun s:S=>memory s q=memory base q.
-Lemma normal_descriptor_choice (s t:S) child empty o:
-has_word s(strlit "kind")(n2w 2) ->has_word s(strlit "child")child ->
-FLOOKUP(globals s)(strlit "evm_empty")=Some(ValWord empty) ->
-gas_cell s child 160=panSem.Word(n2w 0) ->
-(forall x u,state_frame x=state_frame s ->has_word x(strlit "child")child ->
-has_word x(strlit "empty")empty ->evaluate(successful_create_result,x)=(o,u) ->Good u) ->
-evaluate(dispatch_before_release,s)=(o,t) ->
-(o=None \/exists exn,o=Some(Exception(strlit "EvmErr")exn)) ->Good t.
-Proof.
-intros Kind Child Empty Flag Arm Body GoodFlow.
-set(x:=set_var(strlit "empty")(ValWord empty)s).
-assert(G:eval s create_dispatch_guard=Some(ValWord(n2w 1))) by(unfold create_dispatch_guard;cbn [eval];rewrite Kind;reflexivity).
-let other:=eval cbv delta [dispatch_before_release finish_dispatch] iota beta zeta in (match dispatch_before_release with If _ _ b=>b|_=>panLang.Skip end) in change(evaluate(If create_dispatch_guard create_dispatch other,s)=(o,t)) in Body.
-rewrite evaluate_eqn in Body;cbn [evaluate_body] in Body;rewrite G in Body.
-change(evaluate(create_dispatch,s)=(o,t)) in Body;rewrite(proj1 create_choice_shape) in Body.
-rewrite evaluate_eqn in Body;cbn [evaluate_body] in Body.
-change(eval s(Var Global(strlit "evm_empty"))) with (FLOOKUP(globals s)(strlit "evm_empty")) in Body;rewrite Empty in Body.
-assert(Sh:bool_decide(One=shape_of(ValWord empty))=true) by(apply bool_decide_spec;reflexivity);rewrite Sh in Body.
-change(set_locals (locals s |+ (strlit "empty", ValWord empty)) s) with x in Body.
-destruct(evaluate(create_choice,x)) as[r v] eqn:Choice;injection Body as <- <-.
-assert(Cx:has_word x(strlit "child")child) by(unfold x,has_word;cbn [set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact Child).
-set(test:=Cmp NotEqual(child_gas_load 160)(panLang.Const(n2w 0)):exp 64).
-
-rewrite(proj2 create_choice_shape),evaluate_eqn in Choice;cbn [evaluate_body] in Choice;fold test in Choice.
-assert(Read:exists err,eval x(child_gas_load 160)=Some(ValWord err)).
-{ unfold test in Choice;cbn [eval] in Choice;destruct(eval x(child_gas_load 160)) as[[[w]| | ]|] eqn:R;try(eexists;reflexivity);injection Choice as <- <-;destruct GoodFlow as[Bad|[val Bad]];discriminate Bad. }
-destruct Read as(err & E).
-pose proof(read_cell_word _ _ _ _ (Qzb.increment_eval x _ _ (n2w 160) Cx) E) as Cell.
-change(gas_cell s child 160=panSem.Word err)in Cell.
-rewrite Flag in Cell;injection Cell as <-.
-assert(T:eval x test=Some(ValWord(n2w 0))) by(unfold test;cbn [eval];rewrite E;reflexivity).
-rewrite T in Choice;change(evaluate(successful_create_result,x)=(r,v)) in Choice.
-assert(Ex:has_word x(strlit "empty")empty)by(unfold x,has_word;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity).
-exact(Arm x v eq_refl Cx Ex Choice).
-Qed.
-
-Theorem normal_descriptor_dispatch (s t:S) child empty r:
-mapped s ->has_word s(strlit "kind")(n2w 2) ->has_word s(strlit "child")child ->
-FLOOKUP(globals s)(strlit "evm_empty")=Some(ValWord empty) ->
-gas_cell s child 160=panSem.Word(n2w 0) ->
-frame_record parent ->active_child s parent ->
-(forall x u o,state_frame x=state_frame s ->has_word x(strlit "child")child ->
-has_word x(strlit "empty")empty ->evaluate(successful_create_result,x)=(o,u) ->(o=None \/exists exn,o=Some(Exception(strlit "EvmErr")exn)) ->
-Good u) ->
-((exists rv,r=panSem.Return rv) \/ (exists exn,r=Exception(strlit "EvmErr")exn)) ->
-evaluate(finish_dispatch,s)=(Some r,t) ->Good t.
-Proof.
-intros M K Ch Empty Flag Fr Act Arms Flow Run.
-assert(Keep:forall u o,evaluate(dispatch_before_release,s)=(o,u) ->
-(o=None \/exists exn,o=Some(Exception(strlit "EvmErr")exn)) ->Good u).
-{ intros u o B F;exact(normal_descriptor_choice s u child empty o K Ch Empty Flag
-(fun x z E C Emp R=>Arms x z o E C Emp R F) B F). }
-change(evaluate(Seq dispatch_before_release cleanup_release,s)=(Some r,t))in Run;
-rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;rewrite fix_clock_evaluate in Run.
-destruct(evaluate(dispatch_before_release,s))as[[out|]u]eqn:Prefix in Run.
-- injection Run as -> ->;destruct Flow as[(rv & ->)|(exn & ->)].
-+ exfalso;exact(falls_through_sound dispatch_before_release eq_refl _ _ _ Prefix).
-+ exact(Keep t _ Prefix (or_intror(ex_intro _ exn eq_refl))).
-- pose proof(mapped_preserved _ _ _ _ Prefix M)as Mu.
-
-assert(Ev:active_child u parent).
-{ unfold active_child;rewrite(run_keeps_key _ _ (proj1 active_writer_table)(dispatch_before_release,s)(proj1 M)dispatch_before_release_check None u Prefix);exact Act. }
-exact(descriptor_release base parent prev q Gap Limit u t _ Mu Fr Ev Run (Keep u None Prefix(or_introl eq_refl))).
-Qed.
-End Dispatch.
-End Qz25fa.
-
-Module Qz25fb.
-
-Import Qz9f8 Qz8a6.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import asm.
-Import alignment.
-Import Parameters SourceSemantics.
-Import SourceAllocation.
-Import extra.
-Import alist.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz122f Qz21ff Qz2517 Qz2484 Qz25f9 Qz2548 Qz247e Qz1990 Qz25fa Qz1a6c Qz2479 Qz202f Qz2448 Qz2483 Qz1a70 Qz1f6b Qz1a82 Qz2478 Qz2476 Qz2487 Qz250d Qz231f Qz25ef Qz251a Qz2465 Qz2466 Qz13fc Qzd77 Qz12c Qzd Qzb Qz33d Qz18f Qz45e Qz96 Qzd9f Qz120e Qzd6c Qz1e Qz121e Qz497 Qze13 Qz2ef Qz7ca Qz1d0 Qz130e Qza0 Qz432 Qz13fd Qz769 Qz1e3 Qzf20 Qzf Qze74 Qz15 Qz1847.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Theorem normal_switch_band ws input ctxt s0 k lower sys head before s z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec parent prev message result rest:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->base_addr start=n2w sourceBase ->reached Qz15.entry_call start main sys ->reached main sys finish_body s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-readable_target bs tx msg fence first s child ->gas_cell s child 112=panSem.Word message ->
-bank_excludes_record s child rec ->
-parked_return_entry bs pl rows n bo arr tx log buf msg fence first s ->
-return_parent before s child rec parent prev (n2w 2) message rest ->
-normal_creation head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-s z child rec parent prev message result ->
-exists mid u last,setter_band s mid ws bs /\setter_words s mid bs tx msg fence first /\
-memaddrs mid=memaddrs s /\(forall low,allocated_through low(globals s) ->allocated_through low(globals mid)) /\
-G mid /\Live mid /\setter_child mid child rec bs tx msg /\gas_cell mid child 160=panSem.Word(n2w 0) /\
-mapped mid /\call_records s mid tx msg /\replay_extension s mid bs tx msg /\
-(forall a,w2n rec<=w2n a ->outside_recovery child a ->memory mid a=memory s a) /\
-(forall name,List.In name [strlit "ev";strlit "cur_cont";strlit "scratch_ptr";strlit "frame_mem_ptr";strlit "evm_empty"] ->
-FLOOKUP(globals mid)name=FLOOKUP(globals s)name) /\
-reached finish_body s finish_dispatch u /\
-has_word u(strlit "child")child /\has_word u(strlit "kind")(n2w 2) /\has_word u(strlit "msg")message /\
-state_frame u=state_frame(switch_parent mid parent prev) /\
-evaluate(finish_dispatch,u)=(Some result,last) /\state_frame last=state_frame z /\
-has_word u(strlit "child_mark")(load_table(memory s)rec 48) /\
-has_word u(strlit "child_mem_mark")(load_table(memory s)rec 56) /\
-saved_exit s u parent prev bs tx msg fence first.
-Proof.
-intros D start G Live main Work BaseWs Prior FitWs Map Base Sys Path Unp P Time PL Before After Output Array Floor Sponge Nibble OriginHead Order Loc Msg
-(_ & _ & sp & _ & _ & Sp & Low & _)
-(J & ev & r & p & pr & kind & m & Stack & _)
-(_ & _ & _ & Fc & Rlo & Rhi & Above & Fp & Top & A & Cur & Link)
-(en & mid & Site & Frame & _ & _ & _ & Pre & Le & Ge & Ret & Next).
-pose proof(path_mapped _ _ _ _ Map (reached_trans _ _ _ _ _ _ Sys Path))as M.
-assert(Me:mapped en)by(change(mapped(state_frame en));rewrite Frame;exact M).
-pose proof(f_equal (@memory _ _)Frame:memory en=memory s)as Mem.
-pose proof(f_equal (@globals _ _)Frame:globals en=globals s)as Gl.
-pose proof Stack as(Ev & Rc0 & _);unfold active_child in Ev,A;rewrite A in Ev;injection Ev as <-.
-rewrite Cur in Rc0;injection Rc0 as <-.
-pose proof(joint_to_reads s bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first J)as Reads.
-assert(Child:setter_child s child rec bs tx msg).
-{ split;[exact Stack|split;[|split;[|exact Reads]]].
-- destruct J as(_ & _ & (e & rr & _ & _ & (E & _) & B)).
-unfold active_child in E;rewrite A in E;injection E as <-;exact B.
-- destruct J as(_ & (e & rr & a & b & _ & _ & _ & (E & _) & _ & _ & Links) & _).
-unfold active_child in E;rewrite A in E;injection E as <-;exact Links. }
-pose proof(setter_child_frame s en child rec bs tx msg Fc (setter_full s en(epilogue_frame s en Frame))
-(replay_frame s en bs tx msg Frame) Child)as Ce.
-assert(Loce:readable_target bs tx msg fence first en child)by exact(readable_target_frame bs tx msg fence first s en child Frame Loc).
-destruct(deposit_complete input ctxt s0 k lower sys head s en mid bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec message sp
-D Map Base Sys Path Unp P Time Me Ge Le Ce PL Before After Output Array Floor Sponge Nibble OriginHead Order Loce
-ltac:(unfold gas_cell;rewrite Mem;exact Msg) Fc Rlo Rhi ltac:(rewrite Gl;exact Sp) Low Ret)
-as(Kept & Dm & Grow & Gm & Lm & Cm & Zero & Pres & Records & Replay & High & Keys).
-assert(Hi:forall a,w2n rec<=w2n a ->(w2n a<w2n child \/w2n child+280<=w2n a) ->memory mid a=memory s a).
-{ intros a H L;rewrite <-Mem;exact(High a H(recovery_away child a Fc L)). }
-destruct Fp as(Lp & Roof & _).
-assert(Dim:scratchEnd<dimword 64)by(vm_compute;reflexivity).
-assert(R8:gas_cell mid rec 8=panSem.Word prev).
-{ rewrite <-(proj1(proj2 Link));unfold gas_cell;apply Hi;rewrite frame_slot_offset by lia;lia. }
-destruct(Next R8)as(u & last & At & Ev & Rc & Cu & Ku & Mu & U & Dispatch & End & Mark & Buffer).
-pose proof(deposit_band ws input ctxt s0 k lower sys head s en mid bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec message
-D Work BaseWs Prior FitWs Map Base Sys Path Unp P Time Me Ge Le Ce PL Before After Output Array Floor Sponge Nibble OriginHead Order Loce
-ltac:(unfold gas_cell;rewrite Mem;exact Msg) Fc Rlo Rhi Ret)as Band.
-exists mid,u,last.
-split;[intros q L H;rewrite (Band q L H);now rewrite Mem|].
-split.
-{ refine(setter_words_trans s en mid bs tx msg fence first (preserve_reservations_frame _ _ _ _ _ _ _ Frame) _ Kept).
-intros owns Rt b size Own L a C;now rewrite Mem. }
-split;[exact(eq_trans Dm(f_equal (@memaddrs _ _)Frame))|].
-split;[rewrite Gl in Grow;exact Grow|].
-refine(conj Gm(conj Lm(conj Cm(conj Zero(conj (mapped_preserved _ _ _ _ Pre Me)
-(conj (call_records_trans s en mid tx msg (call_records_frame s en tx msg Frame) Records)
-(conj (replay_trans s en mid bs tx msg (replay_frame s en bs tx msg Frame) Replay)
-(conj _(conj _(conj At(conj Cu(conj Ku(conj Mu(conj U(conj Dispatch(conj End(conj Mark(conj Buffer _)))))))))))))))))).
-{ intros a B Out;rewrite(High a B Out);exact(f_equal(fun z=>z a)Mem). }
-{ intros name I;rewrite(Keys name I),Gl;reflexivity. }
-assert(Mu0:memory u=memory mid)by exact(f_equal (@memory _ _) U).
-refine(conj Ev(conj Rc(conj _(conj _(conj _ _))))).
-- intros a ([(i & Small & ->)|HighA] & _);rewrite Mu0;apply Hi;try rewrite frame_slot_offset by lia;lia.
-- refine(preserve_reservations_trans s en u _ _ _ _ _ (preserve_reservations_frame _ _ _ _ _ _ _ Frame) _).
-refine(preserve_reservations_trans en mid u _ _ _ _ _ Pres _).
-exact(preserve_reservations_trans _ _ _ _ _ _ _ _ (proj1(switch_keeps_reservations mid parent prev bs tx msg fence first))
-(preserve_reservations_frame _ _ _ _ _ _ _ U)).
-- intros i I;unfold gas_cell;rewrite Mu0,<-Mem;destruct I as[<-|I];[exact(proj1 Records)|].
-exact(proj2(Replay(proj1(replay_frame s en bs tx msg Frame Reads)))i ltac:(cbn in I;lia)).
-- intros i I;unfold gas_cell;rewrite Mu0;apply Hi;rewrite frame_slot_offset by lia;lia.
-Qed.
-Theorem normal_finish_band ws input ctxt s0 k lower sys head before s z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec parent prev message result rest:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->base_addr start=n2w sourceBase ->reached Qz15.entry_call start main sys ->reached main sys finish_body s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-readable_target bs tx msg fence first s child ->gas_cell s child 112=panSem.Word message ->
-bank_excludes_record s child rec ->
-parked_return_entry bs pl rows n bo arr tx log buf msg fence first s ->
-return_parent before s child rec parent prev (n2w 2) message rest ->
-normal_creation head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-s z child rec parent prev message result ->
-return_bank s parent prev ->w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
-((exists rv,result=panSem.Return rv) \/ (exists ex,result=Exception(strlit "EvmErr")ex)) ->
-setter_band s z ws bs.
-Proof.
-intros D start G Live main Work BaseWs Prior FitWs Map Base Sys Path Unp P Time PL Before After Output Array Floor Sponge Nibble OriginHead Order Loc Msg
-Exclusion Parked Return Normal Bank Pl Bo Flow.
-destruct(normal_switch_band ws input ctxt s0 k lower sys head before s z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec parent prev message result rest
-D Work BaseWs Prior FitWs Map Base Sys Path Unp P Time PL Before After Output Array Floor Sponge Nibble OriginHead Order Loc Msg Exclusion Parked Return Normal)
-as(mid & u & last & Band & LowCells & Domain & Grow & Gm & Lm & (St & Bm & Links & Reads) & Zero & Mid &
-Records & Replay & High & Keys & At & Cu & Ku & Mu & U & Dispatch & End & Mark & Buffer & Initial).
-destruct Parked as(Joint & ev & r & p & pr & tag & m & Stack & Link & Above & Saved & Fr & Low & Gap & Parent & Buf & SO & Chain & Pk & Logs & FloorL & Rlog).
-destruct Return as(_ & _ & _ & Fc & Rlo & Rhi & Ahead & Fp & Top & A & R & EnLink).
-pose proof Stack as(Ev0 & Cur0 & (ew & Empty) & Stack0);unfold active_child in Ev0,A;rewrite A in Ev0;injection Ev0 as <-.
-rewrite R in Cur0;injection Cur0 as <-.
-destruct Link as(P0 & P8 & _).
-pose proof EnLink as(L0 & L8 & _).
-rewrite L0 in P0;injection P0 as <-;rewrite L8 in P8;injection P8 as <-.
-assert(Hi:forall a,scratchStart<=w2n a ->w2n child+280<=w2n a ->memory mid a=memory s a)
-by(intros a H L;exact(High a ltac:(lia)(recovery_away child a Fc(or_intror L)))).
-set(builder:=BuilderKeyBuffer buf)in *.
-pose proof(runtime_tables_with_packet mid bs pl rows n bo arr tx log builder msg fence first packet stop(proj1(proj1 Gm)))as Tables.
-pose proof(reads_to_joint mid child rec bs pl rows n bo arr tx log builder msg fence first Tables
-(proj1(proj1(proj2 Gm))) Reads Fc Rlo Rhi St Bm Links)as Jm.
-assert(Um:mapped u)by(change(mapped(state_frame u));rewrite U;exact Mid).
-assert(Mem:memory u=memory mid)by exact(f_equal (@memory _ _) U).
-assert(Slot:forall i,i<=232 ->gas_cell mid parent i=gas_cell s parent i).
-{ intros i L;unfold gas_cell;apply Hi;
-destruct Fr as(H & EndP & _);rewrite frame_slot_offset by(assert(DimBound:scratchEnd<dimword 64)by(vm_compute;reflexivity);lia);lia. }
-assert(Placed:suspended_operand_stack mid parent).
-{ apply(suspended_stack_frame s mid parent);[intros i I;apply Slot;cbn in I;lia|exact Saved]. }
-pose proof(parent_switch_index mid child rec parent prev bs pl rows n bo arr tx log builder msg fence first
-St ltac:(lia) Placed (proj1 Jm))as Idx.
-assert(Limit:w2n msg+176<=scratchStart).
-{ destruct(proj1(proj1(proj1 Joint)))as(h & o & f & w & _ & _ & Cap & _ & _ & _ & MF & FH & _).
-change(w2n h<=scratchStart)in Cap;lia. }
-assert(Eu:FLOOKUP(globals u)(strlit "evm_empty")=Some(ValWord ew)).
-{ rewrite(f_equal (@globals _ _) U : globals u=globals(switch_parent mid parent prev)).
-unfold switch_parent;cbn[set_global set_globals globals];rewrite !FLOOKUP_UPDATE,Keys by(cbn;tauto);exact Empty. }
-assert(Fu:gas_cell u child 160=panSem.Word(n2w 0)).
-{ unfold gas_cell;rewrite Mem;exact Zero. }
-intros q Lq Hq.
-assert(FitF:w2n bs<=w2n fence).
-{ destruct Tables as(h0 & _ & _ & _ & _ & _ & _ & BT & TF & _);lia. }
-assert(Qlow:w2n q+8<=scratchStart).
-{ destruct Tables as(h0 & _ & _ & _ & _ & _ & Cap & BT & TF & FM & MF & FH & _).
-change(w2n h0<=scratchStart)in Cap;lia. }
-rewrite <-(f_equal (@memory _ _) End:memory last=memory z).
-refine(normal_descriptor_dispatch s parent prev q Gap Qlow u last child ew result
-Um Ku Cu Eu Fu Fr (proj1 Initial) _ Flow Dispatch).
-intros x y o Eq Name _ Arm Ok.
-pose proof(eq_trans Eq U)as X.
-assert(Mx:mapped x)by(change(mapped(state_frame x));rewrite Eq;exact Um).
-assert(MemX:memory x=memory mid)by exact(f_equal (@memory _ _) X).
-assert(Ix:indexed_stack_state x parent prev bs pl rows n bo arr tx log builder msg fence first).
-{ exact(indexed_stack_transfer _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ X Idx). }
-assert(Rx:return_bank x parent prev).
-{ apply(return_bank_frame s x parent prev);[|exact Bank].
-intros i I;unfold gas_cell;rewrite MemX;apply Slot;cbn in I;lia. }
-assert(Dom:memaddrs x=memaddrs mid)by exact(f_equal (@memaddrs _ _)X).
-assert(Byte:be x=be mid)by exact(f_equal (@be _ _)X).
-assert(Names:forall name,List.In name (builder_index_name true::catalog_opcode_keys) ->
-FLOOKUP(globals x)name=FLOOKUP(globals mid)name).
-{ intros name InK;rewrite(f_equal (@globals _ _) X : globals x=globals(switch_parent mid parent prev)).
-unfold switch_parent;cbn[set_global set_globals globals];rewrite !FLOOKUP_UPDATE.
-unfold catalog_opcode_keys,table_global_keys in InK;cbn in InK;repeat destruct InK as[<-|InK];try contradiction;reflexivity. }
-assert(Gx:G x).
-{ eapply beacon_heap_transfer;[exact Mid|exact Dom|exact Byte|intros;apply Names;now right|apply Names;now left|intros;now rewrite MemX|exact Gm]. }
-pose proof(saved_exit_frame s u x _ _ _ _ _ _ _ Eq Initial)as Ix0.
-assert(GrowX:forall low,allocated_through low(globals s) ->allocated_through low(globals x)).
-{ intros low Bound;destruct(Grow low Bound)as(h & H & B);exists h;rewrite Names by(right;now left);auto. }
-destruct(creation_packet s x bs tx msg fence first parent prev Fr (eq_trans Dom Domain) GrowX
-(proj1(proj2(proj2(proj2 Ix0)))) Chain Pk Rlog
-ltac:(intros a H;rewrite MemX;apply Hi;lia)
-ltac:(intros b len Rel a C W;rewrite MemX;destruct Chain as(owns & Rt & Seg);destruct(Seg parent prev (or_introl eq_refl)b len Rel)as(O & Lb);exact(LowCells owns Rt b len O Lb a C)))
-as(Cx & Px & Lx).
-pose proof Tables as(h & os & fs & warm & _ & _ & _ & _ & _ & FM & _).
-destruct(reserved_log_facts x bs pl rows n bo arr tx log builder msg fence first parent prev Fr Px FM ltac:(lia) Lx)as(Own & Fl).
-rewrite(normal_arm_early head x y child parent prev o bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
-Mx Fr Low Gap Above Name Ix Rx Pl Bo Gx Cx Px Own Fl Arm Ok q ltac:(lia) Qlow).
-rewrite MemX;exact(Band q Lq Hq).
-Qed.
-End Qz25fb.
-
-Module Qz25fc.
-Import Qz9f8 Qz8a6.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import asm.
-Import alignment.
-Import Parameters SourceSemantics.
-Import SourceAllocation.
-Import extra.
-Import alist.
-Import HostMemory.
-Import asm.
-Import extra.
-Import Qz21ff Qz2484 Qz1990 Qz25fb Qz1a6c Qz2479 Qz2448 Qz1a70 Qz1a82 Qz2487 Qz231f Qz25ef Qz1f71 Qz12c Qzd Qz33d Qz45e Qz96 Qzd9f Qzd6c Qz1e Qze13 Qz7ca Qz1d0 Qz130e Qzf Qz15 Qz1847 Qz9b.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Theorem normal_at_selection_band ws input ctxt s0 k lower sys head before s z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec parent prev message result rest:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-let Live:=@beacon_live HostMemory bs pl rows n bo arr tx log buf address msg fence first (w2n packet+96) in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-witness_cache_after_workspaces start ws ->88<=w2n ws ->w2n pl<=w2n ws ->w2n ws+40<=w2n bs ->
-mapped start ->base_addr start=n2w sourceBase ->reached Qz15.entry_call start main sys ->reached main sys finish_body s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->
-w2n pl+64<=w2n bs ->w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-w2n log+journal_bytes<=w2n bo ->w2n bo+88<=w2n arr ->w2n log+journal_bytes<=floor ->
-w2n sponge_frontier<=w2n pl ->input_nibble_order start pl ->FLOOKUP(globals head)nibble_key=FLOOKUP(globals(startup_mpt_state start))nibble_key ->storage_key_order bs tx ->
-banked_buffer_head start before ->epilogue_protected before s ->call_records before s tx msg ->preserves_reservations before s bs tx msg fence first ->
-readable_target bs tx msg fence first before child ->gas_cell before child 112=panSem.Word message ->
-parked_return_entry bs pl rows n bo arr tx log buf msg fence first s ->
-return_parent before s child rec parent prev (n2w 2) message rest ->
-normal_creation head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop address
-s z child rec parent prev message result ->
-return_bank s parent prev ->w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
-((exists rv,result=panSem.Return rv) \/ (exists ex,result=Exception(strlit "EvmErr")ex)) ->
-setter_band s z ws bs.
-Proof.
-intros D start G Live main Work BaseWs Prior FitWs Map Base Sys Path Unp P Time PL Before After Output Array Floor Sponge Nibble OriginHead Order
-Bank Protection Calls Pass Loc Msg Parked Return Normal Room Pl Bo Flow.
-pose proof Return as((Ev & Cur & _) & _ & _ & Fr & _).
-destruct Bank as(e & r & tail & root & stack & ((A & C & _) & Ex & _) & _).
-unfold active_child in A;rewrite Ev in A;injection A as <-.
-rewrite Cur in C;injection C as <-.
-destruct Protection as(High & Keys & _).
-assert(WordKeep:forall i,i<=232 ->gas_cell s child i=gas_cell before child i).
-{ intros i Small;unfold gas_cell;apply High.
-destruct Fr as(Lo & Hi & _);change(w2n heap_limit)with scratchStart.
-assert(Dim:scratchEnd<dimword 64)by(vm_compute;reflexivity).
-rewrite frame_slot_offset by lia;lia. }
-assert(LocS:readable_target bs tx msg fence first s child).
-{ refine(readable_target_regions bs tx msg fence first before s child _ _ (WordKeep 112 ltac:(lia)) Loc).
-- intros owns R;exists owns;exact(conj(Pass owns R)(fun _ _ I=>I)).
-- split;[exact(proj1 Calls)|intros a Bound;apply High].
-change(w2n heap_limit)with scratchStart;pose proof(proj1 Fr);lia. }
-refine(normal_finish_band ws input ctxt s0 k lower sys head before s z bs pl rows n bo arr tx log buf cell dir floor packet stop msg fence first address child rec parent prev message result rest
-D Work BaseWs Prior FitWs Map Base Sys Path Unp P Time PL Before After Output Array Floor Sponge Nibble OriginHead Order LocS
-(eq_trans(WordKeep 112 ltac:(lia))Msg) _ Parked Return Normal Room Pl Bo Flow).
-destruct Ex as(b & cap & top & B & K & T & H).
-exists b,cap,top;rewrite !WordKeep by lia;rewrite Keys by(cbn;tauto);auto.
-Qed.
-End Qz25fc.
-
-Module Qz25fd.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Qzf76 Qz1cd1 Qz1cd5 Qz2328 Qz1f55 Qz25db Qz257 Qz13e7 Qz13e2 Qz200 Qz96 Qz136 Qz36a Qzd9f Qz1e Qz13b8 Qzfa Qz1928 Qzf0e Qzf Qz819 Qz352 Qz363 Qz1a0.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-Import Parameters.
-Import SourceSemantics.
-
-Local Abbreviation S:=(state 64 HostMemory.HostMemory).
-
-Local Opaque dispatcher.
-
-Lemma observed_safe (s t:S) ev rec tail root stack r p pl bs msg:
-current_chain s ev rec tail ->nested_frames root stack ((ev,rec)::tail) ->
-startup_stack t ev rec ->observed_equal s t ev rec ->cache_step s t pl bs msg ->
-parked_edge t r p ->~suspended_writer s t pl bs msg r p.
-Proof.
-intros C N (Et & Ct & _) Obs Cache (e & top & rest & (E & R & Chain) & Edge) Bad.
-destruct(nested_frame_geometry _ _ _ N)as(((_ & Roof & _) & Gap & _) & _).
-change scratchEnd with 2965299200 in Roof.
-pose proof(transport_spill_links s t ev rec _ _ (proj2(proj2 C))
-(proj1(nested_link_cells _ _ _ _ _ N)) Obs)as Sp.
-assert(High:above_active_frame s t ev).
-{ intros a A;apply Obs;split;[right;exact A|].
-intro Eq;subst a;rewrite frame_slot_offset in A by(change(dimword 64)with 18446744073709551616;lia);lia. }
-
-unfold active_child in Et;rewrite Et in E;injection E as <-;rewrite Ct in R;injection R as <-.
-pose proof(chain_determined t ev rec _ Sp _ Chain)as Eq;injection Eq as <-.
-destruct Bad as[New|[(q & Act & W)|No]].
-- apply New;exists ev,rec,tail;auto.
-- unfold active_child in Act;rewrite(proj1 C)in Act;injection Act as <-;exact(W High).
-- exact(No Cache).
-Qed.
-
-Lemma priced_cache_step (s t:S) ev rec hp ws item pl bs msg (op:word 8):
-live_cache s ws item ->cache_locations pl bs msg item ->heap_ptr_at s hp ->
-priced_stack_at s op ->eval s frame_opcode_fetch=Some(ValWord(w2w op)) ->mapped s ->
-frame_record ev ->scratchStart<=w2n rec ->w2n rec+104<=w2n ev ->startup_stack s ev rec ->
-evaluate(frame_dispatch_call,s)=(None,t) ->cache_step s t pl bs msg.
-Proof.
-intros Live Loc H Price Fetch M Fr Low Gap Exec Run.
-exists hp,ws,item,item;split;[exact H|split;[exact Live|split;[exact Loc|split;[intros X Away _;exact Away|]]]].
-destruct Live as(h & Ptr & A & Max & Floor & Ready).
-unfold heap_ptr_at in Ptr;rewrite H in Ptr;injection Ptr as <-.
-destruct(priced_dispatch_footprint s t ev rec hp op Price Fetch M Fr Low Gap Exec H Max Run)as(_ & K & W).
-destruct(evaluate_invariants _ _ _ _ Run)as(D & _ & B & _).
-exists hp;split;[unfold heap_ptr_at;rewrite K by(cbn;tauto);exact H|].
-refine(conj A(conj Max(conj Floor _))).
-refine(cache_regions_frame s t hp hp ws item Ready (N.le_refl _) _ D B _).
-- exact(run_keeps_key _ _ (proj1 ws_pointer_after_init) (frame_dispatch_call,s) (proj1 M) eq_refl _ _ Run).
-- intros b len a Region Fit;apply W.
-pose proof(cache_regions_fit s hp ws item Floor Ready b len Region);unfold contained_word in Fit;lia.
-Qed.
-End Qz25fd.
-
-Module Qz25fe.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import BBCopy Qz23ab Qz21b4 Qz1cd5 Qz20e3 Qz24f7 Qz20b2 Qz207f Qz207e Qz21c2 Qz24fd Qz2328 Qz24ff Qz232d Qz1f5d Qz21c9 Qz25db Qz25fd Qz1f71 Qzd77 Qzd Qz13e7 Qz1b30 Qz45e Qz200 Qz206 Qz203 Qz36a Qzd9f Qz1bc3 Qzd6c Qz1ae7 Qz1cb5 Qzfa Qz1c59 Qz7ca Qz1d0 Qza0 Qz1e3 Qzf Qz15 Qza01.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-Import Parameters.
-Import SourceSemantics.
-
-Local Abbreviation S:=(state 64 HostMemory.HostMemory).
-
-Local Opaque dispatcher.
-
-Definition suspended_safe (s t:S) pl bs msg:Prop:=
-forall r p,parked_edge t r p ->~suspended_writer s t pl bs msg r p.
-
-Lemma move_edge (s t:S) r p:state_frame t=state_frame s ->parked_edge s r p ->parked_edge t r p.
-Proof.
-intros Frame(e & top & tail & (A & B & Ch) & Edge).
-exists e,top,tail;split;[|exact Edge].
-unfold current_chain;rewrite(f_equal globals Frame:globals t=globals s).
-exact(conj A(conj B(spill_chain_memory s t _ _ _ (f_equal (@memory _ _) Frame) Ch))).
-Qed.
-
-Lemma suspended_exclude (x t:S) j pl bs msg r p (R:S->word 8->Prop)(test:N->Prop):
-let s:=dec_clock x in
-parked_edge t r p ->suspended_writer x t pl bs msg r p ->
-saved_pending s t j R ->
-(forall en u op,state_frame en=state_frame s ->clock en<=clock s ->reached frame_iteration s frame_dispatch_call en ->
-R en op ->test(w2n op) ->eval en frame_opcode_fetch=Some(ValWord(w2w op)) ->
-evaluate(frame_dispatch_call,en)=(None,u) ->suspended_safe en u pl bs msg) ->
-saved_pending s t j (fun en op=>R en op /\~test(w2n op)).
-Proof.
-intros s Edge Bad [Finish|(pc & op & u & Pc & Fetch & Site & Call & End & Other)] Step;[now left|right].
-set(en:=frame_call_state(before_selection s)pc)in *.
-exists pc,op,u;refine(conj Pc(conj Fetch(conj Site(conj Call(conj End(conj Other _)))))).
-intro Test;apply(Step en u op eq_refl (N.le_refl _) Site Other Test Fetch Call r p (move_edge t u r p (eq_sym End) Edge)).
-destruct Bad as[No|[(ev & Act & Fail)|Fail]].
-- left;intro E;exact(No(move_edge en x r p eq_refl E)).
-- right;left;exists ev;split;[exact Act|].
-intro Hi;apply Fail;intros q Above;rewrite(f_equal memory End:memory t=memory u);exact(Hi q Above).
-- right;right;intro Keep;apply Fail;change(cache_step x (state_frame t) pl bs msg);rewrite End;exact Keep.
-Qed.
-
-Theorem suspended_account_dispatch input ctxt s0 k sys s t op lower bs pl rows n bo arr tx log buf address msg fence first lo kb:
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-let builder:=BuilderKeyBuffer buf in
-((op=49 \/op=63 \/op=59) \/ (op=60 /\copy_ready s)) ->
-reached Qz15.entry_call start main sys ->reached main sys frame_dispatch_call s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
-separated_head start bs pl rows n bo arr tx log buf address msg fence first lo s ->
-joint_live bs pl rows n bo arr tx log builder msg fence first s ->
-storage_layout start s bs pl rows n bo arr tx log buf address msg fence first lo kb ->
-eval s frame_opcode_fetch=Some(ValWord(n2w op)) ->
-evaluate(frame_dispatch_call,s)=(None,t) ->
-suspended_safe s t pl bs msg.
-Proof.
-intros D start main builder Kind Root Site U P Time Floor Before After KeyGap
-(((B & Xs) & Chain) & _)
-(Ix & (ev & rec & aa & ak & Fr & Lo & Gap & St & L) & e & r & _ & _ & Se & Buf)
-(ws & item & items & Work & _ & Placed & Loc & Prefix & _ & Rows) Fetch Call.
-destruct B as(c & cr & tail & root & stack & Live & N & Spill & _).
-pose proof(proj1 Live)as(E & R & _).
-pose proof St as(Ev & Cur & _).
-pose proof(proj1 Se)as Ee.
-unfold active_child in E,Ev,Ee;rewrite Ev in E,Ee;injection E as Ec;subst c;injection Ee as Ec;subst e.
-rewrite Cur in R;injection R as Er;subst cr.
-destruct(Xs ev rec tail(conj Ev(conj Cur Spill)))as((l & X) & _).
-pose proof(Chain ev rec tail(conj Ev(conj Cur Spill)))as C.
-assert(J:rj_inv s ev rec tail l bs tx msg fence first s)by exact(conj X(conj C(fun _ _=>eq_refl))).
-pose proof(proj1 L)as(hp & _ & _ & _ & Hp & _ & Hi & BT & TF & FM & MF & FH & Bs & Ts & _).
-pose proof(initialized_dispatch_key_order input ctxt s0 k s bs tx D (reached_trans _ _ _ _ _ _ Root Site) Bs Ts BT ltac:(lia))as Order.
-assert(Both:Qz1b30.xinv ev rec tail l t /\observed_equal s t ev rec /\live_cache t ws item).
-{ destruct Kind as[Kind|(-> & Copy)].
-- destruct(account_dispatch_packet input ctxt s0 k sys s t op lower root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first aa ak
-D Kind Root Site U P Time Floor Order N Lo J Ix L Buf Fetch Call)as(((Xt & _ & Obs) & _) & _).
-destruct(balance_dispatch_placed input ctxt s0 k sys s t op lower root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first aa ak ws item kb
-D Kind Root Site U P Time Floor Order N Lo J Ix L Fetch Call Work (conj Placed Prefix))as(_ & Ct).
-exact(conj Xt(conj Obs(proj1 Ct))).
-- destruct(extcopy_dispatch_packet input ctxt s0 k sys s t lower root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first aa ak
-D Copy Buf Root Site U P Time Floor Order N Lo J Ix L Fetch Call)as(((Xt & _ & Obs) & _) & _).
-destruct(extcopy_dispatch_placed input ctxt s0 k sys s t lower root stack ev rec tail l bs pl rows n bo arr tx log builder msg fence first aa ak ws item kb
-D Copy Buf Root Site U P Time Floor Order N Lo J Ix L Fetch Call Work (conj Placed Prefix))as(_ & Ct).
-exact(conj Xt(conj Obs(proj1 Ct))). }
-destruct Both as(Xt & Obs & Late).
-intros q v Edge.
-refine(observed_safe s t ev rec tail root stack q v pl bs msg (conj Ev(conj Cur Spill)) N (proj1(proj1 Xt)) Obs _ Edge).
-exists hp,ws,item,item;split;[exact Hp|split;[exact(proj1 Prefix)|split;[exact Loc|split;[intros Z Away _;exact Away|exact Late]]]].
-Qed.
-
-Theorem suspended_after_accounts input ctxt s0 k sys lower (x t:S) bs pl rows n bo arr tx log buf address msg fence first lo kb r p j:
-let s:=dec_clock x in
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
-let main:=function_body guestFn_process_unchecked_system_transaction in
-reached Qz15.entry_call start main sys ->reached main sys frame_iteration s ->
-unpaired_releases_from Qz15.entry_call start lower ->saved_pair_words Qz15.entry_call start lower ->
-lower<=clock(snd(evaluate(main,sys))) ->w2n sponge_frontier<=w2n bs ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->w2n(block_key_address bs)+64<=w2n log ->
-separated_head start bs pl rows n bo arr tx log buf address msg fence first lo x ->
-banked_buffer_head start x ->
-joint_live bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first s ->
-storage_layout start x bs pl rows n bo arr tx log buf address msg fence first lo kb ->
-metered_head x ->parked_edge t r p ->suspended_writer x t pl bs msg r p ->
-saved_pending s t j log_writer_filter ->saved_pending s t j saved_extcopy_left.
-Proof.
-intros s D start main Sys At U P Time Floor Before After Key Sep Bank Live Layout Fuel Edge Bad Pending.
-assert(Step:forall en u op,state_frame en=state_frame s ->clock en<=clock s ->
-reached frame_iteration s frame_dispatch_call en ->
-((op=49 \/op=63 \/op=59) \/op=60) ->eval en frame_opcode_fetch=Some(ValWord(n2w op)) ->
-evaluate(frame_dispatch_call,en)=(None,u) ->suspended_safe en u pl bs msg).
-{ intros en u op Eq Clock Site Kind Fetch Call.
-assert(Cut:clock en<=clock x)by(change(clock en<=clock x-1)in Clock;lia).
-refine(suspended_account_dispatch input ctxt s0 k sys en u op lower bs pl rows n bo arr tx log buf address msg fence first lo kb
-D _ Sys (reached_trans _ _ _ _ _ _ At Site) U P Time Floor Before After Key
-(separated_selection start start x en bs pl rows n bo arr tx log buf address msg fence first lo Eq
-(selected_buffer start x en Eq Cut Bank) Sep)
-(joint_frame bs pl rows n bo arr tx log (BuilderKeyBuffer buf) msg fence first s en Eq Live)
-(storage_layout_frame start x en _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After Eq Layout) Fetch Call).
-destruct Kind as[K|K];[now left|right;exact(conj K(proj1(meter_ranges x en Fuel Eq)))]. }
-refine(suspended_exclude x t j pl bs msg r p saved_accounts_left (fun v=>v=60) Edge Bad _ _).
-- refine(suspended_exclude x t j pl bs msg r p log_writer_filter (fun v=>v=49 \/v=63 \/v=59) Edge Bad Pending _).
-intros en u op Eq Clock Site _ Kind;exact(Step en u (w2n op) Eq Clock Site (or_introl Kind)).
-- intros en u op Eq Clock Site _ Kind;exact(Step en u (w2n op) Eq Clock Site (or_intror Kind)).
-Qed.
-End Qz25fe.
-
-Module Qz25ff.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-
-Import Parameters.
-
-Import SourceSemantics.
-
-Import Qzf76 Qz1cd1 Qz1cd5 Qz2334 Qz233a Qz2333 Qz207e Qz207c Qz244a Qz2311 Qz25d9 Qz2328 Qz2329 Qz25fe Qz25db Qz25da Qz12c Qzd Qz257 Qz13e2 Qz200 Qz96 Qz206 Qz203 Qz1b20 Qz36a Qzd9f Qz490 Qz1e Qz13b8 Qza0 Qz1cb4 Qzf Qz819 Qz352 Qz363 Qz1a0 Qz1b1f.
-Open Scope N_scope.
-Local Opaque evaluate guestAst guest_table.
-Local Abbreviation S:=(state 64 HostMemory.HostMemory).
-
-Lemma suspended_refund_back (start s t:S) ev rec bs pl rows n bo arr tx log buf address msg fence first lo r0 p:
-separated_head start bs pl rows n bo arr tx log buf address msg fence first lo t ->
-active_child s ev ->FLOOKUP(globals s)(strlit "cur_cont")=Some(ValWord rec) ->
-local_refund ev rec s t ->
-FLOOKUP(globals t)(strlit "ws")=FLOOKUP(globals s)(strlit "ws") ->
-parked_edge t r0 p ->suspended_loss t p msg ->
-parked_edge s r0 p /\suspended_loss s p msg.
-Proof.
-intros (((B & Xs) & _) & (owns & Rt & _) & _) A C ((((Et & Ct & _) & _) & Obs) & Ptr & Extra & Dom & Be & Glob & Low) W
-(e0 & rt & tl & (E0 & R0 & Sp) & Edge) Loss.
-destruct B as(e & r & tail & root & stack & Live & N & Spill & _).
-pose proof(proj1 Live)as(Ev & Cur & _).
-unfold active_child in Ev,Et;rewrite Et in Ev;injection Ev as <-.
-rewrite Ct in Cur;injection Cur as <-.
-destruct(Xs ev rec tail(conj Et(conj Ct Spill)))as((l & X) & _).
-pose proof(proj1(proj2(proj1(proj2 X))))as Full.
-destruct(nested_frame_geometry _ _ _ N)as((Fr & Gap & _) & _).
-destruct Rt as(hp & _ & _ & _ & Hp & _ & Hi & BT & TF & FM & MF & FH & _).
-change(w2n hp<=scratchStart)in Hi.
-assert(Key:FLOOKUP(globals t)(strlit "heap_ptr")=FLOOKUP(globals s)(strlit "heap_ptr"))by(apply Glob;now left).
-assert(Chain:current_chain s ev rec tail).
-{ exact(conj A(conj C(transport_spill_links t s ev rec _ _ Spill
-(proj1(nested_link_cells _ _ _ _ _ N))(fun a H=>eq_sym(Obs a H))))). }
-assert(Prev:tail_full s tail).
-{ refine(tail_full_frame t s root stack ev rec tail hp N Full Hp (eq_sym Dom) _ _ _).
-- intros low (h & PH & Bound);exists h;rewrite <-Key;auto.
-- intros a Above;symmetry;apply Obs;split;[now right|].
-intro Eq;rewrite Eq,frame_slot_offset in Above by(pose proof(w2n_lt ev);lia);lia.
-- intros p1 r1 a _ _ Bound;symmetry;apply Low;lia. }
-unfold active_child in E0;rewrite Et in E0;injection E0 as <-;rewrite Ct in R0;injection R0 as <-.
-pose proof(chain_determined t ev rec _ Spill _ Sp)as Eq;injection Eq as <-.
-split;[exists ev,rec,tail;auto|].
-destruct(saved_position root stack ev rec tail r0 p N Edge)as(prev & I & Fit & Bound & Pos).
-destruct(nested_records_above _ _ _ _ _ N p prev I)as(Above0 & Fp).
-assert(High:above_active_frame s t ev).
-{ intros q H;apply Obs;split;[now right|].
-intro Eq1;rewrite Eq1,frame_slot_offset in H by(pose proof(w2n_lt ev);lia);lia. }
-pose proof(Prev p prev I)as Pk.
-destruct Loss as[(ws & item & b & len & c & j & Cache & Alloc & Rest)|(l0 & Slot & Tiny)].
-- left;exists ws,item,b,len,c,j;split;[|exact(conj(parked_allocations_high s t ev p prev High Fp Above0 Pk b len Alloc)Rest)].
-destruct Cache as(h & H & Aligned & Cap & Floor & Ready).
-unfold heap_ptr_at in Hp,H;rewrite Hp in H;injection H as <-.
-exists hp;split;[unfold heap_ptr_at;rewrite <-Key;exact Hp|].
-refine(conj Aligned(conj Cap(conj Floor _))).
-refine(cache_regions_frame t s hp hp ws item Ready (N.le_refl _) (eq_sym W) (eq_sym Dom) (eq_sym Be) _).
-intros base bytes q Region Within;symmetry;apply Low.
-pose proof(cache_regions_fit t hp ws item Floor Ready base bytes Region);unfold contained_word in Within;lia.
-- destruct Pk as(tab & k & n1 & o & cap & size & stride & Tab & _ &
-(A1 & B1 & D & E & F) & (v & data & count & max & V & _ & _ & Room & _) & Lower & Above & _).
-specialize(Above v V).
-pose proof Fp as(_ & Roof & _);change(w2n p+280<=2965299200)in Roof.
-assert(Keep:forall q i,w2n prev<=w2n q ->w2n q+i<=w2n p+280 ->gas_cell t q i=gas_cell s q i).
-{ intros q i H End;unfold gas_cell;apply High;rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia. }
-rewrite Keep in Slot by lia;rewrite V in Slot;injection Slot as <-.
-rewrite Keep in Tiny by lia;right;exists v;auto.
-Qed.
-
-Lemma suspended_handler (start x y:S) bs pl rows n bo arr tx log buf address msg fence first lo r0 p:
-mapped x ->record_launch x y ->
-separated_head start bs pl rows n bo arr tx log buf address msg fence first lo y ->
-parked_edge y r0 p ->suspended_loss y p msg ->
-launch_handler x y (fun _ _ t _=>parked_edge t r0 p /\suspended_loss t p msg).
-Proof.
-intros M Launch Post Edge Loss.
-destruct(launch_handler_run x y M Launch)as(pc & b & h & t & r & Pc & Fetch & Price & Kind & Site & Path & En & Hr & _ & Suffix).
-exists pc,b,h,t,r.
-refine(conj Pc(conj Fetch(conj Price(conj Kind(conj Site(conj Path(conj En(conj Hr(conj _ Suffix))))))))).
-assert(Mh:mapped h)by(change(mapped(state_frame h));rewrite En;exact M).
-destruct Suffix as[(v & _ & Fin)|(exn & z & u & _ & Z & Err & Catch & Fin)].
-- split;[exact(move_edge y t r0 p (eq_sym Fin) Edge)|].
-change(suspended_loss(state_frame t)p msg);rewrite <-Fin;exact Loss.
-- pose proof(mapped_preserved _ _ _ _ Hr Mh)as Mt.
-destruct(catch_refund start t y z u exn bs pl rows n bo arr tx log buf address msg fence first lo
-Mt Z Err Catch Fin Post)as(ev & rec & A & C & W).
-refine(suspended_refund_back start t y ev rec bs pl rows n bo arr tx log buf address msg fence first lo r0 p
-Post A C W _ Edge Loss).
-rewrite(f_equal globals Fin:globals y=globals u),<-(f_equal globals Z:globals z=globals t).
-assert(Mz:mapped z)by(change(mapped(state_frame z));rewrite Z;exact Mt).
-exact(run_keeps_key _ _ (proj1 ws_pointer_after_init) (frame_error_call,z)(proj1 Mz) eq_refl _ _ Catch).
-Qed.
-
-Lemma suspended_launch (start a y:S) bs pl rows n bo arr tx log buf address msg fence first lo r0 p:
-mapped a ->record_launch (dec_clock a) y ->
-separated_head start bs pl rows n bo arr tx log buf address msg fence first lo y ->
-reserved_full_head start a bs tx msg fence first ->readable_saved bs tx msg fence first a ->
-suspended_clear a msg ->parked_edge y r0 p ->suspended_loss y p msg ->
-launch_handler (dec_clock a) y (fun _ h t _=>
-parked_edge t r0 p /\suspended_loss t p msg /\suspended_writer h t pl bs msg r0 p /\
-FLOOKUP(globals t)(strlit "ws")=FLOOKUP(globals h)(strlit "ws")).
-Proof.
-intros M Launch Post Res Saved Clear Edge Loss.
-destruct(suspended_handler start (dec_clock a) y bs pl rows n bo arr tx log buf address msg fence first lo r0 p
-M Launch Post Edge Loss)as(pc & b & h & t & r & Pc & Fetch & Price & Kind & Site & Path & En & Hr & (Park & Damage) & Suffix).
-exists pc,b,h,t,r.
-refine(conj Pc(conj Fetch(conj Price(conj Kind(conj Site(conj Path(conj En(conj Hr(conj (conj Park(conj Damage(conj _ _))) Suffix))))))))).
-- destruct(first_suspended_writer start a t r0 p bs pl tx msg fence first Res Saved Clear Damage)
-as[No|[(ev & Act & Fail)|Fail]].
-+ left;intro E;exact(No(move_edge h a r0 p (eq_sym En) E)).
-+ right;left;exists ev;split.
-* unfold active_child;rewrite(f_equal globals En:globals h=globals a);exact Act.
-* intro Hi;apply Fail;intros q Above;rewrite <-(f_equal memory En:memory h=memory a);exact(Hi q Above).
-+ right;right;intro Keep;apply Fail;change(cache_step (state_frame h) t pl bs msg)in Keep;rewrite En in Keep;exact Keep.
-- assert(Mh:mapped h)by(change(mapped(state_frame h));rewrite En;exact M).
-exact(run_keeps_key _ _ (proj1 ws_pointer_after_init) (function_body(opcode_decl(w2n b)),h) (proj1 Mh)
-(proj1(reached_keeps_key _ _ (proj1 ws_pointer_after_init) frame_dispatch_call (frame_call_state(before_selection(dec_clock a))pc) _ _ (proj1 M) eq_refl Path)) _ _ Hr).
-Qed.
-End Qz25ff.
+End QaX6.
