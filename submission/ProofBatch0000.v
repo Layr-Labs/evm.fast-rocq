@@ -26,10 +26,8 @@ From Galette.HOL.src.n_bit.words Require lemmas.
 From Galette.HOL.src.string Require string.
 From Galette.cakeml.semantics.proofs Require semanticsProps.
 
-Module Qz0.
-(** Direct target budgeting for an already certified ROM. The existing
-    certificate supplies the matching outcome. The additional proof only
-    has to exclude timeout at the proposed target budget. *)
+Module QoZ.
+ 
 Import Base.
 Import list_to_set.
 Import pred_set.
@@ -75,9 +73,7 @@ Definition ordinary_pc sub ms :=
 (get_pc riscvTarget ms) IN
 (prog_addresses (machineConfig sub) DIFF set (ffi_entry_pcs (machineConfig sub))).
 
-(** Every surviving ordinary instruction uses one target tick. If any
-    evaluator validity check fails, the result is Error, eliminating that
-    path from a proof by contradiction starting with TimeOut. *)
+ 
 Lemma ordinary_timeout_step {F} sub (io : ffi_state F) k ms :
 ordinary_pc sub ms ->
 timed_out sub io (N.succ k) ms -> timed_out sub io k (riscvNext ms).
@@ -101,8 +97,7 @@ rewrite (evaluate_clock_le _ _ _ _ _ _ _ _ E ltac:(discriminate) L) in T;
 discriminate.
 Qed.
 
-(** The final state is computed by the actual reduced target step. The
-    length counts dynamic dispatches, including taken branches. *)
+ 
 Fixpoint ordinary_steps sub (count : nat) ms : Prop * riscv_state :=
 match count with
 | O => (True,ms)
@@ -126,9 +121,7 @@ Qed.
 Import panLang.
 Import panSem.
 
-(** A source phrase carries a budget in target evaluator steps. Entry and
-    exit relations identify its compiled program points and live values.
-    The target FFI state is threaded separately from the source FFI. *)
+ 
 Section WeightedSource.
 Context {F G : Type} (sub : Submission).
 Local Abbreviation boundary := (state 64 F -> ffi_state G -> riscv_state -> Prop).
@@ -140,8 +133,7 @@ let (r,t) := panSem.evaluate (p,s) in
 r <> Some panSem.TimeOut -> forall k, timed_out sub io (weight+k) ms ->
 exists io2 ms2, exit r t io2 ms2 /\ timed_out sub io2 k ms2.
 
-(** Connect a native straight-line path to a source phrase by proving its
-    entry/exit relation. Its weight is the path length in target steps. *)
+ 
 Lemma compiled_ordinary_path p (entry : boundary) (exit : option (panSem.result 64) -> boundary) count :
 (forall s io ms, entry s io ms ->
 let (r,t) := panSem.evaluate (p,s) in
@@ -155,8 +147,7 @@ intros k T. eexists; eexists; split; [exact post|].
 exact (ordinary_steps_timeout sub io count ms k path T).
 Qed.
 
-(** The sum is conservative for early exits. Both component weights are
-    already in RISC-V steps, independent of the source evaluation clock. *)
+ 
 Theorem compiled_seq p q entry middle exit x y :
 compiled_budget p entry (fun r => match r with
 | None => middle | Some _ => exit r end) x ->
@@ -173,8 +164,7 @@ exists io2,ms2. split; [exact R|eapply timeout_downward; [|exact T2]; lia].
 rewrite <- N.add_assoc in T. destruct (P ltac:(discriminate) _ T) as [io2 [ms2 [M T2]]].
 specialize (Q t io2 ms2 M). rewrite Run in Q. exact (Q complete k T2).
 Qed.
-(** The test can have its own native dispatch cost. Its simulation
-    establishes the entry relation of the branch chosen by Pancake. *)
+ 
 Theorem compiled_if guard p q (entry yes no : boundary) exit dispatch x y :
 (forall s io ms, entry s io ms ->
 exists w, panSem.eval s guard = Some (Val (Word w)) /\
@@ -199,10 +189,7 @@ apply (Q complete k). eapply timeout_downward; [|exact T2]; lia.
 Qed.
 End WeightedSource.
 
-(** A loop summary in target-step units. At each visit to the header the
-    proof may charge a bounded block and either reach the source exit or
-    exhibit a smaller rank. Rank can measure bytes remaining, rounds, or
-    another source quantity related to machine registers at the header. *)
+ 
 Section RankedBlock.
 Context {G : Type} (sub : Submission).
 Variable header : nat -> ffi_state G -> riscv_state -> Prop.
@@ -217,9 +204,7 @@ Section SourcePrices.
 Context {F G : Type} (sub : Submission).
 Local Abbreviation boundary := (state 64 F -> ffi_state G -> riscv_state -> Prop).
 
-(** A price is attached to a particular source occurrence through its
-    entry/exit relations. The same operation can therefore have different
-    prices at different program points after allocation or optimization. *)
+ 
 Record phrase_price (p : prog 64) (entry : boundary)
 (exit : option (panSem.result 64) -> boundary) : Type := {
 target_ticks : N;
@@ -257,8 +242,7 @@ phrase_price p entry exit :=
 {| target_ticks := N.of_nat count;
 price_sound := compiled_ordinary_path sub p entry exit count path |}.
 
-(** Removing a source Skip that has identical entry and exit locations
-    yields a zero-cost leaf in the calculator. *)
+ 
 Definition skip_price (entry : boundary) :
 phrase_price panLang.Skip entry (fun _ => entry).
 Proof.
@@ -267,9 +251,9 @@ intros s io ms E. rewrite panSem.evaluate_eqn.
 cbn [panSem.evaluate_body ordinary_steps fst snd]. auto.
 Defined.
 End SourcePrices.
-End Qz0.
+End QoZ.
 
-Module Qz1.
+Module QaC5.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -295,8 +279,7 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-(** For the straight-line code produced by expression lowering, a successful
-    comparison's live-variable cut consumes exactly one Loop clock tick. *)
+ 
 Fixpoint normal_delta {a} (p : loopLang.prog a) : option N :=
 match p with
 | Skip | Assign _ _ | Load32 _ _ | LoadByte _ _ | Arith _ | Primitive _ _ _ | SetGlobal _ _ => Some 0
@@ -405,9 +388,9 @@ intros P [[_ [_ [same _]]] _] E final.
 pose proof (normal_delta_exact _ _ P _ _ E) as exact_price.
 cbn [set_clock clock] in exact_price; lia.
 Qed.
-End Qz1.
+End QaC5.
 
-Module Qz2.
+Module QaEb.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -433,7 +416,7 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
 Fixpoint loop_block_ticks {a} (p : loopLang.prog a) : option N :=
 match p with
@@ -515,9 +498,9 @@ intros calc res s1 t ctxt l run ok R. destruct (calc ctxt l) as [b [P B]].
 destruct (compiled_block_simulation _ _ _ _ _ _ _ _ run ok R P) as (ck & u & spent & enough & rest).
 exists ck,u; split; [lia|exact rest].
 Qed.
-End Qz2.
+End QaEb.
 
-Module Qz3.
+Module Qbn8.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -543,9 +526,9 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
+Import QaEb.
 Lemma normal_to_block {a} (p : prog a) b : normal_delta p=Some b -> loop_block_ticks p=Some b.
 Proof.
 revert b. induction p; intros b H; cbn [normal_delta] in H; cbn [loop_block_ticks]; try discriminate; try exact H.
@@ -632,9 +615,9 @@ Qed.
 Theorem source_block_simulation {a F} (p : crepLang.prog a) b : crep_block_ticks p=Some b ->
 forall s : crepSem.state a F, simulation_within p s b.
 Proof. intros checked s; apply reflected_simulation; exact (block_translation p b checked). Qed.
-End Qz3.
+End Qbn8.
 
-Module Qz4.
+Module QbgP.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -660,9 +643,9 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
+Import QaEb.
 Section Grades.
 Context {a : N} {F : Type}.
 Definition sequence_price (c : crepLang.prog a) (s : crepSem.state a F) (first : N)
@@ -695,9 +678,9 @@ cbn [compile]; rewrite ev_Seq,T; exact T2.
 + repeat (split; [assumption|]); exact P2.
 Qed.
 End Grades.
-End Qz4.
+End QbgP.
 
-Module Qz5.
+Module QbiL.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -723,9 +706,9 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
+Import QaEb.
 Section Grades.
 Context {a : N} {F : Type}.
 Definition branch_price (s : crepSem.state a F) e (yes no : N) :=
@@ -796,9 +779,9 @@ split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 apply locals_rel_cut. exact P.
 Qed.
 End Grades.
-End Qz5.
+End QbiL.
 
-Module Qz6.
+Module QbiM.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -824,9 +807,9 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
+Import QaEb.
 Local Open Scope fmap_scope.
 Section Grades.
 Context {a : N} {F : Type}.
@@ -909,9 +892,9 @@ destruct r0 as [[]|]; cbn [nc_post]; try exact Logic.I.
 - apply Hpost; left; reflexivity.
 Qed.
 End Grades.
-End Qz6.
+End QbiM.
 
-Module Qz7.
+Module QbiN.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -937,9 +920,9 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
+Import QaEb.
 Section WhilePrice.
 Context {a : N} {F : Type}.
 Definition loop_rest (r : option (crepSem.result a)) (more : N) :=
@@ -969,7 +952,7 @@ destruct (compile_exp_out_rel _ _ _ _ _ _ _ _ C) as (Ok & Le & El).
 assert (Hv : vmax ctxt < vmax ctxt + 1) by lia.
 destruct (negb (bool_decide (w = n2w 0))) eqn:Ew.
 - destruct (crepSem.clock s =? 0) eqn:Ec.
-+ (* time out *)
++  
 injection H as <- <-. apply N.eqb_eq in Ec.
 exists 0, (set_locals LN (set_locals (inter (locals t) l) t)).
 split; [lia|]. rewrite set_clock_add0. split.
@@ -981,7 +964,7 @@ by (symmetry; apply N.eqb_eq; cbn [clock set_locals]; lia) end.
 reflexivity. }
 split; [exact R1|]. split; [exact R2|]. split; [exact R3|]. split; [exact R4|].
 reflexivity.
-+ (* iterate *)
++  
 apply N.eqb_neq in Ec.
 set (u := dec_clock (set_locals (inter (locals t) l) t)).
 assert (Hru : rels (crepSem.dec_clock s) u ctxt l).
@@ -1035,12 +1018,12 @@ forall j, evaluate (compile ctxt l c, set_clock (clock st' + (ck2 + j)) st') =
 by (intros r' -> Hr'' j; apply ev_add1; [exact T|intros Hc; injection Hc as Hc; exact (Hr'' Hc)]).
 destruct r as [[ | | k | k | vs | eid | f]|]; subst q.
 * congruence.
-* (* TimeOut *)
+*  
 injection H as <- <-. exists (ck1 + ck2), t2. split; [cbn [loop_rest] in cost; lia|]. split.
 { rewrite Htop, ev_Seq. rewrite T. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 reflexivity.
-* (* Break *)
+*  
 destruct k as [|k].
 -- injection H as <- <-.
 exists (ck1 + (ck2 + 1)), (set_locals (inter (locals t2) l) t2). split; [cbn [loop_rest] in cost; lia|]. split.
@@ -1053,7 +1036,7 @@ apply locals_rel_cut. exact P.
 rewrite (Hnt (Break (N.pos k)) eq_refl ltac:(discriminate) 0). rewrite N.add_0_r, set_clock_id. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 exact P.
-* (* Continue *)
+*  
 destruct k as [|k].
 -- destruct (next ltac:(auto) res s1 t2 ctxt l H Hne
 (conj Q1 (conj Q2 (conj Q3 (conj Q4 P)))))
@@ -1068,22 +1051,22 @@ repeat (split; [assumption|]). exact P3.
 rewrite (Hnt (Continue (N.pos k)) eq_refl ltac:(discriminate) 0). rewrite N.add_0_r, set_clock_id. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 exact P.
-* (* Return *)
+*  
 injection H as <- <-. exists (ck1 + ck2), t2. split; [cbn [loop_rest] in cost; lia|]. split.
 { rewrite Htop, ev_Seq. rewrite T. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 reflexivity.
-* (* Exception *)
+*  
 injection H as <- <-. exists (ck1 + ck2), t2. split; [cbn [loop_rest] in cost; lia|]. split.
 { rewrite Htop, ev_Seq. rewrite T. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 reflexivity.
-* (* FinalFFI *)
+*  
 injection H as <- <-. exists (ck1 + ck2), t2. split; [cbn [loop_rest] in cost; lia|]. split.
 { rewrite Htop, ev_Seq. rewrite T. reflexivity. }
 split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 reflexivity.
-* (* NONE *)
+*  
 destruct (next ltac:(auto) res s1 t2 ctxt l H Hne (conj Q1 (conj Q2 (conj Q3 (conj Q4 P)))))
 as (ck3 & t3 & B3 & T3 & W1 & W2 & W3 & W4 & P3).
 exists (ck1 + (ck2 + ck3)), t3. split; [cbn [loop_rest] in cost; lia|]. split.
@@ -1093,7 +1076,7 @@ rewrite (ev_add1 _ _ _ _ _ T Hnt0 ck3). cbv beta iota.
 unfold_eval. cbv beta iota. cbn [cut_res IS_SOME]. cbv beta iota zeta.
 cbn [compile] in T3. rewrite C in T3. exact T3. }
 repeat (split; [assumption|]). exact P3.
-- (* condition false *)
+-  
 injection H as <- <-.
 set (u := set_locals (inter (locals t) l) t).
 assert (Hru : rels s u ctxt l).
@@ -1143,9 +1126,9 @@ Variable body_bound : N.
 
 
 End Counted.
-End Qz7.
+End QbiN.
 
-Module Qz8.
+Module Qblz.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1171,10 +1154,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
-Import Qz3.
+Import QaEb.
+Import Qbn8.
 Local Open Scope fmap_scope.
 Section Calls.
 Context {a : N} {F : Type}.
@@ -1265,7 +1248,7 @@ assert (Hrd : forall rts, ALL_DISTINCT rts = true ->
 ALL_DISTINCT (rt_vars (vars ctxt) rts (vmax ctxt + 1)) = true)
 by (intros rts Hrts; apply all_distinct_ctxt_lookup_all_distinct; split; [exact Hrts|apply R5]).
 destruct (crepSem.clock s =? 0) eqn:Eck.
-{ (* time out *)
+{  
 injection H as <- <-. apply N.eqb_eq in Eck.
 destruct caltyp as [[rts hdl]|].
 - cbn [negb] in Ert. apply Bool.negb_false_iff in Ert.
@@ -1329,7 +1312,7 @@ split; [exact T|]. split; [subst q; destruct rb as [[]|]; cbn; congruence|].
 split; [exact H2|]. split; [exact H3|exact H1]. }
 destruct rb as [[ | | k | k | retvs | eid | f]|]; cbv beta iota in H; subst q.
 - congruence.
-- (* TimeOut *)
+-  
 injection H as <- <-. exists (ck1 + ck2), (SOME TimeOut), t1. split; [try destruct caltyp as [[? [?|]]|]; try destruct hdl; cbn [call_exit_price]; lia|]. split.
 + destruct caltyp as [[rts hdl]|]; cbv beta iota zeta; rewrite Hseq.
 * cbn [negb] in Ert. apply Bool.negb_false_iff in Ert.
@@ -1342,7 +1325,7 @@ rewrite Hq0 by (try discriminate; intros ?n; discriminate). reflexivity.
 split; reflexivity.
 - cbn in H. injection H as <- _. congruence.
 - cbn in H. injection H as <- _. congruence.
-- (* Return *)
+-  
 destruct caltyp as [[rts hdl]|].
 + cbn [negb] in Ert. apply Bool.negb_false_iff in Ert.
 destruct (LENGTH retvs =? LENGTH rts) eqn:Elr; cbn [negb] in H;
@@ -1387,7 +1370,7 @@ rewrite (ev_Call_None_tail loc nargs st2 ck2 _ env body (Hgv' _) (Hfind _) ltac:
 rewrite Hq0 by (try discriminate; intros ?n; discriminate). reflexivity.
 * split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 split; reflexivity.
-- (* Exception *)
+-  
 destruct caltyp as [[rts [[eid' ph]|]]|].
 + cbn [negb] in Ert. apply Bool.negb_false_iff in Ert.
 set (en := vmax ctxt + 1).
@@ -1490,7 +1473,7 @@ rewrite (ev_Call_None_tail loc nargs st2 ck2 _ env body (Hgv' _) (Hfind _) ltac:
 rewrite Hq0 by (try discriminate; intros ?n; discriminate). reflexivity.
 * split; [exact Q1|]. split; [exact Q2|]. split; [exact Q3|]. split; [exact Q4|].
 split; reflexivity.
-- (* FinalFFI *)
+-  
 injection H as <- <-. exists (ck1 + ck2), (SOME (FinalFFI f)), t1. split; [try destruct caltyp as [[? [?|]]|]; try destruct hdl; cbn [call_exit_price]; lia|]. split.
 + destruct caltyp as [[rts hdl]|]; cbv beta iota zeta; rewrite Hseq.
 * cbn [negb] in Ert. apply Bool.negb_false_iff in Ert.
@@ -1506,9 +1489,9 @@ Qed.
 
 
 End Calls.
-End Qz8.
+End Qblz.
 
-Module Qz9.
+Module QaMg.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1534,10 +1517,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import Qz1.
+Import QaC5.
 
-Import Qz2.
-Import Qz3 Qz4 Qz5 Qz6 Qz7 Qz8.
+Import QaEb.
+Import Qbn8 QbgP QbiL QbiM QbiN Qblz.
 Local Open Scope fmap_scope.
 Section ExecutionGrade.
 Context {a : N} {F : Type}.
@@ -1624,11 +1607,10 @@ Qed.
 Theorem crep_steps_sound p s : simulation_within p s (crep_steps p s).
 Proof. apply execution_grade_sound; lia. Qed.
 End ExecutionGrade.
-End Qz9.
+End QaMg.
 
-Module Qza.
-(** Reflect a clock budget from a Pancake body. None requests a stronger
-    summary, e.g. a loop invariant or a callee specification. *)
+Module Qjt.
+ 
 Import Base.
 Import panLang.
 Import panSem.
@@ -1656,8 +1638,7 @@ repeat match goal with
 | |- context [match ?v with _ => _ end] => destruct v eqn:?
 end.
 
-(** An actual execution from any clock has at most this much clock loss,
-    including executions that exit early or exhaust the supplied clock. *)
+ 
 Theorem source_cost_sound {a F} (p : prog a) n :
 source_cost p = Some n -> forall s : state a F,
 clock s <= n + clock (snd (evaluate (p,s))).
@@ -1710,21 +1691,18 @@ Import Ast.
 
 
 
-(** A postcondition sees both the control result and the remaining state.
-    The budget measures clock consumed on this particular invocation. *)
+ 
 
 
 
 
 
 
-(** Each true-guard iteration costs one tick plus its body budget. A body
-    which continues must re-establish the invariant at a smaller rank. *)
+ 
 
 
 
-(** Tail calls and ordinary calls with no exception handler take one tick
-    plus the callee budget. Saving a return value preserves the clock. *)
+ 
 Theorem call_argument_cost {a F} caltyp fname args b (s : state a F)
 (no_handler : match caltyp with Some (_,Some _) => False | _ => True end)
 (callee_bound : forall vs p ls sh,
@@ -1767,8 +1745,7 @@ Qed.
 Import panProps.
 Import finite_map.
 
-(** Price the catch branch in the caller's local environment after the
-    exceptional callee has consumed its own ticks. *)
+ 
 Theorem handled_call_cost {a F} dest tag slot handler fname args m n (s : state a F)
 (callee_bound : forall vs p ls sh,
 lookup_code (code s) fname vs = Some (p,(ls,sh)) ->
@@ -1796,9 +1773,9 @@ match goal with |- context [evaluate (handler,?u)] =>
 specialize (handler_bound u Ct); destruct (evaluate (handler,u)) end.
 cbn [snd clock set_var upd_locals set_locals] in *; lia.
 Qed.
-End Qza.
+End Qjt.
 
-Module Qzb.
+Module QU.
 Import Base.
 Import words.
 Import lemmas.
@@ -1810,7 +1787,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
 Definition increment (i : mlstring) (step : word 64) :=
@@ -1832,8 +1809,7 @@ destruct rest; [|discriminate]. cbn [added_to]. destruct (decide _) as [->|]; [|
 intros [= <-]; unfold increment; rewrite n2w_w2n; reflexivity.
 Qed.
 
-(** Success records the net addition to a local on every fall-through.
-    Early returns and errors terminate the loop before the next guard. *)
+ 
 Fixpoint counter_effect i (p : prog 64) : option N :=
 match p with
 | panLang.Skip | Store _ _ | StoreByte _ _ | Store32 _ _ | Annot _ _
@@ -1959,9 +1935,9 @@ unfold sh_mem_store. repeat match goal with |- context [if ?b then _ else _] => 
 try exact Logic.I.
 all: destruct (ffi.call_FFI _ _ _ _); [exact H|exact Logic.I].
 Qed.
-End Qzb.
+End QU.
 
-Module Qzc.
+Module QdQ.
 Import Base.
 Import words.
 Import lemmas.
@@ -1973,10 +1949,10 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
 Definition current_index {F} (s : state 64 F) i :=
 match FLOOKUP (locals s) i with Some (Val (Word w)) => w2n w | _ => 0 end.
@@ -2084,7 +2060,7 @@ try eassumption; try exact Logic.I.
 exists idx; split; [exact V|specialize (upper _ _ H U); lia].
 Qed.
 
-(** A preserved length parameter supplies an input-sensitive guard bound. *)
+ 
 Theorem local_length_loop {F} i nvar body stride bound ticks
 (delta : counter_effect i body = Some stride)
 (frame : counter_effect nvar body = Some 0)
@@ -2163,8 +2139,7 @@ Proof.
 exact (unit_scan_cost (scan_body guestFn_output_write) (Const (n2w 0)) s n eq_refl eq_refl eq_refl).
 Qed.
 
-(** Bias the modular word by 2^63. The resulting unsigned order is exactly
-    the signed order, including counters that start below zero. *)
+ 
 Definition signed_index (w : word 64) := (w2n w + INT_MIN 64) mod dimword 64.
 
 Lemma signed_index_Z w : Z.of_N (signed_index w) = (Zs w + Z.of_N (INT_MIN 64))%Z.
@@ -2205,9 +2180,9 @@ assert (ub : signed_index up < dimword 64) by (apply N.mod_lt; discriminate).
 destruct rhs; cbn [signed_limit]; try lia.
 cbn [eval] in U; injection U as ->. exact lt.
 Qed.
-End Qzc.
+End QdQ.
 
-Module Qzd.
+Module QT.
 Import Base.
 Import words.
 Import lemmas.
@@ -2219,14 +2194,14 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 
-(** The same induction handles a full-block guard and the byte tail. *)
+ 
 Definition chunk_guard i n d (full : bool) : exp 64 :=
 if full then Cmp NotLower (Var Local n) (increment i (n2w d))
 else Cmp Lower (Var Local i) (Var Local n).
@@ -2484,9 +2459,9 @@ rewrite (N.div_small ((size mod 32) mod 8) 8 small).
 rewrite !N.mul_0_r,!N.add_0_r.
 rewrite N.max_r; lia.
 Qed.
-End Qzd.
+End QT.
 
-Module Qze.
+Module Qmg.
 Import Base.
 Import string.
 Import finite_map.
@@ -2495,13 +2470,11 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 Open Scope hol_string_scope.
 
-(** Expand ordinary calls under a decreasing syntax/call depth. Running out
-    of depth yields an unknown bound. The symbol table uses the same
-    last-declaration-wins lookup as the evaluator. *)
+ 
 Fixpoint extended_tree_cost {a} (extra_cost : prog a -> option N) (ds : list (decl a)) (depth : nat)
 (p : prog a) : option N :=
 match depth with
@@ -2644,8 +2617,7 @@ Qed.
 
 
 
-(** Separate a sequence into a checked prefix and a residual obligation.
-    An early return from the prefix consumes no ticks in the suffix. *)
+ 
 Fixpoint split_sequence {a} (count : nat) (p : prog a) : prog a * prog a :=
 match count,p with
 | S k, Seq x y =>
@@ -2673,9 +2645,9 @@ Qed.
 
 Definition main_body : prog 64 :=
 match guestFn_main with Function f => body f | _ => panLang.Skip end.
-End Qze.
+End Qmg.
 
-Module Qzf.
+Module QN.
 Import Base.
 Import words.
 Import lemmas.
@@ -2687,14 +2659,14 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 
-Import Qzd.
+Import QT.
 Import string.
 Import Ast.
 
@@ -2740,7 +2712,7 @@ unfold has_word. cbn [set_locals locals]. reflexivity.
 Qed.
 
 Local Transparent function_body.
-(** The first call in keccak256 clears its 200-byte state. *)
+ 
 Definition keccak_state_clear :=
 match function_body guestFn_keccak256 with Dec _ _ _ (Seq call _) => call | _ => panLang.Skip end.
 
@@ -2752,7 +2724,7 @@ intro C. exact (memzero_call_cost s (Var Local (strlit "stp")) (Const (n2w 200))
 Qed.
 
 
-Import Qze.
+Import Qmg.
 Definition literal_scan (w : word 64) :=
 if w2n w+32 <? dimword 64 then Some (1+scan_cost (w2n w)) else None.
 Definition scan_rule (p : prog 64) :=
@@ -2789,9 +2761,9 @@ Local Opaque guestAst.
 
 
 Local Transparent guestAst.
-End Qzf.
+End QN.
 
-Module Qz10.
+Module Qyi.
 Import Base.
 Import words.
 Import lemmas.
@@ -2803,12 +2775,12 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
@@ -2909,7 +2881,7 @@ exact (signed_region_sound (strlit "r") (n2w 0) (n2w 24)
 Qed.
 
 Import panProps.
-Import Qzf.
+Import QN.
 Example permutation_lookup : FLOOKUP guest_table (strlit "keccak_f1600") =
 Some ([(strlit "stp",One)],(permutation,One)).
 Proof. vm_compute; reflexivity. Qed.
@@ -2963,9 +2935,9 @@ destruct (evaluate (call,t)) as [[r|] u]; cbn [snd clock set_locals] in *; [lia|
 rewrite (evaluate_eqn (panLang.Return _)); cbn [evaluate_body eval snd clock set_locals].
 destruct (_ <=? _); change (clock s <= 42+clock u); lia.
 Qed.
-End Qz10.
+End Qyi.
 
-Module Qz11.
+Module Qa1.
 Import Base.
 Import words.
 Import lemmas.
@@ -2977,17 +2949,17 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
 Example absorption_lookup : FLOOKUP guest_table (strlit "keccak_absorb_block") =
 Some ([(strlit "stp",One);(strlit "blk",One)],(absorption,One)).
@@ -3203,9 +3175,9 @@ Theorem initializer_tree_sound {F} depth p n : initializer_tree depth p = Some n
 forall s : state 64 F, code s = guest_table -> clock s <= n + clock (snd (evaluate (p,s))).
 Proof. exact (extended_tree_cost_sound short_hash_rule guestAst (@short_hash_rule_sound F) depth p n). Qed.
 Local Transparent guestAst.
-End Qz11.
+End Qa1.
 
-Module Qz12.
+Module Qso.
 Import Base.
 Import words.
 Import lemmas.
@@ -3217,19 +3189,19 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
+Import Qa1.
 Local Opaque guest_table guestAst.
 
 Definition literal_product (e : exp 64) :=
@@ -3336,9 +3308,9 @@ Definition startup_prefix := fst (split_sequence 14 main_body).
 
 
 Local Opaque main_body startup_tree guest_table.
-End Qz12.
+End Qso.
 
-Module Qz13.
+Module Qm3.
 Import Base.
 Import words.
 Import lemmas.
@@ -3350,20 +3322,20 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
 Fixpoint returns_literal (w : word 64) (p : prog 64) : bool :=
@@ -3440,9 +3412,9 @@ Definition success_output := match snd (split_sequence 14 main_body) with
 Definition success_parts := match success_output with
 | DecCall _ _ _ args (Seq st (Seq _ halt)) => (args,st,halt)
 | _ => ([],panLang.Skip,panLang.Skip) end.
-End Qz13.
+End Qm3.
 
-Module Qz14.
+Module Qlm.
 Import Base.
 Import words.
 Import lemmas.
@@ -3454,23 +3426,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz13.
+Import Qm3.
 
 Local Opaque guestAst guest_table.
 Definition guest_budget {F} (p : prog 64) (cost : N) := forall s : state 64 F,
@@ -3551,9 +3523,9 @@ Definition main_work := DecCall (strlit "out") One (strlit "alloc") [Const (n2w 
 (DecCall (strlit "z32") One (strlit "alloc") [Const (n2w 32)]
 (Seq clear_z32 (Dec (strlit "si") One (Const (n2w 0))
 (Dec (strlit "err_code") One (Const (n2w 0)) (Seq input_call after_decode))))).
-End Qz14.
+End Qlm.
 
-Module Qz15.
+Module QG.
 Import Base.
 Import words.
 Import lemmas.
@@ -3565,25 +3537,25 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz13.
+Import Qm3.
 
-Import Qz14.
+Import Qlm.
 Import SourceSemantics.
 Import HostMemory.
 Import ffi.
@@ -3622,8 +3594,7 @@ injection obs as -> ->. exists ctxt,s0,k,r,t. repeat split; try assumption; try 
 exact (evaluate_decls_functions _ _ _ D).
 Qed.
 
-(** A consumption bound for the actual initialized entry state supplies a
-    single sufficient clock for every covered finite run, preserving its FFI result. *)
+ 
 Theorem source_run_of_terminating_cost input out events b :
 sourceBehaviour input = Terminate out events ->
 (forall ctxt s0 k r t,
@@ -3649,9 +3620,9 @@ pose proof (evaluate_add_clock_eq entry_call (set_clock used s) r (set_clock 0 t
 cbn [clock set_clock] in raised. replace (used+(b-used)) with b in raised by (unfold used; lia).
 exists c,s,r,(set_clock (b-used) t). repeat split; try assumption; exact raised.
 Qed.
-End Qz15.
+End QG.
 
-Module Qz16.
+Module Qhm.
 Import Base.
 Import words.
 Import lemmas.
@@ -3663,26 +3634,26 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz13.
+Import Qm3.
 
 Local Opaque guestAst guest_table.
-Import Qz14.
+Import Qlm.
 Local Opaque guestAst guest_table.
 
 Definition literal_limit (e : exp 64) :=
@@ -3836,9 +3807,9 @@ Local Transparent guest_table guestAst source_cost init_rule.
 Definition summary_coverage (m : summary_map) :=
 fold_left (fun count d => match d with Function f =>
 match FLOOKUP m (name f) with Some _ => 1+count | None => count end | _ => count end) guestAst 0.
-End Qz16.
+End Qhm.
 
-Module Qz17.
+Module QsE.
 Import Base.
 Import words.
 Import lemmas.
@@ -3850,23 +3821,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
@@ -3945,9 +3916,9 @@ Proof. vm_compute; reflexivity. Qed.
 Local Opaque guest_table guestAst.
 Theorem udivmod_cost {F} : @callee_budget F (strlit "udivmod") 65.
 Proof. exact (checked_callee _ _ _ _ _ div_decl div_body_cost). Qed.
-End Qz17.
+End QsE.
 
-Module Qz18.
+Module QawA.
 Import Base.
 Import words.
 Import lemmas.
@@ -3959,23 +3930,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz16.
+Import Qlm Qhm.
 Local Opaque guest_table guestAst.
 
 Theorem signed_length_loop {F} i nvar body bound b (s : state 64 F) :
@@ -4108,9 +4079,9 @@ Qed.
 Definition prechecked_table := (guest_summaries 3) |+ (strlit "precheck_host_ssz_header",85).
 Theorem prechecked_table_sound {F} : @summaries_sound F prechecked_table.
 Proof. exact (install_summary _ _ _ (guest_summaries_checked 3) (@precheck_callee F)). Qed.
-End Qz18.
+End QawA.
 
-Module Qz19.
+Module Qabm.
 Import Base.
 Import words.
 Import lemmas.
@@ -4122,23 +4093,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13 Qz18.
+Import Qlm Qm3 QawA.
 Local Opaque guest_table guestAst.
 
 
@@ -4252,9 +4223,9 @@ Proof. vm_compute; reflexivity. Qed.
 Local Opaque guest_table guestAst.
 Theorem input_blob_callee {F} : @callee_budget F (strlit "input_blob") 134217730.
 Proof. exact (checked_callee _ _ _ _ _ input_blob_decl input_blob_cost). Qed.
-End Qz19.
+End Qabm.
 
-Module Qz1a.
+Module QaTn.
 Import Base.
 Import words.
 Import lemmas.
@@ -4266,27 +4237,27 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
-Import Qz19.
+Import Qabm.
 
 Definition unary_decl f d := FLOOKUP guest_table (strlit f) =
 Some ([(strlit "si",One)],(function_body d,One)).
@@ -4325,9 +4296,9 @@ Local Transparent guest_table guestAst.
 
 
 Local Opaque guest_table guestAst.
-End Qz1a.
+End QaTn.
 
-Module Qz1b.
+Module Qa2C.
 Import Base.
 Import words.
 Import lemmas.
@@ -4339,27 +4310,27 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
-Import Qz17 Qz19 Qz16 Qz18.
+Import QsE Qabm Qhm QawA.
 Definition decode_seed := prechecked_table |+ (strlit "udivmod",65) |+ (strlit "input_blob",134217730).
 Lemma decode_seed_sound {F} : @summaries_sound F decode_seed.
 Proof. apply install_summary; [apply install_summary; [exact prechecked_table_sound|exact udivmod_cost]|exact input_blob_callee]. Qed.
@@ -4371,10 +4342,10 @@ Proof. apply summary_pass_sound,summary_pass_sound,decode_seed_sound. Qed.
 
 
 
-Import Qz1a.
-End Qz1b.
+Import QaTn.
+End Qa2C.
 
-Module Qz1c.
+Module QkS.
 Import Base.
 Import words.
 Import lemmas.
@@ -4386,23 +4357,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
@@ -4610,9 +4581,9 @@ apply arena_seq; [apply arena_optional,arena_seq|unfold scan_suffix; apply arena
 - apply arena_seq; [exact (scan_window _ _ _ last ltac:(lia))|].
 intros t _. exact (source_cost_sound (panLang.Return _) 0 eq_refl t).
 Qed.
-End Qz1c.
+End QkS.
 
-Module Qz1d.
+Module QbcX.
 Import Base.
 Import words.
 Import lemmas.
@@ -4624,23 +4595,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
@@ -4687,9 +4658,9 @@ Proof. vm_compute; reflexivity. Qed.
 Local Opaque guest_table guestAst.
 Theorem ceil_log_callee {F} : @callee_budget F (strlit "ceil_log2") 64.
 Proof. exact (checked_callee _ _ _ _ _ log_decl ceil_log_cost). Qed.
-End Qz1d.
+End QbcX.
 
-Module Qz1e.
+Module QQ.
 Import Base.
 Import words.
 Import lemmas.
@@ -4701,23 +4672,23 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13.
+Import Qlm Qm3.
 Local Opaque guest_table guestAst.
 
 
@@ -4725,7 +4696,7 @@ Import Classical.
 Import alignment.
 
 Import SourceSemantics Parameters.
-Import Qz1c Qz16 Qz1b Qz1d.
+Import QkS Qhm Qa2C QbcX.
 Definition mapped {F} (s : state 64 F) := code s = guest_table /\ memaddrs s = ordinaryDomain.
 Lemma mapped_preserved {F} p (s t : state 64 F) r :
 evaluate (p,s) = (r,t) -> mapped s -> mapped t.
@@ -4939,9 +4910,9 @@ Qed.
 Definition memory_table := summary_pass (summary_pass memory_seed guestAst) guestAst.
 Lemma memory_table_sound {F} : @mapped_sound F memory_table.
 Proof. apply mapped_pass,mapped_pass,memory_seed_sound. Qed.
-End Qz1e.
+End QQ.
 
-Module Qz1f.
+Module QgB.
 Import Base.
 Import words.
 Import lemmas.
@@ -4953,28 +4924,28 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qza.
+Import Qjt.
 Open Scope N_scope.
 
-Import Qzb.
+Import QU.
 
-Import Qzc.
+Import QdQ.
 Import Ast.
 Import string.
 
 Import panProps.
-Import Qzd Qzf Qz10 Qze.
+Import QT QN Qyi Qmg.
 
-Import Qz11.
-Import Qz12.
+Import Qa1.
+Import Qso.
 
 
-Import Qz14 Qz13 Qz16.
+Import Qlm Qm3 Qhm.
 Local Opaque guest_table guestAst.
 
 
 
-Import Qz1e.
+Import QQ.
 Fixpoint first_loop (p : prog 64) : option (exp 64 * prog 64) :=
 match p with
 | While g b => Some (g,b)
@@ -5034,7 +5005,7 @@ destruct (evaluate (b,dec_clock s)) as [[r|] v] eqn:R; rewrite (proj1 WORD_ADD_0
 - pose proof (evaluate_clock _ _ _ _ R) as C. cbn [clock dec_clock set_clock] in C.
 exact (IH (clock v) ltac:(lia) v eq_refl w K).
 Qed.
-Import Qz18.
+Import QawA.
 Lemma row_cost {F} (s : state 64 F) w : code s = guest_table -> has_word s cur w ->
 clock s <= 2*(w2n w/2) + clock (snd (evaluate (merkle_row,s))).
 Proof.
@@ -5099,8 +5070,7 @@ destruct (FLOOKUP (locals s) cur) as [[[w]|fs|nm fs]|] eqn:W.
 - rewrite evaluate_eqn; cbn [evaluate_body row_guard eval]. rewrite W; change (clock s <= 55340232221128654845+clock s); apply N.le_add_l.
 Qed.
 
-(** Follow a chosen path to a subprogram with its own semantic bound.
-    The remaining siblings and the calls surrounding the site are reflected. *)
+ 
 Inductive edge := nested | left_seq | right_seq.
 Fixpoint site (path : list edge) (p : prog 64) : prog 64 :=
 match path with [] => p | h::tail =>
@@ -5154,4 +5124,4 @@ apply (surround_sound memory_table row_path merkle (3*(dimword 64-1)) _ memory_t
 - rewrite actual_row_site; exact mapped_merkle_loop.
 - exact merkle_price_checked.
 Qed.
-End Qz1f.
+End QgB.
