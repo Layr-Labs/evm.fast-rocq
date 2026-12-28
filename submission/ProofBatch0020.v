@@ -14,7 +14,7 @@ From Galette.HOL.src.list.src.list Require extra.
 From Galette.cakeml.compiler.backend Require backend_common.
 From Galette.HOL.src.list.src Require list.
 
-Module Qr1.
+Module QrZ.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -27,16 +27,16 @@ Import Ast.
 Import SourceSemantics.
 Import asm.
 Import panLang.
-Import QT QN QU QaT Qaj Qat QgR Qau Qbn Qda Qdj QhS Qcs QY QbO.
+Import QT QN QU QaU Qaj Qat QgV Qau Qbp Qdf Qdk QhS Qcu QY QbO.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH QaI QaC Qhz QoD Qfn QhX Qaq Qa6.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP QZ QaB.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QaI QaC QhC QoY Qfn Qh0 Qaq Qa8.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW QZ QaB.
 Import alignment.
-Import QFZ Qi3.
+Import QGt Qi9.
 
 Fixpoint ordinary_launch (p:prog 64):prog 64 :=
 match p with
@@ -61,10 +61,10 @@ Definition binding_actuals:=List.map local_arg ["caller";"to";"to";"gas";"reserv
 Lemma actual_child_binding : child_binding (function_body guestFn_generic_call)=
 DecCall (strlit "cm") One (strlit "child_message") binding_actuals launch_tail.
 Proof. reflexivity. Qed.
-Import QbOm.
-End Qr1.
+Import QbCu.
+End QrZ.
 
-Module QmZ.
+Module QmY.
 Import Base.
 Import words.
 Import string.
@@ -72,11 +72,11 @@ Import finite_map.
 Import mlstring.
 Import panSem.
 Import Ast GasLimit.
-Import Qaya Qaae Qak2 Qaen Qec Qbf Qc5 QaU Qfr QbM QQ QaF QaO QT Qaj QbO Qpo QU Qac Qbu QaL.
+Import QayK QaaW Qalw QaeQ Qec Qbf QcY QaT Qfm QbF QQ QaF QaN QT Qaj QbO Qpx QU Qac Qbu QaL.
 Open Scope N_scope.
 
-Import QbJH Q5Z QhS QN QJ Qgb QrD QmM.
-Import Qrr Qr1 Qbu QdG QJy QrL QgF QgT.
+Import QbKY Q4V QhS QN QJ Qgg QrT QmK.
+Import Qrr QrZ Qbu QdD QJV QrC Qgw QgH.
 
 
 
@@ -87,7 +87,7 @@ Definition depth_test:=panLang.If (fst(fst depth_parts)) reject_branch panLang.S
 Import panLang.
 Import panProps.
 Import extra.
-Import Qdj Qau Qaq Qa5 Qbs.
+Import Qdk Qau Qaq Qa5 Qbs.
 Definition launch_args:=match launch_tail with Seq (Call _ _ args) _=>args|_=>[] end.
 Local Opaque evaluate source_work guest_table.
 
@@ -128,9 +128,9 @@ Qed.
 
 
 Import Qaa.
-End QmZ.
+End QmY.
 
-Module QWJ.
+Module QVi.
 Import Base.
 Import words.
 Import string.
@@ -138,20 +138,20 @@ Import finite_map.
 Import mlstring.
 Import panSem.
 Import Ast GasLimit.
-Import Qaya Qaae Qak2 Qaen Qec Qbf Qc5 QaU Qfr QbM QQ QaF QaO QT Qaj QbO Qpo QU Qac Qbu QaL.
+Import QayK QaaW Qalw QaeQ Qec Qbf QcY QaT Qfm QbF QQ QaF QaN QT Qaj QbO Qpx QU Qac Qbu QaL.
 Open Scope N_scope.
 
-Import QbJH Q5Z QhS QN QJ Qgb QrD QmM.
-Import Qrr Qr1 Qbu QdG QJy QrL QgF QgT.
+Import QbKY Q4V QhS QN QJ Qgg QrT QmK.
+Import Qrr QrZ Qbu QdD QJV QrC Qgw QgH.
 Definition frame_start_mark (p:panLang.prog 64):=match p with panLang.Seq(panLang.Call _ f _) _=>bool_decide(f=strlit "frame_start")|_=>false end.
 
 
 
 
-Import Q0E.
+Import Q0W.
 
 
-Import QaT QkH Qa5 Qbs QhS.
+Import QaU QkE Qa5 Qbs QhS.
 Import panLang.
 Import panProps.
 Import extra.
@@ -180,15 +180,15 @@ Qed.
 
 
 
-Import Qdj QmZ Qaa.
+Import Qdk QmY Qaa.
 Lemma frame_start_lookup:lookup_code guest_table (strlit "frame_start") (@nil(panSem.v 64))=
 Some(function_body guestFn_frame_start,(FEMPTY,One)).
 Proof. unfold lookup_code;assert(D:FLOOKUP guest_table (strlit "frame_start")=Some([],(function_body guestFn_frame_start,One))) by (vm_compute;reflexivity).
 rewrite D;match goal with |- context[bool_decide ?P]=>assert(B:bool_decide P=true) by (apply bool_decide_spec;repeat constructor);rewrite B end;reflexivity.
 Qed.
-End QWJ.
+End QVi.
 
-Module QcsH.
+Module Qcur.
 Import Base.
 Import words.
 Import string.
@@ -196,10 +196,10 @@ Import finite_map.
 Import mlstring.
 Import panSem.
 Import Ast GasLimit.
-Import Qaya Qaae Qak2 Qaen Qec Qbf Qc5 QaU Qfr QbM QQ QaF QaO QT Qaj QbO Qpo QU Qac Qbu QaL.
+Import QayK QaaW Qalw QaeQ Qec Qbf QcY QaT Qfm QbF QQ QaF QaN QT Qaj QbO Qpx QU Qac Qbu QaL.
 Open Scope N_scope.
 
-Import QbJH Q5Z QhS QN QJ Qgb QrD QmM.
+Import QbKY Q4V QhS QN QJ Qgg QrT QmK.
 Definition launch_event_cap:=launch_overhead+7651819651708+135.
 
 
@@ -228,9 +228,9 @@ Inductive launch_trace {F}:state 64 F->state 64 F->list frame_event->list N->Pro
 | launch_next s u t e es r rs:launch_row (dec_clock s) u e r ->
 evaluate(frame_iteration,dec_clock s)=(None,u) -> launch_trace u t es rs ->
 launch_trace s t (e::es) (r::rs).
-End QcsH.
+End Qcur.
 
-Module Qa2F.
+Module QaYD.
 Import Base.
 Import words.
 Import string.
@@ -238,12 +238,12 @@ Import finite_map.
 Import mlstring.
 Import panSem.
 Import Ast GasLimit.
-Import Qaya Qaae Qak2 Qaen Qec Qbf Qc5 QaU Qfr QbM QQ QaF QaO QT Qaj QbO Qpo QU Qac Qbu QaL.
+Import QayK QaaW Qalw QaeQ Qec Qbf QcY QaT Qfm QbF QQ QaF QaN QT Qaj QbO Qpx QU Qac Qbu QaL.
 Open Scope N_scope.
 
-Import QbJH Q5Z QhS QN QJ Qgb QrD QmM.
-Import Qrr Qr1 Qbu QdG QJy QrL QgF QgT.
-Import QWJ QmZ QcsH Qaa Qa5 Qbs.
+Import QbKY Q4V QhS QN QJ Qgg QrT QmK.
+Import Qrr QrZ Qbu QdD QJV QrC Qgw QgH.
+Import QVi QmY Qcur Qaa Qa5 Qbs.
 Definition child_setup_cap:=6416369603881+5856480364930.
 Definition measured_start {F} f (s:state 64 F) k:=exists entry mid out,
 reached (function_body f) s (function_body guestFn_frame_start) entry /\
@@ -263,9 +263,9 @@ Inductive start_trace {F}:state 64 F->state 64 F->list frame_event->list N->Prop
 | start_end s:start_trace s s [] []
 | start_next s u t e es r rs:start_residual (dec_clock s) e r ->evaluate(frame_iteration,dec_clock s)=(None,u) ->
 start_trace u t es rs ->start_trace s t (e::es) (r::rs).
-End Qa2F.
+End QaYD.
 
-Module Qu4.
+Module Qur.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -276,20 +276,20 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QaU QG9 Qcs.
+Import QaT QHI Qcu.
 Import Qac QbQ.
-Import Qc5 QLk QaZ.
-Import Qbf QfG QbB.
-Import QbM Qe6 QbeX.
+Import QcY QL2 QaZ.
+Import Qbf QfP QbA.
+Import QbF QeN Qbf1.
 
-Import Qfr QdG QG1.
+Import Qfm QdD QHz.
 Definition epilogue_call:prog 64:=Call(Some(None,None))(strlit "frame_epilogue") [].
 Lemma clean_epilogue {F} (s t:state 64 F) rv j:
 eval s (gas_load(strlit "ev")160)=Some(ValWord(n2w 0)) ->
@@ -366,7 +366,7 @@ assert (Rm:eval mid (gas_load(strlit "cur_cont")16)=Some(ValWord(n2w 0))) by
 (change (eval (state_frame mid) (gas_load(strlit "cur_cont")16)=Some(ValWord(n2w 0)));rewrite Same;exact Root).
 destruct(root_finish_price mid u j Cm D Em Rm Run J);lia.
 Qed.
-End Qu4.
+End Qur.
 
 Module QiL.
 Import Base Classical.
@@ -379,21 +379,21 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QaU QG9 Qcs.
+Import QaT QHI Qcu.
 Import Qac QbQ.
-Import Qc5 QLk QaZ.
-Import Qbf QfG QbB.
-Import QbM Qe6 QbeX.
+Import QcY QL2 QaZ.
+Import Qbf QfP QbA.
+Import QbF QeN Qbf1.
 
-Import Qfr QdG QG1.
-Import ProtectedGlobal Qaoy QDt QgF QcG QQ.
+Import Qfm QdD QHz.
+Import ProtectedGlobal QanM QDM Qgw QcE QQ.
 Definition journal_key:=strlit "journal_n".
 Definition journal_guard:=Cmp Lower (Var Local(strlit "snap")) (Var Global journal_key):exp 64.
 Definition journal_body:=match function_body guestFn_state_restore with Seq(While _ p)_=>p|_=>panLang.Skip end.
@@ -448,7 +448,7 @@ Definition restore_price n:=7+(4+journal_pass_cost)*n.
 Local Opaque access_leaf_table normal_lookup journal_prices journal_pass_cost normal_quote.
 End QiL.
 
-Module QcsI.
+Module Qcus.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -459,22 +459,22 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QaU QG9 Qcs.
+Import QaT QHI Qcu.
 Import Qac QbQ.
-Import Qc5 QLk QaZ.
-Import Qbf QfG QbB.
-Import QbM Qe6 QbeX.
+Import QcY QL2 QaZ.
+Import Qbf QfP QbA.
+Import QbF QeN Qbf1.
 
-Import Qfr QdG QG1.
-Import ProtectedGlobal Qaoy QDt QgF QcG QQ.
-Import QiL QkS QaM.
+Import Qfm QdD QHz.
+Import ProtectedGlobal QanM QDM Qgw QcE QQ.
+Import QiL Qkv QaM.
 Import SourceSemantics Parameters.
 Definition journal_base:=strlit "journal".
 Definition record_head (base n:word 64):word 64:=(base+(n-n2w 1)*n2w 32)%w.
@@ -580,9 +580,9 @@ pose proof(window_loop_price _ _ _ _ M Loop Good J);change (1+j<=7+(4+journal_pa
 - rewrite <-source_work_unfold in W;destruct(source_work_total statement_steps restore_loop s) as (j & J);rewrite J in W;injection W as <-.
 pose proof(window_loop_price _ _ _ _ M Loop ltac:(discriminate) J);change (1+(j+2)<=7+(4+journal_pass_cost)*972029937);lia.
 Qed.
-End QcsI.
+End Qcus.
 
-Module QcsJ.
+Module Qcut.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -593,22 +593,22 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QaU QG9 Qcs.
+Import QaT QHI Qcu.
 Import Qac QbQ.
-Import Qc5 QLk QaZ.
-Import Qbf QfG QbB.
-Import QbM Qe6 QbeX.
+Import QcY QL2 QaZ.
+Import Qbf QfP QbA.
+Import QbF QeN Qbf1.
 
-Import Qfr QdG QG1.
-Import ProtectedGlobal Qaoy QDt QgF QcG QQ.
-Import Qu4 QcsI QiL QrR QbV.
+Import Qfm QdD QHz.
+Import ProtectedGlobal QanM QDM Qgw QcE QQ.
+Import Qur Qcus QiL QrV QbW.
 Definition cleanup_routines:=List.map strlit [
 "refill_frame_state_gas";"frame_halt";"charge_state_gas";"jset";"acct_copy";
 "set_account";"htab_item";"htab_del";"jdel";"destroy_storage";
@@ -624,16 +624,16 @@ Definition finish_quote repair:=normal_quote (normal_lookup (priced_rollback rep
 
 
 
-Import QrL QGW Qec.
+Import QrC QHn Qec.
 Local Opaque access_leaf_table normal_lookup mapped_restore_price add_with_ticks normal_quote.
 
 
 
 
 Local Opaque cleanup_table.
-End QcsJ.
+End Qcut.
 
-Module Q2s.
+Module Q1s.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -644,23 +644,23 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QaU QG9 Qcs.
+Import QaT QHI Qcu.
 Import Qac QbQ.
-Import Qc5 QLk QaZ.
-Import Qbf QfG QbB.
-Import QbM Qe6 QbeX.
+Import QcY QL2 QaZ.
+Import Qbf QfP QbA.
+Import QbF QeN Qbf1.
 
-Import Qfr QdG QG1.
-Import ProtectedGlobal Qaoy QDt QgF QcG QQ.
-Import Qu4 QiL QrR QbV.
-Import QcsJ QJ QrL QGW Qec Qhm.
+Import Qfm QdD QHz.
+Import ProtectedGlobal QanM QDM Qgw QcE QQ.
+Import Qur QiL QrV QbW.
+Import Qcut QJ QrC QHn Qec Qg3.
 Local Opaque cleanup_table normal_quote guest_table function_body.
 Lemma reached_put {F} root (start:state 64 F) m f ps p sh n:
 reached_env root start (normal_lookup m) -> FLOOKUP guest_table f=Some(ps,(p,sh)) ->
@@ -670,9 +670,9 @@ intros Env Fn Budget name args body ret price D Q;unfold normal_lookup in Q;rewr
 destruct (decide _) as [->|Dif];[rewrite Fn in D;injection D as _ <- _;injection Q as <-;exact Budget|exact(Env _ _ _ _ _ D Q)].
 Qed.
 Local Opaque normal_lookup.
-End Q2s.
+End Q1s.
 
-Module QOy.
+Module QPa.
 Import Base.
 Import words.
 Import string.
@@ -680,7 +680,7 @@ Import finite_map.
 Import mlstring.
 Import panSem.
 Import Ast GasLimit.
-Import QT QN QaF QgF QdG QrL Qa2F QJ Q2s Q0E QQ Qa5 Qbs.
+Import QT QN QaF Qgw QdD QrC QaYD QJ Q1s Q0W QQ Qa5 Qbs.
 Open Scope N_scope.
 Import panLang.
 Definition chained_price base first p second q n:=
@@ -722,19 +722,19 @@ chained_price_sound root s constructor_prices (strlit "run_precompile") [(strlit
 
 
 Local Opaque chained_price guest_table constructor_prices function_body.
-End QOy.
+End QPa.
 
-Module Q07.
+Module QYr.
 Import Base.
 Import words.
 Import lemmas.
 Import asm.
 Import panLang.
 Import panSem.
-Import Qhm QU QdQ Qd0 Qyi QaYK Qa0a QcG QQ QdG QaO QaF Qq1.
+Import Qg3 QU QdQ QdV Qxz QaZW QaZX QcE QQ QdD QaN QaF Qq2.
 Open Scope N_scope.
 
-Import QJ QyH.
+Import QJ Qxh.
 Lemma context_unit_work {F} (valid:prog 64 -> state 64 F -> Prop) project key guard body limit price
 (step:forall s q u,mapped s -> valid (While guard body) s -> child_run (While guard body) s q u -> valid q u)
 (next:forall w:word 64,project w<limit -> project (w+n2w 1)%w=project w+1)
@@ -788,9 +788,9 @@ destruct (normal_quote_using _ _ p) as [price|] eqn:P in E;[|discriminate].
 eapply (context_iteration_price (reached root start));[intros;eapply reached_child;eassumption|exact E|exact (IH p price P)].
 + destruct o as [[dst [[tag [key h]]|]]|];try exact Logic.I;apply rec.
 Qed.
-End Q07.
+End QYr.
 
-Module Qc7g.
+Module Qc9B.
 Import Base.
 Import words.
 Import lemmas.
@@ -801,12 +801,12 @@ Import panSem.
 Import mlstring.
 Import SourceSemantics.
 Import Ast.
-Import Qli QdQ QU QN QuR Qut Qboc QdG Qhm QcG QaF QT QQ Qhx Qq1 QaO.
+Import Qlj QdQ QU QN Qu4 QuA Qbpg QdD Qg3 QcE QaF QT QQ Qhv Qq2 QaN.
 Open Scope N_scope.
 
 Import asm.
-Import QsE Qbui Qbod QaM QaYK QbQ.
-Import Qbuj.
+Import QsG Qbvb Qbph QaM QaZW QbQ.
+Import Qbvc.
 Definition bn_division_work:=normal_quote_using (division_loop_extra 2) division_fine_seed (function_body guestFn_bn_divmnu).
 Lemma bn_division_loops {F}:@loop_obligations (division_loop_extra 2) F (function_body guestFn_bn_divmnu).
 Proof. cbv [function_body guestFn_bn_divmnu body];division_obligations. Qed.
@@ -815,16 +815,16 @@ Proof. apply normal_quote_using_sound;[apply division_fine_seed_sound|apply bn_d
 Definition division_price:=43556142965880123370332700395151978135777.
 Example checked_bn_division:bn_division_work=Some division_price.
 Proof. vm_compute;reflexivity. Qed.
-Import QrL QgF.
+Import QrC Qgw.
 Definition register_bn_division (m:summary_map):=m |+ (strlit "bn_divmnu",division_price).
 Lemma register_bn_division_sound {F} m:@normal_env F (normal_lookup m) -> @normal_env F (normal_lookup (register_bn_division m)).
 Proof.
 intro Env;assert (D:FLOOKUP guest_table (strlit "bn_divmnu")=Some(List.map (fun k=>(strlit k,One)) ["q";"r";"u";"m";"v";"n";"un";"vn"],(function_body guestFn_bn_divmnu,One))) by (vm_compute;reflexivity).
 exact (@put_body_bound F m _ _ _ _ _ Env D (@bn_division_work_sound F _ checked_bn_division)).
 Qed.
-End Qc7g.
+End Qc9B.
 
-Module QcgR.
+Module QciJ.
 Import Base Classical.
 Import words.
 Import string.
@@ -834,17 +834,17 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QbJy QgR.
-Import Qb0b Qaxm Qa9L QaBx.
+Import QbKQ QgV.
+Import Qb1H QawP QbaM QaCj.
 Definition six_number {F} (s:state 64 F) k n:=exists a b c d e f,holds_limbs s k [a;b;c;d;e;f] /\ limbs_value [a;b;c;d;e;f]=n.
 Definition limb_args k j:=[Var Local k;Var Local j]:list(exp 64).
 Definition six_contract {F} fn (pred:N->N->v 64->Prop):=forall (s:state 64 F) k j a b args p ls sh ret t,
@@ -880,9 +880,9 @@ destruct (ordered_subtraction _ _ _ _ chain Order) as [V _];pose proof (sub_chai
 do 6 (destruct rs as [|? rs];[discriminate Len|]);destruct rs;[|discriminate Len].
 do 7 eexists;split;[reflexivity|exact V].
 Qed.
-End QcgR.
+End QciJ.
 
-Module QcgS.
+Module QbVr.
 Import Base Classical.
 Import words.
 Import string.
@@ -892,14 +892,14 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import QaET Qatl.
+Import QaMm Qatl.
+Import QaCi Qas7.
 Local Opaque evaluate.
 Import lemmas.
-Import Qaem Qaxm QaFm QaET QaI1 QgR Qe5 QU.
+Import QacJ QawP QaEI QaCi QaHO QgV Qe5 QU.
 Import SourceSemantics.
 Import QN.
 Local Opaque guest_table.
@@ -974,9 +974,9 @@ eapply add_correction_decreases;try eassumption.
 - unfold debt;destruct (N.eqb_spec (w2n w) 0);[lia|];pose proof (w2n_lt w) as B;change (w2n w<radix) in B;lia.
 - rewrite N.mul_comm;exact Balance.
 Qed.
-End QcgS.
+End QbVr.
 
-Module QcsK.
+Module Qb1O.
 Import Base Classical.
 Import words.
 Import string.
@@ -986,18 +986,18 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import QaET Qatl.
+Import QaMm Qatl.
+Import QaCi Qas7.
 Local Opaque evaluate.
 Import lemmas.
-Import Qaem Qaxm QaFm QaET QaI1 QgR Qe5 QU.
+Import QacJ QawP QaEI QaCi QaHO QgV Qe5 QU.
 Import SourceSemantics.
 Import QN.
 Local Opaque guest_table.
-Import QcgS.
+Import QbVr.
 Import asm.
 Definition ltp:=strlit "ltp".
 Definition sub_tail:prog 64:=Seq (panLang.Call (Some(Some(Local,r_key),None)) (strlit "u256_sub") prime_args)
@@ -1038,9 +1038,9 @@ assert (Bnd:w2n flag<=w2n w) by (unfold flag,cmp_bit;destruct (_ <? _);change (1
 rewrite word_sub_w2n by (apply WORD_LS;exact Bnd).
 unfold flag,cmp_bit;destruct (limbs_value [a;b;c;d]<?p256_modulus) eqn:Test;cbn zeta in Lower;rewrite Test in Lower;exact Lower.
 Qed.
-End QcsK.
+End Qb1O.
 
-Module QcJn.
+Module Qb89.
 Import Base Classical.
 Import words.
 Import string.
@@ -1050,20 +1050,20 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import QaET Qatl.
+Import QaMm Qatl.
+Import QaCi Qas7.
 Local Opaque evaluate.
 Import lemmas.
-Import Qaem Qaxm QaFm QaET QaI1 QgR Qe5 QU.
+Import QacJ QawP QaEI QaCi QaHO QgV Qe5 QU.
 Import SourceSemantics.
 Import QN.
 Local Opaque guest_table.
-Import QcgS.
+Import QbVr.
 Import asm.
-Import QcsK.
+Import Qb1O.
 Lemma five_return {F} (s t:state 64 F) w :
 evaluate(function_body guestFn_u256_add_carry,s)=(Some(panSem.Return w),t) ->
 exists a b c d k,w=packed [a;b;c;d;k].
@@ -1104,9 +1104,9 @@ injection Tail as <-;exists i,j,k,l,(cw-fw)%w;split.
 - unfold holds_limbs;rewrite End,FLOOKUP_pan_res_var_thm;cbn [set_kvar set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact R.
 - unfold has_word;rewrite End,FLOOKUP_pan_res_var_thm;cbn [set_kvar set_var set_locals locals];rewrite FLOOKUP_UPDATE;reflexivity.
 Qed.
-End QcJn.
+End Qb89.
 
-Module QcJo.
+Module Qb9a.
 Import Base Classical.
 Import words.
 Import string.
@@ -1116,21 +1116,21 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import QaET Qatl.
+Import QaMm Qatl.
+Import QaCi Qas7.
 Local Opaque evaluate.
 Import lemmas.
-Import Qaem Qaxm QaFm QaET QaI1 QgR Qe5 QU.
+Import QacJ QawP QaEI QaCi QaHO QgV Qe5 QU.
 Import SourceSemantics.
 Import QN.
 Local Opaque guest_table.
-Import QcgS.
+Import QbVr.
 Import asm.
-Import QcsK.
-Import QcJn QcG QaF QaO QQ QkS Qhi.
+Import Qb1O.
+Import Qb89 QcE QaF QaN QQ Qkv Qhi.
 Definition correction_guard (negative:bool) :exp 64 :=
 let z:=panLang.Const(n2w 0) in let c:=Var Local c_key in if negative then Cmp Less c z else Cmp Less z c.
 Lemma guard_witness {F} neg (s:state 64 F) v : eval s (correction_guard neg)=Some(ValWord v) -> v<>n2w 0 ->
@@ -1174,9 +1174,9 @@ correction_rank neg w' (limbs_value [i;j;k';l])<correction_rank neg w (limbs_val
 destruct D as (i & j & k' & l & w' & Rt & Wt & Lt).
 exists (1+correction_rank neg w' (limbs_value [i;j;k';l]));split;[lia|split;[exact M'|right;do 5 eexists;eauto]].
 Qed.
-End QcJo.
+End Qb9a.
 
-Module QcsL.
+Module QbVs.
 Import Base Classical.
 Import words.
 Import string.
@@ -1187,20 +1187,20 @@ Import panSem panProps.
 Import backend_common.
 Import Ast.
 Import SourceSemantics.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
 Import asm.
-Import QaNG QatF Qatl QN QQ.
-Import Qe5 QaCx.
-Import QgR Qaxm QaFl Qa9L.
-Import Qaem QaBx.
-Import QaFm QaF QcG Qf4 QOx QayA.
+Import QaMm Qatl Qas7 QN QQ.
+Import Qe5 QaDB.
+Import QgV QawP QaGf QbaM.
+Import QacJ QaCj.
+Import QaEI QaF QcE Qfz QOZ Qayw.
 Local Opaque evaluate guest_table.
-Import QhH QaqJ QrR QbV.
-Import Qzi QrL QdG.
-Import Qb7q.
-Import QcsA QcJo QQ QgF QcG QaF QaO.
+Import QhF QaoV QrV QbW.
+Import QzF QrC QdD.
+Import Qb82.
+Import Qb1I Qb9a QQ Qgw QcE QaF QaN.
 Definition reduction_seed:=add_with_ticks bn_table (strlit "p256_fp_reduce").
 Definition correction_extra c (g:exp 64) b:=option_map (fun cost=>(statement_steps (While g b)+cost)*correction_limit) (normal_quote c b).
 Definition reduction_tail d:=let p:=function_body d in suffix_at (prefix_length p) p.
@@ -1229,7 +1229,7 @@ Example checked_reduction_prices :
 (reduction_quote (normal_lookup reduction_seed) guestFn_p256_fp_mul,reduction_quote (normal_lookup reduction_seed) guestFn_p256_fp_sqr)=
 (Some p256_mul_work,Some p256_sqr_work).
 Proof. vm_compute;reflexivity. Qed.
-Import Qe5 Qaem.
+Import Qe5 QacJ.
 Definition reduction_table:=reduction_seed |+ (strlit "p256_fp_mul",p256_mul_work) |+ (strlit "p256_fp_sqr",p256_sqr_work).
 Local Opaque bn_table reduction_quote normal_lookup.
 Lemma reduction_table_sound {F} : @normal_env F (normal_lookup reduction_table).
@@ -1240,9 +1240,9 @@ assert (S:FLOOKUP guest_table (strlit "p256_fp_sqr")=Some([(strlit "a",quad_shap
 pose proof (@put_body_bound F reduction_seed _ _ _ _ _ env M (@reduction_sound F _ _ _ env (or_introl eq_refl) (f_equal fst checked_reduction_prices))) as mid.
 exact (@put_body_bound F _ _ _ _ _ _ mid S (@reduction_sound F _ _ _ env (or_intror eq_refl) (f_equal snd checked_reduction_prices))).
 Qed.
-End QcsL.
+End QbVs.
 
-Module QcgT.
+Module QciK.
 Import Base Classical.
 Import words.
 Import string.
@@ -1253,19 +1253,19 @@ Import panSem panProps.
 Import backend_common.
 Import Ast.
 Import SourceSemantics.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
 Import asm.
-Import QaNG QatF Qatl QN QQ.
-Import Qe5 QaCx.
-Import QgR Qaxm QaFl Qa9L.
-Import Qaem QaBx.
-Import QaFm QaF QcG Qf4 QOx QayA.
+Import QaMm Qatl Qas7 QN QQ.
+Import Qe5 QaDB.
+Import QgV QawP QaGf QbaM.
+Import QacJ QaCj.
+Import QaEI QaF QcE Qfz QOZ Qayw.
 Local Opaque evaluate guest_table.
-Import QhH QaqJ QrR QgF QbV.
-Import Qzi QrL QdG.
-Import QcsL.
+Import QhF QaoV QrV Qgw QbW.
+Import QzF QrC QdD.
+Import QbVs.
 Definition p256_seed := List.fold_left add_with_ticks
 (List.map strlit ["p256_fp_add";"p256_fp_sub";"p256_on_curve";"p256_set_infinity";"p256_set_affine";"p256_ec_double";"p256_ec_add_affine"]) reduction_table.
 Definition p256_table := List.fold_left add_with_ticks (List.map strlit ["p256_verify";"pre_p256verify"])
@@ -1275,9 +1275,9 @@ Proof.
 apply (fold_property add_with_ticks (fun t=>@normal_env F (normal_lookup t)) (@add_with_ticks_sound F)).
 apply add_down_sound,(fold_property add_with_ticks (fun t=>@normal_env F (normal_lookup t)) (@add_with_ticks_sound F)),reduction_table_sound.
 Qed.
-End QcgT.
+End QciK.
 
-Module QcgU.
+Module QciL.
 Import Base Classical.
 Import words.
 Import string.
@@ -1287,16 +1287,16 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QQ QbJy QcG QdG QaO QaF Qf4 QrR QcgT QaCx Qaxm QaBx.
+Import QQ QbKQ QcE QdD QaN QaF Qfz QrV QciK QaDB QawP QaCj.
 Definition bls_loop key aux:=While (half_guard key) (bls_half_body key aux).
 Definition zero_six:list(word 64):=[n2w 0;n2w 0;n2w 0;n2w 0;n2w 0;n2w 0].
 Lemma zero_six_digits a b c d e f:limbs_value [a;b;c;d;e;f]=0 -> [a;b;c;d;e;f]=zero_six.
@@ -1364,10 +1364,10 @@ set (g:=statement_steps(bls_loop key aux));change (k<=g+(g+cost)*383);eapply N.l
 pose proof (limbs_below_modulus [a;b;h;d;e;f]) as R;change (limbs_value [a;b;h;d;e;f]<2^384) in R.
 assert (Pos:0<limbs_value [a;b;h;d;e;f]) by lia;apply (proj1 (N.log2_lt_pow2 _ _ Pos)) in R;unfold n;lia.
 Qed.
-Import QgF.
-End QcgU.
+Import Qgw.
+End QciL.
 
-Module QcsM.
+Module Qcuu.
 Import Base Classical.
 Import words.
 Import string.
@@ -1377,17 +1377,17 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QQ QbJy QcG QdG QaO QaF Qf4 QrR QcgT QaCx Qaxm QaBx.
-Import QcgU.
+Import QQ QbKQ QcE QdD QaN QaF Qfz QrV QciK QaDB QawP QaCj.
+Import QciL.
 Theorem bls_half_loop_normal {F} key aux (s t:state 64 F) a b c d e f :
 key<>aux -> code s=guest_table -> holds_limbs s key [a;b;c;d;e;f] -> has_six s aux ->
 evaluate(bls_loop key aux,s)=(None,t) ->
@@ -1412,9 +1412,9 @@ exists i,j,k,l,m,o;split;[exact Ht|];split.
 rewrite half_limbs_value in Step;exact Step.
 - split;[exact At|];intros name NK NA;rewrite Tail,Keep by assumption;reflexivity.
 Qed.
-End QcsM.
+End Qcuu.
 
-Module QcgV.
+Module QciM.
 Import Base Classical.
 Import words.
 Import string.
@@ -1425,14 +1425,14 @@ Import panSem panProps.
 Import backend_common.
 Import Ast.
 Import SourceSemantics.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
 Import asm.
-Import QaNG QatF Qatl QN.
-Import Qe5 Qf4.
-Import QaBx QaCx QcG QQ QrR QgF QdG QbV QaF Qxp Qi5.
-Import QaFl QbJy QcgU QcsM QcgT.
+Import QaMm Qatl Qas7 QN.
+Import Qe5 Qfz.
+Import QaCj QaDB QcE QQ QrV Qgw QdD QbW QaF Qw3 Qjc.
+Import QaGf QbKQ QciL Qcuu QciK.
 Definition bls_step_body:=outer_step guestFn_bls_fp_inv_raw.
 Definition bls_first_exit:=seq_head bls_step_body.
 Definition bls_second_exit:=seq_head(seq_tail 1 bls_step_body).
@@ -1453,7 +1453,7 @@ Proof. intros K D E (a & b & c & d & e & f & V);exists a,b,c,d,e,f;unfold holds_
 Local Opaque p256_table normal_lookup normal_quote bls_half_price.
 Theorem bls_iteration_quote_sound {F} price : bls_iteration_quote=Some price ->
 forall (s:state 64 F),mapped s -> has_six s u_key -> has_six s v_key -> has_six s x1_key ->
-has_six s x2_key -> Qf4.work_at s bls_step_body price.
+has_six s x2_key -> Qfz.work_at s bls_step_body price.
 Proof.
 intros Q s M U V X Y;unfold bls_iteration_quote,bls_step_quotes in Q.
 destruct (normal_quote _ bls_first_exit) as [a|] eqn:A;[|discriminate Q].
@@ -1476,9 +1476,9 @@ apply seq_after_work.
 all:eapply keep_six_after;[exact Keep|discriminate|discriminate|assumption].
 -- intros last R r t' k0;exact (@normal_quote_sound F _ p256_table_sound _ _ E last r t' k0 (mapped_preserved _ _ _ _ R Mmid)).
 Qed.
-End QcgV.
+End QciM.
 
-Module QcsN.
+Module Qcuv.
 Import Base Classical.
 Import words.
 Import string.
@@ -1488,18 +1488,18 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QbJy QgR.
-Import Qb0b Qaxm Qa9L QaBx.
-Import QcgR QcgV QaFl.
+Import QbKQ QgV.
+Import Qb1H QawP QbaM QaCj.
+Import QciJ QciM QaGf.
 Definition bls_side key other aux aux2 tmp:= DecCall tmp seven_shape (strlit "bls_fp_sub_raw") (limb_args key other)
 (Seq (Assign Local key (low_six tmp)) (panLang.Call (Some(Some(Local,aux),None)) (strlit "bls_fp_sub") (limb_args aux aux2))).
 Lemma bls_side_effect {F} (s t:state 64 F) key other aux aux2 tmp a b :
@@ -1525,9 +1525,9 @@ split.
 - split;[exists p0,p1,p2,p3,p4,p5;unfold holds_limbs;rewrite End,FLOOKUP_pan_res_var_thm,Loc,FLOOKUP_UPDATE;repeat destruct (decide _);congruence || reflexivity|].
 intros z0 K A0;rewrite End,FLOOKUP_pan_res_var_thm,Loc;unfold mid,entry;cbn [locals set_var set_locals];rewrite !FLOOKUP_UPDATE;repeat destruct (decide _);congruence.
 Qed.
-End QcsN.
+End Qcuv.
 
-Module QcJp.
+Module QcLD.
 Import Base Classical.
 Import words.
 Import string.
@@ -1537,19 +1537,19 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QbJy QgR.
-Import Qb0b Qaxm Qa9L QaBx.
-Import QcgR QcgV QaFl.
-Import QcsN.
+Import QbKQ QgV.
+Import Qb1H QawP QbaM QaCj.
+Import QciJ QciM QaGf.
+Import Qcuv.
 Import asm.
 Definition bls_values {F} (s:state 64 F) a b:=six_number s u_key a /\ six_number s v_key b /\ has_six s x1_key /\ has_six s x2_key.
 Lemma transfer_six_number {F} (s t:state 64 F) k n : FLOOKUP(locals t) k=FLOOKUP(locals s) k -> six_number s k n -> six_number t k n.
@@ -1605,9 +1605,9 @@ exists (a-b),b;split;[apply Out;repeat split|].
 + eapply transfer_six;[apply Keep;discriminate|exact Y'].
 + unfold inverse_rank;apply N.add_lt_mono_r,odd_difference_rank;assumption.
 Qed.
-End QcJp.
+End QcLD.
 
-Module Qc7h.
+Module Qc9C.
 Import Base Classical.
 Import words.
 Import string.
@@ -1617,21 +1617,21 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QbJy QgR.
-Import Qb0b Qaxm Qa9L QaBx.
-Import QcgR QcgV QaFl.
-Import QcsN.
+Import QbKQ QgV.
+Import Qb1H QawP QbaM QaCj.
+Import QciJ QciM QaGf.
+Import Qcuv.
 Import asm.
-Import QOx QcJp QcgU QcsM Qiv Qhi QcG QaF QQ Qf4 QdG.
+Import QOZ QcLD QciL Qcuu Qiw Qhi QcE QaF QQ Qfz QdD.
 Lemma bls_numeric_half {F} key aux (s t:state 64 F) a : key<>aux -> code s=guest_table ->
 six_number s key a -> has_six s aux -> evaluate(bls_loop key aux,s)=(None,t) ->
 exists n,six_number t key n /\ N.odd n=true /\ inverse_operand_rank n<=inverse_operand_rank a /\ has_six t aux /\ other_locals key aux s t.
@@ -1702,9 +1702,9 @@ destruct I as [U [V _]];pose proof (inverse_width_rank 384 a b ltac:(lia) (six_w
 set (g:=statement_steps bls_outer_loop) in *;change (inverse_rank a b<=1534) in Cap.
 change (k<=g+(g+p)*1535);eapply N.le_trans;[exact Bound|apply N.add_le_mono_l,N.mul_le_mono_l;lia].
 Qed.
-End Qc7h.
+End Qc9C.
 
-Module QcJq.
+Module QcLE.
 Import Base Classical.
 Import words.
 Import string.
@@ -1714,22 +1714,22 @@ Import panLang.
 Import panSem panProps.
 Import backend_common.
 Import Ast.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
-Import QaNG QatF.
-Import Qatl.
+Import QaMm Qatl.
+Import Qas7.
 Local Opaque evaluate.
-Import Qe5 QN QbE4.
-Import QbE5.
+Import Qe5 QN QbF8.
+Import QbF9.
 Local Opaque guest_table evaluate.
-Import QbJy QgR.
-Import Qb0b Qaxm Qa9L QaBx.
-Import QcgR QcgV QaFl.
-Import QcsN.
+Import QbKQ QgV.
+Import Qb1H QawP QbaM QaCj.
+Import QciJ QciM QaGf.
+Import Qcuv.
 Import asm.
-Import QOx QcJp QcgU QcsM Qiv Qhi QcG QaF QQ Qf4 QdG.
-Import QcgT Qc7h QhH Qaid Qxp QgT QgF QrR.
+Import QOZ QcLD QciL Qcuu Qiw Qhi QcE QaF QQ Qfz QdD.
+Import QciK Qc9C QhF Qajj Qw3 QgH Qgw QrV.
 Definition bls_routine :=function_body guestFn_bls_fp_inv_raw.
 Definition bls_entry_tail:=match bls_routine with DecCall _ _ _ _ tl=>tl|_=>panLang.Skip end.
 Definition bls_zero_test :=seq_head bls_entry_tail.
@@ -1765,7 +1765,7 @@ Qed.
 Local Opaque p256_table normal_lookup normal_quote bls_outer_loop_quote.
 Lemma bls_routine_quote_sound {F} price : bls_routine_quote=Some price ->
 forall (s:state 64 F),mapped s ->
-Qf4.work_at s bls_routine price.
+Qfz.work_at s bls_routine price.
 Proof.
 intros Q s M;unfold bls_routine_quote in Q.
 destruct (normal_quote _ bls_zero_fn) as [a|] eqn:Z;[|discriminate Q].
@@ -1780,18 +1780,18 @@ split.
 - intros r t k;exact (@normal_quote_sound F _ p256_table_sound _ _ Z entry r t k M).
 - intros ret u E;set (st:=set_var (strlit "az") ret (set_locals (locals s) u)).
 assert (Mu:mapped u) by exact (mapped_preserved _ entry u _ E M).
-change (Qf4.work_at st (Seq bls_zero_test bls_initializers) (1+(b+declaration_work bls_initializers (1+(c+d))))).
+change (Qfz.work_at st (Seq bls_zero_test bls_initializers) (1+(b+declaration_work bls_initializers (1+(c+d))))).
 apply seq_after_work;[intros r t k;exact (@normal_quote_sound F _ p256_table_sound _ _ T st r t k Mu)|].
 intros v Test;rewrite (guard_normal_same bls_zero_test eq_refl st v Test).
 apply checked_prefix;apply bls_init_ready;[exact Mu|].
-intros mid n m Mm I;change (Qf4.work_at mid (Seq bls_outer_loop bls_after_loop) (1+(c+d))).
+intros mid n m Mm I;change (Qfz.work_at mid (Seq bls_outer_loop bls_after_loop) (1+(c+d))).
 apply seq_after_work;[exact (@bls_outer_loop_quote_sound F _ Loop mid n m Mm I)|].
 intros last R r t k;exact (@normal_quote_sound F _ p256_table_sound _ _ D last r t k (mapped_preserved _ _ _ _ R Mm)).
 Qed.
 Definition bls_inverse_work:=325364813.
 Example checked_bls_inverse : bls_routine_quote=Some bls_inverse_work.
 Proof. vm_compute;reflexivity. Qed.
-Import QrL.
+Import QrC.
 Definition bls_inverse_table:=p256_table |+ (strlit "bls_fp_inv_raw",bls_inverse_work).
 Lemma bls_inverse_table_sound {F} : @normal_env F (normal_lookup bls_inverse_table).
 Proof.
@@ -1799,9 +1799,9 @@ assert (D:FLOOKUP guest_table (strlit "bls_fp_inv_raw")=Some([(strlit "a",six_sh
 apply (@put_body_bound F p256_table _ _ _ _ _ p256_table_sound D).
 intros s r t k M;exact (@bls_routine_quote_sound F _ checked_bls_inverse s M r t k).
 Qed.
-End QcJq.
+End QcLE.
 
-Module Qc7i.
+Module Qc9D.
 Import Base Classical.
 Import words.
 Import string.
@@ -1812,42 +1812,42 @@ Import panSem panProps.
 Import backend_common.
 Import Ast.
 Import SourceSemantics.
-Import QT QanY QayA.
+Import QT QamF Qayw.
 Open Scope N_scope.
 
 Import asm.
-Import QaNG QatF Qatl QN QQ.
-Import Qe5 QaCx.
-Import QgR Qaxm QaFl Qa9L.
-Import Qaem QaBx.
-Import QaFm QaF QcG Qf4 QOx QayA.
+Import QaMm Qatl Qas7 QN QQ.
+Import Qe5 QaDB.
+Import QgV QawP QaGf QbaM.
+Import QacJ QaCj.
+Import QaEI QaF QcE Qfz QOZ Qayw.
 Local Opaque evaluate guest_table.
-Import QhH QaqJ QrR QgF QbV.
-Import Qzi QrL QdG.
-Import QcJq.
+Import QhF QaoV QrV Qgw QbW.
+Import QzF QrC QdD.
+Import QcLE.
 Definition bls_helpers:=List.map strlit ["bls_fp_inv";"g1_normalize";"g1_encode";"bls_g1_add_exec";"pre_bls_g1_add";"fp2_inv";"g2_normalize";"g2_encode";"bls_g2_add_exec";"pre_bls_g2_add";"swu_sqrt_division_fp";"swu_g1";"map_fp_to_g1";"bls_map_fp_to_g1_exec";"pre_bls_map_fp_to_g1";"swu_sqrt_division_fp2";"swu_g2";"map_fp2_to_g2";"bls_map_fp2_to_g2_exec";"pre_bls_map_fp2_to_g2";"bls_g1_msm_exec";"pre_bls_g1_msm";"bls_g2_msm_exec";"pre_bls_g2_msm";"pair_accumulate";"fp6_inv";"fp12_inv";"fp12_final_exp";"bls_pairing_exec";"pre_bls_pairing";"kzg_decompress_g1";"kzg_load_g1";"kzg_verify";"kzg_point_evaluation_exec";"pre_kzg_point_evaluation"].
 Definition bls_prices:=List.fold_left add_with_ticks bls_helpers bls_inverse_table.
 Lemma bls_prices_sound {F}:@normal_env F (normal_lookup bls_prices).
 Proof. apply (fold_property add_with_ticks (fun t=>@normal_env F (normal_lookup t)) (@add_with_ticks_sound F)),bls_inverse_table_sound. Qed.
-End Qc7i.
+End Qc9D.
 
-Module Qa5l.
+Module Qa2A.
 Import Base.
 Import words.
 Import lemmas.
 Import asm.
 Import panLang.
 Import panSem.
-Import Qhm QU QdQ Qd0 Qyi QaYK Qa0a QcG QQ QdG QaO QaF Qq1.
+Import Qg3 QU QdQ QdV Qxz QaZW QaZX QcE QQ QdD QaN QaF Qq2.
 Open Scope N_scope.
 Import mlstring.
 Import finite_map.
 Import string.
-Import QsE QrR QgF QN QT.
+Import QsG QrV Qgw QN QT.
 Import Ast.
 Open Scope N_scope.
 Import QaM.
-Import Qc7g Qzi QrL Qc7i QaqJ.
+Import Qc9B QzF QrC Qc9D QaoV.
 Definition signed_pos key:=Cmp Less (panLang.Const(n2w 0)) (Var Local key):exp 64.
 Lemma signed_positive_taken {F} key (s:state 64 F) v:
 eval s (signed_pos key)=Some(ValWord v) -> v<>n2w 0 -> exists w,has_word s key w /\ 0<w2n w.
@@ -1906,9 +1906,9 @@ Qed.
 Definition modexp_table:=add_with_ticks exp_table (strlit "pre_modexp").
 Lemma modexp_table_sound {F}:@normal_env F (normal_lookup modexp_table).
 Proof. apply add_with_ticks_sound,exp_table_sound. Qed.
-End Qa5l.
+End Qa2A.
 
-Module QIW.
+Module QIu.
 Import Base.
 Import words.
 Import lemmas.
@@ -1918,9 +1918,9 @@ Import mlstring.
 Import panLang.
 Import panSem.
 Import Ast.
-Import QaqJ QT QN QaF QaO QJ QQ QgF QdG QU Qf4 QOy.
+Import QaoV QT QN QaF QaN QJ QQ Qgw QdD QU Qfz QPa.
 Open Scope N_scope.
-Import QyH Q07 Q2s QaGD QrL.
+Import Qxh QYr Q1s QaDC QrC.
 Definition add_counted_call m name:=match FLOOKUP guest_table name with
 |Some(_, (body,_))=>match counted_quote(normal_lookup m) 2 body with
 | Some n=>m |+ (name,n)|None=>m end |None=>m end.
@@ -1934,7 +1934,7 @@ Qed.
 Definition inverse_table pre:= scalar_table |+ (strlit "fq12_inv",pre).
 Definition check_table pre:=add_counted_call (inverse_table pre)(strlit "bn254_pairing_check").
 Definition pairing_table_pre pre:=add_counted_call (check_table pre)(strlit "pre_alt_bn128_pairing_check").
-Import Qa5l.
+Import Qa2A.
 Local Opaque scalar_table modexp_table normal_lookup guest_table counted_quote.
 Lemma inverse_reached_env {F} root (s:state 64 F) inv :
 reached_budget root s (function_body guestFn_fq12_inv) inv -> reached_env root s (normal_lookup(inverse_table inv)).
@@ -1981,9 +1981,9 @@ Proof. vm_compute;reflexivity. Qed.
 Definition bounded_inverse_dispatch_work {F} root (s:state 64 F)
 (Inv:reached_budget root s (function_body guestFn_fq12_inv) (10^65)):=
 all_precompile_work root s _ _ Inv (f_equal snd reflected_inverse_quotes).
-End QIW.
+End QIu.
 
-Module Qr4.
+Module QrO.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -1995,22 +1995,22 @@ Import panSem.
 Import asm.
 Import Ast.
 Import panProps.
-Import Qa1 QU QT QdG Qxp Qf4 QaF QQ QN Qhm QgF Qm5 QIs QL6 QcG Qm3 Qlm QQf QdQ Qq1 QgT QaO.
+Import Qa1 QU QT QdD Qw3 Qfz QaF QQ QN Qg3 Qgw Qm4 QId QLI QcE QmS Qk2 QPV QdQ Qq2 QgH QaN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import extra.
 Import SourceSemantics Parameters.
-Import Qalw Qaf7 QagQ Q1u Qal1 QFq Qgz QtW.
-Import Qly.
-Import Qaie Qhx QrR Qq0 QagP.
+Import QajC Qacr QaeP Q0o Qakm QDN QgE Qtv.
+Import QkZ.
+Import Qagb Qhv QrV QqU Qafl.
 Import list.
 
-Import Qhg Qvi Qfn Qly QJ.
-Import QJY QPX QyH.
-Import QKW QvQ QrA QbV.
-Import QzI Qal2 QJz QwY.
-Import Qaoy.
-Import QrV QIW.
+Import Qg6 Qu3 Qfn QkZ QJ.
+Import QH7 QPN Qxh.
+Import QKz QvI Qrv QbW.
+Import Qy3 Qahu QIx QvT.
+Import QanM.
+Import QrI QIu.
 Definition ether_deps:=List.map strlit ["htab_item";"htab_del";"jdel";"jset";"set_account";"destroy_storage";"destroy_account";"u256_is_zero";"u256_add";"acct_is_empty";"modify_state_commit";"acct_copy";"create_ether";"mul64x64";"u256_mul"].
 Definition ether_table:=fold_left add_counted_call ether_deps system_table.
 Definition ether_lookup:=normal_lookup ether_table.
@@ -2022,7 +2022,7 @@ Definition withdrawals_shape:=open_loop_quote ether_loops withdraw_symbol (funct
 Definition withdrawals_fixed:=91707334739996094044070975941090572139322628231525354636366121820823336204167638.
 Example withdrawals_reflect:withdrawals_shape=Some(withdrawals_fixed,withdraw_calls).
 Proof. vm_compute;reflexivity. Qed.
-Import QrL.
+Import QrC.
 Local Opaque system_table.
 Lemma ether_lookup_sound {F}:@normal_env F ether_lookup.
 Proof.
@@ -2052,9 +2052,9 @@ intros v P;unfold ether_loops in P;cbn [counted_loop_extra] in P.
 match type of P with context[normal_quote_using ?e ?env ?p]=>destruct(normal_quote_using e env p) eqn:Row;[|discriminate] end.
 exact(terminating_iteration_price _ _ _ _ P (counted_quote_sound _ 0 ether_lookup_sound _ _ Row)).
 Qed.
-End Qr4.
+End QrO.
 
-Module QHW.
+Module QHJ.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -2066,21 +2066,21 @@ Import panSem.
 Import asm.
 Import Ast.
 Import panProps.
-Import Qa1 QU QT QdG Qxp Qf4 QaF QQ QN Qhm QgF Qm5 QIs QL6 QcG Qm3 Qlm QQf QdQ Qq1 QgT QaO.
+Import Qa1 QU QT QdD Qw3 Qfz QaF QQ QN Qg3 Qgw Qm4 QId QLI QcE QmS Qk2 QPV QdQ Qq2 QgH QaN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import extra.
 Import SourceSemantics Parameters.
-Import Qalw Qaf7 QagQ Q1u Qal1 QFq Qgz QtW.
-Import Qly.
-Import Qaie Qhx QrR Qq0 QagP.
+Import QajC Qacr QaeP Q0o Qakm QDN QgE Qtv.
+Import QkZ.
+Import Qagb Qhv QrV QqU Qafl.
 Import list.
 
-Import Qhg Qvi Qfn Qly QJ.
-Import QJY QPX QyH.
-Import QKW QvQ QrA QbV.
-Import QzI Qal2 QJz QwY.
-Import QDt QrL.
+Import Qg6 Qu3 Qfn QkZ QJ.
+Import QH7 QPN Qxh.
+Import QKz QvI Qrv QbW.
+Import Qy3 Qahu QIx QvT.
+Import QDM QrC.
 Definition access_leaf_table:=validation_prices |+ (strlit "htab_find_leaf",167189148973).
 Definition access_helpers:=List.map strlit ["htab_item";"htab_has"].
 Definition access_calls:=fold_left add_with_ticks access_helpers access_leaf_table.
@@ -2100,4 +2100,4 @@ apply (@from_ticks_sound F _ (2+mapped_cells));[vm_compute;reflexivity|exact map
 Qed.
 Theorem block_access_gas_work {F}:@fine_budget F statement_steps access_check access_check_price.
 Proof. exact(counted_quote_sound _ 2 access_calls_sound _ _ access_check_reflects). Qed.
-End QHW.
+End QHJ.

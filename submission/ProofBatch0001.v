@@ -35,7 +35,7 @@ From Galette.cakeml.compiler.backend.semantics.wordProps Require consts consts_w
 From Galette.cakeml.compiler.backend.reg_alloc.parmove Require proofs.
 From Galette.cakeml.compiler.backend.proofs.word_to_stackProof Require basic compile_props state_rel gc stack_rel moves inst comp_lemmas syntax comp_correct comp_call comp_semantics.
 
-Module Qng.
+Module Qnj.
 Import Base.
 Import words.
 Import lemmas.
@@ -47,7 +47,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -57,13 +57,13 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3.
+Import Qk2 QmS.
 Local Opaque guest_table guestAst.
 
 
@@ -71,7 +71,7 @@ Import Classical.
 Import alignment.
 
 Import SourceSemantics Parameters.
-Import QkS QQ.
+Import Qkv QQ.
 Definition writable_base (w : word 64) := sourceBase <= w2n w < heapEnd.
 Definition failed (r : option (panSem.result 64)) :=
 match r with Some panSem.Error | Some panSem.TimeOut => True | _ => False end.
@@ -150,9 +150,9 @@ pose proof (memcpy_requires_destination entry base D eq_refl eq_refl outside) as
 unfold fails in Fm; destruct (evaluate (function_body guestFn_memcpy,entry)) as [[r|] u];
 [destruct r|]; exact Logic.I || contradiction end.
 Qed.
-End Qng.
+End Qnj.
 
-Module Qa1m.
+Module QaZU.
 Import Base.
 Import words.
 Import lemmas.
@@ -164,7 +164,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -174,18 +174,18 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import Qng QkS QQ QgB.
+Import Qnj Qkv QQ Qgz.
 Import Parameters SourceSemantics.
 Definition no_value {F} (s : state 64 F) p :=
 forall v t, evaluate (p,s) <> (Some (panSem.Return v),t).
@@ -241,7 +241,7 @@ pose proof (bad_merkle_zero entry out start (conj eq_refl eq_refl) bad) as never
 destruct (evaluate (merkle,entry)) as [[r|] u] eqn:K end; try discriminate E.
 destruct r; try discriminate E. exact (never _ _ K).
 Qed.
-End Qa1m.
+End QaZU.
 
 Module QaZ.
 Import Base.
@@ -255,7 +255,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -265,18 +265,18 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import QQ QkS QgB Qa1m Qng.
+Import QQ Qkv Qgz QaZU Qnj.
 Import Parameters SourceSemantics.
 Definition progressive := function_body guestFn_merkleize_progressive.
 Definition build_path := [nested;nested;nested;nested;nested;nested;left_seq].
@@ -480,7 +480,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -490,18 +490,18 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import QQ QkS QgB Qa1m Qng.
+Import QQ Qkv Qgz QaZU Qnj.
 Import Parameters SourceSemantics.
 Import QaZ.
 Lemma same_fields {F} (s : state 64 F) b k z b' k' z' :
@@ -561,7 +561,7 @@ apply (growing_size_loop 32%nat t b (k+n2w 1)%w (word_lsl sz 2)); [exact (mapped
 apply LSL_LIMIT; reflexivity.
 Qed.
 
-Import QsE.
+Import QsG.
 Definition build_prefix := [nested;nested;nested;nested;nested;nested].
 Definition finish_tree := match site build_prefix progressive with Seq _ p => p | _ => panLang.Skip end.
 Definition fold_path := [right_seq;left_seq].
@@ -622,7 +622,7 @@ Theorem progressive_callee {F} : @mapped_callee F (strlit "merkleize_progressive
 Proof. exact (checked_mapped_callee _ _ _ _ _ progressive_decl (progressive_sound _ progressive_price_checked)). Qed.
 End Qalv.
 
-Module QagP.
+Module Qafl.
 Import Base.
 Import words.
 Import lemmas.
@@ -634,7 +634,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -644,24 +644,24 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import Qa2C QQ Qalv QaZ.
+Import Qa3G QQ Qalv QaZ.
 Definition hash_seed := merkle_map |+ (strlit "merkleize_progressive",progressive_ticks).
 Definition hash_table := summary_pass (summary_pass (summary_pass hash_seed guestAst) guestAst) guestAst.
 Theorem hash_table_sound {F} : @mapped_sound F hash_table.
 Proof. apply mapped_pass,mapped_pass,mapped_pass,put_mapped; [exact merkle_map_sound|exact progressive_callee]. Qed.
 
-Import QaTn QG.
+Import QaUo QG.
 Import SourceSemantics.
 Import HostMemory.
 Definition hash_ticks := 1653823436173979004044656226098739112887822828003.
@@ -670,9 +670,9 @@ Example hash_checked : let m := hash_table in
 Proof. vm_compute; split; reflexivity || discriminate. Qed.
 Theorem full_hash_cost {F} : @mapped_callee F (strlit "htr_new_payload_request") hash_ticks.
 Proof. exact (hash_table_sound _ _ (proj2 hash_checked)). Qed.
-End QagP.
+End Qafl.
 
-Module Qhx.
+Module Qhv.
 Import Base.
 Import words.
 Import lemmas.
@@ -684,7 +684,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -694,22 +694,22 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import Qa2C QQ Qalv QaZ.
-Import QaTn QG.
+Import Qa3G QQ Qalv QaZ.
+Import QaUo QG.
 Import SourceSemantics.
 Import HostMemory.
-Import QagP.
+Import Qafl.
 Import ffi.
 Import semanticsProps.
 Local Opaque guest_table guestAst main_body startup_tree.
@@ -807,7 +807,7 @@ evaluate (db_capacity,s)=(r,t) -> r<>Some panSem.TimeOut -> clock s <= 62+clock 
 Proof.
 rewrite <- db_capacity_price. exact (capacity_ticks_sound db_test (strlit "cap") s (n2w 4) r t).
 Qed.
-End Qhx.
+End Qhv.
 
 Module Qak.
 Import Base.
@@ -821,7 +821,7 @@ Import asm.
 
 Import panLang.
 Import panSem.
-Import Qjt.
+Import Qje.
 Open Scope N_scope.
 
 Import QU.
@@ -831,22 +831,22 @@ Import Ast.
 Import string.
 
 Import panProps.
-Import QT QN Qyi Qmg.
+Import QT QN Qxz Qmo.
 
 Import Qa1.
-Import Qso.
+Import Qsx.
 
 
-Import Qlm Qm3 Qhm.
+Import Qk2 QmS Qg3.
 Local Opaque guest_table guestAst.
 
 
 
-Import Qa2C QQ Qalv QaZ.
-Import QaTn QG.
+Import Qa3G QQ Qalv QaZ.
+Import QaUo QG.
 Import SourceSemantics.
 Import HostMemory.
-Import QagP.
+Import Qafl.
 Import ffi.
 Import semanticsProps.
 Local Opaque guest_table guestAst main_body startup_tree.
@@ -871,7 +871,7 @@ Proof. revert s t; induction ds as [|d ds IH]; intros s t E.
 Qed.
 End Qak.
 
-Module QbTS.
+Module QbVh.
 Import Base.
 Import string.
 Import finite_map.
@@ -884,7 +884,7 @@ Import semanticsProps.
 Import Ast HostMemory.
 Import FrontendSimplify FrontendStructs.
 Import SourceOrder SourceDeclarations SourceSemantics.
-Import QG Qhx Qak.
+Import QG Qhv Qak.
 Open Scope N_scope.
 
  
@@ -913,9 +913,9 @@ split; [|split; reflexivity].
 replace (set_clock k c0) with (set_code (code c0) (set_clock k s0)) by (rewrite R at 2; destruct s0; reflexivity).
 exact (pan_simpProof.compile_correct_aux entry_call (set_clock k s0) r t (code c0) E good translated).
 Qed.
-End QbTS.
+End QbVh.
 
-Module QbTT.
+Module QbVi.
  
 Import Base Classical.
 Import arithmetic.
@@ -1164,9 +1164,9 @@ Qed.
 
 
 End ClockedGlobals.
-End QbTT.
+End QbVi.
 
-Module Qa9J.
+Module Qbd4.
  
 Import Base Classical.
 Import arithmetic.
@@ -1198,7 +1198,7 @@ Import pan_globalsProof.
 Import SourceOrder SourceFacts SourceAllocation SourceDeclarations SourceSemantics Parameters.
 Import Ast HostMemory.
 Import FrontendSimplify FrontendStructs FrontendGlobals.
-Import QbTS QbTT QG Qhx Qak.
+Import QbVh QbVi QG Qhv Qak.
 Local Opaque structured simplified guestAst sourceDeclarations.
 
 Definition lowered_initial input mem ls :=
@@ -1250,9 +1250,9 @@ unfold observe_decls,observe_clock. destruct (decs_stcnames [] ds) as [c|]; [|di
 destruct (evaluate_decls _ ds) as [u|] eqn:D; [|discriminate]. destruct (evaluate _) as [q t] eqn:E.
 intro eq; injection eq as <- <-. exists c,u,t; repeat split; assumption.
 Qed.
-End Qa9J.
+End Qbd4.
 
-Module QaEP.
+Module QaGO.
  
 Import Base Classical.
 Import arithmetic.
@@ -1284,14 +1284,14 @@ Import pan_globalsProof.
 Import SourceOrder SourceFacts SourceAllocation SourceDeclarations SourceSemantics Parameters.
 Import Ast HostMemory.
 Import FrontendSimplify FrontendStructs FrontendGlobals.
-Import QbTS QbTT QG Qhx Qak.
+Import QbVh QbVi QG Qhv Qak.
 Import pair.
 Import pan_to_crep crepLang.
 Import crepSem.
 Import pan_to_crepProof.
 Import semanticsProps.
 Import FrontendCrep.
-Import Qa9J.
+Import Qbd4.
 Lemma guest_uninlined : FrontendCrep.crep=pan_to_crep.compile_to_crep FrontendGlobals.globals.
 Proof. vm_cast_no_check (eq_refl FrontendCrep.crep). Qed.
 
@@ -1363,9 +1363,9 @@ Proof. unfold guest_crep_initial,pan_to_wordProof.crep_state; cbn [code]; rewrit
 Lemma global_shape_limit : size_of_eids FrontendGlobals.globals < dimword 64.
 Proof. vm_compute; reflexivity. Qed.
 Local Opaque FrontendGlobals.globals FrontendCrep.crep structured.
-End QaEP.
+End QaGO.
 
-Module QaGz.
+Module QaIr.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1391,10 +1391,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -1419,9 +1419,9 @@ Definition guest_entry_grade input mem k := crep_steps (crepLang.Call None (strl
 (priced_crep_state (crepSem.set_clock k (guest_crep_initial input mem))).
 Definition loop_outcome (r : option (loopSem.result 64)) (out : outcome) :=
 match r with Some (loopSem.FinalFFI f)=>out=FFI_outcome f | Some (loopSem.Result _)=>out=Success | _=>False end.
-End QaGz.
+End QaIr.
 
-Module Qc6P.
+Module Qc9a.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1447,12 +1447,12 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import Qbn8 QbgP QbiL QbiM QbiN Qblz.
+Import QaCg.
+Import Qbco QbaI Qbcp Qbcq Qbcr Qbcs.
 Local Open Scope fmap_scope.
-Import QaMg.
+Import QaLN.
 Section Segments.
 Context {a : N}.
 Fixpoint segment_cost (p : crepLang.prog a) : N :=
@@ -1580,9 +1580,9 @@ intro tab. assert (all : forall n, segment_bound (execution_grade n) (N.of_nat (
 intros p s r u C R E ok; eapply all; try eassumption; lia.
 Qed.
 End Segments.
-End Qc6P.
+End Qc9a.
 
-Module QbiO.
+Module QbjW.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1608,10 +1608,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -1620,7 +1620,7 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QaGz Qc6P.
+Import QaIr Qc9a.
 Definition normalized_rate (ds : list (funname * (list N * crepLang.prog 64))) :=
 List.fold_right (fun f acc => let p:=crep_arith.simp_prog (snd (snd f)) in
 N.max (N.max (segment_cost p) (loop_rate p)) acc) 0 ds.
@@ -1649,9 +1649,9 @@ eapply (crep_steps_bound _ _ table (crepLang.Call None (strlit "main") []) (pric
 unfold priced_crep_state; cbn [crepSem.code crepSem.set_code]. change (crepSem.code s) with (crepSem.code (guest_crep_initial input mem)).
 rewrite guest_crep_code; reflexivity.
 Qed.
-End QbiO.
+End QbjW.
 
-Module QaPu.
+Module QaTh.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1677,10 +1677,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -1689,7 +1689,7 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
@@ -1724,9 +1724,9 @@ split; [intros key value bad; discriminate|]. rewrite code.
 change (loop_to_wordProof.code_rel (fromAList (compile_prog (ISA riscv_config) FrontendCrep.crep)) (fromAList FrontendWords.words)).
 rewrite loops_eq; exact word_guest_code.
 Qed.
-End QaPu.
+End QaTh.
 
-Module QbgQ.
+Module QbhU.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1790,9 +1790,9 @@ change (set_clock k (set_code (fromAList optimized) s)) with (set_code (fromALis
 destruct (evaluate (p,set_code (fromAList optimized) (set_clock k s))) as [r' v] eqn:target.
 destruct H as (-> & clocks & trace & depth). exists v; auto.
 Qed.
-End QbgQ.
+End QbhU.
 
-Module QaZ7.
+Module Qa3H.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1818,10 +1818,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -1830,18 +1830,18 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-End QaZ7.
+End Qa3H.
 
-Module QaTo.
+Module QaSh.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -1969,9 +1969,9 @@ pose proof (proj1 R) as entry. pose proof (proj1 (wordSem.evaluate_clock _ _ _ _
 exists ck,v,q; split; [cbn [clock set_clock] in ticks; lia|auto].
 Qed.
 End CompiledBlocks.
-End QaTo.
+End QaSh.
 
-Module QaYJ.
+Module QaXa.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -2001,7 +2001,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaTo.
+Import QaSh.
 Lemma block_direct {a} (p : stackLang.prog a) n : block_ticks p=Some n -> direct_ticks p=Some n.
 Proof. destruct p; cbn [block_ticks direct_ticks]; auto; discriminate. Qed.
 Lemma stack_load_ticks {a} regs (p : stackLang.prog a) n :
@@ -2071,9 +2071,9 @@ Proof.
 intro P; apply compiled_block_budget; intros bs n k f fs sp bs' n' build.
 destruct (primitive_translation ac p b P (bs,n) k f fs) as (d & price & B); rewrite build in price; eauto.
 Qed.
-End QaYJ.
+End QaXa.
 
-Module QaXp.
+Module QaV3.
  
 Import Base Classical.
 Import arithmetic.
@@ -2105,7 +2105,7 @@ Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_call.
-Import QaTo.
+Import QaSh.
 Section Calls.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : wordSem.state a (N*c) ffi_t).
@@ -2240,9 +2240,9 @@ destruct (decide (OPTION_MAP compile_result res' = res1)) as [<-|Hne1].
 destruct res' as [[]|]; cbn [wordSem.bad_fun_return] in Ebf; try discriminate Ebf; exact HR.
 Qed.
 End Calls.
-End QaXp.
+End QaV3.
 
-Module QaXq.
+Module QaV4.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -2273,7 +2273,7 @@ Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
-Import QaTo.
+Import QaSh.
 Section Sequence.
 Context {a : N} {c F : Type}.
 Definition sequence_grade (q : wordLang.prog a) (s : wordSem.state a (N*c) F) (first : N)
@@ -2555,9 +2555,9 @@ destruct q as [rq|]; [destruct rq|]; cbn [wordSem.exit_loop]; try exact HR1; dis
 Qed.
 
 End Loop.
-End QaXq.
+End QaV4.
 
-Module QaXr.
+Module QaV5.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -2587,7 +2587,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaYJ QaXp QaXq.
+Import QaXa QaV3 QaV4.
 Section Segments.
 Context {a : N}.
 Definition combine (f:N->N->N) l r :=
@@ -2630,9 +2630,9 @@ split; [eapply IH; exact X|eapply IH; exact Y].
 - eapply IH; exact B.
 Qed.
 End Segments.
-End QaXr.
+End QaV5.
 
-Module QaZ8.
+Module QaYz.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -2662,7 +2662,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaTo QaXr QaXq.
+Import QaSh QaV5 QaV4.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
 Import code.
 Section Amortized.
@@ -2738,9 +2738,9 @@ destruct (wordSem.cut_state (en,LN) u) as [v|] eqn:V; [|reflexivity].
 cbn [snd]. rewrite (proj1 (wcut_state_fields _ _ _ V)); reflexivity.
 Qed.
 End Amortized.
-End QaZ8.
+End QaYz.
 
-Module Qc6Q.
+Module Qc9b.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -2771,7 +2771,7 @@ Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_call.
-Import QaTo QaXp.
+Import QaSh QaV3.
 Section Returning.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : wordSem.state a (N*c) ffi_t).
@@ -3332,9 +3332,9 @@ rewrite E in Hlast. rewrite LASTN_MORE in Hlast by (rewrite LENGTH_cons'; lia). 
 rewrite LASTN_cons_lt in HR0 by lia. exact HR0.
 Qed.
 End Returning.
-End Qc6Q.
+End Qc9b.
 
-Module Qa1n.
+Module QaZV.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3364,7 +3364,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaXp QaXr Qc6Q QaZ8 QaTo.
+Import QaV3 QaV5 Qc9b QaYz QaSh.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
 Import consts.
 Section Calls.
@@ -3474,9 +3474,9 @@ rewrite N.mul_add_distr_l,N.mul_1_r; lia.
 rewrite C in found; injection found as <- <-. rewrite E in run; injection run as <- <-. congruence.
 Qed.
 End Calls.
-End Qa1n.
+End QaZV.
 
-Module Qc6R.
+Module Qc9c.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3506,7 +3506,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaYJ QaXr QaXq QaXp QaZ8 Qa1n QaTo.
+Import QaXa QaV5 QaV4 QaV3 QaYz QaZV QaSh.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
 Section Soundness.
 Context {a:N} {c F:Type}.
@@ -3570,9 +3570,9 @@ intros score table. eapply widen with (b:=budget rate 0 (wordLang.Call None dest
 - eapply (segment_simulation ac rate (wordSem.clock s)); [apply N.le_refl|rewrite table; exact (program_rate_sound ds rate score)|reflexivity|apply N.le_0_l].
 Qed.
 End Soundness.
-End Qc6R.
+End Qc9c.
 
-Module Qbn9.
+Module Qbpc.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3604,7 +3604,7 @@ Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
 Import llist.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_semantics.
-Import Qc6R QaXr.
+Import Qc9c QaV5.
 Section Run.
 Context {a:N} {c ffi_t:Type}.
 Theorem priced_entry : forall ds rate ac start (s : wordSem.state a (N * c) ffi_t) k res s1 (t : stackSem.state a c ffi_t) lens,
@@ -3642,9 +3642,9 @@ first [ exact HR
 Qed.
 
 End Run.
-End Qbn9.
+End Qbpc.
 
-Module QbqV.
+Module QbrS.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -4172,9 +4172,9 @@ as [(ck & t1 & k1 & B & R & run & _) _].
 exists (k+ck),(set_stack_space k1 t1). change (ck<=k-clock u) in B. split; [lia|].
 split; [exact run|]. destruct R as (cd & _ & -> & _); reflexivity.
 Qed.
-End QbqV.
+End QbrS.
 
-Module QbqW.
+Module QbrT.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -4200,10 +4200,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -4212,19 +4212,19 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
-End QbqW.
+Import Qa3H Qbpc.
+End QbrT.
 
-Module Qbug.
+Module Qbu9.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -4250,10 +4250,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -4262,20 +4262,20 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
+Import Qa3H Qbpc.
 
 
 
-Import QbqV QbqW.
+Import QbrS QbrT.
 
 Import stackSem.
 Theorem guest_raw_entry {c} (t : stackSem.state 64 c HostMemory) k r u :
@@ -4288,9 +4288,9 @@ Proof.
 intros code E ok. rewrite <- RawCalls.rawCalls_eq.
 eapply raw_entry; [|exact code|exact E|exact ok]. vm_compute. reflexivity.
 Qed.
-End Qbug.
+End Qbu9.
 
-Module Qboa.
+Module Qbpd.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -4324,13 +4324,13 @@ match p with
 | Call (Some(p,_)) _ h=>fixed_program p && match h with Some(q,_)=>fixed_program q|None=>true end
 | Alloc _ | StoreConsts _ _ (Some _) | Install _ _ _ _ _=>false
 | _=>true end.
-End Qboa.
+End Qbpd.
 
-Module Qbuh.
+Module Qbva.
 Import Base.
-Import Qboa.
+Import Qbpd.
 
 
 Example raw_allocation_free : List.forallb (fun f=>fixed_program (snd f)) RawCalls.rawCalls=true.
 Proof. vm_compute. reflexivity. Qed.
-End Qbuh.
+End Qbva.

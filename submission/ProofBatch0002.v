@@ -64,7 +64,7 @@ Import wordLang (word_loc, Word, Loc).
 Import sptree (spt, LN, lookup, domain, fromAList, toAList, insert, union, subspt).
 Open Scope N_scope.
 Import stack_allocProof.
-Import Qboa.
+Import Qbpd.
 Section ExactAllocation.
 Context {a:N} {cfg_t ffi_t:Type}.
 Open Scope fmap_scope.
@@ -490,7 +490,7 @@ Qed.
 End ExactAllocation.
 End ExactAllocation.
 
-Module Qbxu.
+Module QbyC.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -516,10 +516,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -528,23 +528,23 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
+Import Qa3H Qbpc.
 
 
 
-Import QbqV QbqW.
+Import QbrS QbrT.
 
 Import stackSem.
-Import Qbug Qbuh Qboa ExactAllocation.
+Import Qbu9 Qbva Qbpd ExactAllocation.
 
 Lemma allocation_guest_table {c F} (s : stackSem.state 64 c F) :
 stackSem.code s=fromAList RawCalls.rawCalls ->
@@ -555,9 +555,9 @@ intros code oracle. split.
 pose proof raw_allocation_free as approved. apply List.forallb_forall with (x:=(idx,p)) in approved; [exact approved|exact L].
 - intros i k p H; rewrite oracle in H; discriminate.
 Qed.
-End Qbxu.
+End QbyC.
 
-Module QbTU.
+Module QbVj.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -612,18 +612,18 @@ Proof.
 destruct dest as [i|j]; [|discriminate 2]. intros T ok L.
 apply negb_true_iff,N.eqb_neq in ok. exact (T i p L ok).
 Qed.
-End QbTU.
+End QbVj.
 
-Module QcgF.
+Module Qcix.
 Import Base.
-Import QbTU.
+Import QbVj.
 
 Open Scope N_scope.
 Example reachable_removal_fragment : removable_table 6 StackAllocation.allocated=true.
 Proof. vm_compute. reflexivity. Qed.
-End QcgF.
+End Qcix.
 
-Module QcI5.
+Module QcLl.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -712,9 +712,9 @@ all: try apply alloc_neutral; try apply free_neutral.
 all: unfold stack_remove.stack_store,stack_remove.stack_load,stack_remove.upshift,stack_remove.downshift;
 cbn [neutral]; rewrite ?(proj1 (shifts_neutral _ _ _)),?(proj2 (shifts_neutral _ _ _)); reflexivity.
 Qed.
-End QcI5.
+End QcLl.
 
-Module Qc6S.
+Module Qc9d.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -742,7 +742,7 @@ Open Scope N_scope.
 
 
 Import stack_removeProof.
-Import QcI5 QbTU.
+Import QcLl QbVj.
 Section Leaves.
 Context {a:N} {c ffi_t:Type}.
 Implicit Types s t : state a c ffi_t.
@@ -783,9 +783,9 @@ intros E; injection E; intros; discriminate.
 Qed.
 
 End Leaves.
-End Qc6S.
+End Qc9d.
 
-Module Qc6T.
+Module Qc9e.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -810,7 +810,7 @@ Import wordLang (word_loc, Word, Loc).
 Import sptree (spt, LN, lookup, domain, fromAList, toAList, insert, union, subspt).
 Open Scope N_scope.
 
-Import QcI5 Qc6S QbTU.
+Import QcLl Qc9d QbVj.
 
 Open Scope fmap_scope.
 
@@ -1150,9 +1150,9 @@ assert (P : removable blocked (@Call a None (inl start) None)=true).
 destruct (removal_simulation blocked off k (_,_) _ _ _ run ok R eq_refl P table) as (ck & v & -> & exec & post).
 exists v; split; [exact exec|]. destruct r as [[]|]; try exact post; exact (sr_ffi _ _ _ _ _ post).
 Qed.
-End Qc6T.
+End Qc9e.
 
-Module QcgG.
+Module Qciy.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1180,7 +1180,7 @@ Open Scope N_scope.
 
 
 Import stack_removeProof.
-Import QbTU Qc6T.
+Import QbVj Qc9e.
 Import lemmas fcp_defs.
 Section Init.
 Context {a:N} {c F:Type}.
@@ -1240,9 +1240,9 @@ rewrite (ev_seq_none _ _ _ _ init),E.
 pose proof (bad_fun_return_call (set_clock fuel t) (inl start)) as B; rewrite E in B; cbn [fst] in B; rewrite B; reflexivity.
 Qed.
 End Init.
-End QcgG.
+End Qciy.
 
-Module QcgH.
+Module Qciz.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1304,9 +1304,9 @@ pose proof (stack_namesProof.comp_correct f (stackSem.compile s) _ _ _ _ (conj r
 exists (rename_state (stackSem.compile s) f u); split; [|reflexivity].
 rewrite rename_state_with_clock in exec. unfold m in exec; rewrite (names_init_inverse _ _ _ _ HB Hc Ho) in exec; exact exec.
 Qed.
-End QcgH.
+End Qciz.
 
-Module QaGA.
+Module QaHj.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1338,7 +1338,7 @@ Import BaselineCompiler.
 Import CompilerConfig.
 
 Import RegisterNameFacts.
-Import QcgF QcgG QcgH.
+Import Qcix Qciy Qciz.
 
 
 Definition guest_names := stack_to_lab.reg_names (backend.stack_conf baselineBackendConfig).
@@ -1365,9 +1365,9 @@ destruct (names_entry guest_names StackRemoval.removed rename_oracle s 0 (fuel+1
 alloc store stack exec) as (w & named & events).
 exists w; split; [exact named|now rewrite events].
 Qed.
-End QaGA.
+End QaHj.
 
-Module Qbxv.
+Module QbyD.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -1420,7 +1420,7 @@ apply andb_prop in H as [N P]. split;[apply N.eqb_neq,negb_true_iff,N|exact P].
 Qed.
 Example guest_allocation_entries : allocation_entries RawCalls.rawCalls=true.
 Proof. vm_compute. reflexivity. Qed.
-End Qbxv.
+End QbyD.
 
 Module AllocationInit.
 Import Base Classical.
@@ -1493,7 +1493,7 @@ Qed.
 End AllocationInit.
 End AllocationInit.
 
-Module Qbxw.
+Module QbyE.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -1560,9 +1560,9 @@ intros D P. destruct (stack_removeProof.make_init_semantics jp off gen mh sp sta
 as (v & E & _). unfold stack_removeProof.make_init_any. rewrite E. apply (initialized_alloc_bound _ _ _ _ _ _ _ _ _ _ _ E).
 Qed.
 End BitmapInit.
-End Qbxw.
+End QbyE.
 
-Module QaMW.
+Module QaNU.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -1588,10 +1588,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -1600,25 +1600,25 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
+Import Qa3H Qbpc.
 
 
 
-Import QbqV QbqW.
+Import QbrS QbrT.
 
 Import stackSem.
-Import Qbug Qbuh Qboa ExactAllocation.
+Import Qbu9 Qbva Qbpd ExactAllocation.
 
-Import Qbxu QaGA Qbxv AllocationInit Qbxw.
+Import QbyC QaHj QbyD AllocationInit QbyE.
 
 
 
@@ -1626,9 +1626,9 @@ Local Opaque StackNames.renamed StackAllocation.allocated StackRemoval.removed R
 Definition guest_data_conf := backend.data_conf baselineBackendConfig.
 Definition guest_raw_input {c F} co (s:stackSem.state 64 c F) :=
 stack_allocProof.make_init guest_data_conf (fromAList (snd(snd(snd Stack.stackResult)))) co s.
-End QaMW.
+End QaNU.
 
-Module Qavr.
+Module Qawt.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2074,9 +2074,9 @@ match handler with None => normal | Some _ => N.max (normal+1) exceptional end.
 
 
 End FlatPricing.
-End Qavr.
+End Qawt.
 
-Module QavO.
+Module QawN.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2115,7 +2115,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr.
+Import Qawt.
 Definition join_prices (f:N->N->N) (x y:option N) :=
 match x,y with Some b,Some d=>Some(f b d)|_,_=>None end.
 Fixpoint segment {a} (p:prog a) : option N :=
@@ -2129,9 +2129,9 @@ match p with
 | Call (Some(q,_)) _ h=>join_prices (fun b d=>1+return_overhead h b d) (segment q)
 (match h with Some(x,_)=>segment x | None=>Some 0 end)
 | _=>block_price p end.
-End QavO.
+End QawN.
 
-Module QaEQ.
+Module QaGe.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2170,7 +2170,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO.
+Import Qawt QawN.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2259,9 +2259,9 @@ Proof. intros; rewrite <-N.mul_add_distr_l; f_equal; lia. Qed.
 
 
 End AmortizedFlatten.
-End QaEQ.
+End QaGe.
 
-Module QaFk.
+Module QaGP.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2300,7 +2300,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ.
+Import Qawt QawN QaGe.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2395,9 +2395,9 @@ Qed.
 
 
 End AmortizedFlatten.
-End QaFk.
+End QaGP.
 
-Module QaGB.
+Module QaHM.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2436,7 +2436,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk.
+Import Qawt QawN QaGe QaGP.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2624,9 +2624,9 @@ replace k with ((k - 1) + 1) at 2 by lia. rewrite find_lab_cons_S. reflexivity.
 Qed.
 
 End AmortizedFlatten.
-End QaGB.
+End QaHM.
 
-Module QaGC.
+Module QaHN.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2665,7 +2665,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk.
+Import Qawt QawN QaGe QaGP.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2744,9 +2744,9 @@ end.
 
 
 End AmortizedFlatten.
-End QaGC.
+End QaHN.
 
-Module QaIo.
+Module QaJO.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2785,7 +2785,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC.
+Import Qawt QawN QaGe QaGP QaHM QaHN.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2804,9 +2804,9 @@ Variable R:N.
 
 
 End AmortizedFlatten.
-End QaIo.
+End QaJO.
 
-Module QaIZ.
+Module QaKt.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2845,7 +2845,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
 Section AmortizedFlatten.
 Context {a : N} {c ffi_t : Type}.
 Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
@@ -2854,9 +2854,9 @@ Implicit Types (s : stackSem.state a c ffi_t) (t : labSem.state a c ffi_t).
 
 
 End AmortizedFlatten.
-End QaIZ.
+End QaKt.
 
-Module QbZ4.
+Module Qb8W.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2895,10 +2895,10 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
-Import QaPu.
+Import QaTh.
 
 Lemma installed_halt_stub {a c F} (tab:spt (prog a)) reg :
 lookup 1 tab=Some (Seq (Inst (Const reg (n2w 0))) (stackLang.Halt reg)) -> halt_assum F c tab.
@@ -2931,9 +2931,9 @@ intros code_ok result. destruct wr as [[|ret v| | | | | |]|]; cbn [word_outcome]
 all: lazymatch type of result with _ /\ _ => destruct result as [-> ->]; right;exists 1;split; [reflexivity|]; split;[reflexivity|rewrite code_ok;exact renamed_halts]
 | _ => subst out;left;reflexivity end.
 Qed.
-End QbZ4.
+End Qb8W.
 
-Module QcI6.
+Module QcLm.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2972,8 +2972,8 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
 Section GuestEntry.
 Context {c ffi_t:Type}.
@@ -2981,9 +2981,9 @@ Context {c ffi_t:Type}.
 
 
 End GuestEntry.
-End QcI6.
+End QcLm.
 
-Module QbBc.
+Module QbCq.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3022,15 +3022,15 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
-Import QaPu.
+Import QaTh.
 
-Import QbZ4 QcI6.
-End QbBc.
+Import Qb8W QcLm.
+End QbCq.
 
-Module Qa7U.
+Module Qbct.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -3056,10 +3056,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -3068,32 +3068,32 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
+Import Qa3H Qbpc.
 
 
 
-Import QbqV QbqW.
+Import QbrS QbrT.
 
 Import stackSem.
-Import Qbug Qbuh Qboa ExactAllocation.
+Import Qbu9 Qbva Qbpd ExactAllocation.
 
-Import Qbxu QaGA Qbxv AllocationInit Qbxw.
+Import QbyC QaHj QbyD AllocationInit QbyE.
 
 
 
-Import QaMW QbBc.
-End Qa7U.
+Import QaNU QbCq.
+End Qbct.
 
-Module Qa3M.
+Module Qa2x.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3123,7 +3123,7 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaYJ QaXr QaXq QaXp QaZ8 Qa1n QaTo.
+Import QaXa QaV5 QaV4 QaV3 QaYz QaZV QaSh.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
 
  
@@ -3211,9 +3211,9 @@ destruct (wordSem.cut_state (en,LN) u) as [v|] eqn:V; [|reflexivity].
 cbn [fst snd escape]. rewrite (proj1 (wcut_state_fields _ _ _ V)); reflexivity.
 Qed.
 End Cost.
-End Qa3M.
+End Qa2x.
 
-Module QcI7.
+Module QcLn.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3243,10 +3243,10 @@ Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.basic Galette.c
 Import wordLang (word_loc, Word, Loc).
 Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
-Import QaYJ QaXr QaXq QaXp QaZ8 Qa1n QaTo.
+Import QaXa QaV5 QaV4 QaV3 QaYz QaZV QaSh.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct.
 
-Import Qa3M.
+Import Qa2x.
 Import code.
  
 Section Segments.
@@ -3503,9 +3503,9 @@ End Soundness.
 
 Example optimized_rate : program_rate WordPipeline.optimized = Some 1.
 Proof. vm_compute. reflexivity. Qed.
-End QcI7.
+End QcLn.
 
-Module Qc6U.
+Module Qc9f.
 Import Base Classical.
 Import arithmetic.
 Import bit.
@@ -3537,7 +3537,7 @@ Import wordSem (stack_frame, StackFrame).
 Open Scope N_scope.
 Import llist.
 Import Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_correct Galette.cakeml.compiler.backend.proofs.word_to_stackProof.comp_semantics.
-Import QcI7.
+Import QcLn.
 Section Run.
 Context {a:N} {c ffi_t:Type}.
 Theorem priced_entry : forall ds rate ac start (s : wordSem.state a (N * c) ffi_t) k res s1 (t : stackSem.state a c ffi_t) lens,
@@ -3575,9 +3575,9 @@ first [ exact HR
 Qed.
 
 End Run.
-End Qc6U.
+End Qc9f.
 
-Module QbiP.
+Module QbmB.
 Import Base Classical.
 Import arithmetic.
 Import list rich_list.
@@ -3603,10 +3603,10 @@ Open Scope N_scope.
 
 Import crep_to_loopProof.
 
-Import QaC5.
+Import QaA0.
 
-Import QaEb.
-Import QaMg QaEP Qhx QG Qak.
+Import QaCg.
+Import QaLN QaGO Qhv QG Qak.
 Import string.
 Import crep_arith.
 Import crep_arithProof pan_to_wordProof.
@@ -3615,33 +3615,33 @@ Import SourceSemantics SourceDeclarations.
 Import HostMemory.
 Import FrontendCrep FrontendLoops.
 Open Scope hol_string_scope.
-Import QbiO QaGz.
+Import QbjW QaIr.
 
 
 
 Import FrontendWords.
-Import QaPu QbgQ.
+Import QaTh QbhU.
 Import WordPipeline CompilerConfig.
 Import consts.
 Import BaselineCompiler.
-Import QaZ7 Qbn9.
+Import Qa3H Qbpc.
 
 
 
-Import QbqV QbqW.
+Import QbrS QbrT.
 
 Import stackSem.
-Import Qbug Qbuh Qboa ExactAllocation.
+Import Qbu9 Qbva Qbpd ExactAllocation.
 
-Import Qbxu QaGA Qbxv AllocationInit Qbxw.
-
-
-
-Import QaMW QbBc.
+Import QbyC QaHj QbyD AllocationInit QbyE.
 
 
 
-Import Qa7U.
+Import QaNU QbCq.
+
+
+
+Import Qbct.
  
 
 
@@ -3678,8 +3678,8 @@ as (k & r & u & bound & run & answer & obs).
 change (wordSem.evaluate (wordLang.Call None (Some first_name) [0] None,wordSem.set_clock k allocated)=(r,u)) in run.
 assert (ok : r<>Some wordSem.Error) by (intros ->; exact answer).
 destruct (safe _ _ _ run) as (mx & depth & fits).
-destruct (Qc6U.priced_entry WordPipeline.optimized 1 ac first_name (wordSem.set_clock k allocated) regs r u (stackSem.set_clock k t) lens
-QcI7.optimized_rate eq_refl eq_refl (conj run (conj ok (comp_semantics.state_rel_with_clock _ _ _ _ _ _ _ related))))
+destruct (Qc9f.priced_entry WordPipeline.optimized 1 ac first_name (wordSem.set_clock k allocated) regs r u (stackSem.set_clock k t) lens
+QcLn.optimized_rate eq_refl eq_refl (conj run (conj ok (comp_semantics.state_rel_with_clock _ _ _ _ _ _ _ related))))
 as (extra & v & z & cost & exec & nz1 & nz2 & post).
 change (extra<=2*k) in cost. change (stackSem.evaluate (stackLang.Call None (inl first_name) None,stackSem.set_clock (k+extra) t)=(z,v)) in exec.
 destruct (decide (OPTION_MAP gc.compile_result r=z)) as [<-|bad].
@@ -3767,9 +3767,9 @@ destruct (renamed_guest_run s oracle rename_oracle bm space k _ u D P empty' cod
 as (v & run & trace).
 exists (k+1),wr,v. split; [lia|]. split; [exact run|]. split; [exact ans|now rewrite trace].
 Qed.
-End QbiP.
+End QbmB.
 
-Module QbqX.
+Module QbyF.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3808,22 +3808,22 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
-Import QaPu.
+Import QaTh.
 
-Import QbZ4 QcI6.
-
-
- 
-
+Import Qb8W QcLm.
 
 
  
-End QbqX.
 
-Module QaZ9.
+
+
+ 
+End QbyF.
+
+Module Qa2y.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3862,7 +3862,7 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO.
+Import Qawt QawN.
 Import ZArith.
 
  
@@ -3957,4 +3957,4 @@ split;[exact Eb|split;[|exact rest]].
 pose proof (evaluate_clock _ _ _ _ (eq_trans (f_equal evaluate (eq_sym (surjective_pairing x))) A)) as M.
 unfold spent. nia.
 Qed.
-End QaZ9.
+End Qa2y.

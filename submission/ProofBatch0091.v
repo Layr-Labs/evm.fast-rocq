@@ -1,23 +1,332 @@
-From Candidate Require Import ProofBatch0023 ProofBatch0022 ProofBatch0011 ProofBatch0006 ProofBatch0009 ProofBatch0000 ProofBatch0016 ProofBatch0019 ProofBatch0005 ProofBatch0007 ProofBatch0003 ProofBatch0004 ProofBatch0026 ProofBatch0014 ProofBatch0012 ProofBatch0027 ProofBatch0018 ProofBatch0028 ProofBatch0024 ProofBatch0001 ProofBatch0015 ProofBatch0036 ProofBatch0042 ProofBatch0037 ProofBatch0029 ProofBatch0035 ProofBatch0043 ProofBatch0030 ProofBatch0046 ProofBatch0064 ProofBatch0090 ProofBatch0063 ProofBatch0084 ProofBatch0059 ProofBatch0073 ProofBatch0045 ProofBatch0031 ProofBatch0072 ProofBatch0062 ProofBatch0013 ProofBatch0066 ProofBatch0044 ProofBatch0061 ProofBatch0088 ProofBatch0082 ProofBatch0008 ProofBatch0065 ProofBatch0052 ProofBatch0081 ProofBatch0054 ProofBatch0086 ProofBatch0087 ProofBatch0076 ProofBatch0057 ProofBatch0074 ProofBatch0056 ProofBatch0055 ProofBatch0075 ProofBatch0069 ProofBatch0067 ProofBatch0039 ProofBatch0038 ProofBatch0058 ProofBatch0049 ProofBatch0083 ProofBatch0040 ProofBatch0078 ProofBatch0077 ProofBatch0080 ProofBatch0053 ProofBatch0047 ProofBatch0089 ProofBatch0041 ProofBatch0071 ProofBatch0010 ProofBatch0017 ProofBatch0025 ProofBatch0032 ProofBatch0033 ProofBatch0020 ProofBatch0021 ProofBatch0034 ProofBatch0060 ProofBatch0050 ProofBatch0051 ProofBatch0079 ProofBatch0070 ProofBatch0068.
+From Candidate Require Import ProofBatch0084 ProofBatch0047 ProofBatch0081 ProofBatch0043 ProofBatch0064 ProofBatch0009 ProofBatch0090 ProofBatch0000 ProofBatch0014 ProofBatch0004 ProofBatch0035 ProofBatch0001 ProofBatch0015 ProofBatch0005 ProofBatch0027 ProofBatch0042 ProofBatch0024 ProofBatch0066 ProofBatch0022 ProofBatch0029 ProofBatch0018 ProofBatch0028 ProofBatch0058 ProofBatch0010 ProofBatch0057 ProofBatch0054 ProofBatch0041 ProofBatch0067 ProofBatch0063 ProofBatch0023 ProofBatch0062 ProofBatch0006 ProofBatch0026 ProofBatch0012 ProofBatch0083 ProofBatch0034 ProofBatch0082 ProofBatch0056 ProofBatch0036 ProofBatch0007 ProofBatch0055 ProofBatch0077 ProofBatch0051 ProofBatch0075 ProofBatch0046 ProofBatch0030 ProofBatch0019 ProofBatch0016 ProofBatch0013 ProofBatch0003 ProofBatch0011 ProofBatch0045 ProofBatch0037 ProofBatch0040 ProofBatch0044 ProofBatch0059 ProofBatch0073 ProofBatch0031 ProofBatch0072 ProofBatch0061 ProofBatch0089 ProofBatch0088 ProofBatch0008 ProofBatch0065 ProofBatch0053 ProofBatch0086 ProofBatch0087 ProofBatch0076 ProofBatch0074 ProofBatch0069 ProofBatch0039 ProofBatch0038 ProofBatch0049 ProofBatch0078 ProofBatch0080 ProofBatch0071 ProofBatch0017 ProofBatch0025 ProofBatch0032 ProofBatch0033 ProofBatch0020 ProofBatch0021 ProofBatch0052 ProofBatch0050 ProofBatch0060 ProofBatch0070 ProofBatch0068.
 From Galette Require Base Classical.
-From Galette.cakeml.pancake Require panLang.
-From Galette.cakeml.pancake.semantics Require panSem panProps pan_commonProps.
-From Galette.cakeml.semantics.ffi Require ffi.
-From InitE.Guest Require Ast GasLimit HostMemory.
+From Galette.HOL.src.n_bit Require words alignment.
 From Galette.HOL.src.finite_maps Require finite_map alist.
 From Galette.HOL.src.string Require string.
 From Galette.cakeml.basis.pure Require mlstring.
-From Galette.HOL.src.n_bit Require words alignment.
+From Galette.cakeml.pancake.semantics Require panSem panProps pan_commonProps.
+From InitE.Guest Require Ast GasLimit HostMemory.
+From InitE.InitE Require SourceSemantics Parameters Challenge NatE SubmissionModel Observations SourceAllocation.
 From Galette.HOL.src.n_bit.words Require lemmas.
-From InitE.InitE Require SourceSemantics Parameters SubmissionModel NatE Challenge Observations SourceAllocation.
 From Galette.cakeml.compiler.encoders.asm Require asm.
-From Galette.HOL.src.list.src Require list.
+From Galette.cakeml.pancake Require panLang.
 From Galette.HOL.src.list.src.list Require extra.
+From Galette.cakeml.semantics.ffi Require ffi.
 From InitE.Baseline Require Submission.
+From Galette.HOL.src.list.src Require list.
 From Stdlib Require ZArith Relations.Relation_Operators Relations.
 From Galette.HOL.src.coretypes Require option.
 
-Module QcxI.
+Module Qzh.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QRG Qet QQp QSK QQa QdM QhA Qaq Qv7 QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai QaR Qd2 QbK Qag Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Open Scope N_scope.
+Definition nonhash_preparation_sites {F}(en:state 64 F) msg addr :=
+forall te count,gas_cell en msg 8=panSem.Word te ->gas_cell en te 152=panSem.Word count ->count<>n2w 0 ->
+forall entry,reached depth_prepare en deleg_body entry ->forall site s f args b ls rt,
+reached deleg_body entry site s ->calls_here site f args ->delegation_unproved f=true ->f<>strlit "keccak256" ->
+QJ.entry_call s f args b ls rt ->table_writes_separate b(set_locals ls(dec_clock s))addr.
+End Qzh.
+
+Module Qdkp.
+Import Base Classical.
+Import words alignment.
+Import lemmas.
+Import finite_map.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import string.
+Import mlstring.
+Import Ast.
+Import QN QT QU Qg3 Q4t QZ QY Qaq QQ QU2 Qlk Qcq QdP QdR QbE QhV Qay Qct QbM QaU Qa8 QhH QaC QaK.
+Open Scope N_scope.
+
+Import QiD QhB QiZ Qnw QnS Qdm QnF Qfc.
+Import QgD Qa9 QbD.
+Import asm.
+Import extra.
+Import QaiO QXc QZg Q20 QJ Qaf Qab QdR QaI Qbz QhI Qc7.
+Import QcbH Qaix Qaju Qaa5 QyP QeR Qea QdZ QeK QbC Qa4 Qaf3 QHO Qct Qbt QCa Qao QaW ProtectedGlobal Qhl QiH Qan Qlp QdP QpA QLi QJB Qag.
+Import QAd Qey QeC QPs QsQ Qat QbD Qagi QaiX Qac QmC QaA Qau QiR QdQ Qb5.
+Lemma pop_store_operand {F} root(start origin s t:state 64 F) ev rec key q rv:
+let node:=DecCall key quad(strlit "stack_pop")[]q in
+mapped start ->frame_record ev ->w2n rec+104<=w2n ev ->reached root start node s ->
+store_banks origin s ev rec ->evaluate(node,s)=(Some(panSem.Return rv),t) ->
+exists x z,reached root start q x /\store_banks origin x ev rec /\spendable x ev=spendable s ev /\
+evaluate(q,x)=(Some(panSem.Return rv),z) /\state_frame t=state_frame z.
+Proof.
+intros node M Fr Gap At Live E.
+destruct(binding_returns_with_clock root start s t _ _ _ _ _ rv At E)as(vs & p & ls & rt & val & mid & last & A & Look & _ & Run & Visit & Tail & End & _).
+assert(Enter:QJ.entry_call s(strlit "stack_pop")[]p ls rt)by(exists vs;split;[exact A|split;[exact Look|exact(returned_bind_has_clock _ _ _ _ _ _ _ _ E)]]).
+assert(Here:calls_here node(strlit "stack_pop")[])by exact(conj eq_refl eq_refl).
+pose proof(store_banked_helper root start origin ev rec node (strlit "stack_pop")[] M Fr Gap eq_refl Here s p ls rt _ mid At Live Enter Run I)as B.
+pose proof(neutral_stack_invocation root start ev rec (spendable s ev) M Fr node (strlit "stack_pop")[] eq_refl Here s p ls rt _ mid At (conj(proj1(proj1(proj1 Live)))eq_refl) Enter Run I)as(_ & Bal).
+exists(set_var key val(set_locals(locals s)mid)),last;split;[exact Visit|split;[exact(store_banks_data origin mid _ ev rec eq_refl B)|split;[exact Bal|exact(conj Tail End)]]].
+Qed.
+Definition store_neutral f:=member_name(map strlit ["stack_pop";"pc_add"])f.
+Import QajN.
+Lemma store_suffix_check wide:checked_extra_effects (store_op_mark wide) store_neutral (store_after_charge wide)=true.
+Proof. destruct wide;vm_compute;reflexivity. Qed.
+Import QKT.
+Lemma store_suffix_debit_in_range {F} wide(origin s x t:state 64 F) ev rec cur gas rv:
+mapped s ->frame_record ev ->w2n rec+104<=w2n ev ->active_child s ev ->
+gas_cell s ev 32=Word cur ->gas_cell s ev 64=Word gas ->
+bank_store_ready wide s cur gas ->w2n cur mod 32=0 ->w2n cur<=Parameters.scratchEnd ->
+reached (store_op_body wide) s (store_after_charge wide) x ->store_banks origin x ev rec ->
+evaluate((store_after_charge wide),x)=(Some(panSem.Return rv),t) ->spendable t ev=spendable x ev.
+Proof.
+intros M Fr Gap Ev Len Gas Bound Align Roof At Live E.
+set(P:=fun y:state 64 F=>store_banks origin y ev rec /\spendable y ev=spendable x ev).
+assert(T:forall u v,memory_globals v=memory_globals u ->memaddrs v=memaddrs u ->be v=be u ->P u ->P v).
+{ intros u v D _ _ (B & A);split;[exact(store_banks_data origin u v ev rec D B)|].
+unfold spendable,QbD.cell_nat,gas_cell;rewrite(f_equal fst D:memory v=memory u);exact A. }
+assert(Helpers:forall site f args,store_neutral f=true ->calls_here site f args ->preserves_invocation (store_op_body wide) s P site f args).
+{ intros site f args H Here u p ls rt r z Hit (B & Bal) Enter Run Good.
+assert(S:store_helper f=true)by(apply member_name_in in H;destruct H as[<-|[<-|[]]];reflexivity).
+assert(N:neutral_stack_call f=true)by(apply member_name_in in H;destruct H as[<-|[<-|[]]];reflexivity).
+split;[exact(store_banked_helper (store_op_body wide) s origin ev rec site f args M Fr Gap S Here u p ls rt r z Hit B Enter Run Good)|].
+exact(proj2(neutral_stack_invocation (store_op_body wide) s ev rec (spendable x ev) M Fr site f args N Here u p ls rt r z Hit (conj(proj1(proj1(proj1 B)))Bal) Enter Run Good)). }
+assert(W:forall q,(store_op_mark wide) q=true ->preserves_phrase (store_op_body wide) s P q).
+{ intros q Mark u r v Hit (B & Bal) Step Good.
+destruct(store_op_writer_in_range wide origin s ev rec cur gas M Fr Gap Ev Len Gas Bound Align Roof q Mark u r v Hit B Step Good)as(K & G).
+exact(conj K(eq_trans G Bal)). }
+exact(proj2(checked_extra_effects_sound (store_op_body wide) s P T store_neutral Helpers M (store_op_mark wide) W
+(store_after_charge wide) (store_suffix_check wide) x _ t At (conj Live eq_refl) E I)).
+Qed.
+
+
+
+
+Import Qawe.
+Local Opaque evaluate guest_table guestAst.
+Lemma charge_literal_base {F}(s:state 64 F) (base:word 64) args p ls rt:
+mapped s ->QJ.entry_call s(strlit "charge_with_memory")(panLang.Const base::args)p ls rt ->
+FLOOKUP ls(strlit "base")=Some(ValWord base).
+Proof.
+intros M Enter.
+apply(forwarded_first_word s(strlit "charge_with_memory")(panLang.Const base)args(strlit "base")base
+[(strlit "start",quad);(strlit "size",quad)] One (function_body guestFn_charge_with_memory) One p ls rt
+(proj1 M) eq_refl eq_refl ltac:(vm_compute;reflexivity) Enter).
+Qed.
+
+Theorem store_op_return_debit_in_range {F} wide(s t:state 64 F) ev rec cur gas rv:
+mapped s ->frame_record ev ->w2n rec+104<=w2n ev ->store_banks s s ev rec ->
+gas_cell s ev 32=Word cur ->gas_cell s ev 64=Word gas ->
+bank_store_ready wide s cur gas ->w2n cur mod 32=0 ->w2n cur<=Parameters.scratchEnd ->
+evaluate((store_op_body wide),s)=(Some(panSem.Return rv),t) ->spendable t ev+3<=spendable s ev.
+Proof.
+intros M Fr Gap Live Len Gas Fund Align Roof E.
+pose proof E as FirstRun;rewrite store_op_shape in FirstRun.
+pose proof(proj1(proj1(proj1(proj1 Live))))as Ev.
+destruct(pop_store_operand (store_op_body wide) s s s t ev rec (strlit "start")(store_after_start wide) rv M Fr Gap
+ltac:(rewrite <-store_op_shape;apply reached_root) Live FirstRun)as(x & z & At1 & L1 & Bal1 & End1 & Z1).
+destruct(pop_store_operand (store_op_body wide) s s x z ev rec (strlit "value")(store_after_value wide) rv M Fr Gap
+At1 L1 End1)as(y & u & At2 & L2 & Bal2 & End2 & Z2).
+unfold store_after_value in End2,At2.
+destruct(returning_sequence (store_payment wide) (store_after_charge wide) y u rv eq_refl End2)as(after & Charge & End).
+assert(Visit:reached (store_op_body wide) s (store_after_charge wide) after)by(eapply reached_child;[exact At2|apply seq_right_run;exact Charge]).
+unfold store_payment in Charge.
+destruct(ordinary_call_exit _ _ _ _ _ Charge I)as(vs & pc & ls & rt & val & mid & A & Look & Exec & _ & ->).
+lazymatch type of Charge with evaluate(panLang.Call _ _ ?args,_) =_=>set(argv:=args)in * end.
+assert(Enter:QJ.entry_call y(strlit "charge_with_memory")argv pc ls rt)by(exists vs;split;[exact A|split;[exact Look|eapply normal_call_has_clock;exact Charge]]).
+pose proof(path_mapped _ _ _ _ M At2)as My.
+pose proof(store_charge_call s y mid ev rec argv pc ls rt _ My Fr Gap L2 Enter Exec I)as B3.
+pose proof(store_suffix_debit_in_range wide s s _ u ev rec cur gas rv M Fr Gap Ev Len Gas Fund Align Roof Visit
+(store_banks_data s mid _ ev rec eq_refl B3) End)as Bal3.
+destruct(charge_lookup_inputs y argv pc ls rt My Enter)as(-> & base & a & b & c & d & h & i & j & k & Base & Start & Size).
+assert(Three:FLOOKUP ls(strlit "base")=Some(ValWord(n2w 3)))by(eapply charge_literal_base;[exact My|exact Enter]).
+rewrite Three in Base;injection Base as <-.
+destruct L2 as(B & Buf & Arena).
+pose proof(proj1(memory_charge_stack (set_locals ls(dec_clock y)) mid val ev rec (n2w 3)
+a b c d h i j k My Fr Buf (proj1(proj1 B)) Arena Three Start Size Exec))as Pay.
+change(spendable mid ev+3<=spendable y ev)in Pay.
+change(spendable u ev=spendable mid ev)in Bal3.
+change(spendable(state_frame t)ev+3<=spendable s ev);rewrite Z1,Z2;change(spendable u ev+3<=spendable s ev);lia.
+Qed.
+End Qdkp.
+
+Module Qbbs.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Open Scope N_scope.
+Import Parameters.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Local Opaque guest_table guestAst evaluate dispatcher.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
+Import SourceSemantics.
+
+Import QDb QJ0.
+Import QIY Qx9 QFY QjC Qnb QEW QpN.
+Import QiD Q50 Qqn QYZ.
+Import QEE QmC.
+Import QHO QsE Qah0 QhS Qug QFu QhV.
+Import QFZ QbW3.
+Import QaiK QJB Qcq Qay.
+Import Qpx Qdkp QAd QXc.
+Import QCC QajN.
+Import QKT.
+Theorem store_op_event_debit_in_range {F} wide(s t:state 64 F)(b:word 8) price ev rec cur gas:
+w2n b=memory_store_byte wide ->mapped s ->frame_record ev ->w2n rec+104<=w2n ev ->store_banks s s ev rec ->
+gas_cell s ev 32=Word cur ->gas_cell s ev 64=Word gas ->bank_store_ready wide s cur gas ->w2n cur mod 32=0 ->w2n cur<=Parameters.scratchEnd ->
+event_step s t(opcode_returned b price) ->spendable t ev+3<=spendable s ev.
+Proof.
+intros Byte M Fr Gap Live Len Gas Cap Al Limit (pc & z & rv & Pc & Fetch & Grade & Body & End).
+set(en:=dispatch_entry(frame_call_state(before_selection s)pc)(w2w b))in Body.
+assert(Route:exists cost,dispatch_route(w2w b:word 64)dispatcher=Some(cost,Some(nullary_leaf(memory_store_name wide)))).
+{ change(w2w b:word 64)with(n2w(w2n b):word 64);rewrite Byte;apply memory_store_route. }
+destruct Route as(cost & R);destruct(dispatch_route_sound _ _ _ R en eq_refl)as(_ & Eq & _);rewrite Eq in Body.
+pose proof(memory_store_code wide)as Fn.
+destruct(nullary_leaf_returns _ _ en z rv (proj1 M) (nullary_lookup _ _ Fn) Body)as(v & last & E & Mem & G).
+pose proof(store_op_return_debit_in_range wide (set_locals FEMPTY (dec_clock en)) last ev rec cur gas v M Fr Gap Live Len Gas Cap Al Limit E)as Debit.
+change(spendable(state_frame t)ev+3<=spendable s ev);rewrite End;change(spendable z ev+3<=spendable s ev).
+unfold spendable,QbD.cell_nat,gas_cell;rewrite Mem;exact Debit.
+Qed.
+
+Theorem store_op_event_debit {F} wide(s t:state 64 F)(b:word 8) price ev rec cur gas:
+w2n b=memory_store_byte wide ->mapped s ->frame_record ev ->w2n rec+104<=w2n ev ->store_banks s s ev rec ->
+gas_cell s ev 32=Word cur ->gas_cell s ev 64=Word gas ->w2n gas<18446744073709551615 ->w2n cur mod 32=0 ->w2n cur<=Parameters.scratchEnd ->
+event_step s t(opcode_returned b price) ->spendable t ev+3<=spendable s ev.
+Proof. intros; eapply (store_op_event_debit_in_range wide s t b price ev rec cur gas); eauto; now left. Qed.
+End Qbbs.
+
+Module QcRP.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Open Scope N_scope.
+Import Parameters.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Local Opaque guest_table guestAst evaluate dispatcher.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
+Import SourceSemantics.
+
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QtP QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QxO QJB Qcq.
+Import QyT QtI Qbbs QCC Qkp.
+Theorem in_range_buffer_store_drop wide input ctxt s0 k s t e d n j:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+banked_prefixes start ->checked_live_saved_pairs start ->reached QG.entry_call start frame_loop s ->
+mapped s ->driver_active s ->clock s<>0 ->evaluate(frame_iteration,dec_clock s)=(None,t) ->
+event_step(dec_clock s)t e ->source_work statement_steps frame_iteration(dec_clock s)=Some j ->
+~cleanup_step(dec_clock s)t j ->prepared_store_in_range wide (dec_clock s) ->
+reflected_potential d s=Some n ->exists depth,gas_drop_check depth t n=true.
+Proof.
+intros D start Banks Sites At M On Tick Run Event Work NC Mem Input.
+pose proof(proj1 Mem)as Fetch.
+destruct(banked_tick _ _ (initialized_banked_head input ctxt s0 k D Banks Sites s At On Tick))
+as(ev & rec & tail & origin & stack & Live & Nest & Spill & _).
+pose proof Live as((Es & Rs & _) & _).
+destruct(nested_frame_geometry _ _ _ Nest)as((Fr & Gap & _) & _).
+assert(M0:mapped start)by exact(conj(evaluate_decls_functions (set_structs ctxt(sourceInitialState input)) guestAst s0 D)(declaration_domain guestAst (set_structs ctxt(sourceInitialState input)) s0 D)).
+destruct(checked_pair_order start M0 (declaration_base _ _ _ D)(live_saved_pairs_sound _ (proj1 M0)Sites))as(U & P).
+pose proof(consumer_arenas start s frame_loop 0 M0 (declaration_base _ _ _ D) U P eq_refl At (N.le_0_l _))as Arena.
+destruct(store_step_observations_in_range wide (dec_clock s)t ev rec j M Fr Gap Live Run Work NC Arena Mem)as(Next & Watch).
+destruct Next as((Et & Rt & _) & _).
+destruct(runnable_or_cleanup (dec_clock s)t j Run Work)as[Finish|Ready];[contradiction|].
+destruct Fetch as(addr & Pc0 & B0).
+set(byte:=(n2w(memory_store_byte wide):word 8)).
+assert(ByteCast:(w2w byte:word 64)=n2w(memory_store_byte wide))by(destruct wide;reflexivity).
+rewrite <-ByteCast in B0.
+assert(Em:empty_word s)by exact(installed_frame_words input ctxt s0 k _ _ s(strlit "evm_empty") D At ltac:(cbn;auto)).
+assert(Pay:frame_gas_debit (dec_clock s)t ev rec e=true).
+{ destruct e as[q|b q|b q h].
+- exfalso;apply NC;exact(cleanup_actual_cost (dec_clock s)t j q (proj1 M) Run Work Event).
+- pose proof Event as(pc & z & rv & Pc & Fetch & _).
+assert(Byte:w2n b=w2n byte)by exact(fetched_byte_agrees (dec_clock s)pc addr b byte Pc Pc0 Fetch B0).
+assert(ByteEq:w2n b=memory_store_byte wide)by(destruct wide;exact Byte).
+destruct(proj2 Mem ev Es)as(Buf0 & Al & Checked).
+destruct(in_range_store_fields wide (dec_clock s) ev rec Fr (proj1 Live) Buf0 Al Checked)as(cur & gas & Len & Gas & Cap & Align & Roof).
+pose proof(store_op_event_debit_in_range wide (dec_clock s)t b q ev rec cur gas ByteEq M Fr Gap
+(conj(conj Live(fun _ _=>eq_refl))(conj Buf0 Arena)) Len Gas Cap Align Roof Event)as Debit.
+unfold frame_gas_debit;apply orb_true_iff;left;apply N.ltb_lt;lia.
+- destruct(dispatch_burn_or_keep (dec_clock s)t (opcode_failed b q h) j ev rec M Em Fr Gap Et Rt Run Work Event NC)as[Keep|Burn].
++ exfalso;destruct Event as(pc & z & ex & Pc & Fetch & _);destruct Keep as(p & u & P0 & Raise).
+rewrite Pc in P0;injection P0 as <-;pose proof(dispatch_revert_byte (frame_call_state(before_selection(dec_clock s))pc) _ b (proj1 M) Raise)as Revert.
+pose proof(fetched_byte_agrees (dec_clock s)pc addr b byte Pc Pc0 Fetch B0)as Byte;assert(w2n byte<>253)by(destruct wide;discriminate);lia.
++ unfold frame_gas_debit;apply orb_true_iff;right;apply andb_true_iff;split;[apply N.leb_le;rewrite Burn;lia|reflexivity]. }
+pose proof(frame_gas_debit_sound (dec_clock s)t ev rec e (Ready ev rec Es Rs) Rt Event Pay)as Drop.
+exact(nested_local_drop (dec_clock s)t ev rec tail origin stack d n Nest (conj Es(conj Rs Spill)) Et Rt Watch Drop Input).
+Qed.
+
+Theorem checked_buffer_store_drop wide input ctxt s0 k s t e d n j:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+banked_prefixes start ->checked_live_saved_pairs start ->reached QG.entry_call start frame_loop s ->
+mapped s ->driver_active s ->clock s<>0 ->evaluate(frame_iteration,dec_clock s)=(None,t) ->
+event_step(dec_clock s)t e ->source_work statement_steps frame_iteration(dec_clock s)=Some j ->
+~cleanup_step(dec_clock s)t j ->prepared_store_for wide (dec_clock s) ->
+reflected_potential d s=Some n ->exists depth,gas_drop_check depth t n=true.
+Proof.
+intros D start Banks Sites At M On Tick Run Event Work NC Mem.
+exact(in_range_buffer_store_drop wide input ctxt s0 k s t e d n j D Banks Sites At M On Tick Run Event Work NC
+(prepared_store_check_sound wide (dec_clock s) Mem)).
+Qed.
+
+Theorem funded_store_drop wide input ctxt s0 k s t e d n j:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+banked_prefixes start ->checked_live_saved_pairs start ->reached QG.entry_call start frame_loop s ->
+mapped s ->driver_active s ->clock s<>0 ->evaluate(frame_iteration,dec_clock s)=(None,t) ->
+event_step(dec_clock s)t e ->source_work statement_steps frame_iteration(dec_clock s)=Some j ->
+~cleanup_step(dec_clock s)t j ->store_fetch_for wide (dec_clock s) ->
+(forall ev,active_child s ev ->placed_frame_buffer s ev /\len_aligned s ev) ->
+reflected_potential d s=Some n ->n<=200000001 ->exists depth,gas_drop_check depth t n=true.
+Proof.
+intros D start Banks Sites At M On Tick Run Event Work NC Fetch Placed Input Limit.
+apply(checked_buffer_store_drop wide input ctxt s0 k s t e d n j D Banks Sites At M On Tick Run Event Work NC);[|exact Input].
+split;[exact Fetch|];intros ev Active;destruct(Placed ev Active)as[Buf Align].
+exact(conj Buf (store_range_from_potential s ev d n Active Align Input Limit)).
+Qed.
+End QcRP.
+
+Module QaaA.
 Import Base Classical.
 Import panLang.
 Import panSem panProps.
@@ -28,48 +337,464 @@ Import string.
 Import mlstring.
 Import words.
 Import lemmas.
-Import Qqz QvA Qb5 QeP QrM.
+Import QqK QvW Qb5 QeW Qr3.
 Open Scope N_scope.
-Import Qff Qpo QsY Qaj QY QN QT QU Qc5 QbO QaF QaB.
-Import QB1 Qqz Qbf Qec QeP.
-Import QcY QpO Qc0.
-Import Qa6 QbD QvS.
-Import QvT.
-Import QbM QzN QBj Qob Qtz QJ QiW.
-Import QaW ProtectedGlobal Qe6 QBd QAE QhV.
-Import Qfd QfH Qks QjF.
-Import Qdm Qbz QQ QBL Qkc QbL QZ.
-Import QDN Qvd QsN Qev Qee QaU Qag Qac QbS.
-Import QpP QoA.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QaT Qac QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD QjJ Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ QQ Qi2.
+Import QLf.
+Import Qbcz Qasq.
+Import QMH QRR QbM QCd.
+Import Qafc Qdl.
+Definition funded_geometry {F} root (start:state 64 F) (credit:N):=
+(forall s t b k,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->
+event_step(dec_clock s)t(opcode_returned b k) ->(b=n2w 0 \/ b=n2w 91) ->basic_geometry s) /\
+(forall s t b,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->raises_directly b=true ->
+failed_frame_call (dec_clock s)t b ->exception_geometry(state_frame s)) /\
+(forall s t e n,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->event_step(dec_clock s)t e ->
+unpriced_spill_case e ->gas_potential s n ->n<=credit ->exists m,gas_potential t m /\m<n).
+Lemma funded_geometry_steps {F} root (start:state 64 F) credit:funded_geometry root start credit ->bounded_spill_transitions root start credit.
+Proof.
+intros (Basic & Rejected & Other) s t n Site M On Fuel Pot Bound Run Active.
+destruct(QaN.source_work_total statement_steps frame_iteration (dec_clock s)) as (j & W).
+destruct(runnable_or_cleanup (dec_clock s)t j Run W) as [Clean|Live].
+{ exact(Other s t (frame_cleanup j) n Site M On Fuel Run Active Clean Logic.I Pot Bound). }
+destruct(detailed_frame_row (dec_clock s)t j (proj1 M) Run W) as [Cleanup|[(b & k & Returned)|(b & k & h & Failed & Path)]].
+- exact(Other s t (frame_cleanup j) n Site M On Fuel Run Active Cleanup Logic.I Pot Bound).
+- destruct(classical_dec(b=n2w 0 \/ b=n2w 91)) as [Known|Rest].
++ exact(basic_event_debit s t b k n (proj1 M) Known (basic_geometry_active s Live (Basic s t b k Site M On Fuel Run Active Returned Known)) Pot Returned).
++ apply(Other s t (opcode_returned b k) n Site M On Fuel Run Active Returned);[split;[exact(returned_byte_valid (dec_clock s)t b k Returned)|tauto]|exact Pot|exact Bound].
+- destruct(raises_directly b) eqn:B.
++ apply(invalid_opcode_pays (dec_clock s)t b n (proj1 M) (exception_geometry_active (state_frame s) Live (Rejected s t b Site M On Fuel Run Active B Path))).
+* exact(potential_memory s (dec_clock s) n eq_refl eq_refl Pot).
+* exact B.
+* exact Path.
++ exact(Other s t (opcode_failed b k h)n Site M On Fuel Run Active Failed B Pot Bound).
+Qed.
+End QaaA.
+
+Module QY2.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Open Scope N_scope.
+Import Parameters.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Local Opaque guest_table guestAst evaluate dispatcher.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
+Import SourceSemantics.
+
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QtP QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QxO QJB Qcq.
+Import QyT QtI Qbbs QCC Qkp.
+Import QcRP QaaA QAA QuI Qpc.
+Import Submission.
+Import Challenge NatE SubmissionModel.
+Import Base Classical.
+Import panLang.
+Import panSem panProps.
+Import ffi.
+Import Ast.
+Import finite_map.
+Import string.
+Import mlstring.
+Import words.
+Import lemmas.
+Import QqK QvW Qb5 QeW Qr3.
+Open Scope N_scope.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QaT Qac QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD QjJ Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ QQ Qi2.
+Import QLf.
+Import Qbcz Qasq.
+Import QMH QRR QbM QCd.
+Import Qafc Qdl.
+Definition aligned_store_event {F}(s t:state 64 F):=exists wide j,
+source_work statement_steps frame_iteration(dec_clock s)=Some j /\~cleanup_step(dec_clock s)t j /\
+store_fetch_for wide (dec_clock s) /\forall ev,active_child s ev ->placed_frame_buffer s ev /\len_aligned s ev.
+Definition funded_other_events {F} root (start:state 64 F) (credit:N):=
+(forall s t b k,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->
+event_step(dec_clock s)t(opcode_returned b k) ->(b=n2w 0 \/ b=n2w 91) ->basic_geometry s) /\
+(forall s t b,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->raises_directly b=true ->
+failed_frame_call (dec_clock s)t b ->exception_geometry(state_frame s)) /\
+(forall s t e n,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->event_step(dec_clock s)t e ->
+unpriced_spill_case e ->gas_potential s n ->n<=credit ->~aligned_store_event s t ->exists m,gas_potential t m /\m<n).
+End QY2.
+
+Module Qabf.
+Import Base.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QKT Qje QN QT Qlk Qmb QhF Qe5 QXc QajN QQ QaF Qbf QaT QcY Qec Qbbs QCC QbO QFZ QMC Qac.
+Open Scope N_scope.
+Local Opaque evaluate guest_table guestAst.
+
+
+
+
+
+
+
+
+
+
+Import QhS Qpx Qug QaK QZ QyT QY2 QbE QdR QbD QLf Q2t QcPH.
+
+
+
+
+Definition store_extends_current_memory {F} (s:state 64 F)(b:word 8):=
+exists ev wide a c d h,active_child s ev /\w2n b=memory_store_byte wide /\
+fst(evaluate(function_body guestFn_stack_pop,state_frame s))=Some(panSem.Return(call_value a c d h)) /\
+w2n(load_table(memory s)ev 32)<w2n(saturated_operand a c d h)+(if wide then 32 else 1) /\ wide=true /\ dimword 64+w2n(load_table(memory s)ev 40)<w2n(saturated_operand a c d h)+32.
+
+
+
+Import QJ Qi2 QMH Qec QaR Qaa QbF Qbf.
+End Qabf.
+
+Module Qaa0.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Open Scope N_scope.
+Import Parameters.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Local Opaque guest_table guestAst evaluate dispatcher.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
+Import SourceSemantics.
+
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QtP QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QxO QJB Qcq.
+Import QyT QtI Qbbs QCC Qkp.
+Import QcRP QaaA QAA QuI Qpc.
+Import Submission.
+Import Challenge NatE SubmissionModel.
+Import Base Classical.
+Import panLang.
+Import panSem panProps.
+Import ffi.
+Import Ast.
+Import finite_map.
+Import string.
+Import mlstring.
+Import words.
+Import lemmas.
+Import QqK QvW Qb5 QeW Qr3.
+Open Scope N_scope.
+Import Qfc Qpx Qta Qaj QN QT QU QcY QaT Qac QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD QjJ Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ QQ Qi2.
+Import QLf.
+Import Qbcz Qasq.
+Import QMH QRR QbM QCd.
+Import Qafc Qdl.
+Import QbE QY2 QtI QyT QY.
+Definition saturated_store_debits {F} root(start:state 64 F) credit:=forall s t e n,
+reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->event_step(dec_clock s)t e ->
+unpriced_spill_case e ->gas_potential s n ->200000001<n<=credit ->aligned_store_event s t ->
+(exists ev,active_child s ev /\w2n(load_table(memory s)ev 64)=18446744073709551615) ->
+exists m,gas_potential t m /\m<n.
+Theorem word_store_geometry input ctxt s0 k credit:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+banked_prefixes start ->checked_live_saved_pairs start ->funded_other_events QG.entry_call start credit ->
+saturated_store_debits QG.entry_call start credit ->funded_geometry QG.entry_call start credit.
+Proof.
+intros D start Banks Sites (Basic & Rejected & Other) Saturated;split;[exact Basic|split;[exact Rejected|]].
+intros s t e n At M On Tick Run End Event Case Pot Bound.
+destruct(classic(aligned_store_event s t))as[Aligned|Miss];[|exact(Other s t e n At M On Tick Run End Event Case Pot Bound Miss)].
+destruct(proj1(reflected_potential_exact s n)Pot)as(d & Read).
+pose proof Aligned as(wide & j & Work & NC & Fetch & Placed).
+destruct(classic(exists ev,active_child s ev /\w2n(load_table(memory s)ev 64)=18446744073709551615))as[Full|Room].
+- destruct(N.le_gt_cases n 200000001)as[Low|High].
++ destruct(funded_store_drop wide input ctxt s0 k s t e d n j D Banks Sites At M On Tick Run Event Work NC Fetch Placed Read Low)as(depth & Check).
+unfold gas_drop_check in Check;destruct(reflected_potential depth t)as[m|]eqn:Next;[|discriminate].
+exists m;split;[apply reflected_potential_exact;exists depth;exact Next|now apply N.ltb_lt].
++ exact(Saturated s t e n At M On Tick Run End Event Case Pot (conj High Bound) Aligned Full).
+- assert(Ready:prepared_store_for wide (dec_clock s)).
+{ split;[exact Fetch|];intros ev Active;destruct(Placed ev Active)as(Buf & len & Len & Align);split;[exact Buf|].
+unfold store_range_check;apply andb_true_iff;split.
+- apply N.eqb_eq;unfold load_table,gas_cell in *;change(w2n(theWord(memory s(ev+n2w 32)%w)) mod 32=0);now rewrite Len.
+- apply N.ltb_lt;change(w2n(load_table(memory s)ev 64)<18446744073709551615).
+assert(NotFull:w2n(load_table(memory s)ev 64)<>18446744073709551615)by(intro Eq;apply Room;now exists ev).
+pose proof(w2n_lt(load_table(memory s)ev 64));change(dimword 64)with 18446744073709551616 in *;lia. }
+destruct(checked_buffer_store_drop wide input ctxt s0 k s t e d n j D Banks Sites At M On Tick Run Event Work NC Ready Read)as(depth & Check).
+unfold gas_drop_check in Check;destruct(reflected_potential depth t)as[m|]eqn:Next;[|discriminate].
+exists m;split;[apply reflected_potential_exact;exists depth;exact Next|now apply N.ltb_lt].
+Qed.
+End Qaa0.
+
+Module Qaa1.
+Import QPP.
+Import Base Classical.
+Import words.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QG Qai Qdv QNJ QxL Q3h Qec QOj Qvd QbD Qn7 Qi2 QbF Qbf Qdl Qbz Qay Qcxz QbS QPW QQ Qak Qav QJ Qaf Qaa QN QT QU QFv Qac QdF Qb1 QbA QbM QdP QaR Qab Q67 Qasq QoN.
+Open Scope N_scope.
+Local Opaque evaluate guest_table guestAst.
+
+Import Qdg QeP Qb9s.
+Import Qdm QnS QEV QnF QcQ QaK Qct QY Qtr.
+Import QpW Q7V QkP QFX QY2.
+Definition remaining_funded_events {F} root(start:state 64 F) credit:=
+forall s t e n,reached root start frame_loop s ->mapped s ->driver_active s ->clock s<>0 ->
+evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->event_step(dec_clock s)t e ->
+needs_transition_proof e ->push_event e=false ->immediate_event e=false ->
+gas_potential s n ->n<=credit ->~aligned_store_event s t ->exists m,gas_potential t m /\m<n.
+
+Theorem banked_funded_events input ctxt s0 k credit:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+banked_prefixes start ->checked_live_saved_pairs start ->remaining_funded_events QG.entry_call start credit ->
+funded_other_events QG.entry_call start credit.
+Proof.
+intros D start Banks Sites Other.
+assert(M0:mapped start)by exact(conj(evaluate_decls_functions _ guestAst s0 D)(declaration_domain _ _ _ D)).
+destruct(checked_pair_order start M0 (declaration_base _ _ _ D)(live_saved_pairs_sound _ (proj1 M0)Sites))as(U & P).
+assert(Fields:forall s,reached QG.entry_call start frame_loop s ->driver_active s ->clock s<>0 ->
+frame_chain_layout s /\active_operands s /\guest_arenas s /\empty_word s).
+{ intros s Hit On Tick.
+destruct(initialized_banked_head input ctxt s0 k D Banks Sites s Hit On Tick)
+as(ev & rec & tail & root & stack & Live & Nest & Spill & _).
+assert(Head:executing_allocated_head s)by(exists ev,rec,tail,root,stack;auto).
+pose proof(consumer_arenas start s frame_loop 0 M0 (declaration_base _ _ _ D) U P eq_refl Hit (N.le_0_l _))as Arena.
+split;[|split;[|split;[exact Arena|exact(installed_frame_words input ctxt s0 k QG.entry_call frame_loop s (strlit "evm_empty") D Hit (or_introl eq_refl))]]].
+- intros child r older Ch;destruct(current_inputs s child r older Ch)as(d & I);apply located_frame_exact.
+exact(proj1(executing_allocated_checks s d child r older Head I)).
+- intros child r older Ch;destruct(current_inputs s child r older Ch)as(d & I).
+destruct Arena as(hp & fp & sp & Ptr & Ord);apply(stack_check_sound s child r older hp fp sp Ptr Ord).
+exact(proj2(proj2(executing_allocated_checks s d child r older Head I)hp fp sp Ptr)). }
+split;[|split].
+- intros s t b j Hit M On Tick _ _ _ _ ev rec tail Ch.
+exact(placed_basic ev rec tail (proj1(Fields s Hit On Tick)ev rec tail Ch)).
+- intros s t b Hit M On Tick _ _ _ _.
+destruct(Fields s Hit On Tick)as(Geo & _ & _ & Empty).
+apply(placed_exception (state_frame s) M Empty).
+intros ev rec tail Ch;apply(Geo ev rec tail);exact(proj1(same_memory_chain (state_frame s) s _ _ _ eq_refl Ch)).
+- intros s t e n Hit M On Tick Run Active _ _ Pot Bound NoStore.
+destruct(Fields s Hit On Tick)as(Geo & Ops & Arena & Empty).
+refine(local_frame_debit s t n M Empty Geo (fun _ _ _=>Ops) (fun _ _ _=>conj Ops Arena) _ Run Pot).
+intros event Step Need Push Imm Input;exact(Other s t event n Hit M On Tick Run Active Step Need Push Imm Input Bound NoStore).
+Qed.
+End Qaa1.
+
+Module Qczp.
+Import Base Classical.
+Import panLang.
+Import panSem panProps.
+Import ffi.
+Import Ast.
+Import finite_map.
+Import string.
+Import mlstring.
+Import words.
+Import lemmas.
+Import QqK QvW Qb5 QeW Qr3.
+Open Scope N_scope.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ Qi2.
+Import QaW ProtectedGlobal QeN QBH QA2 QhV.
+Import Qff QfD Qks QjJ.
+Import Qdl Qbz QQ QCd Qkk QbM QZ.
+Import QEa Qvp Qs2 Qex Qee QaT Qag Qac QbS.
+Import QpW QoN.
 Local Opaque evaluate.
-Import Qck Qoe QaS Qco Qau QeW Qbs Qaf QG.
+Import Qcl Qow QaR Qcn Qau QeV Qbs Qaf QG.
 Import SourceSemantics.
 Import Qak Qao.
-Import Qah Qcm Qbo QbG Qbt Qan Qa4.
-Import QeS QrK Qoe QbS Qck Qx7 QmT.
-Import QoU Qbm QgG QEs QcY Qab.
-Import QFs.
-Import QOA QcD Q1x Qjx Q3j QeX Quk Qbp Qcc Q8a QbC Qaq QaC QaI QkW Qd2 Qca.
-Import QhG QGQ Q2b Qh8 Qay Qbc QaM Qbq.
-Import QZ QnT Q4D.
+Import Qah Qcm Qbo QbK Qbt Qan Qa4.
+Import QeB Qr4 Qow QbS Qcl Qyv QmZ.
+Import Qox Qbm QgN QEU Qc6 Qab.
+Import QFQ.
+Import QPx QcD Q1Z Qjv Q3R QeR Qt5 Qbl Qce Q8Z QbC Qaq QaC QaI Qk9 Qd2 Qca.
+Import QhI QHg Q2z Qid Qax Qbc QaM Qbq.
+Import QZ QnJ Q5b.
 Import asm.
 Import panLang.
-Import Qe0 QPf QKR.
+Import Qfa QP9 QLm.
 Import Parameters.
-Import Qlx.
-Import QtR Qnh Qo8 Qaa.
-Import QBM QBN.
-Import QIy Qbv Qqt QsR QbS QhN Qak Qav.
+Import QlB.
+Import Quc Qns Qpl Qaa.
+Import QCe QCf.
+Import QI4 Qbv QqD Qs4 QbS QhR Qak Qav.
 Import SourceSemantics Parameters.
-Import Q6J.
-Import Qpf.
-Import QCG QmH.
-Import Qvn QF1 QGk Qn2.
-Import QG5 QaaT QaG.
-Import Qse.
-Import Qagx Qaot QpG Qab5.
-Import QaoP Qal3 QbFB.
-Import QdO QcxH Qdb Qh8 Qb5.
+Import Q7F.
+Import Qpq.
+Import QC9 QmU.
+Import QvJ QGu QGI Qoj.
+Import QHA Qabs QaG.
+Import Qsw.
+Import Qag9 QaoQ QpL QacN.
+Import Qapf Qamq QbGG.
+Local Opaque guestAst guest_table evaluate.
+Definition decoder_writer (p:prog 64) f:=
+decoder_rlp f || bool_decide(f=strlit "mpt_fail") ||bool_decide(p=clear_balance).
+Example decoder_writer_sites:site_writer_check decoder_store_class (fun _ _=>false) decoder_writer decoder_body=true.
+Proof.
+vm_compute;repeat match goal with |-context[excluded_middle_informative ?P] =>
+destruct(excluded_middle_informative P);try congruence end;reflexivity.
+Qed.
+Theorem decoder_high_writes input ctxt s0 k site s args b ls rt addr:
+evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
+reached QG.entry_call start site s ->calls_here site(strlit "decode_account_from_leaf")args ->
+QJ.entry_call s(strlit "decode_account_from_leaf")args b ls rt ->scratchStart<=w2n addr ->
+(forall q u g xs body loc sh,reached b(set_locals ls(dec_clock s))q u ->calls_here q g xs ->
+List.In g decoder_rlp_names ->QJ.entry_call u g xs body loc sh ->table_writes_separate body(set_locals loc(dec_clock u))addr) ->
+table_writes_separate b(set_locals ls(dec_clock s))addr.
+Proof.
+intros D start At Here Enter Floor Rlp.
+assert(M:mapped start)by(split;[exact(evaluate_decls_functions _ guestAst s0 D)|exact(Qak.declaration_domain guestAst (set_structs ctxt(sourceInitialState input)) s0 D)]).
+pose proof(declaration_base _ _ _ D)as Base;pose proof(path_code _ _ (proj1 M) _ _ At)as C.
+pose proof Enter as(vs & _ & Look & _);pose proof(mapped_body _ _ _ _ _ _ _ _ _ C decoder_code Look)as ->.
+set(en:=set_locals ls(dec_clock s))in *.
+apply(site_writer_footprint decoder_store_class (fun _ _=>false) decoder_writer decoder_body en addr decoder_writer_sites).
+- intros q u g xs body loc sh Visit Call Class Entry;unfold decoder_writer in Class;repeat rewrite Bool.orb_true_iff in Class.
+destruct Class as[[Read|Fail]|Clear].
++ unfold decoder_rlp in Read;apply existsb_exists in Read as(name & In & Eq);apply bool_decide_spec in Eq;subst;exact(Rlp _ _ _ _ _ _ _ Visit Call In Entry).
++ apply bool_decide_spec in Fail;subst g.
+assert(Fn:FLOOKUP guest_table(strlit "mpt_fail")=Some([(strlit "code",One)],(function_body guestFn_mpt_fail,One)))by(vm_compute;reflexivity).
+pose proof Entry as(_vs & _ & Lu & _);pose proof(mapped_body _ _ _ _ _ _ _ _ _ (path_code _ en C _ _ Visit) Fn Lu)as ->.
+apply(site_writer_footprint (fun _ _=>false)(fun _ _=>false)(fun _ _=>false) (function_body guestFn_mpt_fail) (set_locals loc(dec_clock u)) addr eq_refl);intros;discriminate.
++ apply bool_decide_spec in Clear;subst q;destruct Call as[Name Args];change(strlit "memzero"=g)in Name;subst g;subst xs.
+exact(decoder_clear_writes start s u site args _ ls rt body loc sh addr M Base At Here Enter Visit Entry Floor).
+- intros a e u dst v Visit Class Dest Val;unfold decoder_store_class in Class;apply Bool.orb_true_iff in Class as[Fixed|Lane].
++ apply existsb_exists in Fixed as(i & Inside & Eq);apply bool_decide_spec in Eq;subst a.
+destruct(initialized_decoder_field_width start s u site args _ ls rt i e v (proj1 M)
+(installed_root_constants input ctxt s0 k D) At Here Enter Visit Val)as(w & ->).
+exact(decoder_scalar_field_misses _ _ _ _ _ _ _ _ _ _ _ _ _ M Base At Here Enter Visit(field_fits i Inside) Floor Dest).
++ apply Bool.andb_true_iff in Lane as[Eq Scalar];apply bool_decide_spec in Eq;subst a.
+destruct(scalar_rhs_value e u v Scalar Val)as(w & ->);split;[|exact Logic.I].
+pose proof(initialized_lane_room start s site args _ ls rt M Base At Here Enter e u dst Visit Dest);intro Eq;subst;lia.
+- intros;discriminate.
+Qed.
+End Qczp.
+
+Module Qczq.
+Import Base Classical.
+Import panLang.
+Import panSem panProps.
+Import ffi.
+Import Ast.
+Import finite_map.
+Import string.
+Import mlstring.
+Import words.
+Import lemmas.
+Import QqK QvW Qb5 QeW Qr3.
+Open Scope N_scope.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ Qi2.
+Import QaW ProtectedGlobal QeN QBH QA2 QhV.
+Import Qff QfD Qks QjJ.
+Import Qdl Qbz QQ QCd Qkk QbM QZ.
+Import QEa Qvp Qs2 Qex Qee QaT Qag Qac QbS.
+Import QpW QoN.
+Local Opaque evaluate.
+Import Qcl Qow QaR Qcn Qau QeV Qbs Qaf QG.
+Import SourceSemantics.
+Import Qak Qao.
+Import Qah Qcm Qbo QbK Qbt Qan Qa4.
+Import QeB Qr4 Qow QbS Qcl Qyv QmZ.
+Import Qox Qbm QgN QEU Qc6 Qab.
+Import QFQ.
+Import QPx QcD Q1Z Qjv Q3R QeR Qt5 Qbl Qce Q8Z QbC Qaq QaC QaI Qk9 Qd2 Qca.
+Import QhI QHg Q2z Qid Qax Qbc QaM Qbq.
+Import QZ QnJ Q5b.
+Import asm.
+Import panLang.
+Import Qfa QP9 QLm.
+Import Parameters.
+Import QlB.
+Import Quc Qns Qpl Qaa.
+Import QCe QCf.
+Import QI4 Qbv QqD Qs4 QbS QhR Qak Qav.
+Import SourceSemantics Parameters.
+Import Q7F.
+Import Qpq.
+Import QC9 QmU.
+Import QvJ QGu QGI Qoj.
+Import QHA Qabs QaG.
+Import Qsw.
+Import Qag9 QaoQ QpL QacN.
+Import Qapf Qamq QbGG.
+Import QdM Qczp Qc8 Qid Qb5.
 Local Opaque guestAst guest_table evaluate.
 Definition rlp_record_store_sites:=Eval vm_compute in
 List.filter any_store (subs(function_body guestFn__rlp_validate_items_body)++subs(function_body guestFn_rlp_list_to_slices)).
@@ -112,9 +837,9 @@ cbn[unlisted_rlp_store]in Listed;apply Bool.negb_false_iff in Listed;apply exist
 apply bool_decide_spec in Eq;subst p;exact(Safe a e st dst v Ip (reached_trans _ _ _ _ _ _ AtBody Hit) Dest Val).
 - intros a e st dst Hit;pose proof(excluded_reach _ _ rlp_writers_closed _ (set_locals loc(dec_clock u)) _ _ Cu Checked Hit);discriminate.
 Qed.
-End QcxI.
+End Qczq.
 
-Module QcPF.
+Module QcRQ.
 Import Base Classical.
 Import panLang.
 Import panSem panProps.
@@ -125,51 +850,51 @@ Import string.
 Import mlstring.
 Import words.
 Import lemmas.
-Import Qqz QvA Qb5 QeP QrM.
+Import QqK QvW Qb5 QeW Qr3.
 Open Scope N_scope.
-Import Qff Qpo QsY Qaj QY QN QT QU Qc5 QbO QaF QaB.
-Import QB1 Qqz Qbf Qec QeP.
-Import QcY QpO Qc0.
-Import Qa6 QbD QvS.
-Import QvT.
-Import QbM QzN QBj Qob Qtz QJ QiW.
-Import QaW ProtectedGlobal Qe6 QBd QAE QhV.
-Import Qfd QfH Qks QjF.
-Import Qdm Qbz QQ QBL Qkc QbL QZ.
-Import QDN Qvd QsN Qev Qee QaU Qag Qac QbS.
-Import QpP QoA.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ Qi2.
+Import QaW ProtectedGlobal QeN QBH QA2 QhV.
+Import Qff QfD Qks QjJ.
+Import Qdl Qbz QQ QCd Qkk QbM QZ.
+Import QEa Qvp Qs2 Qex Qee QaT Qag Qac QbS.
+Import QpW QoN.
 Local Opaque evaluate.
-Import Qck Qoe QaS Qco Qau QeW Qbs Qaf QG.
+Import Qcl Qow QaR Qcn Qau QeV Qbs Qaf QG.
 Import SourceSemantics.
 Import Qak Qao.
-Import Qah Qcm Qbo QbG Qbt Qan Qa4.
-Import QeS QrK Qoe QbS Qck Qx7 QmT.
-Import QoU Qbm QgG QEs QcY Qab.
-Import QFs.
-Import QOA QcD Q1x Qjx Q3j QeX Quk Qbp Qcc Q8a QbC Qaq QaC QaI QkW Qd2 Qca.
-Import QhG QGQ Q2b Qh8 Qay Qbc QaM Qbq.
-Import QZ QnT Q4D.
+Import Qah Qcm Qbo QbK Qbt Qan Qa4.
+Import QeB Qr4 Qow QbS Qcl Qyv QmZ.
+Import Qox Qbm QgN QEU Qc6 Qab.
+Import QFQ.
+Import QPx QcD Q1Z Qjv Q3R QeR Qt5 Qbl Qce Q8Z QbC Qaq QaC QaI Qk9 Qd2 Qca.
+Import QhI QHg Q2z Qid Qax Qbc QaM Qbq.
+Import QZ QnJ Q5b.
 Import asm.
 Import panLang.
-Import Qe0 QPf QKR.
+Import Qfa QP9 QLm.
 Import Parameters.
-Import Qlx.
-Import QtR Qnh Qo8 Qaa.
-Import QBM QBN.
-Import QIy Qbv Qqt QsR QbS QhN Qak Qav.
+Import QlB.
+Import Quc Qns Qpl Qaa.
+Import QCe QCf.
+Import QI4 Qbv QqD Qs4 QbS QhR Qak Qav.
 Import SourceSemantics Parameters.
-Import Q6J.
-Import Qpf.
-Import QCG QmH.
-Import Qvn QF1 QGk Qn2.
-Import QG5 QaaT QaG.
-Import Qse.
-Import Qagx Qaot QpG Qab5.
-Import QaoP Qal3 QbFB.
-Import QdO QcxH Qdb Qh8 Qb5.
+Import Q7F.
+Import Qpq.
+Import QC9 QmU.
+Import QvJ QGu QGI Qoj.
+Import QHA Qabs QaG.
+Import Qsw.
+Import Qag9 QaoQ QpL QacN.
+Import Qapf Qamq QbGG.
+Import QdM Qczp Qc8 Qid Qb5.
 Local Opaque guestAst guest_table evaluate.
 
-Import QcxI Qbr QboY QCe QBF Qa5j QaI.
+Import Qczq Qbr Qbp0 QCr QBY Qa6z QaI.
 Definition push_locals:list(varname*shape):=[(strlit "after",One);(strlit "end",One);(strlit "top",One)].
 Lemma parser_push_writes {F}(en:state 64 F) addr:
 code en=guest_table ->tab_shaped push_locals en ->msg_scratch_avoids en addr ->
@@ -219,9 +944,9 @@ destruct(reached_cut _ _ _ (proj1 parser_push_cut) _ _ _ _ C (proj2 parser_push_
 pose proof(reached_selected at_push _ _ _ _ C At K)as Pick;rewrite push_bindings in Pick;destruct Pick as[<-|[]];destruct(Push x At)as(Sh & Room).
 exact(proj1(parser_push_writes x addr(path_code _ _ C _ _ At) Sh Room) a e u dst v R Dest Value).
 Qed.
-End QcPF.
+End QcRQ.
 
-Module Qdh6.
+Module Qdkq.
 Import Base Classical.
 Import panLang.
 Import panSem panProps.
@@ -232,54 +957,54 @@ Import string.
 Import mlstring.
 Import words.
 Import lemmas.
-Import Qqz QvA Qb5 QeP QrM.
+Import QqK QvW Qb5 QeW Qr3.
 Open Scope N_scope.
-Import Qff Qpo QsY Qaj QY QN QT QU Qc5 QbO QaF QaB.
-Import QB1 Qqz Qbf Qec QeP.
-Import QcY QpO Qc0.
-Import Qa6 QbD QvS.
-Import QvT.
-Import QbM QzN QBj Qob Qtz QJ QiW.
-Import QaW ProtectedGlobal Qe6 QBd QAE QhV.
-Import Qfd QfH Qks QjF.
-Import Qdm Qbz QQ QBL Qkc QbL QZ.
-Import QDN Qvd QsN Qev Qee QaU Qag Qac QbS.
-Import QpP QoA.
+Import Qfc Qpx Qta Qaj QY QN QT QU QcY QbO QaF QaB.
+Import QCp QqK Qbf Qec QeW.
+Import Qc6 Qp4 Qc7.
+Import Qa8 QbD Qwc.
+Import Qwd.
+Import QbF QAq QBO Qn7 QtS QJ Qi2.
+Import QaW ProtectedGlobal QeN QBH QA2 QhV.
+Import Qff QfD Qks QjJ.
+Import Qdl Qbz QQ QCd Qkk QbM QZ.
+Import QEa Qvp Qs2 Qex Qee QaT Qag Qac QbS.
+Import QpW QoN.
 Local Opaque evaluate.
-Import Qck Qoe QaS Qco Qau QeW Qbs Qaf QG.
+Import Qcl Qow QaR Qcn Qau QeV Qbs Qaf QG.
 Import SourceSemantics.
 Import Qak Qao.
-Import Qah Qcm Qbo QbG Qbt Qan Qa4.
-Import QeS QrK Qoe QbS Qck Qx7 QmT.
-Import QoU Qbm QgG QEs QcY Qab.
-Import QFs.
-Import QOA QcD Q1x Qjx Q3j QeX Quk Qbp Qcc Q8a QbC Qaq QaC QaI QkW Qd2 Qca.
-Import QhG QGQ Q2b Qh8 Qay Qbc QaM Qbq.
-Import QZ QnT Q4D.
+Import Qah Qcm Qbo QbK Qbt Qan Qa4.
+Import QeB Qr4 Qow QbS Qcl Qyv QmZ.
+Import Qox Qbm QgN QEU Qc6 Qab.
+Import QFQ.
+Import QPx QcD Q1Z Qjv Q3R QeR Qt5 Qbl Qce Q8Z QbC Qaq QaC QaI Qk9 Qd2 Qca.
+Import QhI QHg Q2z Qid Qax Qbc QaM Qbq.
+Import QZ QnJ Q5b.
 Import asm.
 Import panLang.
-Import Qe0 QPf QKR.
+Import Qfa QP9 QLm.
 Import Parameters.
-Import Qlx.
-Import QtR Qnh Qo8 Qaa.
-Import QBM QBN.
-Import QIy Qbv Qqt QsR QbS QhN Qak Qav.
+Import QlB.
+Import Quc Qns Qpl Qaa.
+Import QCe QCf.
+Import QI4 Qbv QqD Qs4 QbS QhR Qak Qav.
 Import SourceSemantics Parameters.
-Import Q6J.
-Import Qpf.
-Import QCG QmH.
-Import Qvn QF1 QGk Qn2.
-Import QG5 QaaT QaG.
-Import Qse.
-Import Qagx Qaot QpG Qab5.
-Import QaoP Qal3 QbFB.
-Import QdO QcxH Qdb Qh8 Qb5.
+Import Q7F.
+Import Qpq.
+Import QC9 QmU.
+Import QvJ QGu QGI Qoj.
+Import QHA Qabs QaG.
+Import Qsw.
+Import Qag9 QaoQ QpL QacN.
+Import Qapf Qamq QbGG.
+Import QdM Qczp Qc8 Qid Qb5.
 Local Opaque guestAst guest_table evaluate.
 
-Import QcxI Qbr QboY QCe QBF Qa5j QaI.
+Import Qczq Qbr Qbp0 QCr QBY Qa6z QaI.
 
 Import alist.
-Import QcPF QlP QlO QaM Qa9 QCb QaV.
+Import QcRQ QlW QlU QaM Qa7 QBl QaV.
 Definition push_shape x sh:=match tab_find push_locals x with Some expected=>bool_decide(sh=expected)|None=>true end.
 Lemma push_shape_update {F}(s:state 64 F) x sh v:tab_shaped push_locals s ->
 push_shape x sh=true ->shape_of v=sh ->tab_shaped push_locals(set_var x v s).
@@ -319,8 +1044,8 @@ Theorem decoder_push_shapes {F}(en x:state 64 F):
 code en=guest_table ->reached decoder_body en allocate_and_save x ->tab_shaped push_locals x.
 Proof.
 intros C Hit;destruct(activation_split _ _ _ _ Hit)as[Inside|(site & s & f & args & b & ls & rt & At & Here & Entry & Inside)].
-- pose proof(ProofBatch0073.QCb.selected_lexical_site _ _ _ _ at_push Inside eq_refl)as Bad;change(List.In allocate_and_save [])in Bad;contradiction.
-- pose proof(ProofBatch0073.QCb.selected_lexical_site _ _ _ _ at_push Inside eq_refl)as Mark.
+- pose proof(ProofBatch0073.QBl.selected_lexical_site _ _ _ _ at_push Inside eq_refl)as Bad;change(List.In allocate_and_save [])in Bad;contradiction.
+- pose proof(ProofBatch0073.QBl.selected_lexical_site _ _ _ _ at_push Inside eq_refl)as Mark.
 pose proof(path_code _ _ C _ _ At)as Cs.
 destruct Entry as(vs & Args & Look & Clock);unfold lookup_code in Look;rewrite Cs in Look.
 destruct(FLOOKUP guest_table f)as[[ps[body sh]]|]eqn:Fn in Look;[|discriminate Look].
@@ -346,9 +1071,9 @@ Proof.
 intros C [Room Slices];apply(decoder_parser_stores en addr C);[|exact Slices].
 intros x At;split;[exact(decoder_push_shapes en x C At)|exact(Room x At)].
 Qed.
-End Qdh6.
+End Qdkq.
 
-Module Qdh7.
+Module Qdkr.
 Import Base Classical.
 Import words.
 Import finite_map alist.
@@ -358,7 +1083,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QkS Qae QEo Qa9 QCb QaV QQ QN QJ Qaf Qan Qaa Qak QCe Qb5 QbG Qab QlP Qy6 Qn5 QFL QcB QcX QG.
+Import Qkv Qae QEL Qa7 QBl QaV QQ QN QJ Qaf Qan Qaa Qak QCr Qb5 QbK Qab QlW Qzx Qod QFW QcC Qc2 QG.
 Import SourceSemantics.
 Open Scope N_scope.
 Local Opaque guestAst guest_table evaluate.
@@ -386,8 +1111,8 @@ misses_words addr dst(flatten v).
 Proof.
 intros Decls Origin M NoneAtRoot Mark Hit D V Gap.
 destruct(activation_split _ _ _ _ Hit)as[Inside|(site & s & f & args & b & ls & rt & At & Here & Entry & Inside)].
-- pose proof(ProofBatch0073.QCb.selected_lexical_site _ _ _ _ _ Inside Mark)as E;rewrite NoneAtRoot in E;contradiction.
-- pose proof(ProofBatch0073.QCb.selected_lexical_site _ _ _ _ _ Inside Mark)as InBody.
+- pose proof(ProofBatch0073.QBl.selected_lexical_site _ _ _ _ _ Inside Mark)as E;rewrite NoneAtRoot in E;contradiction.
+- pose proof(ProofBatch0073.QBl.selected_lexical_site _ _ _ _ _ Inside Mark)as InBody.
 pose proof(path_code _ _ (proj1 M) _ _ At)as C;pose proof Entry as(vs & _ & Look & _).
 unfold lookup_code in Look;rewrite C in Look.
 destruct(FLOOKUP guest_table f)as[[ps[body sh]]|]eqn:Fn in Look;[|discriminate Look].
@@ -408,9 +1133,9 @@ as(hp & Ptr & _ & Hi & _);exists hp;split;[exact Ptr|split;[lia|exact Hi]])
 Inside D V)as(_ & Below & Scalar).
 apply flatten_one;[exact Scalar|intro E;subst addr;change(w2n heap_limit)with scratchStart in Below;lia].
 Qed.
-End Qdh7.
+End Qdkr.
 
-Module Qdh8.
+Module Qdks.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -419,10 +1144,10 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qbo QN QJ Qaf Qaa QaP QnX Qiy QOb Qd6 QnS Qd2 Qay QhL QiC Qan QiJ.
+Import Qbo QN QJ Qaf Qaa QaO QnY Qiz QPb Qd7 QnW Qd2 Qax QhN QiE Qan QiP.
 Open Scope N_scope.
-Import QN3 Qj8 Q3R.
-Import Qa5j QBF QG.
+Import QO2 Qkn Q4r.
+Import Qa6z QBY QG.
 Definition parser_alloc_site(p:prog 64):=match p with
 |DecCall _ _ f _ _=>bool_decide(f=strlit "scratch_alloc")|_=>false end.
 Example parser_outside_arena_writers:
@@ -451,9 +1176,9 @@ destruct(Walk _ _ To)as[(_ & Good)|Bad];[exact Good|].
 pose proof(excluded_reach _ _ parser_outside_arena_writers _ st _ st (path_code _ _ Code _ _ To) Bad(reached_root _ _))as E.
 change(true=false)in E;discriminate.
 Qed.
-End Qdh8.
+End Qdks.
 
-Module Qdh9.
+Module Qdkt.
 Import Base.
 Import words.
 Import finite_map.
@@ -464,24 +1189,24 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qfi QaA QbP Qad QFL QcB Qae QcX QU QT QN QJ Qan Qaf Q3a QaT QaB QaI QG Qat.
+Import Qfo QaA QbP Qad QFW QcC Qae Qc2 QU QT QN QJ Qan Qaf Q3F QaU QaB QaI QG Qat.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
 Import extra.
-Import QboY QZ QF1 QbG QbS QpG Qak Qao QdO.
+Import Qbp0 QZ QGu QbK QbS QpL Qak Qao QdM.
 Local Opaque guestAst guest_table.
 
 
 Import lemmas.
-Import QaGe QaPE QbLg Q7C Q8t Qaa Qa9 Qdb QlQ QkV Qn5 Qui.
+Import QaG1 QaPL QbMo Q8p Q9g Qaa Qa7 Qc8 QlH QkA Qod Qut.
 
-Import QbdG QPM QQO Q2M Qp2 QGk Qbv Qqt QsR Qab Qb5 Qav QCG Qn2 QQ.
+Import QbeM QQr QRG Q3o Qqf QGI Qbv QqD Qs4 Qab Qb5 Qav QC9 Qoj QQ.
 
-Import Qark Qavb Qazw.
+Import QarN QavT QaAg.
 
-Import QbVF QpS Qdv Quv.
+Import QbW6 Qp2 Qdy QuE.
 Definition code_h_tail:=match code_root with DecCall _ _ _ _ tail=>tail|_=>Skip end.
 Definition code_eq_tail:=match code_h_tail with Seq _(DecCall _ _ _ _ tail)=>tail|_=>Skip end.
 Definition code_slice_tail:=match code_eq_tail with Seq(If _(DecCall _ _ _ _ tail)_)_=>tail|_=>Skip end.
@@ -553,9 +1278,9 @@ pose proof(code_offset_dst _ _ 48 base dst A Dest)as ->.
 change(FLOOKUP(locals after)(strlit "h")=Some v)in Value;rewrite HU in Value;injection Value as <-.
 apply flatten_one;[eexists;reflexivity|intro E;subst addr;rewrite frame_slot_offset in High by(change scratchStart with 2952790016 in Bound;change(dimword 64)with 18446744073709551616;lia);lia].
 Qed.
-End Qdh9.
+End Qdkt.
 
-Module Q3v.
+Module Q34.
 Import Base Classical.
 Import words.
 Import string.
@@ -566,17 +1291,17 @@ Import ffi.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QBy QxB QjI QAJ QQO QUp QaaB Qaam QeS Qwi Qaan QAz Qqi QkF Q9T QlN Qoo Qow QG QoZ QoB QyO QgS Qb1 Qdk Qav Qak QQ QT QN QJ.
+Import QCi QzC Qu2 QnS QeP QoS QxL QBJ QwE Qjy Qzh QRG QVn Qabf Qaa0 QeB Qv7 Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc QG Qpc Qoq Qyw QgO Qb0 Qdg Qav Qak QQ QT QN QJ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst baselineSubmission with_budget.
-Import Qan Qd2 Qo9 QpK Qn2 QoU QY QG QcxI QQO Qwi Qvn QPg QPL Qca QeS QaK QZ QnT Qaq Qa6 QaG QbG QbC Qaa Qaf QJ QU QbL QdL.
+Import Qan Qd2 Qor Qpr Qoj Qox QY QG Qczq QRG Qv7 QvJ QQa QQp Qca QeB QaK QZ QnJ Qaq Qa8 QaG QbK QbC Qaa Qaf QJ QU QbM QdF.
 Import finite_map.
-Import Qdh6 QcPF Qdh7 Qa5j QBF QkS QaV Qaot Qse Qab.
-Import Qdh8 Q3R Qd6 Qab5 Qao QdO.
+Import Qdkq QcRQ Qdkr Qa6z QBY Qkv QaV QaoQ Qsw Qab.
+Import Qdks Q4r Qd7 QacN Qao QdM.
 Example slice_descriptor_marks:forallb slice_descriptor_store slice_stores=true.
 Proof. reflexivity. Qed.
-Import Qark QbdG QbVF Qazw Qdh9.
-Import Qae1 Qagk Qa60 QcPa Qlp Q5R QxA.
+Import QarN QbeM QbW6 QaAg Qdkt.
+Import QafA QagX Qa8d QcRk Qlu Q6z QxW.
 Definition authorization_writer_site {F} site f b (en:state 64 F) addr:=
 f<>strlit "decode_account_from_leaf" ->if bool_decide(f=strlit "increment_nonce") then journal_table_layouts (function_body guestFn_increment_nonce) en
 else if bool_decide(f=strlit "set_code") then journal_table_layouts code_root en
@@ -669,9 +1394,9 @@ intros q u xs body loc sh Visit Call E.
 exact(decoder_at_depth_writes input ctxt s0 k en q u xs body loc sh addr D Depth
 (reached_trans _ _ _ _ _ _ Deleg(reached_trans _ _ _ _ _ _ Inside Visit)) Call E High Order).
 Qed.
-End Q3v.
+End Q34.
 
-Module Q0O.
+Module Q1f.
 Import Base Classical.
 Import words.
 Import string.
@@ -681,7 +1406,7 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import finite_map.
-Import QaDR QaNh QmH Qah Qcm QaK Qag Qaq Qca Qbr1 Qbo1 Qa60 Q3v Qae1 Qagk Qn2 QaPJ Qaa QJ Qan Qaf QG QPg QdO Qazw QbdG QQ QN QT Qark Qab Qav Qak Qxx Qao Qd2 QY QCG Q5R QxA.
+Import QaEW QaEX QmU Qah Qcm QaK Qag Qaq Qca QbsW Qbp3 Qa8d Q34 QafA QagX Qoj QaQK Qaa QJ Qan Qaf QG QQa QdM QaAg QbeM QQ QN QT QarN Qab Qav Qak QxL Qao Qd2 QY QC9 Q6z QxW.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -706,10 +1431,10 @@ cbn[List.map]in InG;destruct InG as[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]].
 - contradiction.
 Qed.
 
-Import QaHG QN3 Qax QrF.
-End Q0O.
+Import QaIw QO2 Qay QrU.
+End Q1f.
 
-Module Qbau.
+Module Qbbt.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -719,8 +1444,8 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import QZ Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Qav Qv5 Qax.
+Import QZ QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Qav Qwo Qay.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -755,9 +1480,9 @@ split;[exact Sized|split;[exact Base|split;[exact End|]]].
 unfold gas_cell;rewrite M,Keep;[exact Slot|].
 rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia.
 Qed.
-End Qbau.
+End Qbbt.
 
-Module QcPG.
+Module QcRR.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -767,8 +1492,8 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Q7i Qbh Qav Qk7 QZ Qa0 Qa5 QmD QFk Qh1 Qqd Qpc Qfe Qax QcI QcU.
+Import QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Q78 Qbi Qav Qlc QZ Qa0 Qa5 QmM QFG Qh5 Qqp Qpo Qfi Qay QcI QcZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -798,9 +1523,9 @@ destruct(output_prefix_heap e mid route_site hp fp sp C Ptr Ord Pre)as(_ & _ & _
 exists te;split;[exact MEnd|split;[exact TEnd|]].
 split;unfold gas_cell;rewrite MemO,Keep,Mem;[exact E|rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia|exact Z|rewrite frame_slot_offset by(pose proof(w2n_lt hp);lia);lia].
 Qed.
-End QcPG.
+End QcRR.
 
-Module Qa5O.
+Module Qa65.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -810,13 +1535,13 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Q7i Qav Qk7 QZ Qa0 Qa5 QmD QFk Qh1 Qqd Qpc Qfe Qax QcI QcU.
+Import QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Q78 Qav Qlc QZ Qa0 Qa5 QmM QFG Qh5 Qqp Qpo Qfi Qay QcI QcZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 
-Import QcPG Qaaw Q7u QanM QaP.
+Import QcRR Qaba Q8h Qaoi QaO.
 Definition ordinary_open_origin {F}(start o:state 64 F)msg:=exists en w,
 reached process_body en root_open o /\memory_globals o=memory_globals w /\
 ((reached QG.entry_call start create_route w /\has_word w(strlit "msg")msg /\reached create_route w process_body en) \/
@@ -848,9 +1573,9 @@ pose proof(path_clock_bound _ _ _ _ Pc);pose proof(path_clock_bound _ _ _ _ Step
 pose proof(path_clock_bound _ _ _ _ Pw);pose proof(path_clock_bound _ _ _ _ Path);lia.
 - right;exists en,w;split;[exact Path|split;[exact Data|right;exists sc,e;auto 8]].
 Qed.
-End Qa5O.
+End Qa65.
 
-Module QaZm.
+Module Qa0t.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -860,19 +1585,19 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import QZ Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
+Import QZ QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 
-Import Qbau Qeq Qd2 QaP QaK Qcm QmH QKw.
-Import Qa5O Qv5.
+Import Qbbt Qet Qd2 QaO QaK Qcm QmU QK3.
+Import Qa65 Qwo.
 Definition ordinary_open_recipients {F}(start:state 64 F)lower:=forall o msg,
 reached QG.entry_call start root_open o ->lower<=clock o ->has_word o(strlit "msg")msg ->
 ordinary_open_origin start o msg ->(exists te,empty_message o msg te) \/depth_recipient_words o msg.
-End QaZm.
+End Qa0t.
 
-Module Qa64.
+Module Qa8g.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -881,8 +1606,8 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QN QJ QG Qd2 Qj8 Qck Qbm QbX QaDF Qaf Qan QaV Qay QeP QaS Qao Qyr.
-Import Q3R Qag Qac Qaa QQ.
+Import QN QJ QG Qd2 Qkn Qcl Qbm QbY QaEL Qaf Qan QaV Qax QeW QaR Qao QyM.
+Import Q4r Qag Qac Qaa QQ.
 Local Opaque evaluate guest_table guestAst.
 Lemma returned_snapshot_data {F}(s t:state 64 F) v:evaluate(snapshot_body,s)=(Some(panSem.Return v),t) ->memory_globals t=memory_globals s.
 Proof.
@@ -924,9 +1649,9 @@ pose proof(mapped_body _ _ _ _ _ _ _ _ _ Cu Fn L)as Eq end.
 assert(G8:memory_globals u7=memory_globals u8)by(inversion X8;subst;reflexivity).
 change(memory_globals s=memory_globals u8);now rewrite G5,G6,G7,G8.
 Qed.
-End Qa64.
+End Qa8g.
 
-Module Qa65.
+Module Qa8h.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -936,12 +1661,12 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import QZ Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Qav Qv5 Qax.
+Import QZ QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Qav Qwo Qay.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
-Import Qa64 QaDF QkN Qd2 Q56 QgM.
+Import Qa8g QaEL QkT Qd2 Q6S QgP.
 Theorem preparation_returned_open {F}(start prep:state 64 F):
 code start=guest_table ->reached QG.entry_call start preparation prep ->
 exists o ls rt child t msg,
@@ -968,9 +1693,9 @@ match goal with E:evaluate(frame_open_body,set_locals ?ls(dec_clock o))=(Some(pa
 exists o,ls,rt,child,z,msg end.
 split;[exact Ro|split;[assumption|split;[assumption|auto]]].
 Qed.
-End Qa65.
+End Qa8h.
 
-Module Qa1V.
+Module Qa25.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -980,14 +1705,14 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import QZ Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
+Import QZ QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 
-Import Qbau Qeq Qd2 QaP QaK Qcm QmH QKw.
-Import Qa5O Qv5.
-Import QaZm Qa65.
+Import Qbbt Qet Qd2 QaO QaK Qcm QmU QK3.
+Import Qa65 Qwo.
+Import Qa0t Qa8h.
 Theorem prepared_positive_recipient input ctxt s0 k prep (depth:state 64 HostMemory.HostMemory) lower ev msg te count:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 unpaired_releases_from QG.entry_call start(lower+1) ->saved_pair_words QG.entry_call start(lower+1) ->
@@ -1019,19 +1744,19 @@ rewrite E in Env;injection Env as <-;rewrite Z in Count;injection Count as <-;co
 D U P Ro Enter Run T Same Named Recipient)as(Link & Words).
 rewrite Link in Message;injection Message as <-;exact Words.
 Qed.
-End Qa1V.
+End Qa25.
 
-Module QIG.
+Module QIa.
 Import Base.
 Import words.
 Import panSem.
-Import QY QcQ QaQ.
+Import QY QcT QaQ.
 
 Definition message_sender_region {F}(s:state 64 F)(bs tx msg fence first:word 64):Prop:=
 exists from (regions:word 64->N->Prop),gas_cell s msg 16=Word from /\owned_query 20 regions from /\
 runtime_tables_owning s bs tx msg fence first regions.
 
-Import Qbk Qad QpZ QZ.
+Import Qbk Qad QpR QZ.
 Open Scope N_scope.
 
 Lemma message_sender_older {F}(s t:state 64 F)bs tx msg fence first h top:
@@ -1047,9 +1772,9 @@ exists sender,regions;split.
 (table_heap_after _ _ _ _ Frame) (table_heap_aligned _ _ _ _ Frame) (table_heap_span _ _ _ _ Frame) (table_block_pointer _ _ _ _ Frame)
 (table_transaction_pointer _ _ _ _ Frame)(table_memory_domain _ _ _ _ Frame)(table_byte_order _ _ _ _ Frame)(table_older_words _ _ _ _ Frame))].
 Qed.
-End QIG.
+End QIa.
 
-Module QHG.
+Module QIb.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1058,14 +1783,14 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Parameters.
-Import QNe QVe Qpx Qfy QbI Qas QdH QbZ Qap Qad QcL QG QJ Qa5 Qbh QeC Qaa Qax QaP Qai Qby QU QN QT QQ Qak Qaf Qab.
+Import QMM QWm QpB QfF QbN Qas QdK QbX Qap Qad QcN QG QJ Qa5 Qbi QeC Qaa Qay QaO Qai Qby QU QN QT QQ Qak Qaf Qab.
 Open Scope N_scope.
 
 
 
 
-Import Qd4 QKC.
-Import Qzj QAp Qhv QafX QY Qae.
+Import Qd0 QJ8.
+Import Qzr QzL Qhx Qagf QY Qae.
 Definition environment_input_recipient {F}(e:state 64 F)(bs:word 64):=
 exists tx key,has_word e(strlit "tx")tx /\gas_cell e tx 152=panSem.Word key /\
 (key=n2w 0 \/w2n sponge_frontier<=w2n key /\w2n key+20<=w2n bs).
@@ -1081,9 +1806,9 @@ exists actual;split;[exact Target|split;[exact Dest|]];destruct Range as[Zero|Ra
 destruct Safe as[Zero|Low];[now left|right;lia].
 Qed.
 
-Import QoM QfU Qcn Qaw.
-Import Qk3 QY.
-Import QIG.
+Import QoJ QfO Qco Qaw.
+Import Qk0 QY.
+Import QIa.
 Definition warmed_catalog_range {F}(start site:state 64 F) bo arr pl rows n bs c protected:=
 exists tx log buf directory floor fence e,
 reached QG.entry_call start environment_allocation e /\reached environment_allocation e invoke_message site /\heap_ptr_at e fence /\
@@ -1103,9 +1828,9 @@ Proof.
 intros (tx & log & buf & dir & floor & fence & e & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & _ & m & first & Named & _ & Cap & _) Ptr.
 unfold has_word in Named,Ptr;rewrite Ptr in Named;injection Named as <-;exact Cap.
 Qed.
-End QHG.
+End QIb.
 
-Module QbVZ.
+Module QbXq.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1115,13 +1840,13 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Q7i Qbh Qav Qk7 QZ Qa0 Qa5 QmD QFk Qh1 Qqd Qpc Qfe Qax QcI QcU.
+Import QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Q78 Qbi Qav Qlc QZ Qa0 Qa5 QmM QFG Qh5 Qqp Qpo Qfi Qay QcI QcZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 
-Import Qaa Qbh QaP Qri QrJ QHG QAp Qcn Qhv.
+Import Qaa Qbi QaO Qrw Qr0 QIb QzL Qco Qhx.
 Local Lemma positive_source_key (key:word 64):sourceBase<=w2n key ->key<>n2w 0.
 Proof. intros Low ->;vm_compute in Low;intuition congruence. Qed.
 
@@ -1163,9 +1888,9 @@ right;exists key,(heap_next top(n2w 96));split;[unfold heap_ptr_at;rewrite Go;ex
 split;[lia|split;[exact Low|split;[lia|]]];unfold gas_cell;rewrite Mo,Keep,Me;[exact(Dest Ne)|].
 rewrite frame_slot_offset by(pose proof(w2n_lt top);lia);lia.
 Qed.
-End QbVZ.
+End QbXq.
 
-Module Qxq.
+Module QxH.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1175,15 +1900,15 @@ Import panLang.
 Import panSem panProps.
 Import SourceSemantics Parameters.
 Import Ast.
-Import Qyr QaDR QtP QaQ Qbm QaS Qah Qi6 Qai Qc7 Qk3 QY QeP QJ Qaf QG Qag QQ QN QT Qab QeA Qbn Qad QaC Qae Qak QU.
-Import Q7i Qbh Qav Qk7 QZ Qa0 Qa5 QmD QFk Qh1 Qqd Qpc Qfe Qax QcI QcU.
+Import QyM QaEW Qt8 QaQ Qbm QaR Qah Qi7 Qai Qdd Qk0 QY QeW QJ Qaf QG Qag QQ QN QT Qab QeO Qbp Qad QaC Qae Qak QU.
+Import Q78 Qbi Qav Qlc QZ Qa0 Qa5 QmM QFG Qh5 Qqp Qpo Qfi Qay QcI QcZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
 
-Import Qaa Qbh QaP Qri QrJ QHG QAp Qcn Qhv.
+Import Qaa Qbi QaO Qrw Qr0 QIb QzL Qco Qhx.
 
-Import QbVZ QaZm Qa5O Qu0.
+Import QbXq Qa0t Qa65 Qvi.
 Definition invocation_warming_catalogs {F}(start:state 64 F)lower:=forall sc,
 reached QG.entry_call start invoke_message sc ->lower<=clock sc ->
 exists bo arr pl rows n bs c protected,warmed_catalog_range start sc bo arr pl rows n bs c protected.
@@ -1215,9 +1940,9 @@ assert(T:lower<=clock sc)by lia.
 destruct(Catalog sc Rc T)as(bo & arr & pl & rows & n & bs & c & prot & Cat).
 exact(invoke_open_recipient start sc e w o msg lower bo arr pl rows n bs c prot M B U P Rc T Mc Cat Entry G Route Same).
 Qed.
-End Qxq.
+End QxH.
 
-Module Qjz.
+Module Qjg.
 Import Base Classical.
 Import words.
 Import string.
@@ -1227,20 +1952,20 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
 Import finite_map.
-Import QaDR QaNh QmH Qah Qcm QaK Qag Qaq Qca Qbr1 Qbo1 Qa60 Q3v Qae1 Qagk Qn2 QaPJ Qaa QJ Qan Qaf QG QPg QdO Qazw QbdG QQ QN QT Qark Qab Qav Qak Qxx Qao Qd2 QY QCG Q5R QxA.
+Import QaEW QaEX QmU Qah Qcm QaK Qag Qaq Qca QbsW Qbp3 Qa8d Q34 QafA QagX Qoj QaQK Qaa QJ Qan Qaf QG QQa QdM QaAg QbeM QQ QN QT QarN Qab Qav Qak QxL Qao Qd2 QY QC9 Q6z QxW.
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import QaHG Qax QrF Q0O QbG QQO QPL QaDR Qd6 Qca QPg QF1 QGk QYy.
-Import QaS QeP Qai Qc7 Qa1V QaZm Qxq.
+Import QaIw Qay QrU Q1f QbK QRG QQp QaEW Qd7 Qca QQa QGu QGI QZq.
+Import QaR QeW Qai Qdd Qa25 Qa0t QxH.
 Definition depth_authorizations {F}(en:state 64 F):=forall ev msg te count,
 active_child en ev ->scratchStart<=w2n ev ->w2n ev+280<=dimword 64 ->
 gas_cell en ev 112=panSem.Word msg ->w2n msg+176<=scratchStart ->gas_cell en msg 8=panSem.Word te ->
 gas_cell en te 152=panSem.Word count ->count<>n2w 0 ->forall entry,
 reached depth_prepare en deleg_body entry ->depth_recipient_words en msg /\authorization_source_rows entry.
-End Qjz.
+End Qjg.
 
-Module Qdia.
+Module Qdku.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1251,7 +1976,7 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import Parameters.
-Import QZ Qk9 Qcj QyW Qlv Qcm Qah Qaq Qkx QcM QJ Qaf QN QT Qg9 Qqy Qa9 QbG QlP QlM QqF Qbo Qan.
+Import QZ Qlh Qcj Qzk Qlw Qcm Qah Qaq QkI QcO QJ Qaf QN QT Qhk QqF Qa7 QbK QlW QlQ QqN Qbo Qan.
 
 Open Scope N_scope.
 
@@ -1337,12 +2062,12 @@ unfold lookup_code in Lookup;rewrite Code in Lookup.
 destruct(FLOOKUP guest_table f)as[[ps[p result_shape]]|]eqn:D;[|discriminate Lookup].
 destruct(_&&_)%bool in Lookup;[injection Lookup as <- _ _|discriminate Lookup].
 pose proof(proj1(forallb_forall _ _)precompile_handle_table_buf _
-(QlP.guest_table_in _ _ D))as Checked.
+(QlW.guest_table_in _ _ D))as Checked.
 cbn[fst snd]in Checked;rewrite Reach in Checked.
 unfold params;rewrite D;exact Checked.
 Qed.
 
-Import Qww Q2J.
+Import QwO Q20.
 Theorem precompile_handle_store_buf {F}
 (caller u:state 64 F) f args body ls rt e value offset dst v ev off:
 code caller=guest_table ->portable_precompile f=true ->
@@ -1382,9 +2107,9 @@ apply outside_misses; rewrite !frame_slot_offset by
 - change (dimword 64) with 18446744073709551616; lia.
 - lia.
 Qed.
-End Qdia.
+End Qdku.
 
-Module QGY.
+Module QFJ.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -1395,13 +2120,13 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import Parameters.
-Import QK5 QyW Qlv Qcm Qah Qaq Qkx QcM QJ Qaf QN QT Qg9 Qqy Qa9 QbG QlP QlM QqF Qbo Qan.
+Import QLG Qzk Qlw Qcm Qah Qaq QkI QcO QJ Qaf QN QT Qhk QqF Qa7 QbK QlW QlQ QqN Qbo Qan.
 
 Open Scope N_scope.
 
-Import Qb1G Qww QZ.
+Import Qb3c QwO QZ.
  
-Import QEy Qdia.
+Import QEZ Qdku.
 
  
 Definition precompile_observed_cell_bf (ev a:word 64) :=
@@ -1462,9 +2187,9 @@ pose proof(Bytes b entry e e0 s dst At Address);lia.
 - destruct r as[[| | | |ret|tag payload|event]|];first[exact Flow|exact Logic.I].
 Qed.
 
-Import QqF QxU QsC QbPI QjT QeL QeJ Qff Qaq Qbo QbG Qki SiteEm QJ QN QT.
+Import QqN Qya QsJ QbQ5 QjZ QeM QeT Qfc Qaq Qbo QbK Qkq SiteEm QJ QN QT.
 
-Import QzY.
+Import QAo.
 Local Example buffer_read_quiet:evm_quiet_fn(strlit "buffer_read")=true.
 Proof. vm_compute;reflexivity. Qed.
 
@@ -1507,10 +2232,10 @@ all:intro Eq;apply(f_equal w2n)in Eq;unfold a in Eq;rewrite !frame_address in Eq
 by (destruct Record as(_ & Room & _);unfold scratchEnd in Room;
 change(dimword 64)with 18446744073709551616;lia);lia.
 Qed.
-End QGY.
+End QFJ.
 
-Module Q5B.
-Import QEy.
+Module Q6i.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1521,20 +2246,20 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QiV Qq3 QTQ QsC Qg9 Qvs QBg Qlv QmS Qww QzY QAI QqF Qaq QG QJ Qan Qaf QN QT QQ.
+Import QiS Qrk QUJ QsJ Qhk QvK QBy Qlw QmX QwO QAo QAV QqN Qaq QG QJ Qan Qaf QN QT QQ.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import Q3s QGY.
+Import Q3Z QFJ.
 Local Example batch1_call_check_bf:
 forallb(fun r=>checked_activation_calls isW1
-(QiV.bodyof r)(rootS r)standard_precompile_helper)closed=true.
+(QiS.bodyof r)(rootS r)standard_precompile_helper)closed=true.
 Proof. vm_compute;reflexivity. Qed.
 
 Local Example batch4_call_check_bf:
 checked_activation_calls isW3
-(QiV.bodyof b2R)b2S standard_precompile_helper=true.
+(QiS.bodyof b2R)b2S standard_precompile_helper=true.
 Proof. vm_compute;reflexivity. Qed.
 
 Local Lemma batch1_portable_bf r:In r closed ->portable_precompile r=true.
@@ -1552,29 +2277,29 @@ Theorem initialized_batch1_whole_frame_observed_bf input ctxt initial k site cal
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 In r closed ->calls_here site r args ->
-QJ.entry_call caller r args(QiV.bodyof r)ls rt ->
+QJ.entry_call caller r args(QiS.bodyof r)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
-invocation_cell_post a caller(QiV.bodyof r)ls.
+invocation_cell_post a caller(QiS.bodyof r)ls.
 Proof.
 intros Decls Visit Batch Here Entry Active Record Above Outside.
 pose proof(batch1_portable_bf r Batch)as Name.
 set(en:=set_locals ls(dec_clock caller)).
 destruct(initialized_precompile_entry_layout input ctxt initial k site caller r args
-(QiV.bodyof r)ls rt Decls Visit Name Here Entry)
+(QiS.bodyof r)ls rt Decls Visit Name Here Entry)
 as(Map & _ & _ & _ & Heap).
 assert(Code:code caller=guest_table)by exact(proj1 Map).
 refine(portable_precompile_observed_cell_bf isW1 caller r args _ ls rt ev a Code Name Entry Active
 Record Above Outside _ _ _).
-- exact(act_store isW1 wreq1 spT _ [] scratchStart (QiV.bodyof r)en [] []
+- exact(act_store isW1 wreq1 spT _ [] scratchStart (QiS.bodyof r)en [] []
 (proj1 Map)scratch_word_bf(N.le_refl _)Heap(closed_chk r Batch)
 (okG0 r scratchStart en)(okH0 _ _)(sok0 _)(closed_fall r Batch)).
 - exact(closed_byte r scratchStart en Batch (proj1 Map)scratch_word_bf(N.le_refl _)Heap).
 - intros b be p s f actual bd als art At Called Summary Enter.
 pose proof(act_reached isW1 _ _ _ _ _ _ At)as AtSite.
 pose proof(path_code _ _ (proj1 Map) _ _ AtSite)as Cs.
-pose proof(activation_calls_sound isW1 (QiV.bodyof r)en
+pose proof(activation_calls_sound isW1 (QiS.bodyof r)en
 (rootS r)standard_precompile_helper b be p s f actual (proj1 Map)
 (proj1(forallb_forall _ _)batch1_call_check_bf r Batch)At Called Summary)as Standard.
 pose proof(portable_precompile_keeps_active caller r args _ ls rt ev Code Name Entry Active _ _ AtSite)
@@ -1592,29 +2317,29 @@ Theorem initialized_batch4_whole_frame_observed_bf input ctxt initial k site cal
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 calls_here site b2R args ->
-QJ.entry_call caller b2R args(QiV.bodyof b2R)ls rt ->
+QJ.entry_call caller b2R args(QiS.bodyof b2R)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
-invocation_cell_post a caller(QiV.bodyof b2R)ls.
+invocation_cell_post a caller(QiS.bodyof b2R)ls.
 Proof.
 intros Decls Visit Here Entry Active Record Above Outside.
 assert(Name:portable_precompile b2R=true)by(vm_compute;reflexivity).
 set(en:=set_locals ls(dec_clock caller)).
 destruct(initialized_precompile_entry_layout input ctxt initial k site caller b2R args
-(QiV.bodyof b2R)ls rt Decls Visit Name Here Entry)
+(QiS.bodyof b2R)ls rt Decls Visit Name Here Entry)
 as(Map & Room & _ & _ & Heap).
 assert(Code:code caller=guest_table)by exact(proj1 Map).
 refine(portable_precompile_observed_cell_bf isW3 caller b2R args _ ls rt ev a Code Name Entry
 Active Record Above Outside _ _ _).
-- exact(actI_store isW3 wreq3 b2sp inB statT b2isp scratchStart(QiV.bodyof b2R)en
+- exact(actI_store isW3 wreq3 b2sp inB statT b2isp scratchStart(QiS.bodyof b2R)en
 [] [] (proj1 Map)scratch_word_bf(N.le_refl _)Heap(proj1 b2_ok)
 (b4_HG scratchStart en (proj1 Map)Room)(okH4 _ _)(sok4 _)b4_fall).
 - exact(closed4_byte scratchStart en (proj1 Map)scratch_word_bf(N.le_refl _)Heap Room).
 - intros b be p s f actual bd als art At Called Summary Enter.
 pose proof(act_reached isW3 _ _ _ _ _ _ At)as AtSite.
 pose proof(path_code _ _ (proj1 Map) _ _ AtSite)as Cs.
-pose proof(activation_calls_sound isW3 (QiV.bodyof b2R)en
+pose proof(activation_calls_sound isW3 (QiS.bodyof b2R)en
 b2S standard_precompile_helper b be p s f actual (proj1 Map)
 batch4_call_check_bf At Called Summary)as Standard.
 pose proof(portable_precompile_keeps_active caller b2R args _ ls rt ev Code Name Entry Active _ _ AtSite)
@@ -1632,10 +2357,10 @@ rewrite NotSHA,NotRMD in Need.
 exact(standard_helper_observed_cell_bf s f actual bd als art ev a rs
 Cs Standard Enter Current Record Above Outside Need Fits).
 Qed.
-End Q5B.
+End Q6i.
 
-Module Q5S.
-Import QEy.
+Module Q6A.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1646,12 +2371,12 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QtU QiV QsC Qg9 QBg Qlv QmS Qww QzY QAI QqF Qaq QbCh Qqy Qdb Qay Qaa QeJ QeL QG QJ Qan Qaf QN QT QQ QaG Qkx QbG Qki SiteEm.
+Import Qud QiS QsJ Qhk QBy Qlw QmX QwO QAo QAV QqN Qaq QbDy QqF Qc8 Qax Qaa QeT QeM QG QJ Qan Qaf QN QT QQ QaG QkI QbK Qkq SiteEm.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import Q3t QGY Q5B.
+Import Q30 QFJ Q6i.
 Local Definition division_callers_bf f:=memb f(strlit "divmnu"::dvC).
 Local Definition byte_store_bf (p:prog 64):bool:=match p with StoreByte _ _=>true|_=>false end.
 Local Example division_without_bytes_bf:
@@ -1661,7 +2386,7 @@ Proof. vm_compute;reflexivity. Qed.
 Local Definition signature_helper_bf f:=standard_precompile_helper f ||
 bool_decide(f=strlit "divmnu") || bool_decide(f=strlit "keccak256").
 Local Example signature_helpers_checked_bf:
-forallb(fun r=>checked_activation_calls isW1 (QiV.bodyof r)(rootS r)
+forallb(fun r=>checked_activation_calls isW1 (QiS.bodyof r)(rootS r)
 signature_helper_bf)closed2=true.
 Proof. vm_compute;reflexivity. Qed.
 
@@ -1677,29 +2402,29 @@ Theorem initialized_batch2_whole_frame_observed_bf input ctxt initial k site cal
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 In r closed2 ->calls_here site r args ->
-QJ.entry_call caller r args(QiV.bodyof r)ls rt ->
+QJ.entry_call caller r args(QiS.bodyof r)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
-invocation_cell_post a caller(QiV.bodyof r)ls.
+invocation_cell_post a caller(QiS.bodyof r)ls.
 Proof.
 intros Decls Visit Batch Here Entry Active Record Above Outside.
 pose proof(batch2_portable_bf r Batch)as Name.
 set(en:=set_locals ls(dec_clock caller)).
 destruct(initialized_precompile_entry_layout input ctxt initial k site caller r args
-(QiV.bodyof r)ls rt Decls Visit Name Here Entry)
+(QiS.bodyof r)ls rt Decls Visit Name Here Entry)
 as(Map & Room & _ & _ & Heap).
 assert(Code:code caller=guest_table)by exact(proj1 Map).
 refine(portable_precompile_observed_cell_bf isW1 caller r args _ ls rt ev a Code Name Entry Active
 Record Above Outside _ _ _).
-- exact(act_store isW1 wreq1 spT _ statT scratchStart (QiV.bodyof r)en [] []
+- exact(act_store isW1 wreq1 spT _ statT scratchStart (QiS.bodyof r)en [] []
 (proj1 Map)scratch_word_bf(N.le_refl _)Heap(c2_chk r Batch)
 (c2_HG r scratchStart en Batch (proj1 Map)Room)(okH2 _ _)(sok2 _)(c2_fall r Batch)).
 - exact(closed2_byte r scratchStart en Batch (proj1 Map)scratch_word_bf(N.le_refl _)Heap Room).
 - intros b be p s f actual bd als art At Called Summary Enter.
 pose proof(act_reached isW1 _ _ _ _ _ _ At)as AtSite.
 pose proof(path_code _ _ (proj1 Map) _ _ AtSite)as Cs.
-pose proof(activation_calls_sound isW1 (QiV.bodyof r)en (rootS r)
+pose proof(activation_calls_sound isW1 (QiS.bodyof r)en (rootS r)
 signature_helper_bf b be p s f actual (proj1 Map)
 (proj1(forallb_forall _ _)signature_helpers_checked_bf r Batch)At Called Summary)as Checked.
 unfold signature_helper_bf in Checked;repeat rewrite orb_true_iff in Checked.
@@ -1715,7 +2440,7 @@ apply(invocation_cell_from_stores s _ actual bd als art a Cs Enter).
 split.
 * intros de dv u dst v AtWrite Address Value.
 destruct(ev_offset de)as[offset|]eqn:Place.
--- assert(Descendant:reached(QiV.bodyof r)en(Store de dv)u).
+-- assert(Descendant:reached(QiS.bodyof r)en(Store de dv)u).
 { eapply reached_trans;[|exact AtWrite].
 eapply reached_child;[exact AtSite|exact(call_child p s _ actual bd als art Called Enter)]. }
 exact(precompile_observed_store_bf caller u r args _ ls rt de dv offset dst v ev a
@@ -1741,10 +2466,10 @@ exact(initialized_signature_keccak_keeps_assertion input ctxt initial k site cal
 Decls Visit Batch Here Entry b be p s actual bd als art ret t At Called Enter Run
 (word_points_to a(memory s a))Fits Own).
 Qed.
-End Q5S.
+End Q6A.
 
-Module Q59.
-Import QEy.
+Module Q6V.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1755,12 +2480,12 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qq3 QiV QsC Qg9 QBg Qlv QmS ShaEffect RmdEffect Qs8 Qtp QBB QeJ QeL Qww QyW QzY QAI QqF Qaq Qkx QG QJ Qan Qaf QN QT QQ Qae Qad Qki SiteEm.
+Import Qrk QiS QsJ Qhk QBy Qlw QmX ShaEffect RmdEffect Qts QtH QBR QeT QeM QwO Qzk QAo QAV QqN Qaq QkI QG QJ Qan Qaf QN QT QQ Qae Qad Qkq SiteEm.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import Q3r QGY Q5B Q5S.
+Import Q3Y QFJ Q6i Q6A.
 Local Definition omitted3_bf := map strlit["divmnu";"keccak256"].
 Local Example known_helpers_checked_bf:
 forallb(fun f=>standard_precompile_helper f || memb f omitted3_bf)g1W=true.
@@ -1768,7 +2493,7 @@ Proof. vm_compute;reflexivity. Qed.
 
 Local Example batch3_omits_bf:
 forallb(fun r=>forallb(fun f=>checked_activation_arguments isW3
-(QiV.bodyof r)(rootS3 r) f (fun _=>false))omitted3_bf)closed3=true.
+(QiS.bodyof r)(rootS3 r) f (fun _=>false))omitted3_bf)closed3=true.
 Proof. vm_compute;reflexivity. Qed.
 Local Strategy opaque [rootS3].
 Local Opaque guest_table.
@@ -1793,23 +2518,23 @@ Theorem initialized_batch3_whole_frame_observed_bf input ctxt initial k site cal
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 In r closed3 ->calls_here site r args ->
-QJ.entry_call caller r args(QiV.bodyof r)ls rt ->
+QJ.entry_call caller r args(QiS.bodyof r)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
-invocation_cell_post a caller(QiV.bodyof r)ls.
+invocation_cell_post a caller(QiS.bodyof r)ls.
 Proof.
 intros Decls Visit Batch Here Entry Active Record Above Outside.
 pose proof(batch3_portable_bf r Batch)as Name.
 set(en:=set_locals ls(dec_clock caller)).
 destruct(initialized_precompile_entry_layout input ctxt initial k site caller r args
-(QiV.bodyof r)ls rt Decls Visit Name Here Entry)
+(QiS.bodyof r)ls rt Decls Visit Name Here Entry)
 as(Map & Room & Sha & Rmd & Heap).
 assert(Code:code caller=guest_table)by exact(proj1 Map).
 refine(portable_precompile_observed_cell_bf isW3 caller r args _ ls rt ev a Code Name Entry Active
 Record Above Outside _ _ _).
 - intros b be de dv s dst v At Raw Address Value.
-exact(act_store isW3 wreq3 spT3 _ statT scratchStart (QiV.bodyof r)en [] []
+exact(act_store isW3 wreq3 spT3 _ statT scratchStart (QiS.bodyof r)en [] []
 (proj1 Map)scratch_word_bf(N.le_refl _)Heap(c3_chk r Batch)
 (c3_HG r scratchStart en Batch (proj1 Map)Room)(okH3 _ _)(sok3 _)
 (c3_fall r Batch)b be de dv s dst v At Raw Address Value).
@@ -1843,14 +2568,14 @@ exact(closed3_ripemd160_effect r scratchStart en Batch (proj1 Map)scratch_word_b
 (N.le_refl _)Heap Room Rmd b be p s actual bd als art ret t At Called Enter Run a Above).
 + exfalso.
 pose proof(proj1(forallb_forall _ _)batch3_omits_bf r Batch)as Check.
-exact(Bool.diff_false_true(activation_arguments_sound isW3 (QiV.bodyof r)en
+exact(Bool.diff_false_true(activation_arguments_sound isW3 (QiS.bodyof r)en
 (rootS3 r) f (fun _=>false)b be p s actual (proj1 Map)
 (proj1(forallb_forall _ _)Check f Omitted)At Called)).
 Qed.
-End Q59.
+End Q6V.
 
-Module Q6k.
-Import QEy.
+Module Q7f.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -1862,17 +2587,17 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Q0y QiV Qq3 QsC Qg9 QwR Qb11 Qlv Qww QyW QzY QAI QjT QqF Qaq QG QJ Qan Qaf QN QT Qaa QQ Qki SiteEm.
+Import Q1c QiS Qrk QsJ Qhk Qw6 Qb3x Qlw QwO Qzk QAo QAV QjZ QqN Qaq QG QJ Qan Qaf QN QT Qaa QQ Qkq SiteEm.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import Q3f QGY Q5B Q5S Q59.
+Import Q3K QFJ Q6i Q6A Q6V.
 Local Definition pairing_helper_bf f:=standard_precompile_helper f ||
 bool_decide(f=strlit "bn254_init") || bool_decide(f=strlit "fq12_inv").
 Local Example pairing_helpers_checked_bf:
 forallb(fun r=>checked_activation_calls isWB
-(QiV.bodyof r)nSB pairing_helper_bf)closed5=true.
+(QiS.bodyof r)nSB pairing_helper_bf)closed5=true.
 Proof. vm_compute;reflexivity. Qed.
 
 Local Lemma batch5_portable_bf r:In r closed5 ->portable_precompile r=true.
@@ -1906,14 +2631,14 @@ Theorem initialized_batch5_whole_frame_observed_bf input ctxt initial k site cal
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 In r closed5 ->calls_here site r args ->
-QJ.entry_call caller r args(QiV.bodyof r)ls rt ->
+QJ.entry_call caller r args(QiS.bodyof r)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
 let en:=set_locals ls(dec_clock caller)in
-(forall p s actual body als art,reached(QiV.bodyof r)en p s ->
+(forall p s actual body als art,reached(QiS.bodyof r)en p s ->
 calls_here p(strlit "fq12_inv")actual ->inverse_summary_bf s actual body als art a) ->
-invocation_cell_post a caller(QiV.bodyof r)ls.
+invocation_cell_post a caller(QiS.bodyof r)ls.
 Proof.
 intros Decls Visit Batch Here Entry Active Record Above Outside en Inverse.
 pose proof(batch5_portable_bf r Batch)as Name.
@@ -1922,18 +2647,18 @@ assert(Mark:portable_precompile_call site=true).
 destruct(initialized_batch5_layout input ctxt initial k site caller r args ls rt
 Decls Visit Batch Here Entry)as(Map & Heap & Statics).
 assert(Code:code caller=guest_table)by exact(proj1 Map).
-assert(Room:forall p s,reached(QiV.bodyof r)en p s ->okG scratchStart statB s)
+assert(Room:forall p s,reached(QiS.bodyof r)en p s ->okG scratchStart statB s)
 by(intros p s At;exact(proj2(Statics p s At))).
 refine(portable_precompile_observed_cell_bf isWB caller r args _ ls rt ev a Code Name Entry Active
 Record Above Outside _ _ _).
 - exact(actA_store isWB wreqB nalts (fun g=>memb g nSB) statB scratchStart
-(QiV.bodyof r)en [] [] (proj1 Map)scratch_word_bf(N.le_refl _)Heap
+(QiS.bodyof r)en [] [] (proj1 Map)scratch_word_bf(N.le_refl _)Heap
 (b5_root r Batch)Room(okH5 _ _)(sok5 _)(b5_fall)).
 - exact(closed5_byte r scratchStart en Batch (proj1 Map)scratch_word_bf(N.le_refl _)Heap Room).
 - intros b be p s f actual bd als art At Called Summary Enter.
 pose proof(act_reached isWB _ _ _ _ _ _ At)as AtSite.
 pose proof(path_code _ _ (proj1 Map) _ _ AtSite)as Cs.
-pose proof(activation_calls_sound isWB (QiV.bodyof r)en nSB
+pose proof(activation_calls_sound isWB (QiS.bodyof r)en nSB
 pairing_helper_bf b be p s f actual (proj1 Map)
 (proj1(forallb_forall _ _)pairing_helpers_checked_bf r Batch)At Called Summary)as Checked.
 unfold pairing_helper_bf in Checked;repeat rewrite orb_true_iff in Checked.
@@ -1977,10 +2702,10 @@ as(addr & _ & Address & _).
 exists dst,src,addr;split;[reflexivity|split;[exact Address|]].
 exact(Fits(csub ie dst)384 addr(or_introl eq_refl)(Same _ _ Address)).
 Qed.
-End Q6k.
+End Q7f.
 
-Module Q6y.
-Import QEy.
+Module Q7r.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -1994,16 +2719,16 @@ Import panSem panProps.
 Import ZArith.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Quv Qyf QiV Qq3 Qg9 Qxh LinRel Qww QyW QzY QAI QjT QqF Qaq QxU QeL QeJ Qm7 QBg QrI Qu5 QJ Qan Qaf QN QT QG QQ Qki SiteEm Qlv QU QmS.
+Import QuE Qyx QiS Qrk Qhk Qxx LinRel QwO Qzk QAo QAV QjZ QqN Qaq Qya QeM QeT Qnd QBy QrX Qvj QJ Qan Qaf QN QT QG QQ Qkq SiteEm Qlw QU QmX.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import Qr3 QGY Q5B Q5S Q59 Q6k.
+Import Qsm QFJ Q6i Q6A Q6V Q7f.
 Local Definition modular_helpers_bf f:=heap_helper f ||
 memb f(map strlit["charge_gas";"buffer_read";"memcpy";"memzero";"bn_divmnu"]).
 Local Example modular_helpers_checked_bf:
-checked_activation_calls isWR (QiV.bodyof mR)rS modular_helpers_bf=true.
+checked_activation_calls isWR (QiS.bodyof mR)rS modular_helpers_bf=true.
 Proof. vm_compute;reflexivity. Qed.
 
 Local Example modular_portable_bf:portable_precompile mR=true.
@@ -2198,12 +2923,12 @@ Theorem initialized_modexp_batch7_frame_observed_bf input ctxt initial k site ca
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial)site caller ->
 calls_here site mR args ->
-QJ.entry_call caller mR args(QiV.bodyof mR)ls rt ->
+QJ.entry_call caller mR args(QiS.bodyof mR)ls rt ->
 FLOOKUP(globals caller)(strlit "ev")=Some(ValWord ev) ->
 frame_record ev ->scratchStart<=w2n a ->
 precompile_observed_cell_bf ev a ->
 @modular_division_memory_frame_bf HostMemory.HostMemory a ->
-invocation_cell_post a caller(QiV.bodyof mR)ls.
+invocation_cell_post a caller(QiS.bodyof mR)ls.
 Proof.
 intros Decls Visit Here Entry Active Record Above Outside Division.
 set(en:=set_locals ls(dec_clock caller)).
@@ -2214,14 +2939,14 @@ assert(Hd:scratchStart<dimword 64)by(pose proof scratch_word_bf;lia).
 refine(portable_precompile_observed_cell_bf isWR caller mR args _ ls rt ev a Code modular_portable_bf Entry Active
 Record Above Outside _ _ _).
 - exact(actR_store isWR ralts (fun g=>memb g rS) statT retsR prelR prrR rrelR scratchStart
-(QiV.bodyof mR)en [] [] ([],[]) Code Hd(N.le_refl _)Alloc(proj1 b7_ok)
+(QiS.bodyof mR)en [] [] ([],[]) Code Hd(N.le_refl _)Alloc(proj1 b7_ok)
 (b7_HG scratchStart en Code Statics)(okH7 _ _)(okR_nil _ _)(sok7 _)(b7_fall)
 retsR_sound rrelR_sound).
 - exact(closed7_byte scratchStart en Code Hd(N.le_refl _)Alloc Statics).
 - intros b be p s f actual bd als art At Called Summary Enter.
 pose proof(act_reached isWR _ _ _ _ _ _ At)as AtSite.
 pose proof(path_code _ en Code _ _ AtSite)as Cs.
-pose proof(activation_calls_sound isWR (QiV.bodyof mR)en rS
+pose proof(activation_calls_sound isWR (QiS.bodyof mR)en rS
 modular_helpers_bf b be p s f actual Code modular_helpers_checked_bf At Called Summary)as Checked.
 pose proof Enter as(vs & Operands & Lookup & Tick).
 destruct(closed7_wcall scratchStart en Code Hd(N.le_refl _)Alloc Statics
@@ -2248,10 +2973,10 @@ b be p s actual q r u m v n un vn At Called Operands)
 as(mw & nw & -> & -> & Order & Pos & Limit & Q & R & Un & Vn).
 exists q,r,u,mw,v,nw,un,vn;auto 8.
 Qed.
-End Q6y.
+End Q7r.
 
-Module QL8.
-Import QEy.
+Module QKM.
+Import QEZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2262,12 +2987,12 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qcm Qah Qaq QG QJ Qan Qaf QN QT Qaa Qg9 Qdb QaG Qa4 Qki SiteEm.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qcm Qah Qaq QG QJ Qan Qaf QN QT Qaa Qhk Qc8 QaG Qa4 Qkq SiteEm.
 
 Open Scope N_scope.
 Local Opaque evaluate.
 
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
 Local Definition dispatch_cases_bf:=closed++closed2++closed3++[b2R]++
 closed5++[strlit "pre_modexp"].
 Local Example portable_cases_checked_bf:
@@ -2323,7 +3048,7 @@ assert(Current:FLOOKUP(globals s)(strlit "ev")=Some(ValWord ev)).
 { rewrite(proj2(reached_keeps_key _ _ (proj1 active_writer_table) precompile_dispatch en
 p s Code Preserve At));exact Active. }
 pose proof(path_code precompile_dispatch en Code p s At)as Cs.
-pose proof(Qdb.entry_body s f actual bd als art Cs Enter)as ->.
+pose proof(Qc8.entry_body s f actual bd als art Cs Enter)as ->.
 destruct(portable_cases_bf f Name)as[B1|[B2|[B3|[B4|[B5|Exp]]]]].
 - exact(initialized_batch1_whole_frame_observed_bf input ctxt initial k p s f actual als art ev a
 Decls Actual B1 Called Enter Current Record Above Outside).
@@ -2348,11 +3073,11 @@ Qed.
 
 
 
-Import Qyc QZ.
+Import Qxd QZ.
  
-End QL8.
+End QKM.
 
-Module Q6z.
+Module Q7s.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2362,13 +3087,13 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qao QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
+Import Qao QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Definition dispatch_cell_callee f:=index_allow f ||bool_decide(f=strlit "run_precompile").
 Example dispatch_cell_checked:invariant_check(read_only index_allow)dispatch_cell_callee prologue_dispatch=true.
 Proof. vm_compute;reflexivity. Qed.
-Import QEy QGY QL8.
+Import QEZ QFJ QKM.
 Theorem initialized_prologue_dispatch_observed_bf input ctxt initial k mid ev a r last:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial) prologue_dispatch mid ->
@@ -2405,9 +3130,9 @@ rewrite(run_keeps_key _ _ (proj1 active_writer_table) (_,set_locals ls(dec_clock
 exact(proj2 H). }
 exact(proj2(Keep mid r last (reached_root _ _)(conj Active eq_refl)Run Flow)).
 Qed.
-End Q6z.
+End Q7s.
 
-Module QMm.
+Module QK6.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2417,12 +3142,12 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qaj QqP QY Q1C.
+Import Qaj Qqj QY Q16.
 Local Opaque guestAst.
-Import QEy QGY Q6z.
+Import QEZ QFJ Q7s.
 Theorem initialized_quiet_prologue_observed_bf input ctxt initial k en ev msg a r t:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some initial ->
 reached QG.entry_call (set_clock k initial) prologue en ->
@@ -2452,15 +3177,15 @@ rewrite(initialized_prologue_dispatch_observed_bf input ctxt initial k mid ev a 
 - now rewrite(f_equal fst Same:memory mid=memory en).
 - destruct r;exact Flow || contradiction.
 Qed.
-End QMm.
+End QK6.
 
-Module QH9.
+Module QIo.
 Import Base Classical.
 Import words.
 Import string.
 Import mlstring.
 Import panSem.
-Import QH1 QE1 Qxu QMU Qfr Qec Qaj Qbf Qc5 QaU QbM QbO QMB QiE QU QT QN.
+Import QIs QFk QxO QNP Qfm Qec Qaj Qbf QcY QaT QbF QbO QMu QiD QU QT QN.
 Open Scope N_scope.
 Definition residual_byte_test x:=negb(x=?86) && negb(x=?87) &&
 negb(existsb(N.eqb x)buffer_or_arithmetic_bytes) && negb(x=?81).
@@ -2501,9 +3226,9 @@ change(eval(frame_call_state(before_selection s)pc)frame_opcode_fetch=Some(ValWo
 now rewrite E in Fetch. }
 apply N.eqb_neq in J,Ji,L;unfold residual_byte_test;now rewrite J,Ji,A,L.
 Qed.
-End QH9.
+End QIo.
 
-Module QOe.
+Module QMD.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -2515,50 +3240,50 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qcm Qah Qaq QG QJ Qan Qaf QN QT Qaa Qg9 Qdb QaG Qa4 Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc QZ.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK QkC.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qcm Qah Qaq QG QJ Qan Qaf QN QT Qaa Qhk Qc8 QaG Qa4 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd QZ.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr Qj2.
 
-Import QFy QuN.
+Import QF6 Qua.
 
 Open Scope N_scope.
 
@@ -2569,7 +3294,7 @@ unpaired_releases_from QG.entry_call start(lower+1) ->saved_pair_words QG.entry_
 (forall s t ev,reached QG.entry_call start preparation s ->active_child s ev ->lower<=clock t ->
 evaluate(preparation,s)=(None,t) ->operand_fields_preserved s t ev) ->
 (forall s t ev,reached QG.entry_call start process_launch_tail s ->active_child s ev ->lower+1<=clock t ->
-evaluate(Qco.start_call,s)=(None,t) ->operand_fields_preserved s t ev) ->
+evaluate(Qcn.start_call,s)=(None,t) ->operand_fields_preserved s t ev) ->
 forall head,reached QG.entry_call start driver head ->lower+1<=clock head ->root_operand_placement head.
 Proof.
 intros D start U P Prep Begin head At Time ev rec E Cur.
@@ -2587,8 +3312,8 @@ assert(KeysX:forall key,key=strlit "ev" \/key=strlit "cur_cont" ->FLOOKUP(global
 { intros key K;rewrite G,(f_equal snd Eq:globals z=globals post);auto. }
 assert(Head:forall key,key=strlit "ev" \/key=strlit "cur_cont" ->FLOOKUP(globals head)key=FLOOKUP(globals x)key).
 { intros key [->| ->];rewrite(f_equal snd End:globals head=globals y).
-- exact(run_keeps_key _ _ (proj1 active_writer_table)(Qco.start_call,x)(path_code _ _ (proj1 M) _ _ Xt) eq_refl _ _ Call).
-- exact(run_keeps_key _ _ (proj2 active_writer_table)(Qco.start_call,x)(path_code _ _ (proj1 M) _ _ Xt) eq_refl _ _ Call). }
+- exact(run_keeps_key _ _ (proj1 active_writer_table)(Qcn.start_call,x)(path_code _ _ (proj1 M) _ _ Xt) eq_refl _ _ Call).
+- exact(run_keeps_key _ _ (proj2 active_writer_table)(Qcn.start_call,x)(path_code _ _ (proj1 M) _ _ Xt) eq_refl _ _ Call). }
 unfold active_child in E,Ev;rewrite Head,KeysX,Ev in E by auto;injection E as <-.
 rewrite Head,KeysX,R in Cur by auto;injection Cur as <-.
 assert(Cz:FLOOKUP(globals z)(strlit "cur_cont")=Some(ValWord r))by(rewrite(f_equal snd Eq:globals z=globals post),Keys by auto;exact R).
@@ -2617,12 +3342,12 @@ Qed.
 
 
 
-Import QRV QhK Qct QsG QXo QgK Qmz QLd QfH.
+Import QSK QhA Qcq Qsp QYx QgD Qmn QJZ QfD.
 
  
-End QOe.
+End QMD.
 
-Module Qy3.
+Module Qzo.
 Import Base Classical.
 Import words.
 Import string.
@@ -2633,15 +3358,15 @@ Import ffi.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QBy QxB QjI QAJ QQO QUp QaaB Qaam QeS Qwi Qaan QAz Qqi QkF Q9T QlN Qoo Qow QG QoZ QoB QyO QgS Qb1 Qdk Qav Qak QQ QT QN QJ.
+Import QCi QzC Qu2 QnS QeP QoS QxL QBJ QwE Qjy Qzh QRG QVn Qabf Qaa0 QeB Qv7 Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc QG Qpc Qoq Qyw QgO Qb0 Qdg Qav Qak QQ QT QN QJ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst baselineSubmission with_budget.
 Import Relations.Relation_Operators.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
 Definition continuing_capacity_step {F}(x y:state 64 F):=
 enters_loop frame_guard x=true /\ evaluate(frame_iteration,dec_clock x)=(None,y).
 Definition capacity_crossing {F}(start target:state 64 F):=
-exists head before after,reached QG.entry_call start driver head /\Qb3.driver_prefix head before /\
+exists head before after,reached QG.entry_call start driver head /\Qb1.driver_prefix head before /\
 continuing_capacity_step before after /\enters_loop frame_guard after=true /\
 31<=active_capacity before /\active_capacity after<31 /\
 clos_refl_trans _ continuing_capacity_step after target.
@@ -2660,9 +3385,9 @@ evaluate(frame_iteration,dec_clock s)=(None,t) ->driver_active t ->event_step(de
 unpriced_spill_case e ->gas_potential s n ->2^64<=n<=credit ->aligned_store_event s t ->
 (exists ev,active_child s ev /\w2n(load_table(memory s)ev 64)=18446744073709551615) ->
 store_extends_current_memory s b ->capacity_crossing start s ->exists m,gas_potential t m /\m<n.
-End Qy3.
+End Qzo.
 
-Module Q7k.
+Module Q8a.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2670,7 +3395,7 @@ Import string.
 Import mlstring.
 Import panLang.
 Import panSem panProps.
-Import QbfB QaQ Qai1 Qhr Qe9 Qcr QhK QSx QJ Qan Qaf QG Qe0 Qaw Qa3 QaR QaJ QU QaD QY.
+Import QbgC QaQ Qajs Qha Qfd Qcs QhA QSX QJ Qan Qaf QG Qfa Qaw Qa3 QaS QaJ QU QaD QY.
 Open Scope N_scope.
 
 Definition preparation_setter_rows {F}(start:state 64 F):=forall en site s xs b ls rt,
@@ -2699,9 +3424,9 @@ exists tx,tx_rows,(Build_record_table 40 52 56 8);split;[right;left;auto|split;[
 destruct(catalog_slot_row call bs tx msg fence first owns tab Tables Slot)as(top & r & Ptr & Fit & Id & Ready & _).
 exists top,r;auto.
 Qed.
-End Q7k.
+End Q8a.
 
-Module QaaC.
+Module Qabg.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2710,11 +3435,11 @@ Import mlstring.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qeq QPL QRV QPg QhK Qaq Qwi QG QQ QT QN QJ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai QaS Qd2 QbG Qag Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import Qab QZ QdO Q3v QQO.
+Import Qet QQp QSK QQa QhA Qaq Qv7 QG QQ QT QN QJ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai QaR Qd2 QbK Qag Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import Qab QZ QdM Q34 QRG.
 Open Scope N_scope.
-Import QAJ Q3v.
-Import Q4D QbV QKw QaK Qv5 Qyr Qeq QaHG Qax Qaz Qaq QaNh QhF QbL Qca QoS Qc7.
+Import Qzh Q34.
+Import Q5b QbW QK3 QaK Qwo QyM Qet QaIw Qay Qaz Qaq QaEX QhK QbM Qca Qos Qdd.
 Example opening_arena_check:arena_check(add_arena_routine opening_routines(strlit "frame_new"))frame_open_body=true.
 Proof. vm_compute;reflexivity. Qed.
 
@@ -2733,9 +3458,9 @@ destruct Finish as(hp & fp & sp & Pointers & Place);exists hp,fp,sp;split;[|exac
 unfold arena_pointers;rewrite(f_equal snd Same:globals en=globals prep).
 change(arena_pointers(state_frame prep)hp fp sp);rewrite End;exact Pointers.
 Qed.
-End QaaC.
+End Qabg.
 
-Module QEA.
+Module QCD.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2744,11 +3469,11 @@ Import mlstring.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qeq QPL QRV QPg QhK Qaq Qwi QG QQ QT QN QJ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai QaS Qd2 QbG Qag Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import Qab QZ QdO Q3v QQO.
+Import Qet QQp QSK QQa QhA Qaq Qv7 QG QQ QT QN QJ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai QaR Qd2 QbK Qag Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import Qab QZ QdM Q34 QRG.
 Open Scope N_scope.
-Import QAJ Q3v.
-Import Q4D QbV QKw QaK Qv5 Qyr Qeq QaHG Qax Qaz Qaq QaNh QhF QbL Qca QoS Qc7.
+Import Qzh Q34.
+Import Q5b QbW QK3 QaK Qwo QyM Qet QaIw Qay Qaz Qaq QaEX QhK QbM Qca Qos Qdd.
 Example opening_arena_check:arena_check(add_arena_routine opening_routines(strlit "frame_new"))frame_open_body=true.
 Proof. vm_compute;reflexivity. Qed.
 
@@ -2768,10 +3493,10 @@ unfold arena_pointers;rewrite(f_equal snd Same:globals en=globals prep).
 change(arena_pointers(state_frame prep)hp fp sp);rewrite End;exact Pointers.
 Qed.
 
-Import Qjz.
-End QEA.
+Import Qjg.
+End QCD.
 
-Module QXI.
+Module QYI.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2780,72 +3505,72 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QN QT QJ Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QU QgP Qau QbP QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import QN QT QJ Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QU QgW Qau QbP QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import panSem.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import lemmas.
 Import QaM.
 Import alist.
 Import panProps.
-Import QbQ QiY QlD Qkn QaI QeR QdQ.
+Import QbQ Qi3 QlK Qky QaI Qe2 QdQ.
 Import asm.
-Import QkU Qaj QaC Qaq Qa8.
-Import Ql4 Qmv.
-Import Qgt QaZ Qa1 Qig Qd0 Qci QjD Qag Qjh.
-Import Qa6 QZ.
-Import Qer QlY QlS Qld.
+Import Qk6 Qaj QaC Qaq Qa9.
+Import Qma Qmx.
+Import Qf8 QaZ Qa1 Qip QdV Qci QjI Qag Qji.
+Import Qa8 QZ.
+Import Qeu Ql6 QlZ Qll.
 Import Parameters.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq Qax.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qay Qbc Qap Qie QbU Qiu Qkt QG QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qaa Qe8 QnX Qiy QiC QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import Qaf Qbf QbM.
-Import QsZ Qai Qsl QbN.
-Import QtG Quh QuP.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj Qay.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qax Qbc Qap Qij QbT Qis Qkt QG QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qaa Qe6 QnY Qiz QiE Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import Qaf Qbf QbF.
+Import Qs8 Qai Qsv QbJ.
+Import QtM Qus Qu0.
 Import SourceSemantics.
-Import QT QN QU QaT Qaj Qat QgR Qau Qbn Qda Qdj QhS Qcs QY QbO.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH QaI QaC Qhz QoD Qfn QhX Qaq Qa6.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP QZ QaB.
+Import QT QN QU QaU Qaj Qat QgV Qau Qbp Qdf Qdk QhS Qcu QY QbO.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QaI QaC QhC QoY Qfn Qh0 Qaq Qa8.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW QZ QaB.
 Import alignment.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import QGt Qi9.
+Import QzT QqQ.
 Import QQ.
-Import Qax Qae.
-Import QOI.
+Import Qay Qae.
+Import QPG.
 Import extra.
 Import finite_map alist.
 Import QJ Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI Qba.
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI Qba.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
 
-Import QjU Qdy Q8P QSd QaU QiC.
+Import Qj0 Qdv Q9E QSY QaT QiE.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
@@ -2854,7 +3579,7 @@ Definition fp_unsafe(p:prog 64):bool:=match p with
 |panLang.Call _ f _|panLang.DecCall _ _ f _ _ =>bool_decide(f=strlit "mem_init" \/ f=strlit "frame_mem_release")
 |_=>false end.
  
-Definition fp_family:=outside_names(map strlit ["finish_child";"run_frames";"process_message";"process_message_call";"process_create_message";"process_unchecked_system_transaction"]++QOk.above_system).
+Definition fp_family:=outside_names(map strlit ["finish_child";"run_frames";"process_message";"process_message_call";"process_create_message";"process_unchecked_system_transaction"]++QPk.above_system).
 Example fp_family_table:forallb(excluded_entry fp_unsafe fp_family)(functions guestAst)=true.
 Proof. vm_compute;reflexivity. Qed.
 Example fp_dispatch_root:excludes_site fp_unsafe fp_family frame_dispatch_call=true.
@@ -2963,9 +3688,9 @@ evaluate(frame_dispatch_call,en)=(r,t) ->heap_resumes r ->lower<=clock t ->fp_fl
 Proof.
 intros C Ar;exact(fp_mono_run frame_dispatch_call en C fp_dispatch_root dispatch_directly_safe floor lower Ar r t).
 Qed.
-End QXI.
+End QYI.
 
-Module Q88.
+Module Q9Z.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -2974,213 +3699,213 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QeO.
-Import QED QNX Qvv Q3d QMM QjL Qfr.
-Import QqX Qg1 Qcs Qel QbC Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QeH.
+Import QE1 QOQ QvO Q3I QND QjH Qfm.
+Import Qrh QgU Qcu Qel QbC Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
+Import QEY.
 
-Import Qqj Qg0 Qa1.
-Import QhG Qc0 QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qa5 Qbs Qat QeC Qcv Qem QlT.
-Import Qth.
-Import Qu7 Qvu QvH QbE QdT Qft Qak Qg8 Qjn Qqe.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad.
-Import QaW QcY Qqv Qko Qbi Qbg QqE Qvl Qv6 Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp.
-Import QrT.
+Import Qqs Qg1 Qa1.
+Import QhI Qc7 QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qa5 Qbs Qat QeC Qcz Qeo QlS.
+Import Qte.
+Import Qu5 QvR Qv1 QbE QdR Qfv Qak Qhe Qjl Qqg.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad.
+Import QaW Qc6 Qqu Qkl Qbh Qbg QqM QvD Qwq Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV.
+Import Qsf.
 
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
+Import QJM.
 
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1 Qaj.
-Import QB4 QT3.
-Import QUd Qae.
-Import QNF.
-Import QeD Qai Qan Qax QdL.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql.
-Import Q0N Qxu QJi Qct.
-Import QNh Qtw QaP.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import Qyo Qnc QKt Qaj.
+Import QCs QU7.
+Import QVb Qae.
+Import QOx.
+Import Qeq Qai Qan Qay QdF.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn.
+Import Q0P QxO QJB Qcq.
+Import QN8 QtP QaO.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import extra.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
 Import list.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import ffi.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
 Import Ast GasLimit.
 Import Submission.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
 
-Import QhK QRV Qqi QkF QH1 QuN QBy QcW QeS Qak Qav QhB Qxu QcZ Qpk.
-Import Q8B QOO.
-Import QNh.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import QhA QSK Qp7 QkP QIs Qua QBJ QcQ QeB Qak Qav QhB QxO QcP QoS.
+Import Q9p QPK.
+Import QN8.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qa1 Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qa1 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda QhS.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf QhS.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 Import Qae.
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QaU QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QaT QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
+Import QBs.
+Import Qai QaY Qay.
 
-Import QFI QXI Qmj Qdy QeD QiO.
+Import QEu QYI Qmq Qdv Qeq QiR.
 
 Open Scope N_scope.
 Local Opaque evaluate.
@@ -3198,11 +3923,11 @@ Qed.
 
 
 
-Import QB4.
+Import QCs.
  
-End Q88.
+End Q9Z.
 
-Module Q9U.
+Module QaaB.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -3211,224 +3936,224 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QeO.
-Import QED QNX Qvv Q3d QMM QjL Qfr.
-Import QqX Qg1 Qcs Qel QbC Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QeH.
+Import QE1 QOQ QvO Q3I QND QjH Qfm.
+Import Qrh QgU Qcu Qel QbC Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
+Import QEY.
 
-Import Qqj Qg0 Qa1.
-Import QhG Qc0 QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qa5 Qbs Qat QeC Qcv Qem QlT.
-Import Qth.
-Import Qu7 Qvu QvH QbE QdT Qft Qak Qg8 Qjn Qqe.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad.
-Import QaW QcY Qqv Qko Qbi Qbg QqE Qvl Qv6 Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp.
-Import QrT.
+Import Qqs Qg1 Qa1.
+Import QhI Qc7 QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qa5 Qbs Qat QeC Qcz Qeo QlS.
+Import Qte.
+Import Qu5 QvR Qv1 QbE QdR Qfv Qak Qhe Qjl Qqg.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad.
+Import QaW Qc6 Qqu Qkl Qbh Qbg QqM QvD Qwq Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV.
+Import Qsf.
 
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
+Import QJM.
 
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1 Qaj.
-Import QB4 QT3.
-Import QUd Qae.
-Import QNF.
-Import QeD Qai Qan Qax QdL.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql.
-Import Q0N Qxu QJi Qct.
-Import QNh Qtw QaP.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import Qyo Qnc QKt Qaj.
+Import QCs QU7.
+Import QVb Qae.
+Import QOx.
+Import Qeq Qai Qan Qay QdF.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn.
+Import Q0P QxO QJB Qcq.
+Import QN8 QtP QaO.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import extra.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
 Import list.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import ffi.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
 Import Ast GasLimit.
 Import Submission.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
 
-Import QhK QRV Qqi QkF QH1 QuN QBy QcW QeS Qak Qav QhB Qxu QcZ Qpk.
-Import Q8B QOO.
-Import QNh.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import QhA QSK Qp7 QkP QIs Qua QBJ QcQ QeB Qak Qav QhB QxO QcP QoS.
+Import Q9p QPK.
+Import QN8.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qa1 Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qa1 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda QhS.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf QhS.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 Import Qae.
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QaU QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QaT QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qmj Qdy QeD QiO.
-Import QB4.
-Import QkF QLm Qql QiE.
-Import QLu QGa QE1 QEl QsJ QrG.
-Import QH1 QMe QJi Qct.
-Import Qxu QMU QuL QCm QAa.
-Import QKv QkY QbE QdT.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qmq Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw Qqn QiD.
+Import QLD QFZ QFk QEE QsE QrD.
+Import QIs QMC QJB Qcq.
+Import QxO QNP QtI QCC QAd.
+Import QKT Qkp QbE QdR.
 Import Base.
-Import QkF QhK QuN QG Qai QBy Qak Qav QQ QT QN.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QIz QxP QFE Qql Qjw Qm1 QEx QpI.
+Import QkP QhA Qua QG Qai QBJ Qak Qav QQ QT QN.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import QIY Qx9 QFY Qqn QjC Qnb QEW QpN.
 
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh QiE.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8 QiD.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -3453,7 +4178,7 @@ exists fp';split;[exact Fp'|exact(parked_buffers_observed s t root stack ev rec 
 Qed.
 
 Lemma cleanup_short {F}(s t:state 64 F)j:cleanup_step s t j ->after_short_cases s t j.
-Proof. intro C;unfold after_short_cases,after_store_cases,after_byte_store_cases,QMU.after_mload_cases,after_arithmetic_cases;repeat split;left;exact C. Qed.
+Proof. intro C;unfold after_short_cases,after_store_cases,after_byte_store_cases,QNP.after_mload_cases,after_arithmetic_cases;repeat split;left;exact C. Qed.
 
  
 Theorem bb_families input ctxt s0 k x y j:
@@ -3495,9 +4220,9 @@ Qed.
 
 
 
-Import Qss.
+Import Qsz.
  
-End Q9U.
+End QaaB.
 
 Module BBPc.
 Import QY.
@@ -3511,281 +4236,281 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qa1 Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qa1 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda QhS.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf QhS.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 Import Qae.
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import Qa8 QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj Qaj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qa6 Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QaU QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import Qa9 QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk Qaj QaC QaI.
+Import QaF QaN QhG QaU QaD QY Qa8 QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QaT QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QxP QFE Qql Qjw Qm1 QEx QpI.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh QiE.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY Qx9 QFY Qqn QjC Qnb QEW QpN.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8 QiD.
 
 
-Import Q9U Qmj Qss.
+Import QaaB Qmq Qsz.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -3816,7 +4541,7 @@ Qed.
 Theorem bb_dispatch_step5 input ctxt s0 k lower head x y j:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
-reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 (forall pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
@@ -3831,7 +4556,7 @@ pose proof(evaluate_decls_functions(set_structs ctxt(sourceInitialState input))g
 pose proof(Qak.declaration_domain guestAst(set_structs ctxt(sourceInitialState input))s0 D)as C2.
 assert(M:mapped start)by(split;[exact C1|exact C2]).
 pose proof(Qaa.reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head x Past))as Visit.
-destruct(QdL.frame_loop_enter x On)as(w & Guard & NZ & Cl).
+destruct(QdF.frame_loop_enter x On)as(w & Guard & NZ & Cl).
 pose proof(reached_child _ _ _ _ _ _ Visit(while_body_run _ _ _ w Guard NZ Cl))as Inside.
 pose proof(path_mapped _ _ _ _ M Inside)as Mi.
 pose proof(evaluate_clock _ _ _ _ Run)as Tk;change(clock(dec_clock x))with(clock x-1)in Tk.
@@ -3880,13 +4605,13 @@ Qed.
  
 Definition bb_residuals3 {F}(start:state 64 F) lower:=
 (forall head x y j pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
-reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 eval(dec_clock x)(gas_load(strlit "ev")0)=Some pc ->reached QG.entry_call start frame_dispatch_call a ->evaluate(frame_dispatch_call,a)=(None,u) ->y=leave_dispatch(dec_clock x)u pc ->
 eval a frame_opcode_fetch=Some(ValWord(w2w op)) ->~after_short_cases(dec_clock x)y j ->
 ~(buffer_opcode_case a op \/ 95<=w2n op<=127 \/ 144<=w2n op<=159) ->active_buffered_frame a ->active_buffered_frame u) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -3902,7 +4627,7 @@ exact(bb_dispatch_step5 input ctxt s0 k lower head x y j D U P At Past On Run Cu
 Qed.
 End BBPc.
 
-Module QPm.
+Module QNr.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -3914,293 +4639,293 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
 
-Import BBPc QwG Quq QpI QiE.
+Import BBPc QwJ QuD QpN QiD.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -4240,12 +4965,12 @@ destruct(N.eq_dec(w2n op)87)as[->|N87];[right;reflexivity|].
 exfalso;apply NAJ;right;exists pc,op;auto.
 Qed.
 
-Import QOO Qxu Qdy QeD.
+Import QPK QxO Qdv Qeq.
 
  
 Definition fam_buffer {F}(start:state 64 F) lower(C:state 64 F->word 8->Prop):=
 forall head x y j pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
-reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 eval(dec_clock x)(gas_load(strlit "ev")0)=Some pc ->reached QG.entry_call start frame_dispatch_call a ->
@@ -4257,7 +4982,7 @@ Definition bb_residuals5 {F}(start:state 64 F) lower:=
 fam_buffer start lower(fun _ op=>w2n op=231 \/w2n op=232) /\fam_buffer start lower(fun _ op=>w2n op=86 \/w2n op=87) /\
 fam_buffer start lower(fun s _=>arithmetic_fetch s) /\fam_buffer start lower(fun s _=>prepared_byte_store s) /\
 fam_buffer start lower(fun s _=>prepared_store_for true s) /\fam_buffer start lower(fun s _=>short_operand_fetch s) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -4286,9 +5011,9 @@ exact(mload_keeps_buffer a u(path_mapped _ _ _ _ M Site)Arena F81 Body La).
 Qed.
 
  
-End QPm.
+End QNr.
 
-Module QaaD.
+Module Qabh.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4297,57 +5022,57 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR Qhp.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX QES Qa6 Qj6.
-Import Qei QBe Qhz QgR QAv QdM QaI QaB Qa8.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU Qht.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 QFg Qa8 Qj6.
+Import Qeg QBI QhC QgV QAS QdP QaI QaB Qa9.
 Import asm.
 Import lemmas.
-Import QgU Qeg Q7e.
-Import QanN Qaog QanO QeX QKR Qbq Qay QalM Qb5.
-Import QX3 QNH Qan1 Qw3 Qlj.
-Import QiE QQZ Qbp Qfb.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QgM Qef Q76.
+Import Qaok QaoH Qaol QeR QLm Qbq Qax Qame Qb5.
+Import QYZ QOz Qaox Qxl Qlp.
+Import QiD QRS Qbl QeP.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
-Import QCU QJB.
-Import QIz QxP QFE Qjw Qm1 QEx QpI.
-Import QiE Qql QX3.
-Import Qeg QID QKh Qcu.
-Import QmQ QgU.
-Import QrZ Qnw QMR QM8.
-Import QKs QNd QKk QnN QuQ Qv7.
-Import Qks QjF QrS QbD Qff Qbz.
-Import QHs Qnk QqU Qmu Qwm Q0Y QAM Qg0.
-Import Qq8 QSR QIe Qip Qqb QiZ QGh Qo6 QcW Qw3 Qlj QeO Qir Qwk QzS.
-Import Q5z QLm Qqr.
+Import QDb QJ0.
+Import QIY Qx9 QFY QjC Qnb QEW QpN.
+Import QiD Qqn QYZ.
+Import Qef QJa QKP Qct.
+Import QmO QgM.
+Import Qr5 QnF QNM QN1.
+Import QKX QN7 QKQ QnS Qu2 Qwk.
+Import Qks QjJ Qsc QbD Qfc Qbz.
+Import QH2 Qnw Qrb Qmy Qwz Q1u QBf Qg1.
+Import Qro QTC QIP Qih QpQ Qi0 QGD Qpg QcQ Qxl Qlp QeH Qiv QwD QAk.
+Import Q50 QLw Qqd.
 Local Opaque guest_table guestAst evaluate dispatcher.
 Open Scope N_scope.
 
 
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qk4 Qj6.
-Import Qct Qcu.
-Import QlI Qm8 QgK Qx9 QB4 Qql QOO.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import Qld Qj6.
+Import Qcq Qct.
+Import Qlo Qnc QgD Qyo QCs Qqn QPK.
 
  
 Lemma buffered_writer {F} stmt (s:state 64 F) ev rec:mapped s ->frame_record ev ->
@@ -4422,7 +5147,7 @@ apply(nullary_catalog_dispatch en z _ _ _(fun x=>buffered_stack x ev rec)r Route
 intros y o Body Flow;apply(jump_body_buffered conditional(set_locals FEMPTY(dec_clock en))y ev rec o M Fr L Body);
 destruct o as[[| | | |v|tag ex|evt]|];exact Flow || contradiction.
 Qed.
-End QaaD.
+End Qabh.
 
 Module BBJump.
 Import QY.
@@ -4436,296 +5161,296 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
 
-Import QPm QaaD Qql.
+Import QNr Qabh Qqn.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -4734,7 +5459,7 @@ Definition bb_residuals6 {F}(start:state 64 F) lower:=
 fam_buffer start lower(fun _ op=>w2n op=231 \/w2n op=232) /\
 fam_buffer start lower(fun s _=>arithmetic_fetch s) /\fam_buffer start lower(fun s _=>prepared_byte_store s) /\
 fam_buffer start lower(fun s _=>prepared_store_for true s) /\fam_buffer start lower(fun s _=>short_operand_fetch s) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -4756,7 +5481,7 @@ Qed.
  
 End BBJump.
 
-Module Qabf.
+Module QabP.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -4765,48 +5490,48 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Open Scope N_scope.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
 Local Opaque guest_table guestAst evaluate dispatcher.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
 
-Import QCU QJB.
-Import QIz QxP QFE Qql Qjw Qm1 QEx QpI.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX QES Qa6 Qj6.
-Import Qei QBe Qhz QgR QAv QdM QaI QaB Qa8.
+Import QDb QJ0.
+Import QIY Qx9 QFY Qqn QjC Qnb QEW QpN.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 QFg Qa8 Qj6.
+Import Qeg QBI QhC QgV QAS QdP QaI QaB Qa9.
 Import asm.
 Import lemmas.
 
-Import Qjw Qm1 Qa1.
-Import Qbrr QbBR QLc QB4.
-Import Q3S QaT Qba.
-Import Qb05 QgU.
-Import Qx9 Qm8.
-Import QgK Qct.
-Import Qii QdM Qcu Qac Qag QQ QG Qbp Qaf QT QN Qaq QZ QY QbL QaK Qei QbC Qa4 Qd8 Qel QdU Qc5 QU Qao QJ Qpo Q9w QbKI QbPy QbKK QbKJ QbVb QbVa QbPz QbGd Qbu4 QZP QDm QbO QeP QaU QB3 Q7e QcX Qaj Qhp QaB Qc0 Qan QzN.
-Import Qbn QbjB Qbz.
+Import QjC Qnb Qa1.
+Import Qbsn QbC8 QLK QCs.
+Import Q4s QaU Qba.
+Import Qb2C QgM.
+Import Qyo Qnc.
+Import QgD Qcq.
+Import Qir QdP Qct Qac Qag QQ QG Qbl Qaf QT QN Qaq QZ QY QbM QaK Qeg QbC Qa4 Qea Qel QdZ QcY QU Qao QJ Qpx Qaag QbLR QbQV QbLT QbLS QbWC QbWB QbQW QbHi Qbv6 Q0x QDC QbO QeW QaT QCm Q76 Qc2 Qaj Qht QaB Qc7 Qan QAq.
+Import Qbp QbkI Qbz.
 Import extra.
 Import QQ QG Qa4 Qag.
-Import Qb9k QX3 QNH QG6 Qcu Qlj QhS.
-Import QFE.
+Import QcaV QYZ QOz QHu Qct Qlp QhS.
+Import QFY.
 
-Import QiE QbBR QT3 Qm8 QgK Qx9 QB4 Qacv QxP Qql Q9w.
+Import QiD QbC8 QU7 Qnc QgD Qyo QCs Qada Qx9 Qqn Qaag.
 
  
 Lemma buffered_positioned_call {F}(s t:state 64 F)ev rec left_arg right_arg i j sp r:
@@ -4854,7 +5579,7 @@ destruct exchange.
 - exact(op_exchange_preserves_mem ev rec(fun x=>buffered_stack x ev rec)St Dt Ck Pos(set_locals FEMPTY(dec_clock en))y o M Fr Le Body Flow).
 - exact(op_swapn_preserves_mem ev rec(fun x=>buffered_stack x ev rec)St Dt Ck Pos(set_locals FEMPTY(dec_clock en))y o M Fr Le Body Flow).
 Qed.
-End Qabf.
+End QabP.
 
 Module BBSwap.
 Import QY.
@@ -4868,297 +5593,297 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
+Import QNr Qabh Qqn.
 
-Import BBJump Qabf QxP.
+Import BBJump QabP Qx9.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -5166,7 +5891,7 @@ Local Opaque evaluate.
 Definition bb_residuals7 {F}(start:state 64 F) lower:=
 fam_buffer start lower(fun s _=>arithmetic_fetch s) /\fam_buffer start lower(fun s _=>prepared_byte_store s) /\
 fam_buffer start lower(fun s _=>prepared_store_for true s) /\fam_buffer start lower(fun s _=>short_operand_fetch s) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -5187,7 +5912,7 @@ Qed.
  
 End BBSwap.
 
-Module Qaby.
+Module Qab8.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -5196,53 +5921,53 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
-Import QCU QJB.
-Import QIz QxP QFE Qjw Qm1 QEx QpI.
-Import Qql QX3.
-Import QEl QmR.
-Import QsJ QahF Qt3 QE8.
-Import QGa QbVC.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX QES Qa6 Qj6.
-Import Qw3 Qlj Qcu.
-Import Qrl Qahz.
-Import QrP Q0L Qav Qak QcT QhN Qno Q3W QO9 QhV QbD.
-Import QaiL Qbp QJv QaZ QmZ Qty Qah4 QLS QahE Q5z Qbf QhS.
-Import QqU Qnk QhB QFx QiE QeX Qafn Qd8 Qel Qaiq.
-Import QHx QcwU Qb12 QaLe Qmf Qa9 Qm4 Qag Qbq.
+Import QDb QJ0.
+Import QIY Qx9 QFY QjC Qnb QEW QpN.
+Import Qqn QYZ.
+Import QEE QmC.
+Import QsE Qah0 Qug QFu.
+Import QFZ QbW3.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 QFg Qa8 Qj6.
+Import Qxl Qlp Qct.
+Import QrG QahW.
+Import Qr6 Q1d Qav Qak QcW QhR Qnr Q4h QPs QhV QbD.
+Import QaiW Qbl QJS QaZ QmY QtG Qaiw QMi QahZ Q50 Qbf QhS.
+Import Qrb Qnw QhB QFX QiD QeR QafI Qea Qel QaiJ.
+Import QHO QcyB Qb3y QaLZ QlY Qa7 Qna Qag Qbq.
 Import Qbt.
-Import Qei QBe Qhz QgR QAv QdM QaI QaB Qa8.
+Import Qeg QBI QhC QgV QAS QdP QaI QaB Qa9.
 Import asm.
 Import lemmas.
-Import QgU Qeg Q7e.
-Import QanN Qaog QanO QeX QKR Qbq Qay QalM Qb5.
-Import QX3 QNH Qan1 Qw3 Qcu Qlj.
-Import QqU Qnk QhB QnN Qnw QQZ Qbp Qfb.
-Import QcOG Qaqy Qak Qav Qdo.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
-Import QkF QLm Qql QiE.
-Import QGa QEl QsJ QrG.
-Import QE1 QbD QhV Q5z.
-Import QLu QH1.
+Import QgM Qef Q76.
+Import Qaok QaoH Qaol QeR QLm Qbq Qax Qame Qb5.
+Import QYZ QOz Qaox Qxl Qct Qlp.
+Import Qrb Qnw QhB QnS QnF QRS Qbl QeP.
+Import QcQQ QaqR Qak Qav Qdm.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
+Import QkP QLw Qqn QiD.
+Import QFZ QEE QsE QrD.
+Import QFk QbD QhV Q50.
+Import QLD QIs.
 
-Import QaaD Qabf Qm8 QgK Qx9 QB4 Q3W.
+Import Qabh QabP Qnc QgD Qyo QCs Q4h.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -5359,9 +6084,9 @@ pose proof(reached_dispatch_entry _ start s t _ (proj1 M) Root Fetch Call)as Rea
 apply(buffered_handler_frame_call s t ev rec(w2w b)Fetch M Fr Gap L);[|exact Call].
 intros z r Run Good;exact(arithmetic_buffer_dispatch input ctxt s0 k _ z ev rec(w2w b)r D Reach C eq_refl Fr(buffered_frame_transfer s _ ev rec eq_refl L)Run Good).
 Qed.
-End Qaby.
+End Qab8.
 
-Module QP1.
+Module QN4.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -5373,298 +6098,298 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
 
-Import BBSwap Qaby.
+Import BBSwap Qab8.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -5672,7 +6397,7 @@ Local Opaque evaluate.
 Definition bb_residuals8 {F}(start:state 64 F) lower:=
 fam_buffer start lower(fun s _=>prepared_byte_store s) /\
 fam_buffer start lower(fun s _=>prepared_store_for true s) /\fam_buffer start lower(fun s _=>short_operand_fetch s) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -5690,9 +6415,9 @@ exact(arithmetic_family_keeps_buffer input ctxt s0 k a u b D Site Fb Member(path
 Qed.
 
  
-End QP1.
+End QN4.
 
-Module QabW.
+Module QacB.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -5701,31 +6426,31 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Open Scope N_scope.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
 Local Opaque guest_table guestAst evaluate dispatcher.
-Import Qk4 Qj6.
-Import Qeg QID QKh Qcu.
-Import QeX Qbp Qar QgU QQZ.
-Import Qmc QapH QGJ.
-Import QRQ Qty QbD Qq2 QdM QbPT.
-Import Qjw Qm1 QVm Qt8 QiG QjJ.
-Import Qw3 QNH QG6 Qlj QCx QiH.
+Import Qld Qj6.
+Import Qef QJa QKP Qct.
+Import QeR Qbl Qar QgM QRS.
+Import Qmg QapY QGn.
+Import QSj QtG QbD Qrm QdP QbRg.
+Import QjC Qnb QV7 QtC QiK QjA.
+Import Qxl QOz QHu Qlp QAR QiH.
 
-Import Qff QBX Qez Qim.
-
-
-Import Q9S QiE QhB Qi0 Qnk QnN Qdo QNd Qnw QbE QsJ Qbf Qfr Qc5 Qxu QyC Qb3.
+Import Qfc QCa QeK Qiu.
 
 
-Import Q2A Qbyx Qsw QaaD Qm8 QgK Qx9 QB4.
+Import Qaaz QiD QhB QiZ Qnw QnS Qdm QN7 QnF QbE QsE Qbf Qfm QcY QxO QyT Qb1.
+
+
+Import Q2u QbzG QrS Qabh Qnc QgD Qyo QCs.
 
  
 Lemma operand_binding_buffered {F}(s:state 64 F) ev rec site f args cost p ls rt r z:
@@ -5770,9 +6495,9 @@ by(intros site x f args cost Price Mx Fx Here p ls rt r0 y Lx Entry Call Good;ex
 exact(short_operand_dispatch ev rec(fun x=>buffered_stack x ev rec)(fun x H=>proj1 H)(fun x y E=>buffered_same_data x y ev rec E)Calls
 (dispatch_entry s(w2w b))z(w2w b)r Short eq_refl M Fr(buffered_frame_transfer s _ ev rec eq_refl L)Step Flow).
 Qed.
-End QabW.
+End QacB.
 
-Module QQb.
+Module QN9.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -5784,306 +6509,306 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
-Import BBSwap Qaby.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
+Import BBSwap Qab8.
 
-Import QP1 QabW Qwi Qsw.
+Import QN4 QacB Qv7 QrS.
 Open Scope N_scope.
 Local Opaque evaluate.
 
  
 Definition bb_residuals9 {F}(start:state 64 F) lower:=
 fam_buffer start lower(fun s _=>prepared_byte_store s) /\fam_buffer start lower(fun s _=>prepared_store_for true s) /\
-(forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+(forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y).
@@ -6102,9 +6827,9 @@ exact(short_keeps_buffer a u b(path_mapped _ _ _ _ M Site)Sa Fb Body La).
 Qed.
 
  
-End QQb.
+End QN9.
 
-Module QacW.
+Module Qadx.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6113,35 +6838,35 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Open Scope N_scope.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
 Local Opaque guest_table guestAst evaluate dispatcher.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
 
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
-Import QkF QLm Qql QiE.
-Import QLu QGa QE1 QEl QsJ QrG.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
+Import QkP QLw Qqn QiD.
+Import QLD QFZ QFk QEE QsE QrD.
 
-Import QH1 QMe QJi Qct.
-Import Qxu QMU QuL QAa.
-Import QKv QkY QbE QdT.
+Import QIs QMC QJB Qcq.
+Import QxO QNP QtI QAd.
+Import QKT Qkp QbE QdR.
 
-Import QyC QCm QB4 Qm8.
+Import QyT QCC QCs Qnc.
 
  
 Theorem prepared_store_keeps_buffer {F} wide(s t:state 64 F) ev rec:
@@ -6159,9 +6884,9 @@ destruct(in_range_store_fields wide s ev rec Fr(proj1 L)Buf Aligned Safe)as(cur 
 destruct(store_op_dispatch_bank_in_range wide s t ev rec cur gas Fetch M Fr Gap L Buf Arena Len Gas Cap Align Roof Call)as((Lt & _) & Bt).
 exists ev,rec;split;[exact Fr|split;[exact Gap|split;[exact(proj1 Lt)|exact Bt]]].
 Qed.
-End QacW.
+End Qadx.
 
-Module QQc.
+Module QOa.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -6173,306 +6898,306 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
-Import BBSwap Qaby.
-Import QP1 QabW Qwi Qsw.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
+Import BBSwap Qab8.
+Import QN4 QacB Qv7 QrS.
 
-Import QQb QacW QyC.
+Import QN9 Qadx QyT.
 Open Scope N_scope.
 Local Opaque evaluate.
 
  
 Definition bb_residuals10 {F}(start:state 64 F) lower:=
-forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 after_short_cases(dec_clock x)y j ->banked_buffer_head start y.
@@ -6501,9 +7226,9 @@ intros D start U P Short;split;[exact(store_family input ctxt s0 k lower false D
 Qed.
 
  
-End QQc.
+End QOa.
 
-Module QNi.
+Module QLV.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -6515,312 +7240,312 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
-Import BBSwap Qaby.
-Import QP1 QabW Qwi Qsw.
-Import QQb QacW QyC.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
+Import BBSwap Qab8.
+Import QN4 QacB Qv7 QrS.
+Import QN9 Qadx QyT.
 
-Import QQc BBPc.
+Import QOa BBPc.
 Open Scope N_scope.
 Local Opaque evaluate.
 
  
 Definition bb_clean_res {F}(start:state 64 F) lower:=
-forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 cleanup_step(dec_clock x)y j ->banked_buffer_head start y.
 Definition bb_disp_res {F}(start:state 64 F) lower:=
-forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 forall pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
@@ -6842,7 +7567,7 @@ pose proof(evaluate_decls_functions(set_structs ctxt(sourceInitialState input))g
 pose proof(Qak.declaration_domain guestAst(set_structs ctxt(sourceInitialState input))s0 D)as C2.
 assert(M:mapped start)by(split;[exact C1|exact C2]).
 pose proof(Qaa.reached_trans _ _ _ _ _ _ At(buffer_prefix_reached head x Past))as Visit.
-destruct(QdL.frame_loop_enter x On)as(w & Guard & NZ & Cl).
+destruct(QdF.frame_loop_enter x On)as(w & Guard & NZ & Cl).
 pose proof(reached_child _ _ _ _ _ _ Visit(while_body_run _ _ _ w Guard NZ Cl))as Inside.
 pose proof(path_mapped _ _ _ _ M Inside)as Mi.
 pose proof(evaluate_clock _ _ _ _ Run)as Tk;change(clock(dec_clock x))with(clock x-1)in Tk.
@@ -6870,9 +7595,9 @@ exact(Disp head x y j At Past On Run Next Cut Bx W pc u op AS NC Pc Site Body Ey
 Qed.
 
  
-End QNi.
+End QLV.
 
-Module Qacy.
+Module Qadd.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -6881,91 +7606,91 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qw3 Qlj Qcu.
-Import Qrl Qahz.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qxl Qlp Qct.
+Import QrG QahW.
 Import SourceSemantics.
-Import QrP Q0L QcT QhN Qno.
-Import QaiL Qbp QJv QaZ QmZ Qty Qah4 QahE.
-Import Qd8 Qel Qaiq.
+Import Qr6 Q1d QcW QhR Qnr.
+Import QaiW Qbl QJS QaZ QmY QtG Qaiw QahZ.
+Import Qea Qel QaiJ.
 
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QfH Qcm Qlu QwD Qca.
-Import QCT Qfr.
-Import QHM Qv7.
-Import Qj4 QcW Qjy QEw QFx.
-Import Qqi Qij Qdy Qai QeD Qb3 QG Qav QbB Qak QdL QbM.
-Import QCU QJB.
-Import QIz QxP QFE Qm1 QEx QpI.
-Import QX3.
-Import QEl QmR.
-Import QsJ QahF Qt3 QE8.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QfD Qcm Qlt QwQ Qca.
+Import QDa Qfm.
+Import QIi Qwk.
+Import Qkd QcQ Qjt QEV QFX.
+Import Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qav QbA Qak QdF QbF.
+Import QDb QJ0.
+Import QIY Qx9 QFY Qnb QEW QpN.
+Import QYZ.
+Import QEE QmC.
+Import QsE Qah0 Qug QFu.
 Import Qbt.
-Import QGa Q3W.
-Import Qwm Qg0 Qbo ProtectedGlobal.
-Import Qahk QQv Qim Qjw.
-Import Qaj QhS Qac8 QsY Qbf Qc5 Qec Qdj.
-Import QLS Qat QBX QLc Qpo.
+Import QFZ Q4h.
+Import Qwz Qg1 Qbo ProtectedGlobal.
+Import QahE QRg Qiu QjC.
+Import Qaj QhS Qadm Qta Qbf QcY Qec Qdk.
+Import QMi Qat QCa QLK Qpx.
 Import QaB.
-Import QsH.
-Import QaaP QO9 Qez.
-Import QafE Qafn QJi Q5z QHx QeX.
-Import QIH Qair Qagi Qah5 QaiM Qajh Qqr QlI QqU Qw3 Qlj QG6 Qql Qvv.
-Import QzA Qagj QAa QajG QCm QyS.
-Import QN QT QU Qhm Q4u QZ QY Qaq QQ QUU Qlc Qct QdM QbE QhV Qax Qcu QbL QaT Qa6 QhI QaC QaK.
-Import QiE QhB Qi0 Qnk QnN Qdo Qnw Qff.
-Import QgK Qa8 QbD.
-Import QaiI QV8 QYv Q2J QJ Qaf Qab QdT QaI Qbz QhG Qc0.
-Import QKv Qakp.
+Import QsQ.
+Import Qaa5 QPs QeK.
+Import Qaf3 QafI QJB Q50 QHO QeR.
+Import QI1 QaiK Qagh Qaix QaiX Qaju Qqd Qlo Qrb Qxl Qlp QHu Qqn QvO.
+Import Qx6 Qagi QAd QajN QCC QyP.
+Import QN QT QU Qg3 Q4t QZ QY Qaq QQ QU2 Qlk Qcq QdP QbE QhV Qay Qct QbM QaU Qa8 QhH QaC QaK.
+Import QiD QhB QiZ Qnw QnS Qdm QnF Qfc.
+Import QgD Qa9 QbD.
+Import QaiO QXc QZg Q20 QJ Qaf Qab QdR QaI Qbz QhI Qc7.
+Import QKT Qakz.
 Import words alignment.
 Import lemmas.
 Import asm.
 Import extra.
-Import Qagj Qpy QKU.
+Import Qagi QpA QLi.
 Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
 Import Submission.
-Import Qoo Qow QlN QoA QVl Q3T Q5j QDA Q1m QZ2 QoZ QC7 QZR QB9.
-Import Q6h QoB QyO QgS Qb1.
-Import Qabb.
+Import Qn5 Qoc Qly QoN QV6 Q3H Q5e QCk Q1k Q0h Qpc QBX QZ5 QAO.
+Import Q6c Qoq Qyw QgO Qb0.
+Import Qabv.
 
-Import Q5a.
-Import QG QT QN QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Q4w.
+Import QG QT QN QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qd8 Qaq QZ Qab Qmj Qbf QiO QaB QDJ Qag QbO QdU.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qah Qcm.
-Import QIm QxK QjA Qbs Qbg.
-Import QtJ Qfb Qdk Qoa Qai.
+Import Qld QaT Qea Qaq QZ Qab Qmq Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qah Qcm.
+Import QG6 QxC QjD Qbs Qbg.
+Import Qtc QeP Qdg Qoh Qai.
 
 
-Import Q86.
-Import QMc Qabc Qak Qav Qc2 QQ.
-Import Qabw Qwt.
-Import QabG QabH.
-Import Qadd Qacw QacT Qic QJp Qct Qabx Qax Qk1 QbE.
-Import Qadv.
-Import QadL Qadw Qpy Qa4 Qbt Qan.
-Import QVD QyS Q6Q QgK Qako.
-Import Qabd Qx9 Qm8 Qbp Qj6 Qir Qhp QiR QdM QaW Qii ProtectedGlobal QbL.
-Import QBS Qagi Qrn Q7A Qaff QbbX Qa8j Qa5z Qa99 Q4u QIa Qai3 QhI Qjg.
-Import QEH QPt QAa.
-Import Qro.
+Import Q9H.
+Import QMt Qabw Qak Qav Qc0 QQ.
+Import QabM Qvw.
+Import Qab6 Qab7.
+Import Qadu QacS Qadb Qig QJM Qcq QabN Qay Qk3 QbE.
+Import QadJ.
+Import Qad5 QadK QpA Qa4 Qbt Qan.
+Import QWL QyP Q7n QgD Qaky.
+Import Qabx Qyo Qnc Qbl Qj6 Qiv Qht QiU QdP QaW Qir ProtectedGlobal QbM.
+Import QzM Qagh QqX Q7U Qafx Qbbm Qa70 Qa5s Qa9j Q4t QIF Qajf QhH Qjj.
+Import QEs QP0 QAd.
+Import QqO.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -7052,7 +7777,7 @@ assert(Ii:List.In i five_out)by(cbn;destruct Off as[->|[->| ->]];tauto).
 rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;destruct Off as[->|[->| ->]];lia);exact(A i Ii).
 Qed.
 
-Import Qx9 Qm8 QgK QAa.
+Import Qyo Qnc QgD QAd.
 
  
 Lemma output_store_banks_run {F}(start e y:state 64 F)(rev:bool) ev rec o:
@@ -7091,9 +7816,9 @@ intros y o Body Flow;assert(Fo:launch_flow o)by(destruct o;exact Flow ||contradi
 destruct(output_store_banks_run start(set_locals FEMPTY(dec_clock en))y rev ev rec o Cs Inside M Fr Gap Sx Buf Arena Body Fo)as((Ly & _) & By & _).
 exact(conj(proj1 Ly)By).
 Qed.
-End Qacy.
+End Qadd.
 
-Module QIJ.
+Module QHs.
 Import QY.
 Import Base Classical.
 Import panLang.
@@ -7105,302 +7830,302 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
-Import BBSwap Qaby.
-Import QP1 QabW Qwi Qsw.
-Import QQb QacW QyC.
-Import QQc BBPc.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
+Import BBSwap Qab8.
+Import QN4 QacB Qv7 QrS.
+Import QN9 Qadx QyT.
+Import QOa BBPc.
 
-Import QNi Qacy Qrn.
+Import QLV Qadd QqX.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -7431,7 +8156,7 @@ Qed.
 
  
 Definition bb_disp_res2 {F}(start:state 64 F) lower:=
-forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 forall pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
@@ -7462,9 +8187,9 @@ exact(Disp head x y j At Past On Run Next Cut Bx W pc u op AS NC N1 N2 Pc Site B
 Qed.
 
  
-End QIJ.
+End QHs.
 
-Module QacX.
+Module Qady.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -7473,133 +8198,133 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5 Qaf.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qw3 Qlj Qcu.
-Import Qrl Qahz.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5 Qaf.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qxl Qlp Qct.
+Import QrG QahW.
 Import SourceSemantics.
-Import QrP Q0L QcT QhN Qno.
-Import QaiL Qbp QJv QaZ QmZ Qty Qah4 QahE.
-Import Qd8 Qel Qaiq.
+Import Qr6 Q1d QcW QhR Qnr.
+Import QaiW Qbl QJS QaZ QmY QtG Qaiw QahZ.
+Import Qea Qel QaiJ.
 
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QfH Qcm Qlu QwD Qca.
-Import QCT Qfr.
-Import QHM Qv7.
-Import Qj4 QcW Qjy QEw QFx.
-Import Qqi Qij Qdy Qai QeD Qb3 QG Qav QbB Qak QdL QbM.
-Import QCU QJB.
-Import QIz QxP QFE Qm1 QEx QpI.
-Import QX3.
-Import QEl QmR.
-Import QsJ QahF Qt3 QE8.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QfD Qcm Qlt QwQ Qca.
+Import QDa Qfm.
+Import QIi Qwk.
+Import Qkd QcQ Qjt QEV QFX.
+Import Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qav QbA Qak QdF QbF.
+Import QDb QJ0.
+Import QIY Qx9 QFY Qnb QEW QpN.
+Import QYZ.
+Import QEE QmC.
+Import QsE Qah0 Qug QFu.
 Import Qbt.
-Import QGa Q3W.
-Import Qwm Qg0 Qbo ProtectedGlobal.
-Import Qahk QQv Qim Qjw.
-Import Qaj QhS Qac8 QsY Qbf Qc5 Qec Qdj.
-Import QLS Qat QBX QLc Qpo.
+Import QFZ Q4h.
+Import Qwz Qg1 Qbo ProtectedGlobal.
+Import QahE QRg Qiu QjC.
+Import Qaj QhS Qadm Qta Qbf QcY Qec Qdk.
+Import QMi Qat QCa QLK Qpx.
 Import QaB.
-Import QsH.
-Import QaaP QO9 Qez.
-Import QafE Qafn QJi Q5z QHx QeX.
-Import QIH Qair Qagi Qah5 QaiM Qajh Qqr QlI QqU Qw3 Qlj QG6 Qql Qvv.
-Import QzA Qagj QAa QajG QCm QyS.
-Import QN QT QU Qhm Q4u QZ QY Qaq QQ QUU Qlc Qct QdM QbE QhV Qax Qcu QbL QaT Qa6 QhI QaC QaK.
-Import QiE QhB Qi0 Qnk QnN Qdo Qnw Qff.
-Import QgK Qa8 QbD.
-Import QaiI QV8 QYv Q2J QJ Qaf Qab QdT QaI Qbz QhG Qc0.
-Import QKv Qakp.
+Import QsQ.
+Import Qaa5 QPs QeK.
+Import Qaf3 QafI QJB Q50 QHO QeR.
+Import QI1 QaiK Qagh Qaix QaiX Qaju Qqd Qlo Qrb Qxl Qlp QHu Qqn QvO.
+Import Qx6 Qagi QAd QajN QCC QyP.
+Import QN QT QU Qg3 Q4t QZ QY Qaq QQ QU2 Qlk Qcq QdP QbE QhV Qay Qct QbM QaU Qa8 QhH QaC QaK.
+Import QiD QhB QiZ Qnw QnS Qdm QnF Qfc.
+Import QgD Qa9 QbD.
+Import QaiO QXc QZg Q20 QJ Qaf Qab QdR QaI Qbz QhI Qc7.
+Import QKT Qakz.
 Import words alignment.
 Import lemmas.
 Import asm.
 Import extra.
-Import Qagj Qpy QKU.
+Import Qagi QpA QLi.
 Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
 Import Submission.
-Import Qoo Qow QlN QoA QVl Q3T Q5j QDA Q1m QZ2 QoZ QC7 QZR QB9.
-Import Q6h QoB QyO QgS.
-Import Qabb.
+Import Qn5 Qoc Qly QoN QV6 Q3H Q5e QCk Q1k Q0h Qpc QBX QZ5 QAO.
+Import Q6c Qoq Qyw QgO.
+Import Qabv.
 
-Import Q5a.
-Import Qeq Qc7 QoP Qco QaS QhT QbM QdL QaF QaO QbB Qca Qlu QBb.
+Import Q4w.
+Import Qet Qdd Qpb Qcn QaR QhW QbF QdF QaF QaN QbA Qca Qlt QBv.
 
-Import Qk4 QaU Qd8 Qmj Qbf QiO QaB QDJ QbO QdU.
-Import QDQ Qmt QDn Qok Qrk QpI Qcu.
-Import Qkr.
-Import QbX Qck Qb3.
-Import Qtw.
-Import QcU QKi Qc1 QeW QHI.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qcm.
-Import QIm QxK QjA Qbs Qbg.
-Import QtJ Qfb Qdk Qoa.
+Import Qld QaT Qea Qmq Qbf QiR QaB QDZ QbO QdZ.
+Import QD3 Qmz QDE Qoz QrH QpN Qct.
+Import Qku.
+Import QbY Qcl Qb1.
+Import QtP.
+Import QcZ QKG QcX QeV QGb.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qcm.
+Import QG6 QxC QjD Qbs Qbg.
+Import Qtc QeP Qdg Qoh.
 
 
-Import Q86.
-Import QMc Qabc.
-Import Qabw Qwt.
-Import QabG QabH.
-Import Qadd Qacw QacT Qic QJp Qabx Qk1.
-Import Qadv Qrn.
-Import QadL Qadw Qpy Qa4 Qbt.
-Import QVD Q6Q Qako.
-Import Qbp Qj6 Qir Qhp QiR QdM QaW Qii QbL.
-Import Qaq QgU QhC Qm7 Qct Qeg QaK.
-Import QmR QXB Qabd Qaff Q7A QyS Qx9 Qm8 QgK.
-Import QafY Qjv QhH Qe5 Qaio Qajg Qf3 QaZ Qt3 Qbz Qc0 QdT QhG QOp QhS Qpo QBX QEx QE8 QV8 QYv QIa QbE QkY.
-Import QdR Qa9 Qh8.
-Import QBS QlC QcP Qan2 Qaip QMd.
-Import QEH QPt QAa Qjg QhI Qai3.
-Import QsJ QEl QIH Qq8 QHR Ql3 Qip QGh QzS QiZ Qqb Qhl QiN Qij QcW.
+Import Q9H.
+Import QMt Qabw.
+Import QabM Qvw.
+Import Qab6 Qab7.
+Import Qadu QacS Qadb Qig QJM QabN Qk3.
+Import QadJ QqX.
+Import Qad5 QadK QpA Qa4 Qbt.
+Import QWL Q7n Qaky.
+Import Qbl Qj6 Qiv Qht QiU QdP QaW Qir QbM.
+Import Qaq QgM QhG Qnd Qcq Qef QaK.
+Import QmC QYC Qabx Qafx Q7U QyP Qyo Qnc QgD.
+Import QagH QjB QhF Qe5 QaiU QajM Qgf QaZ Qug Qbz Qc7 QdR QhI QPg QhS Qpx QCa QEW QFu QXc QZg QIF QbE Qkp.
+Import QdS Qa7 Qid.
+Import QzM QlJ QcS Qaoy QaiV QMe.
+Import QEs QP0 QAd Qjj QhH Qajf.
+Import QsE QEE QI1 Qro QIr Ql7 Qih QGD QAk Qi0 QpQ Qhf Qiy Qh3 QcQ.
 
 Import Qbd.
 Import QaY.
-Import Qfq.
-Import Qai QeB QfV QfN.
-Import QN QT QJ Qaf QaL Qdx Qce Qea Qeo Qch QcL QbA Qbh Qc8 QaN QcK Qcl ProtectedGlobal Qbv QbY Qay.
-Import Qbb Qfa QbN QeG Qa1 QQ.
-Import Qaa Qcz Qew Qfc QcI QdX Qbq Qa0 Qa5 Qad Qae Qan QbR.
-Import Qak QcH QdF Qa3 Qbw Qdl QaJ QaD QcF QG Qcr.
-Import Qdi QdP Qb9.
-Import QdA.
-Import Qav QY QU Qat Qaj QZ QdZ Qdd.
-Import QcN QeK QaV Qbr QdV Qbm Qex Qfj Qc9 Qfl Qbc Qab Qao Qcp Qag.
-Import QfR Qfo QfO Qfh.
-Import QfZ QeY.
-Import Qf2 QfK.
-Import Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5 QeV QfD Qap.
-Import Qgd Qge.
-Import QaP Qf8 Qgg Qcg.
-Import Qgn Qgl Qgm Qfs QaA.
-Import Qgp Qgi Qc2 QfX QcT Qau.
-Import Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz QbJ Qek Qax Qah.
-Import Qgs Qb4 QdW.
-Import Qf9 Qfz QbF QgH Qb1.
-Import Qgv Qdr Qgk QgD QfQ QgE.
-Import QgI Qgw QdY QeQ.
-Import Qb2 Qgr Qc4 QcV QdN Qac.
-Import QeI.
-Import Qet Qa2 Qar Qcd Qd3 QdC Qe2 QaE.
-Import Qbj QaR Qcq QcO QaX.
-Import Qbe QaH Qaw Qbi QfB Qaz Qa8 Qi9.
-Import Qni.
-Import Qain Qam Qb8 QaQ QzA QWQ.
-Import Qro.
+Import Qfs.
+Import Qai QeF QfY QfM.
+Import QN QT QJ Qaf QaL Qdz Qcd Qd8 Qem Qch QcN QbB Qbi Qda QaP QcK Qck ProtectedGlobal Qbv QbZ Qax.
+Import Qbb Qe7 QbJ QeD Qa1 QQ.
+Import Qaa QcA QeA Qfb QcI QdY Qbq Qa0 Qa5 Qad Qae Qan QbR.
+Import Qak QcG QdH Qa3 Qbw Qdn QaJ QaD QcH QG Qcs.
+Import Qdi QdO Qb9.
+Import QdB.
+Import Qav QY QU Qat Qaj QZ QdU Qdc.
+Import QcL QeL QaV Qbr QdW Qbm Qez Qfg Qdb Qfj Qbc Qab Qao Qcp Qag.
+Import QfU Qfp QfQ Qfh.
+Import Qf1 QeZ.
+Import Qf4 QfJ.
+Import Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6 Qe0 QfG Qap.
+Import Qgb Qgd.
+Import QaO Qf7 Qge Qcf.
+Import Qgs Qgp Qgq Qfr QaA.
+Import Qgt Qgj Qc0 Qf0 QcW Qau.
+Import Qgv Qgl QfR QfK QfL Qbu Qb6 QdC QbH Qej Qay Qah.
+Import Qgy Qb3 QdX.
+Import Qf9 Qfw QbG QgJ Qb0.
+Import QgA Qdr Qgm QgG QfV QgI.
+Import QgL QgB Qd1 QeI.
+Import Qb4 Qgx Qc4 QcR QdN Qac.
+Import QeG.
+Import Qev Qa2 Qar Qcb Qd3 QdE Qe3 QaE.
+Import Qbj QaS Qcr QcU QaX.
+Import Qbe QaH Qaw Qbh Qfy Qaz Qa9 Qi1.
+Import Qnq.
+Import QaiI Qam Qb8 QaQ Qx6 QXT.
+Import QqO.
 Import list.
 Import alist.
-Import Qal9 Qm7 QaoR QaoS QaoT QLn.
-Import Qyx.
+Import Qamw Qnd Qapi Qapj Qapk QLY.
+Import Qxe.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -7688,7 +8413,7 @@ assert(Bz:store_banks e z ev rec)by(apply(hi_kept_banks e x z ev rec Fr Gap G);[
 split;[exact(HB x z G W Bf(proj1 Bk)(proj1(proj1 Bz))Px)|exact Bz].
 Qed.
 
-Import Qx9 Qm8 QgK QAa.
+Import Qyo Qnc QgD QAd.
 
 Lemma rdc_store_banks_run {F}(start e y:state 64 F) ev rec cur gas o:
 panSem.code start=guest_table ->reached QG.entry_call start rdc_body e ->
@@ -7856,9 +8581,9 @@ destruct(reader_store_banks_run start e y ev rec cur gas(n2w 3)o Cs(reached_tran
 ltac:(rewrite Gs;exact Lc)ltac:(rewrite Gs;exact Gc)Gc2 Alc Rfc Base(executing_stack_data s e ev rec MG Sx)Body Fl)as((Ly & _) & By & _).
 exact(conj(proj1 Ly)By).
 Qed.
-End QacX.
+End Qady.
 
-Module QacY.
+Module Qadz.
 Import Base.
 Import words.
 Import panSem panProps.
@@ -7866,141 +8591,141 @@ Import ffi.
 Import Ast GasLimit.
 Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
 Import Submission.
-Import QQ QG QT QN QJ Qak Qoo Qow QlN Qdk QoA QVl Q3T Q5j Qu9 QDA Q1m QZ2 QoZ QC7 QZR QB9.
-Import Q6h QoB QyO QgS Qb1.
-Import Qabb.
+Import QQ QG QT QN QJ Qak Qn5 Qoc Qly Qdg QoN QV6 Q3H Q5e Qvk QCk Q1k Q0h Qpc QBX QZ5 QAO.
+Import Q6c Qoq Qyw QgO Qb0.
+Import Qabv.
 
-Import Q5a.
+Import Q4w.
 Import Base Classical.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panLang.
 Import Ast.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
 Import Parameters.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qah Qcm.
-Import QIm QxK QjA Qbs Qbg QtJ.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qah Qcm.
+Import QG6 QxC QjD Qbs Qbg Qtc.
 Import SourceSemantics.
-Import QtJ Qfb Qdk Qoa Qai.
+Import Qtc QeP Qdg Qoh Qai.
 
 
-Import Q86.
-Import QMc Qabc Qak Qav Qc2 QQ.
-Import Qabw Q6Q Qwt.
-Import QabG QabH.
-Import Qadd Qacw QEH QacT Qic QJp Qct Qabx Qax Qk1 QbE.
-Import Qadv Qrn.
+Import Q9H.
+Import QMt Qabw Qak Qav Qc0 QQ.
+Import QabM Q7n Qvw.
+Import Qab6 Qab7.
+Import Qadu QacS QEs Qadb Qig QJM Qcq QabN Qay Qk3 QbE.
+Import QadJ QqX.
 Import HostMemory.
-Import QadL Qadw Qpy Qa4 Qbt Qan.
-Import QmR QXB Qabd Qaff Q7A QyS Qx9 Qm8 QgK.
+Import Qad5 QadK QpA Qa4 Qbt Qan.
+Import QmC QYC Qabx Qafx Q7U QyP Qyo Qnc QgD.
 Import lemmas.
-Import Qjv Qaio Qajg Qf3 QOp QIa QkY.
-Import QdR Qa9 Qh8.
-Import QaFG QaIG QaIF Qtw QeJ Qnc.
-Import QeT QKx.
-Import Qb15 QaGd.
-Import QbCk.
-Import Qyx QbP2 QaIH Qb16 Qb17 QmA.
-Import Qb5 QbO Qc7 QhD QaG QhP QaS.
-Import QiH Qcn Qbk QbG.
-Import QeO Qfd.
-Import Qiw QiD Qei.
-Import Qf1 Qbg Qa7 Qa4 QhH Qe5.
-Import QdU Qee QaU Qjf QaO QaF QbC.
+Import QjB QaiU QajM Qgf QPg QIF Qkp.
+Import QdS Qa7 Qid.
+Import QaGy QaJt QaJs QtP QeT Qnn.
+Import QeX QJ5.
+Import Qb3B QaG0.
+Import QbDB.
+Import Qxe QbRp QaJu Qb3C Qb3D QmG.
+Import Qb5 QbO Qdd QhJ QaG QhQ QaR.
+Import QiH Qco Qbk QbK.
+Import QeH Qff.
+Import QiA QiG Qeg.
+Import Qgc Qbg Qa6 Qa4 QhF Qe5.
+Import QdZ Qee QaT Qjn QaN QaF QbC.
 
 
-Import QDW QD1 QDm QE6 QcX QES.
+Import QEc QEi QDC QFs Qc2 QFg.
 
-Import Qrl Qahz.
-Import QrP Q0L QhN Qno.
-Import QaiL QJv QaZ QmZ Qty Qah4 QahE.
-Import Qd8 Qel Qaiq.
+Import QrG QahW.
+Import Qr6 Q1d QhR Qnr.
+Import QaiW QJS QaZ QmY QtG Qaiw QahZ.
+Import Qea Qel QaiJ.
 
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QfH Qcm Qlu QwD Qca.
-Import QCT Qfr.
-Import QHM Qv7.
-Import Qj4 Qjy QEw QFx.
-Import Qqi Qdy QeD Qb3 QbB QdL QbM.
-Import QCU QJB.
-Import QIz QxP QFE Qm1 QEx QpI.
-Import QX3.
-Import QmR.
-Import QahF Qt3 QE8.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QfD Qcm Qlt QwQ Qca.
+Import QDa Qfm.
+Import QIi Qwk.
+Import Qkd Qjt QEV QFX.
+Import Qp7 Qdv Qeq Qb1 QbA QdF QbF.
+Import QDb QJ0.
+Import QIY Qx9 QFY Qnb QEW QpN.
+Import QYZ.
+Import QmC.
+Import Qah0 Qug QFu.
 Import Qbt.
-Import QGa Q3W.
-Import Qwm Qg0 Qbo.
-Import Qahk QQv Qim Qjw.
-Import QhS Qac8 QsY Qbf Qc5 Qec Qdj.
-Import QLS QBX QLc Qpo.
+Import QFZ Q4h.
+Import Qwz Qg1 Qbo.
+Import QahE QRg Qiu QjC.
+Import QhS Qadm Qta Qbf QcY Qec Qdk.
+Import QMi QCa QLK Qpx.
 Import QaB.
-Import QsH.
-Import QaaP QO9 Qez.
-Import QafE Qafn QJi Q5z QHx QeX.
-Import Qair Qagi Qah5 QaiM Qajh Qqr QlI QqU Qw3 Qlj QG6 Qql Qvv.
-Import QajG QCm.
-Import Qhm Q4u QUU Qlc QhV Qcu QaT Qa6 QaC.
-Import QiE QhB Qi0 Qnk QnN Qdo Qnw Qff.
+Import QsQ.
+Import Qaa5 QPs QeK.
+Import Qaf3 QafI QJB Q50 QHO QeR.
+Import QaiK Qagh Qaix QaiX Qaju Qqd Qlo Qrb Qxl Qlp QHu Qqn QvO.
+Import QajN QCC.
+Import Qg3 Q4t QU2 Qlk QhV Qct QaU Qa8 QaC.
+Import QiD QhB QiZ Qnw QnS Qdm QnF Qfc.
 Import QbD.
-Import QaiI QV8 QYv Q2J QaI Qbz QhG Qc0.
-Import QKv Qakp.
-Import Qagj Qpy QKU.
-Import QVD QyS Q6Q QgK Qako Q7A.
-Import Qabd Qx9 Qm8 Qbp Qj6 Qir Qhp QiR QdM QaW Qii QbL.
-Import Qaq QafY QgU QhC Qct Qeg QaK QbE QdT.
-Import QBS QlC QcP Qan2 Qaip QMd.
-Import QEH QPt QAa Qjg QhI Qai3.
-Import QsJ QEl QIH Qq8 QHR Ql3 Qip QGh QzS QiZ Qqb Qhl QiN Qij QcW.
+Import QaiO QXc QZg Q20 QaI Qbz QhI Qc7.
+Import QKT Qakz.
+Import Qagi QpA QLi.
+Import QWL QyP Q7n QgD Qaky Q7U.
+Import Qabx Qyo Qnc Qbl Qj6 Qiv Qht QiU QdP QaW Qir QbM.
+Import Qaq QagH QgM QhG Qcq Qef QaK QbE QdR.
+Import QzM QlJ QcS Qaoy QaiV QMe.
+Import QEs QP0 QAd Qjj QhH Qajf.
+Import QsE QEE QI1 Qro QIr Ql7 Qih QGD QAk Qi0 QpQ Qhf Qiy Qh3 QcQ.
 
 Import Qbd.
 Import QaY.
-Import Qfq.
-Import Qai QeB QfV QfN.
-Import QN QT QJ Qaf QaL Qdx Qce Qea Qeo Qch QcL QbA Qbh Qc8 QaN QcK Qcl ProtectedGlobal Qbv QbY Qay.
-Import Qbb Qfa QbN QeG Qa1 QQ.
-Import Qaa Qcz Qew Qfc QcI QdX Qbq Qa0 Qa5 Qad Qae Qan QbR.
-Import Qak QcH QdF Qa3 Qbw Qdl QaJ QaD QcF QG Qcr.
-Import Qdi QdP Qb9.
-Import QdA.
-Import Qav QY QU Qat Qaj QZ QdZ Qdd.
-Import QcN QeK QaV Qbr QdV Qbm Qex Qfj Qc9 Qfl Qbc Qab Qao Qcp Qag.
-Import QfR Qfo QfO Qfh.
-Import QfZ QeY.
-Import Qf2 QfK.
-Import Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5 QeV QfD Qap.
-Import Qgd Qge.
-Import QaP Qf8 Qgg Qcg.
-Import Qgn Qgl Qgm Qfs QaA.
-Import Qgp Qgi Qc2 QfX QcT Qau.
-Import Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz QbJ Qek Qax Qah.
-Import Qgs Qb4 QdW.
-Import Qf9 Qfz QbF QgH Qb1.
-Import Qgv Qdr Qgk QgD QfQ QgE.
-Import QgI Qgw QdY QeQ.
-Import Qb2 Qgr Qc4 QcV QdN Qac.
-Import QeI.
-Import Qet Qa2 Qar Qcd Qd3 QdC Qe2 QaE.
-Import Qbj QaR Qcq QcO QaX.
-Import Qbe QaH Qaw Qbi QfB Qaz Qa8 Qi9.
-Import Qni.
-Import Qain Qam Qb8 QaQ QzA QWQ.
-Import Qro.
-Import Qal9 Qm7 QaoR QaoS QaoT QLn.
+Import Qfs.
+Import Qai QeF QfY QfM.
+Import QN QT QJ Qaf QaL Qdz Qcd Qd8 Qem Qch QcN QbB Qbi Qda QaP QcK Qck ProtectedGlobal Qbv QbZ Qax.
+Import Qbb Qe7 QbJ QeD Qa1 QQ.
+Import Qaa QcA QeA Qfb QcI QdY Qbq Qa0 Qa5 Qad Qae Qan QbR.
+Import Qak QcG QdH Qa3 Qbw Qdn QaJ QaD QcH QG Qcs.
+Import Qdi QdO Qb9.
+Import QdB.
+Import Qav QY QU Qat Qaj QZ QdU Qdc.
+Import QcL QeL QaV Qbr QdW Qbm Qez Qfg Qdb Qfj Qbc Qab Qao Qcp Qag.
+Import QfU Qfp QfQ Qfh.
+Import Qf1 QeZ.
+Import Qf4 QfJ.
+Import Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6 Qe0 QfG Qap.
+Import Qgb Qgd.
+Import QaO Qf7 Qge Qcf.
+Import Qgs Qgp Qgq Qfr QaA.
+Import Qgt Qgj Qc0 Qf0 QcW Qau.
+Import Qgv Qgl QfR QfK QfL Qbu Qb6 QdC QbH Qej Qay Qah.
+Import Qgy Qb3 QdX.
+Import Qf9 Qfw QbG QgJ Qb0.
+Import QgA Qdr Qgm QgG QfV QgI.
+Import QgL QgB Qd1 QeI.
+Import Qb4 Qgx Qc4 QcR QdN Qac.
+Import QeG.
+Import Qev Qa2 Qar Qcb Qd3 QdE Qe3 QaE.
+Import Qbj QaS Qcr QcU QaX.
+Import Qbe QaH Qaw Qbh Qfy Qaz Qa9 Qi1.
+Import Qnq.
+Import QaiI Qam Qb8 QaQ Qx6 QXT.
+Import QqO.
+Import Qamw Qnd Qapi Qapj Qapk QLY.
 Import list.
 Import alist.
 Import extra.
-Import QIS.
+Import QHk.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -8116,7 +8841,7 @@ assert(Bz:store_banks e z ev rec)by(apply(hi_kept_banks e x z ev rec Fr Gap Gz);
 split;[exact(HT x z Gz Keep(proj1 Bk)(proj1(proj1 Bz))Px)|split;[exact Bz|exact Hz]].
 Qed.
 
-Import Qx9 Qm8 QgK QAa.
+Import Qyo Qnc QgD QAd.
 
 Lemma mcopy_store_banks_run {F}(start e y:state 64 F) ev rec cur gas o:
 panSem.code start=guest_table ->reached QG.entry_call start mcopy_body e ->
@@ -8157,9 +8882,9 @@ intros y o Body Flow;assert(Fo:launch_flow o)by(destruct o;exact Flow ||contradi
 destruct(mcopy_store_banks_run start(set_locals FEMPTY(dec_clock en))y ev rec cur gas o Cs Inside M Fr Gap Rlo Sx Buf Arena Lc Gc Gc2 Alc Rfc Body Fo)as((Ly & _) & By & _).
 exact(conj(proj1 Ly)By).
 Qed.
-End QacY.
+End Qadz.
 
-Module QacZ.
+Module QadA.
 Import Base.
 Import words.
 Import panSem panProps.
@@ -8167,161 +8892,161 @@ Import ffi.
 Import Ast GasLimit.
 Import Challenge NatE Observations Parameters SourceSemantics SubmissionModel.
 Import Submission.
-Import QQ QG QT QN QJ Qak Qoo Qow QlN Qdk QoA QVl Q3T Q5j Qu9 QDA Q1m QZ2 QoZ QC7 QZR QB9.
-Import Q6h QoB QyO QgS Qb1.
-Import Qabb.
+Import QQ QG QT QN QJ Qak Qn5 Qoc Qly Qdg QoN QV6 Q3H Q5e Qvk QCk Q1k Q0h Qpc QBX QZ5 QAO.
+Import Q6c Qoq Qyw QgO Qb0.
+Import Qabv.
 
-Import Q5a.
+Import Q4w.
 Import Base Classical.
 Import finite_map.
 Import string.
 Import mlstring.
 Import panLang.
 Import Ast.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
 Import Parameters.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qah Qcm.
-Import QIm QxK QjA Qbs Qbg QtJ.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qah Qcm.
+Import QG6 QxC QjD Qbs Qbg Qtc.
 Import SourceSemantics.
-Import QtJ Qfb Qdk Qoa Qai.
+Import Qtc QeP Qdg Qoh Qai.
 
 
-Import Q86.
-Import QMc Qabc Qak Qav Qc2 QQ.
-Import Qabw Q6Q Qwt.
-Import QabG QabH.
-Import Qadd Qacw QEH QacT Qic QJp Qct Qabx Qax Qk1 QbE.
-Import Qadv Qrn.
+Import Q9H.
+Import QMt Qabw Qak Qav Qc0 QQ.
+Import QabM Q7n Qvw.
+Import Qab6 Qab7.
+Import Qadu QacS QEs Qadb Qig QJM Qcq QabN Qay Qk3 QbE.
+Import QadJ QqX.
 Import HostMemory.
-Import QadL Qadw Qpy Qa4 Qbt Qan.
-Import QmR QXB Qabd Qaff Q7A QyS Qx9 Qm8 QgK.
+Import Qad5 QadK QpA Qa4 Qbt Qan.
+Import QmC QYC Qabx Qafx Q7U QyP Qyo Qnc QgD.
 Import lemmas.
-Import QafY Qjv QhH Qe5 Qaio Qajg Qf3 Qt3 Qbz Qc0 QdT QhG QOp QhS Qpo QBX QEx QE8 QV8 QYv QIa QbE QkY.
-Import QMd QdR Qa9 Qh8 Qaip.
-Import QaFG QaGd QaIG QaIF Qdy QbM QdL Qtw Qad QmA QeJ Qnc Qaf.
-Import QaIH QbC QdM Qbo QeT QKx.
-Import QnC QT QU.
-Import QBi QaZ Qa1 QaM QaC QgY QfG QaB QbQ QaT Qdj Qcs QaA QaL QQ.
-Import QaK4 QyT Qau Qg7 Qyi.
-Import QaLL QlC Qa8 Qlx Qci.
-Import QdD QJj Qawd QazI ProtectedGlobal QaW QGC Qaj QaI QZ.
-Import QeE Qat.
-Import QaPx QN.
-Import Qoy Qvb Qyz QcX Qes Qao Qux QGn QaG Qae QgO QcP.
-Import QsM.
+Import QagH QjB QhF Qe5 QaiU QajM Qgf Qug Qbz Qc7 QdR QhI QPg QhS Qpx QCa QEW QFu QXc QZg QIF QbE Qkp.
+Import QMe QdS Qa7 Qid QaiV.
+Import QaGy QaG0 QaJt QaJs Qdv QbF QdF QtP Qad QmG QeT Qnn Qaf.
+Import QaJu QbC QdP Qbo QeX QJ5.
+Import QnO QT QU.
+Import QBN QaZ Qa1 QaM QaC QgX QfP QaB QbQ QaU Qdk Qcu QaA QaL QQ.
+Import QaLR Qy9 Qau Qg8 Qxz.
+Import QaMo QlJ Qa9 QlB Qci.
+Import QdG QJC QawQ QazO ProtectedGlobal QaW QGU Qaj QaI QZ.
+Import QeJ Qat.
+Import QaQy QN.
+Import QoO Qvl QyK Qc2 Qes Qao QuK QGx QaG Qae QgQ QcS.
+Import QsU.
 Import alignment.
-Import QadT QbU QsM QeE.
-Import Qes QbP Qog Qy6 QdR.
+Import Qaee QbT QsU QeJ.
+Import Qes QbP Qon Qzx QdS.
 
 
-Import Qf3.
+Import Qgf.
 
 
-Import QbV QkZ.
-Import Qic.
-Import Qb15 QaGd.
-Import QbCk.
-Import Qyx QbP2 QaIH Qb16 Qb17 QmA.
-Import Qb5 QbO Qc7 QhD QaG QhP QaS.
-Import QiH Qcn Qbk QbG.
-Import QeO Qfd.
-Import Qiw QiD Qei.
-Import Qf1 Qbg Qa7 Qa4 QhH Qe5.
-Import QdU Qee QaU Qjf QaO QaF QbC.
+Import QbW Qk8.
+Import Qig.
+Import Qb3B QaG0.
+Import QbDB.
+Import Qxe QbRp QaJu Qb3C Qb3D QmG.
+Import Qb5 QbO Qdd QhJ QaG QhQ QaR.
+Import QiH Qco Qbk QbK.
+Import QeH Qff.
+Import QiA QiG Qeg.
+Import Qgc Qbg Qa6 Qa4 QhF Qe5.
+Import QdZ Qee QaT Qjn QaN QaF QbC.
 
 
-Import QDW QD1 QDm QE6 QcX QES.
+Import QEc QEi QDC QFs Qc2 QFg.
 
-Import Qrl Qahz.
-Import QrP Q0L QhN Qno.
-Import QaiL QJv QaZ QmZ Qty Qah4 QahE.
-Import Qd8 Qel Qaiq.
+Import QrG QahW.
+Import Qr6 Q1d QhR Qnr.
+Import QaiW QJS QaZ QmY QtG Qaiw QahZ.
+Import Qea Qel QaiJ.
 
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QfH Qcm Qlu QwD Qca.
-Import QCT Qfr.
-Import QHM Qv7.
-Import Qj4 Qjy QEw QFx.
-Import Qqi Qdy QeD Qb3 QbB QdL QbM.
-Import QCU QJB.
-Import QIz QxP QFE Qm1 QEx QpI.
-Import QX3.
-Import QmR.
-Import QahF Qt3 QE8.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QfD Qcm Qlt QwQ Qca.
+Import QDa Qfm.
+Import QIi Qwk.
+Import Qkd Qjt QEV QFX.
+Import Qp7 Qdv Qeq Qb1 QbA QdF QbF.
+Import QDb QJ0.
+Import QIY Qx9 QFY Qnb QEW QpN.
+Import QYZ.
+Import QmC.
+Import Qah0 Qug QFu.
 Import Qbt.
-Import QGa Q3W.
-Import Qwm Qg0 Qbo.
-Import Qahk QQv Qim Qjw.
-Import QhS Qac8 QsY Qbf Qc5 Qec Qdj.
-Import QLS QBX QLc Qpo.
+Import QFZ Q4h.
+Import Qwz Qg1 Qbo.
+Import QahE QRg Qiu QjC.
+Import QhS Qadm Qta Qbf QcY Qec Qdk.
+Import QMi QCa QLK Qpx.
 Import QaB.
-Import QsH.
-Import QaaP QO9 Qez.
-Import QafE Qafn QJi Q5z QHx QeX.
-Import Qair Qagi Qah5 QaiM Qajh Qqr QlI QqU Qw3 Qlj QG6 Qql Qvv.
-Import QajG QCm.
-Import Qhm Q4u QUU Qlc QhV Qcu QaT Qa6 QaC.
-Import QiE QhB Qi0 Qnk QnN Qdo Qnw Qff.
+Import QsQ.
+Import Qaa5 QPs QeK.
+Import Qaf3 QafI QJB Q50 QHO QeR.
+Import QaiK Qagh Qaix QaiX Qaju Qqd Qlo Qrb Qxl Qlp QHu Qqn QvO.
+Import QajN QCC.
+Import Qg3 Q4t QU2 Qlk QhV Qct QaU Qa8 QaC.
+Import QiD QhB QiZ Qnw QnS Qdm QnF Qfc.
 Import QbD.
-Import QaiI QV8 QYv Q2J QaI Qbz QhG Qc0.
-Import QKv Qakp.
-Import Qagj Qpy QKU.
-Import QVD QyS Q6Q QgK Qako Q7A.
-Import Qabd Qx9 Qm8 Qbp Qj6 Qir Qhp QiR QdM QaW Qii QbL.
-Import Qaq QafY QgU QhC Qct Qeg QaK QbE QdT.
-Import Qro QBS QlC QcP Qan2 Qaip QMd.
-Import QEH QPt QAa Qjg QhI Qai3.
-Import QsJ QEl QIH Qq8 QHR Ql3 Qip QGh QzS QiZ Qqb Qhl QiN Qij QcW.
+Import QaiO QXc QZg Q20 QaI Qbz QhI Qc7.
+Import QKT Qakz.
+Import Qagi QpA QLi.
+Import QWL QyP Q7n QgD Qaky Q7U.
+Import Qabx Qyo Qnc Qbl Qj6 Qiv Qht QiU QdP QaW Qir QbM.
+Import Qaq QagH QgM QhG Qcq Qef QaK QbE QdR.
+Import QqO QzM QlJ QcS Qaoy QaiV QMe.
+Import QEs QP0 QAd Qjj QhH Qajf.
+Import QsE QEE QI1 Qro QIr Ql7 Qih QGD QAk Qi0 QpQ Qhf Qiy Qh3 QcQ.
 
 Import Qbd.
 Import QaY.
-Import Qfq.
-Import Qai QeB QfV QfN.
-Import QN QT QJ Qaf QaL Qdx Qce Qea Qeo Qch QcL QbA Qbh Qc8 QaN QcK Qcl ProtectedGlobal Qbv QbY Qay.
-Import Qbb Qfa QbN QeG Qa1 QQ.
-Import Qaa Qcz Qew Qfc QcI QdX Qbq Qa0 Qa5 Qad Qae Qan QbR.
-Import Qak QcH QdF Qa3 Qbw Qdl QaJ QaD QcF QG Qcr.
-Import Qdi QdP Qb9.
-Import QdA.
-Import Qav QY QU Qat Qaj QZ QdZ Qdd.
-Import QcN QeK QaV Qbr QdV Qbm Qex Qfj Qc9 Qfl Qbc Qab Qao Qcp Qag.
-Import QfR Qfo QfO Qfh.
-Import QfZ QeY.
-Import Qf2 QfK.
-Import Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5 QeV QfD Qap.
-Import Qgd Qge.
-Import QaP Qf8 Qgg Qcg.
-Import Qgn Qgl Qgm Qfs QaA.
-Import Qgp Qgi Qc2 QfX QcT Qau.
-Import Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz QbJ Qek Qax Qah.
-Import Qgs Qb4 QdW.
-Import Qf9 Qfz QbF QgH Qb1.
-Import Qgv Qdr Qgk QgD QfQ QgE.
-Import QgI Qgw QdY QeQ.
-Import Qb2 Qgr Qc4 QcV QdN Qac.
-Import QeI.
-Import Qet Qa2 Qar Qcd Qd3 QdC Qe2 QaE.
-Import Qbj QaR Qcq QcO QaX.
-Import Qbe QaH Qaw Qbi QfB Qaz Qa8 Qi9.
-Import Qni.
-Import Qain Qam Qb8 QaQ QzA QWQ.
-Import Qal9 Qm7 QaoR QaoS QaoT QLn.
+Import Qfs.
+Import Qai QeF QfY QfM.
+Import QN QT QJ Qaf QaL Qdz Qcd Qd8 Qem Qch QcN QbB Qbi Qda QaP QcK Qck ProtectedGlobal Qbv QbZ Qax.
+Import Qbb Qe7 QbJ QeD Qa1 QQ.
+Import Qaa QcA QeA Qfb QcI QdY Qbq Qa0 Qa5 Qad Qae Qan QbR.
+Import Qak QcG QdH Qa3 Qbw Qdn QaJ QaD QcH QG Qcs.
+Import Qdi QdO Qb9.
+Import QdB.
+Import Qav QY QU Qat Qaj QZ QdU Qdc.
+Import QcL QeL QaV Qbr QdW Qbm Qez Qfg Qdb Qfj Qbc Qab Qao Qcp Qag.
+Import QfU Qfp QfQ Qfh.
+Import Qf1 QeZ.
+Import Qf4 QfJ.
+Import Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6 Qe0 QfG Qap.
+Import Qgb Qgd.
+Import QaO Qf7 Qge Qcf.
+Import Qgs Qgp Qgq Qfr QaA.
+Import Qgt Qgj Qc0 Qf0 QcW Qau.
+Import Qgv Qgl QfR QfK QfL Qbu Qb6 QdC QbH Qej Qay Qah.
+Import Qgy Qb3 QdX.
+Import Qf9 Qfw QbG QgJ Qb0.
+Import QgA Qdr Qgm QgG QfV QgI.
+Import QgL QgB Qd1 QeI.
+Import Qb4 Qgx Qc4 QcR QdN Qac.
+Import QeG.
+Import Qev Qa2 Qar Qcb Qd3 QdE Qe3 QaE.
+Import Qbj QaS Qcr QcU QaX.
+Import Qbe QaH Qaw Qbh Qfy Qaz Qa9 Qi1.
+Import Qnq.
+Import QaiI Qam Qb8 QaQ Qx6 QXT.
+Import Qamw Qnd Qapi Qapj Qapk QLY.
 Import list.
 Import alist.
 Import extra.
 
-Import QIS QauC QawM QbU Qap.
-Import QII QQa QJe.
+Import QHk Qavc Qaw1 QbT Qap.
+Import QIN QQA QHr.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -8448,7 +9173,7 @@ unfold arena_pointers;rewrite !K by(unfold kkeys;cbn;tauto);auto.
 exact(keccak_tail_rule x z r Q keccak_body e hp0 st pad Cx Hx Hf Hlim Sx Dx As Ap Sp Pf RB T2 RPush RPc At Body Fl).
 Qed.
 
-Import Qx9 Qm8 QgK QAa.
+Import Qyo Qnc QgD QAd.
 
 Lemma keccak_store_banks_run {F}(start e y:state 64 F) ev rec o:
 panSem.code start=guest_table ->reached QG.entry_call start keccak_body e ->
@@ -8490,7 +9215,7 @@ intros y o Body Flow;assert(Fo:launch_flow o)by(destruct o;exact Flow ||contradi
 destruct(keccak_store_banks_run start(set_locals FEMPTY(dec_clock en))y ev rec o Cs Inside M Fr Gap Rlo Sx Buf Arena Rdy Body Fo)as((Ly & _) & By & _).
 exact(conj(proj1 Ly)By).
 Qed.
-End QacZ.
+End QadA.
 
 Module BBCopy.
 Import QY.
@@ -8504,303 +9229,303 @@ Import string.
 Import mlstring.
 Import words.
 Import SourceSemantics Parameters.
-Import Qmz Qwa QdL QbS Qav QeW QaS QbM Qbf.
-Import QnN Qpk QbB Qb3 QE5.
-Import Qqi QGR QqV QGm Qnw Qcu Qdy Qax Qwv Qj8 QeD Qu0 QgC QgN QdM Qbz QKw Qbm QaI.
-Import QFy QaF QaO Qlu Qjy QpP Qag QfC Qau QEs.
-Import QrK QeX QbC Qbp Qcc QaP Qbt QmR.
-Import Q4K.
+Import Qmn Qvu QdF QbS Qav QeV QaR QbF Qbf.
+Import QnS QoS QbA Qb1 QFv.
+Import Qp7 QHh QqG QGK QnF Qct Qdv Qay QwM Qkn Qeq Qvi QgK QgT QdP Qbz QK3 Qbm QaI.
+Import QF6 QaF QaN Qlt Qjt QpW Qag QfA Qau QEU.
+Import Qr4 QeR QbC Qbl Qce QaO Qbt QmC.
+Import Q5m.
 Import QU.
-Import QHS Qhb QnL QaC QZ Qa4 QbL QaK Qa9 QcZ Qaa QFC QpQ QcY.
-Import QGT QKu QEy Qjx Qah Qcm QbG Qdb.
-Import QsT QgG Qao QUE QOu.
-Import QfH.
-Import QI6.
-Import QY QT Qff Qaq Qaj Qyc Qai Qev QHy QjI Qaf QJ Qac Qco Qoe QN QG QoS QQY QoU Q3u.
-Import Q3Z QPL QYy QeS QkW Qd2 Qca Qo9 QpK QhF QhK QSx Qe0 QQ Qak Qab Qan QBy.
-Import Qrw QqP QCk.
-Import Qpm Qd6.
+Import QGE Qhb QnD QaC QZ Qa4 QbM QaK Qa7 QcP Qaa QF7 Qp0 Qc6.
+Import QGd QKY QEZ Qjv Qah Qcm QbK Qc8.
+Import QsB QgN Qao QVv QNq.
+Import QfD.
+Import QJw.
+Import QY QT Qfc Qaq Qaj Qxd Qai Qex QGk Qjy Qaf QJ Qac Qcn Qow QN QG Qos QRC Qox Q3M.
+Import Q4z QQp QZq QeB Qk9 Qd2 Qca Qor Qpr QhK QhA QSX Qfa QQ Qak Qab Qan QBJ.
+Import Qrc Qqj QAy.
+Import QoT Qd7.
 Import Base.
 Import SourceSemantics.
-Import QHY QT Qym QU Qap Qak Q1h Q28 Qrf QaE QQ QcZ Qa7 QeJ Qab Qai QeL Q0j Qaf Qan QJ Qbt Qaa QN Qhr QG Qaz Qbv Qao QUF.
-Import Qp6 Q3g QY Qaq Qbz QaK Qev QOu Qpm Qe6 QdO Qd6 QQU Qb6 Qag.
+Import QIB QT Qyj QU Qap Qak Q1x Q3C Qq1 QaE QQ QcP Qa6 QeT Qab Qai QeM Q0B Qaf Qan QJ Qbt Qaa QN Qha QG Qaz Qbv Qao QVx.
+Import Qp3 Q3L QY Qaq Qbz QaK Qex QNq QoT QeN QdM Qd7 QPT Qb7 Qag.
 Import Parameters.
 Import extra.
-Import QKU QWa Qbg.
-Import QjI QhK QBy.
-Import QQO QUp QPg QGk QF1 QdO QbG Qn2 QmH Qvn QCG Qa6 Qav.
+Import QLi QXm Qbg.
+Import Qjy QhA QBJ.
+Import QRG QVn QQa QGI QGu QdM QbK Qoj QmU QvJ QC9 Qa8 Qav.
 
-Import QxB.
-Import Qjz QQY QLN.
-Import QeL Q6w Q3q Q5O Qr3 Qff QoU QqF QeJ Qki QcM Qay QoS Q5y Qai Qfb Qco Qoe Qd6 QeS.
-Import Qac QcZ.
-Import Qo9 Qa9.
-Import QXo QUE QSz QrK QpK QZ Qpm QaK QQ.
-Import QsT QfH QbL Qcj QaC QaY QaF.
-Import QeX Qbt Qag Qev QN1 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjx QKu Qyc Qaq Qah Qcm.
-Import Qaj QqP QY Q1C.
-Import QGY Q6z.
-Import QEy.
+Import QwE.
+Import Qjg QRC QKf.
+Import QeM Q7p Q3X Q6w Qsm Qfc Qox QqN QeT Qkq QcO Qax Qos Q6g Qai QeP Qcn Qow Qd7 QeB.
+Import Qac QcP.
+Import Qor Qa7.
+Import QYx QVv QS8 Qr4 Qpr QZ QoT QaK QQ.
+Import QsB QfD QbM Qcj QaC QaY QaF.
+Import QeR Qbt Qag Qex QO0 QG QJ Qaf QN QT Qan Qaa Qa4 QbC Qjv QKY Qxd Qaq Qah Qcm.
+Import Qaj Qqj QY Q16.
+Import QFJ Q7s.
+Import QEZ.
 Import list.
-Import Q0K Qjx QiV QtU Qq3 QTQ Q0y Q3r Q3s Q3t Q3f Q4g Qr3 QqF Qlv Qg9 Qdb Qki SiteEm.
-Import QKu QGY Q5B Q5S Q59 Q6k Q6y.
-Import Qyc.
-Import QHy QHS QMm QL8 Qpm QxB QoS QpK.
-Import QFy.
-Import QsG QXo QgK Qmz QLd.
+Import Q1l Qjv QiS Qud Qrk QUJ Q1c Q3Y Q3Z Q30 Q3K Q4M Qsm QqN Qlw Qhk Qc8 Qkq SiteEm.
+Import QKY QFJ Q6i Q6A Q6V Q7f Q7r.
+Import Qxd.
+Import QGk QGE QK6 QKM QoT QwE Qos Qpr.
+Import QF6.
+Import Qsp QYx QgD Qmn QJZ.
 
-Import Qeq QoP Qco QhT QBb QaA Qau.
+Import Qet Qpb Qcn QhW QBv QaA Qau.
 
-Import Qmj QiO QaB QDJ.
-Import QDQ Qmt Qeg QgU QDn Qrk QpI QaH.
-Import Qkr.
-Import Qx9 Qm8 QJ1.
-Import QB4 QT3.
-Import QUd.
-Import QNF.
+Import Qmq QiR QaB QDZ.
+Import QD3 Qmz Qef QgM QDE QrH QpN QaH.
+Import Qku.
+Import Qyo Qnc QKt.
+Import QCs QU7.
+Import QVb.
+Import QOx.
 
-Import QRV QcZ Qpk.
-Import Q8B QOO.
-Import QyC.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QaK QhP QaS Qbf QJ Qac.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij QeD Qb3 QG Qaf Qav QbB Qak QdL Qax.
-Import QCU QJB.
-Import QvL QWy Quz Qj4 QE5 QbM QeS QkF QBy QYu Qdy Qdm Qec QNT Q2G QPq Qxx Qv4 QRY Qe6 QhV QiW Qdk Qfb QPz.
-Import Q62 QjF QrS QxI Qks.
-Import QTo Q2m Qss QbS Q63 Q6x Q6S QLS Q6T Q64.
-Import QH1 QE1 Qql QiE.
-Import Q0N QJi Qct.
-Import Qtw QaP.
-Import Q9S QCx QH9 QX6 QMU.
-Import QVS.
-Import QOe.
-Import Qy3 Q3v Q0O QkC Q7k.
-Import QhK Qai QuN QNh Qxu.
+Import QSK QcP QoS.
+Import Q9p QPK.
+Import QyT.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QaK QhQ QaR Qbf QJ Qac.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay.
+Import QDb QJ0.
+Import QvY QXM QuO Qkd QFv QbF QeB QkP QBJ QY5 Qdv Qdl Qec QOj Q3h QPP QxL Qvd QRR QeN QhV Qi2 Qdg QeP QPW.
+Import Q7V QjJ Qsc Qx5 Qks.
+Import QTL Q2t Qsz QbS Q7W Q7q Q7L QMi Q7M Q7X.
+Import QIs QFk Qqn QiD.
+Import Q0P QJB Qcq.
+Import QtP QaO.
+Import Qaaz QAR QIo QY2 QNP.
+Import QWU.
+Import QMD.
+Import Qzo Q34 Q1f Qj2 Q8a.
+Import QhA Qai Qua QN8 QxO.
 Import SourceSemantics SubmissionModel NatE Challenge Observations Parameters.
 Import Ast GasLimit.
 Import Submission.
-Import QB8 QzB QuQ QnN Qfb Qpk Qxx QxB QjI QUp QaaB Qaam QeS Qaan QAz Qqi QkF Q9T QlN Qoo Qow QoZ QoB QyO QgS Qb1 Qdk.
-Import QaaC.
-Import Qjz QEA Qxq.
+Import QCi QzC Qu2 QnS QeP QoS QxL QwE Qjy QVn Qabf Qaa0 QeB Qaa1 QAA Qp7 QkP QaaA Qly Qn5 Qoc Qpc Qoq Qyw QgO Qb0 Qdg.
+Import Qabg.
+Import Qjg QCD QxH.
 
-Import QQO Qeq QPL QRV QPg QdO QhK QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qev QkW Qe0 QCG Qvn Qp2 Qn2 Qpf QPM Q2M QBN QtR QBM Qan QIy QnT QuN QMU QBy QyC Qai Qd2 QbG Qaf QmH QF1 QGk Qah Qcm QNh Qxu.
-Import QaK Qag Q2A QCx Qsw Qaj Qbf Qc5 Qec QaU Qfr QiE QhB Qdo QaS QaF QaO Qaq Qff Qax QbO.
-Import QAJ Qwi QkC.
+Import QRG Qet QQp QSK QQa QdM QhA QG QQ QT QN QJ QZ Qav Qak QU QY Qaa Qac Qex Qk9 Qfa QC9 QvJ Qqf Qoj Qpq QQr Q3o QCf Quc QCe Qan QI4 QnJ Qua QNP QBJ QyT Qai Qd2 QbK Qaf QmU QGu QGI Qah Qcm QN8 QxO.
+Import QaK Qag Q2u QAR QrS Qaj Qbf QcY Qec QaT Qfm QiD QhB Qdm QaR QaF QaN Qaq Qfc Qay QbO.
+Import Qzh Qv7 Qj2.
 
 Import Relations.
-Import Ql1 QKv Qb3 Qwi Qai Qfb QaP QeD Qtw QbM Qbf QU QaK QZ QbE QiW Qec QbD Qaa Qab QX6 QY QbB QdL QbS QAJ QL9 Qqz QaS.
-Import Qy3.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qmb QKT Qb1 Qv7 Qai QeP QaO Qeq QtP QbF Qbf QU QaK QZ QbE Qi2 Qec QbD Qaa Qab QY2 QY QbA QdF QbS Qzh QMH QqK QaR.
+Import Qzo.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
 Import lemmas.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC QaB Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN QT QN Qqs Qg1 Qaj Qa1.
+Import QU QQ QY QhI Qc7 Qaq QbD Qrm QuR.
+Import Qko Qhj QaI QaC Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qk3 Qbz Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak QZ Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qc6 Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import Quz Qct.
-Import QgQ QMU Qb3.
-Import QiE.
-Import QkF QxI Qi0.
+Import QJM.
+Import QuO Qcq.
+Import Qgu QNP Qb1.
+Import QiD.
+Import QkP Qx5 QiZ.
 Import finite_map alist.
 Import QN QT QJ Qaf QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
-Import QQ QyZ QGI QbL.
-Import Qc1.
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm Qsd.
-Import Qj4 QKF QjA QwA.
-Import QeW Qbc Qaa QbM Qbf QoA.
-Import QmT Qab.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
+Import QQ QzA QG5 QbM.
+Import QcX.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ QrR.
+Import Qkd QLg QjD Qw0.
+Import QeV Qbc Qaa QbF Qbf QoN.
+Import QmZ Qab.
 Import Challenge SourceSemantics NatE SubmissionModel Observations.
-Import QoZ QG Qax QS8 Qxl QE4 QzI QKW.
-Import QGP QwY Qb4 QEJ QtM QWv QJz.
-Import QHV QrV Qr4 QHW.
-Import QuY QA7.
-Import QXA QRX QSm QzC Qph.
-Import QYE Qyj.
-Import QZw Q0g QJy QPy Qao.
-Import QgF QZC Q0E QOy QIW.
-Import QbM Qbf QpO QrM QY QdG QbB QfG.
-Import Qtz.
-Import QiW QbD.
-Import QeP Qob QL9 QKQ.
-Import Qdm Qf4 Qxp QIs QtW.
-Import Qx7 QmT Q0h.
-Import QeS QhB.
-Import QNh.
-Import QFI.
-Import Qan Qaf Qcx Qiy QnX Q8u Qh8 Qd2 QnS ProtectedGlobal Ql6 Qd6 QiJ Qsr QsG Qay.
-Import Qbo Qaa QaP QOb QhL QiC QcM Q1z.
+Import Qpc QG Qay QUm Qwf QE9 Qy3 QKz.
+Import QFU QvT Qb3 QE3 Qt1 QXu QIx.
+Import QHE QrI QrO QHJ.
+Import QuB QAb.
+Import QYs QSF QSU Qzv Qo0.
+Import QZm QxI.
+Import QZG Q0z QJV QPO Qao.
+Import Qgw QZ4 Q0W QPa QIu.
+Import QbF Qbf Qp4 Qr3 QY QdD QbA QfP.
+Import QtS.
+Import Qi2 QbD.
+Import QeW Qn7 QMH QLf.
+Import Qdl Qfz Qw3 QId Qtv.
+Import Qyv QmZ QZS.
+Import QeB QhB.
+Import QN8.
+Import QEu.
+Import Qan Qaf Qcv Qiz QnY Q9h Qid Qd2 QnW ProtectedGlobal Ql0 Qd7 QiP QsD Qsp Qax.
+Import Qbo Qaa QaO QPb QhN QiE QcO Q13.
 Import Qae Qat QN QU.
-Import QeU QkT QaT QgP QbP QdS QbV QQ.
+Import QeU Qk5 QaU QgW QbP QdT QbW QQ.
 Import QT.
-Import Qhn QaB QjG Qiv Qig.
-Import Qkm Qhc QJ QkQ QgJ Qk2 QjO Qi5 Qje Qhg QaF QcG.
-Import Qg7 Qau QeC.
-Import Qda Qgb Qj5.
+Import Qho QaB QjL Qiw Qip.
+Import Qkx Qhm QJ Qk4 QgS Qla QjP Qjc Qjk Qg6 QaF QcE.
+Import Qg8 Qau QeC.
+Import Qdf Qgg Qkh.
 Import alist.
 Import panProps.
-Import QiY QlD Qkn QeR QdQ.
-Import QkU.
-Import Ql4 Qmv.
-Import Qgt Qig Qd0 Qci QjD Qag Qjh.
+Import Qi3 QlK Qky Qe2 QdQ.
+Import Qk6.
+Import Qma Qmx.
+Import Qf8 Qip QdV Qci QjI Qag Qji.
 
-Import Qer QlY QlS Qld.
-Import Qk5 Qmi Qmh QmW Qmk.
-Import Qmr.
-Import QlO Qmm QhJ.
-Import QmI.
-Import Ql8 ProtectedGlobal Qj0 Qeh QaW.
-Import Qmo QlJ QhA.
-Import QkZ Qlz QmC QlV QaL QjY Qmq.
-Import Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM.
-Import Qbc Qap Qie QbU Qiu Qkt QcH Qak Qav.
-Import QbR Qjl Qjs.
-Import QhL Qan QcB Qcx.
-Import Qe8 QnX Qiy QlR Qtt QlA Qih QbP QnS Qah.
-Import Qoa Qsa Qsr QiJ QaP QgZ.
-Import QbM.
-Import QsZ Qsl QbN.
-Import QtG Quh QuP.
-Import QgR Qbn Qda.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH Qhz QoD Qfn QhX.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Qeu Ql6 QlZ Qll.
+Import Qlb Qmm Qml Qm3 Qmp.
+Import Qmu.
+Import QlU Qmr QhM.
+Import QmR.
+Import Qme ProtectedGlobal Qj5 Qek QaW.
+Import Qmt QlP QhD.
+Import Qk8 QlC QmJ Ql3 QaL QjY Qmj.
+Import QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY.
+Import Qbc Qap Qij QbT Qis Qkt QcG Qak Qav.
+Import QbR Qjh Qjs.
+Import QhN Qan QcC Qcv.
+Import Qe6 QnY Qiz Ql1 QtL QlD Qio QbP QnW Qah.
+Import Qoh Qsu QsD QiP QaO QgY.
+Import QbF.
+Import Qs8 Qsv QbJ.
+Import QtM Qus Qu0.
+Import QgV Qbp Qdf.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QhC QoY Qfn Qh0.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW.
+Import QGt Qi9.
+Import QzT QqQ.
 
 
-Import QOI.
+Import QPG.
 Import Qaf.
-Import Qay Qbm.
-Import QFK QaV.
-Import QGe QG Qc4 Qb1 Qbr.
-Import QJK.
-Import Qd2 QaS.
-Import QOk Qck.
-Import QGC QT Qat QU QZ Qau Qaq QaB QN QQ Qdj QaC QaI.
-Import QaF QaO QhC QaT QaD QY Qty Qez QPQ QPW QEI Qc0.
-Import QiG QbO Qgz Qpw QgT.
-Import QjU Q8P QSd QiC.
-Import QG9 Qcs.
-Import Qe6 Qac.
-Import Qc5 QLk QaZ.
-Import Qbf QmT.
+Import Qax Qbm.
+Import QFA QaV.
+Import QF4 QG Qc4 Qb0 Qbr.
+Import QJE.
+Import Qd2 QaR.
+Import QPk Qcl.
+Import QGU QT Qat QU QZ Qau Qaq QaB QN QQ Qdk QaC QaI.
+Import QaF QaN QhG QaU QaD QY QtG QeK QQl QQx QE2 Qc7.
+Import QiK QbO QgE QpE QgH.
+Import Qj0 Q9E QSY QiE.
+Import QHI Qcu.
+Import QeN Qac.
+Import QcY QL2 QaZ.
+Import Qbf QmZ.
 Import QJ Qaa QbQ Qba.
-Import QAR.
-Import Qai QaY Qax.
-Import QFI QXI Qdy QeD QiO.
-Import QB4.
-Import QkF QLm.
-Import QLu QGa QEl QsJ QrG.
-Import QMe QJi Qct.
-Import QuL QCm QAa.
-Import QKv QkY QbE QdT.
-Import QIz QFE Qjw Qm1 QEx.
-Import Q88 QE1 QH1 Qxu QMU QyC Qwi QNh.
+Import QBs.
+Import Qai QaY Qay.
+Import QEu QYI Qdv Qeq QiR.
+Import QCs.
+Import QkP QLw.
+Import QLD QFZ QEE QsE QrD.
+Import QMC QJB Qcq.
+Import QtI QCC QAd.
+Import QKT Qkp QbE QdR.
+Import QIY QFY QjC Qnb QEW.
+Import Q9Z QFk QIs QxO QNP QyT Qv7 QN8.
 
-Import Q9U Qmj Qss.
-Import Qcu Q2i Q2j Qae Qad Qel.
-Import QG6 Qql Q2w.
-Import QJ1 Qaj QNH Qt3 Q5M Q5v.
-Import Qsw.
-Import QaQ QeH Qhl QpZ Qbk Qlj QaU.
-Import QiE QxP QpI Q9l QJQ QiN Qnk Qi0 QhB Qip Ql3 QcW Qq8 Qij Qdo QiZ.
-Import Qk4.
-Import QDW QD1 QDm QE6 Qm7 QcX Qa8 QES Qa6 Qj6.
-Import Qa1 QhS QPY QSc QSv.
-Import Q84 QLc Quq.
+Import QaaB Qmq Qsz.
+Import Qct Q2Q Q2R Qae Qad Qel.
+Import QHu Qqn Q22.
+Import QKt Qaj QOz Qug Q6u Q6d.
+Import QrS.
+Import QaQ Qer Qhf QpR Qbk Qlp QaT.
+Import QiD Qx9 QpN Q97 QKk Qiy Qnw QiZ QhB Qih Ql7 QcQ Qro Qh3 Qdm Qi0.
+Import Qld.
+Import QEc QEi QDC QFs Qnd Qc2 Qa9 QFg Qa8 Qj6.
+Import Qa1 QhS QQF QSW QTi.
+Import Q9V QLK QuD.
 
-Import BBPc QwG Quq QpI QiE.
-Import QOO Qxu Qdy QeD.
+Import BBPc QwJ QuD QpN QiD.
+Import QPK QxO Qdv Qeq.
 
-Import QPm QaaD Qql.
-Import BBJump Qabf QxP.
-Import BBSwap Qaby.
-Import QP1 QabW Qwi Qsw.
-Import QQb QacW.
-Import QQc BBPc.
-Import QNi Qacy Qrn.
+Import QNr Qabh Qqn.
+Import BBJump QabP Qx9.
+Import BBSwap Qab8.
+Import QN4 QacB Qv7 QrS.
+Import QN9 Qadx.
+Import QOa BBPc.
+Import QLV Qadd QqX.
 
-Import QIJ QacX QacY QacZ QQa QuL QyC QCm QdT QLn.
+Import QHs Qady Qadz QadA QQA QtI QyT QCC QdR QLY.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -8822,7 +9547,7 @@ Qed.
 
  
 Definition bb_disp_res3 {F}(start:state 64 F) lower:=
-forall head x y j,reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+forall head x y j,reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 forall pc u(op:word 8),let a:=frame_call_state(before_selection(dec_clock x))pc in
@@ -8880,7 +9605,7 @@ Qed.
  
 End BBCopy.
 
-Module Q8F.
+Module Q9t.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -8896,11 +9621,11 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import QN Qaq Qc6 QpV Qct Qcu.
+Import QN Qaq Qc5 Qp9 Qcq Qct.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
-Import QaH Qasq Qf7 QY Qwj Qkz QbE QbK Qad Qaw Qar Q2f.
+Import QaH QasU Qgh QY QwC QkC QbE QbL Qad Qaw Qar Q21.
 Lemma joint_to_reads {F}(s:state 64 F)bs pl rows n bo arr tx log builder msg fence first:
 joint_live bs pl rows n bo arr tx log builder msg fence first s ->beacon_reads s bs tx msg.
 Proof.
@@ -8944,9 +9669,9 @@ exists hp;split;[rewrite(proj1 Links);symmetry;exact A|split;[rewrite(proj2 Link
 exact(conj Wa(conj Wb(conj Ta(conj Tb(conj(proj2 Group a b InA InB ltac:(intro E;rewrite E in OR;lia))
 (conj(older_instance_apart_child s hp a child RA Floor)(older_instance_apart_child s hp b child RB Floor))))))).
 Qed.
-End Q8F.
+End Q9t.
 
-Module QbQg.
+Module QbRD.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -8955,23 +9680,23 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QG QN QQ QaS QJ Qaa QbM Qbf QaF QaO QbB.
+Import QG QN QQ QaR QJ Qaa QbF Qbf QaF QaN QbA.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 Import Qab Qbf.
 Import Parameters.
 Import SourceSemantics.
-Import QMJ Qak QeD Qb3.
+Import QNx Qak Qeq Qb1.
 Import QbO.
 Import QQ.
 Local Opaque evaluate guest_table dispatcher guestAst.
-Import QbM.
-Import QgQ BBPc QPm QQc Qsw Qwi Qabf QaaD Qaby QOO QabW QH1 Qav Qai Qdy.
+Import QbF.
+Import Qgu BBPc QNr QOa QrS Qv7 QabP Qabh Qab8 QPK QacB QIs Qav Qai Qdv.
  
 Theorem local_buffer_step input ctxt s0 k lower head x y j:
 evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->let start:=set_clock k s0 in
 unpaired_releases_from QG.entry_call start lower ->saved_pair_words QG.entry_call start lower ->
-reached QG.entry_call start driver head ->Qb3.driver_prefix head x ->enters_loop frame_guard x=true ->
+reached QG.entry_call start driver head ->Qb1.driver_prefix head x ->enters_loop frame_guard x=true ->
 evaluate(frame_iteration,dec_clock x)=(None,y) ->enters_loop frame_guard y=true ->lower<=clock y ->
 banked_buffer_head start x ->source_work statement_steps frame_iteration(dec_clock x)=Some j ->
 (after_short_cases(dec_clock x)y j ->banked_buffer_head start y) ->
@@ -9013,9 +9738,9 @@ assert(Nin:~List.In(w2n b)buffer_or_arithmetic_bytes).
 { intro I;apply No;exists pc,b;auto. }
 unfold buffer_or_arithmetic_bytes,arith_bytes in *;cbn[List.In]in Nin|-*;intuition congruence.
 Qed.
-End QbQg.
+End QbRD.
 
-Module QamQ.
+Module Qanl.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9031,8 +9756,8 @@ Import asm.
 Import QN.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
-Import QpF Qar Qad.
-Import QyY Qq6 QagC QoG QC3 QaH.
+Import QpJ Qar Qad.
+Import Qyb Qre Qahd QoW QDu QaH.
  
 Lemma registry_subset (prior all:list table_instance):
 exists selected,forall r,List.In r selected <->List.In r all /\registered_storage_table prior(table_address r).
@@ -9071,10 +9796,10 @@ destruct Rt as(hp & old & fresh & warm & Lay).
 pose proof(proj1(Ext hp old fresh warm Lay))as Gr.
 exact(Apart hp r (proj1 Lay)(proj1(proj1 Gr r(in_or_app _ _ _(or_introl J))))Reg).
 Qed.
-End QamQ.
+End Qanl.
 
-Module Qb2o.
-Import Qcxw.
+Module Qb3U.
+Import Qcze.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9090,9 +9815,9 @@ Import asm.
 Import QN.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
-Import QpF Qar Qad.
-Import QyY Qq6 QagC QoG QC3 QaH.
-Import QamQ Qam.
+Import QpJ Qar Qad.
+Import Qyb Qre Qahd QoW QDu QaH.
+Import Qanl Qam.
 Definition packet_conflict {F}(s:state 64 F)parent bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo:=
 exists prior hp r b len c k,
 rollback_live_p s bs pl rows n bo arr tx floor log kbuf address builder msg fence first prior /\
@@ -9118,9 +9843,9 @@ apply Spec in Reg as(Reg0 & Ref).
 exfalso;apply Safe;exists prior,hp,r,b,len,c,k.
 refine(conj Live(conj Floor(conj Hp(conj Ready(conj Reg0(conj Ref(conj Packet(conj Row _))))))));split;lia.
 Qed.
-End Qb2o.
+End Qb3U.
 
-Module QbjM.
+Module QbkT.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9135,11 +9860,11 @@ Open Scope N_scope.
 Import alignment.
 Local Abbreviation union_body := (function_body guestFn_htab_union_into).
 
-Import QaH QbK.
+Import QaH QbL.
 Local Abbreviation setter := (function_body guestFn_htab_set).
-Import QiL QaE Qos.
-Import QaeJ Qq6 QaQ Qbe QaGb.
-Import QalO QoG QamQ QyY QaFC QKI Qg1 QQ Qaw QagC.
+Import QiL QaE QoG.
+Import QaeW Qre QaQ Qbe QaGY.
+Import Qamg QoW Qanl Qyb QaEj QKR QgU QQ Qaw Qahd.
 Import QN Qac.
 Local Opaque evaluate guest_table.
 Lemma packet_journal {F}(x:state 64 F)parent bs pl rows n bo arr tx log address builder msg fence first lo b len:
@@ -9191,9 +9916,9 @@ assert(FitAll:forall u,heap_ptr_at x u ->w2n b+len<=w2n u).
 { intros u Hu;unfold heap_ptr_at in Ph,Hu;rewrite Ph in Hu;injection Hu as <-;exact Fit. }
 exact(tracked_apart en log b len _ hp r (proj1(Pass b len _ Lo Size FitAll G)) Hp Ready Reg c k Seg).
 Qed.
-End QbjM.
+End QbkT.
 
-Module Q6U.
+Module Q7N.
 Import Base.
 Import words.
 Import lemmas.
@@ -9203,7 +9928,7 @@ Import mlstring.
 Import panLang.
 Import panSem.
 Import Ast.
-Import Qdv QT QU QY QI3 QlX Qckl QpR Qd6 QQ Qbz Qaa Qan Qa9 Q26 Qaq QN Qaj Qc0 QdR Qci Qf3 QqX Qab Qls.
+Import Qdy QT QU QY QJl Ql8 Qcme Qp1 Qd7 QQ Qbz Qaa Qan Qa7 Q3A Qaq QN Qaj Qc7 QdS Qci Qgf Qrh Qab Qlr.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Local Abbreviation body_finish:=(function_body guestFn_finish_child).
@@ -9273,9 +9998,9 @@ exists size;split;[exact Z|now left].
 - exact(reached_parent_output_window en s popped off size parent rec(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ Scope))
 Record Current Off Size Scope(or_intror Rest)).
 Qed.
-End Q6U.
+End Q7N.
 
-Module QRd.
+Module QR8.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9286,7 +10011,7 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import Parameters.
-Import QI3 QJO QlX QqX QU Qmy QaK QZ Qaq Qbz QY Qa9 Q6U QJ QQ QT QN Qan Qaa Qab QbE QdT Qc0 Qny QsD Qah ProtectedGlobal Qcm.
+Import QJl QKj Ql8 Qrh QU QmE QaK QZ Qaq Qbz QY Qa7 Q7N QJ QQ QT QN Qan Qaa Qab QbE QdR Qc7 QnI QsO Qah ProtectedGlobal Qcm.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -9327,7 +10052,7 @@ rewrite(Dst base off Base Off);destruct(Fits Sz)as(Low & Fit).
 rewrite <-(n2w_w2n off) at 1;rewrite(frame_slot_offset base (w2n off) Fit);lia.
 Qed.
 
-Import QaG QDD Qct.
+Import QaG QDP Qcq.
 Lemma suspended_copy_address {F}(en:state 64 F) parent rec:
 holds(suspended_output parent rec)(memory en) ->placed_frame_buffer en parent ->
 0<w2n(load_table(memory en)rec 80) ->
@@ -9337,10 +10062,10 @@ Proof.
 intros(_ & _ & Requested)(fp & Fp & Low & Len & Limit) Pos;split;[exact Low|].
 destruct Requested as[Z|Fit];[rewrite Z in Pos;change(0<0)in Pos;lia|pose proof(w2n_lt fp);lia].
 Qed.
-End QRd.
+End QR8.
 
-Module QcPH.
-Import QAb.
+Module QcRS.
+Import QyB.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9352,20 +10077,20 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 Qa9 QzM QlX QjA QY QN QT Ql7 QU.
+Import QJl Qa7 QAl Ql8 QjD QY QN QT Ql5 QU.
 Open Scope N_scope.
-Import QMC.
+Import QNo.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
-Import QcY QId Qac QqZ.
+Import Qc6 QIO Qac QqB.
 Lemma message_dispatch_switch {F}(e ds:state 64 F) rec parent previous kind msg:
 FLOOKUP(globals e)(strlit "cur_cont")=Some(ValWord rec) ->frame_link e rec parent previous kind msg ->kind<>n2w 2 ->
 lreach(function_body guestFn_finish_child)e finish_dispatch ds ->
 state_frame ds=state_frame(switch_parent e parent previous).
 Proof.
 intros Cur (Par & Prev & Tag & _) Other R.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 d1 P R.
@@ -9394,10 +10119,10 @@ pose proof(record_value _ rec 8 previous val Re Prev Read)as ->.
 destruct(is_valid_value _ _ _ _)in SetRec;[injection SetRec as <-|discriminate].
 reflexivity.
 Qed.
-End QcPH.
+End QcRS.
 
-Module QcxJ.
-Import QAb.
+Module Qczr.
+Import QyB.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9409,9 +10134,9 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 Qa9 QzM QlX QjA QY QN QT Ql7 QU.
+Import QJl Qa7 QAl Ql8 QjD QY QN QT Ql5 QU.
 Open Scope N_scope.
-Import QMC.
+Import QNo.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -9421,7 +10146,7 @@ lreach(function_body guestFn_finish_child)e finish_dispatch ds ->
 FLOOKUP(locals ds)(strlit "kind")=Some(ValWord kind).
 Proof.
 intros Cur Tag R.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 d1 P R.
@@ -9446,9 +10171,9 @@ assert(Z:asm.word_cmp asm.Equal kind(n2w 2)=false)by(cbn[asm.word_cmp];unfold bo
 change(Some(ValWord(if asm.word_cmp asm.Equal kind(n2w 2)then n2w 1 else n2w 0))=Some(ValWord w))in Test.
 rewrite Z in Test;injection Test as <-;discriminate B.
 Qed.
-End QcxJ.
+End Qczr.
 
-Module QTX.
+Module QUY.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9460,7 +10185,7 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 Qy7 QLp QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnV QnP.
+Import QJl QzB QLU QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS Qn6 QnU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -9493,7 +10218,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 creation_push_prefix(set_var(strlit "empty")v ds)u.
 Proof.
 intros R Here(ds0 & w0z & D0 & T0 & C0).
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -9548,7 +10273,7 @@ destruct(call_leaf _ _ _ _ _ _ Ra3 Logic.I)as(_ & ->).
 exists a,y;eexists;exists body,ls,rt,val,z;split;[exact Ea|split;[exact Ey|split;[exact En|split;[exact Run|reflexivity]]]].
 Qed.
 
-Import Ql0 Qcc QbV.
+Import Qmc Qce QbW.
  
 Definition address_env:=fold_left read_grant(map strlit["bswap64";"u256_from_be";"address_to_u256"])no_reads.
 Lemma address_env_sound {F}:@read_env F address_env.
@@ -9585,7 +10310,7 @@ lazymatch type of Run with evaluate(_,?en)=_=>exact(set_retdata_zero_hkeep en z 
 Qed.
 
  
-Definition cr_names:=Eval vm_compute in call_closure 5000 [] (Qdb.callees creation_finish_prefix).
+Definition cr_names:=Eval vm_compute in call_closure 5000 [] (Qc8.callees creation_finish_prefix).
 Definition cr_allow f:=existsb(fun g=>bool_decide(g=f))cr_names.
 Lemma creation_empty_kept {F}(sn mid:state 64 F) r:code sn=guest_table ->evaluate(creation_finish_prefix,sn)=(r,mid) ->
 FLOOKUP(globals mid)(strlit "evm_empty")=FLOOKUP(globals sn)(strlit "evm_empty").
@@ -9683,9 +10408,9 @@ destruct(message_push_writable_room e u q args rec parent prev hp ew M Cur Word 
 as[Kind|Done];[|exact Done].
 exact(creation_push_writable_room e u q args rec parent prev ew M Cur Word Fr Low Gap Emp Creation CRoll CMerge Site Here Kind).
 Qed.
-End QTX.
+End QUY.
 
-Module Q6A.
+Module Q7t.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9697,10 +10422,10 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 QKz Qa9 QxA QdR QzM Qdv QlX QjA QqX Qny QsD Qnu Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK.
-Import QMC QaZ Qy7 QAb Qac.
+Import QJl QKL Qa7 QxW QdS QAl Qdy Ql8 QjD Qrh QnI QsO Qnz Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD.
+Import QNo QaZ QzB QyB Qac.
 
-Import QLp QTX QtN.
+Import QLU QUY Qt9.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -9721,7 +10446,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 message_retdata_prefix e ds q u.
 Proof.
 intros R Here.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -9786,7 +10511,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 creation_retdata_prefix(set_var(strlit "empty")v ds)q u.
 Proof.
 intros R Here(ds0 & w0z & D0 & T0 & C0).
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -9839,10 +10564,10 @@ destruct(tseq _ _ _ _ _ _ _ Pa1 Ra1)as[(-> & _)|[Rx|(y & Ey & Pa2 & Ra2)]];[nots
 destruct(call_leaf _ _ _ _ _ _ Rx Logic.I)as(Eq & ->).
 exists a;split;[exact Ea|split;[reflexivity|rewrite Eq;reflexivity]].
 Qed.
-End Q6A.
+End Q7t.
 
-Module QckC.
-Import QRd QMC QJO.
+Module Qcmv.
+Import QR8 QNo QKj.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -9858,9 +10583,9 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import QN Qaq QQ QaG Qc6 QpV Qmc Qct QpX QrZ Qas Q42 QY QT Q2z QId QcY QED Qhl Qip QMO Qcu Qlj QeO Qby.
-Import QcPH QcxJ QAb Qa9 QLp Qy7 QdM QaK Qan Qnu Qf7 Qab QU Qwj QdU.
-Import Qad QlX Qny Q6A Qwe Q5Q QLQ Qpy Qa4 Qb1P QJ.
+Import QN Qaq QQ QaG Qc5 Qp9 Qmg Qcq Qp5 Qr5 Qas Q5C QY QT Q25 QIO Qc6 QE1 Qhf Qih QNG Qct Qlp QeH Qby.
+Import QcRS Qczr QyB Qa7 QLU QzB QdP QaK Qan Qnz Qgh Qab QU QwC QdZ.
+Import Qad Ql8 QnI Q7t Qwu Q6y QMr QpA Qa4 Qb3l QJ.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 Theorem beacon_message_push {F}(head s:state 64 F) child rec parent previous kind message bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop:
@@ -9977,9 +10702,9 @@ eapply clear_retdata_case;[exact Et|exact Fr|exact Ln].
 + eapply grow_retdata_case with(ev:=parent)(len:=nv)(cap:=n2w 0);[exact Et|exact Fr|exact Ln| |change(0<w2n nv);lia].
 exact(retdata_parent_read en parent 216 _ Mt Fr Et ltac:(cbn;tauto) Zero).
 Qed.
-End QckC.
+End Qcmv.
 
-Module QZc.
+Module QZK.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -9988,18 +10713,18 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QG QT QN QQ Qaq QZ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM Qbf QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ Qaq QZ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF Qbf QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
 Import Parameters.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QRL QJm Qb5 QbG Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
-Import Qcww Q20 Qo2 QaaU Qa8e QNG Qqy Qg9 Qbn QeL QbL Qf1 QeJ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QSB QJP Qb5 QbK QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
+Import Qcyd Q3v Qo5 Qabt Qa9e QOy QqF Qhk Qbp QeM QbM Qgc QeT.
 Import alignment.
 
 Section Retdata.
@@ -10054,10 +10779,10 @@ exists dst,eval call(gas_load(strlit "ev")144)=Some(ValWord dst) /\
 return_area bs pl rows n bo arr tx log buf ws dir floor msg packet bytes owns call dst(w2n cap).
 Proof.
 clear watch;intros M Ev Fr [Zero|(dst & saved & D & C & A)] Read NZ Fits.
-- rewrite(QLQ.retdata_parent_read call ev 216 _ M Fr Ev ltac:(cbn;auto) Zero)in Read.
+- rewrite(QMr.retdata_parent_read call ev 216 _ M Fr Ev ltac:(cbn;auto) Zero)in Read.
 injection Read as <-;change(w2n len<=0)in Fits;exfalso;apply NZ;rewrite <-(n2w_w2n len);f_equal;lia.
-- rewrite(QLQ.retdata_parent_read call ev 216 _ M Fr Ev ltac:(cbn;auto) C)in Read.
-injection Read as <-;exists dst;split;[exact(QLQ.retdata_parent_read call ev 144 _ M Fr Ev ltac:(cbn;auto) D)|exact A].
+- rewrite(QMr.retdata_parent_read call ev 216 _ M Fr Ev ltac:(cbn;auto) C)in Read.
+injection Read as <-;exists dst;split;[exact(QMr.retdata_parent_read call ev 144 _ M Fr Ev ltac:(cbn;auto) D)|exact A].
 Qed.
 
 
@@ -10077,7 +10802,7 @@ intros M Owned Room Before Ev Fr (empty & Empty) Enter call Reuse Run Flow.
 pose proof(ep_entry_body x _ args body ls rt (proj1 M) Enter)as B.
 assert(Decl:ep_bodyof(strlit "set_retdata")=function_body guestFn_set_retdata)by(vm_compute;reflexivity).
 rewrite Decl in B;subst body.
-destruct(Qqy.entry_sok x _ args _ ls rt (proj1 M) Enter (strlit "n") One ltac:(vm_compute;reflexivity))as(val & N & Shape).
+destruct(QqF.entry_sok x _ args _ ls rt (proj1 M) Enter (strlit "n") One ltac:(vm_compute;reflexivity))as(val & N & Shape).
 destruct(shaped_one val Shape)as(len & ->).
 destruct(quiet_call_finishes_as_return x z (strlit "set_retdata") args (function_body guestFn_set_retdata) ls rt r (proj1 M) ltac:(vm_compute;reflexivity) Enter Run Flow)as(rv & ->).
 assert(Arg:has_word call(strlit "n")len)by exact N.
@@ -10096,9 +10821,9 @@ intros Reg;destruct(registered_growing_retdata call z ev len cap rv M Owned Room
 as(dst & _ & _ & _ & Result);exact Result.
 Qed.
 End Retdata.
-End QZc.
+End QZK.
 
-Module Qakt.
+Module Qak3.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10108,11 +10833,11 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QIB QdB Qhh QaQ QQ QG Qad QJ Qac QU Qbk Qa4 QT QN Qae.
+Import QI7 Qdw Qhg QaQ QQ QG Qad QJ Qac QU Qbk Qa4 QT QN Qae.
 Open Scope N_scope.
 
 
-Import Qaim Qafe QmZ QkJ QbC.
+Import QaiT QafM QmY QkR QbC.
 Theorem registered_code_install {F}(s t:state 64 F)bs pl rows count bo arr tx log buf ws dir floor msg fence first packet bytes owns (watch:word 64->Prop)n r:
 let reg:=fun st=>registered_heap st bs pl rows count bo arr tx log buf ws dir floor msg fence first owns packet bytes in
 mapped s ->owns packet bytes ->w2n msg+176<=w2n packet ->
@@ -10137,9 +10862,9 @@ split;[exact(registered_message_frame fin t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 intros a K;rewrite(f_equal(fun x=>memory x a)Last:memory t a=memory fin a),(W a K).
 apply(table_older_words _ _ _ _ Heap);pose proof(Fits packet bytes Owned);pose proof(Before a K);lia.
 Qed.
-End Qakt.
+End Qak3.
 
-Module Qais.
+Module QaiY.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -10150,36 +10875,36 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
 Import panLang.
 Open Scope N_scope.
 
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
 
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
 Local Opaque evaluate.
-Import Qmy.
+Import QmE.
 
 
-Import QhG.
+Import QhI.
 
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 Local Opaque guest_table.
 
 Import Qaq.
 
-Import QcY.
-Import QlX Qcm.
-Import QwA QjA Ql7 QlA Qbo QbG Qnd QJ Qau.
-Import Qc1 Qnu.
-Import QUV.
+Import Qc6.
+Import Ql8 Qcm.
+Import Qw0 QjD Ql5 QlD Qbo QbK Qno QJ Qau.
+Import QcX Qnz.
+Import QV4.
 Import Qag.
-Import QqR.
+Import Qq3.
 Theorem returned_deposit_message {F}(s t:state 64 F) child ret:
 has_word s(strlit "child")child ->evaluate(function_body guestFn_create_finish,s)=(Some(panSem.Return ret),t) ->
 exists n (x u:state 64 F),gas_cell s child 128=panSem.Word n /\FLOOKUP(locals x)(strlit "msg")=FLOOKUP(locals s)(strlit "msg") /\w2n n<=65536 /\has_word x(strlit "n")n /\code x=code s /\memaddrs x=memaddrs s /\memory_globals x=memory_globals s /\memory_globals u=memory_globals t /\reached (function_body guestFn_create_finish)s create_deposit_tail x /\evaluate(create_deposit_tail,x)=(Some(panSem.Return ret),u).
@@ -10208,9 +10933,9 @@ cbn iota in Later;rewrite(evaluate_eqn panLang.Skip) in Later;exact Later. }
 lazymatch type of Read with eval ?st _=_=>assert(K:has_word st(strlit "child")child) by(unfold has_word;cbn [set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact Kid);
 exact(read_cell_word _ _ _ _ (QU.increment_eval st _ _ (n2w 128) K) Read) end.
 Qed.
-End Qais.
+End QaiY.
 
-Module Qbav.
+Module Qbbu.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -10220,7 +10945,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo Qvn Qnh QyX.
+Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo QvJ Qns Qzu.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
@@ -10248,9 +10973,9 @@ split.
 - constructor;[exact Ptr|exact Top|exact A|exact(conj(N.le_refl _)Cap)|apply G|apply G|exact D|exact B|exact Low];cbn;auto.
 - split;apply G;unfold dispatch_names;cbn;intuition congruence.
 Qed.
-End Qbav.
+End Qbbu.
 
-Module Qa0F.
+Module Qa1P.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10260,7 +10985,7 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qazg QaK Qaq QZ QyX QdB QaQ Qbk Qad QJ Qaf Qab Qaa QQ QG QT QN QbP Qp8 QeL Qao Qa4 QfH QaW Qah ProtectedGlobal Qae.
+Import QazV QaK Qaq QZ Qzu Qdw QaQ Qbk Qad QJ Qaf Qab Qaa QQ QG QT QN QbP Qqr QeM Qao Qa4 QfD QaW Qah ProtectedGlobal Qae.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Definition creation_cleanup f:=f=strlit "refill_frame_state_gas" \/f=strlit "frame_halt".
@@ -10301,9 +11026,9 @@ split;[constructor|split];try assumption;try(apply Globals;cbn;tauto).
 - unfold heap_ptr_at;rewrite Globals by(cbn;tauto);exact Ptr.
 - exact(conj(N.le_refl _)Max).
 Qed.
-End Qa0F.
+End Qa1P.
 
-Module Qbo6.
+Module Qbp8.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10314,10 +11039,10 @@ Import panSem panProps.
 Import asm.
 Import panLang.
 Import Ast.
-Import QJ Qaf Qac QT QN Qgb Qau Qao Qd2 QaDF QaA Qcs QU QQ QaI QaC QZ Qaa QaK QhD QV7 QoP Qeq Qc7.
+Import QJ Qaf Qac QT QN Qgg Qau Qao Qd2 QaEL QaA Qcu QU QQ QaI QaC QZ Qaa QaK QhJ QXk Qpb Qet Qdd.
 Open Scope N_scope.
 Import Parameters.
-Import Qac Qag QJ Qbt QeX QbC Qa4.
+Import Qac Qag QJ Qbt QeR QbC Qa4.
 Local Opaque evaluate.
 Section Handled.
 Context {F:Type}(root:prog 64)(start:state 64 F)(P:state 64 F->Prop).
@@ -10352,9 +11077,9 @@ pose proof(Fn _ _ _ _ _ _ At Live Tag Enter B Flow)as Before.
 match goal with |-P ?z=>exact(same u z eq_refl Before) end.
 Qed.
 End Handled.
-End Qbo6.
+End Qbp8.
 
-Module Qacb.
+Module QacU.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10364,7 +11089,7 @@ Import panLang.
 Import panSem panProps.
 Import Parameters.
 Import Ast.
-Import Qa0F Qcv QJ Qaf QT QN QdO QaW QgC QV7 QaK Qaj QaC QQ QG Qaa Qab Qbk Qad Qaq Qae Qazg QbC Qa4 QZ QbS Qn5 Qd2 ProtectedGlobal QU.
+Import Qa1P Qcz QJ Qaf QT QN QdM QaW QgK QXk QaK Qaj QaC QQ QG Qaa Qab Qbk Qad Qaq Qae QazV QbC Qa4 QZ QbS Qod Qd2 ProtectedGlobal QU.
 Open Scope N_scope.
 
 Definition deposit_handler:=match creation_child_tail with
@@ -10418,11 +11143,11 @@ destruct(evaluate_invariants _ _ _ _ E)as(D & _ & B & _);constructor;try assumpt
 - intros a A;apply Keep;apply(heap_away_child frame a Fr);[change (w2n heap_limit) with scratchStart in Max;lia|exact Bound].
 Qed.
 
-Import QG8 Qbt QZU QeX Qag Qac Qan Qyn.
+Import QHC Qbt Q0D QeR Qag Qac Qan QyL.
 Definition deposit_catch_call:=panLang.Call(Some(None,Some(strlit "EvmErr",(strlit "err",deposit_handler))))
 (strlit "create_finish")[Var Local(strlit "msg");Var Local(strlit "child")].
 
-Import Qbo6.
+Import Qbp8.
 Section Catch.
 Context {F:Type}(root:prog 64)(start:state 64 F)(P:state 64 F->Prop)(child message:word 64).
 Let live(s:state 64 F):=P s /\active_child s child.
@@ -10488,9 +11213,9 @@ refine(deposit_invocation deposit_catch_call (strlit "create_finish") [Var Local
 + apply deposit_store;now right.
 Qed.
 End Catch.
-End Qacb.
+End QacU.
 
-Module Qbb3.
+Module Qbc5.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10499,32 +11224,32 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QG QT QN QQ Qaq QZ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM Qbf QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ Qaq QZ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF Qbf QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
 Import Parameters.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qah Qcm.
-Import QJs QxK QjA QLH Qbg Qbs.
-Import Qb5 QIL Qbo ProtectedGlobal QaW Qaj.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qah Qcm.
+Import QJj QxC QjD QMg Qbg Qbs.
+Import Qb5 QJf Qbo ProtectedGlobal QaW Qaj.
 Definition deposit_helpers:=List.map strlit ["charge_state_gas";"charge_gas";"add_sat"].
 Definition deposit_slots:list N:=[64;72;184;192].
 Example deposit_helpers_checked:
 forallb(bound_slot_routine(member_name deposit_helpers)deposit_slots)deposit_helpers=true /\
 forallb(preserves_key(strlit "ev")4)deposit_helpers=true.
 Proof. vm_compute;split;reflexivity. Qed.
-End Qbb3.
+End Qbc5.
 
-Module QbQh.
-Import Qais.
+Module QbRE.
+Import QaiY.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -10534,11 +11259,11 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo Qvn Qnh QyX.
-Import Qbav Qacb QIB QG8 Qbt Qag Qbp Qa4 Qbb3 Qab Qaa Qb5 QbC QIL ProtectedGlobal QgC QaW QdO.
+Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo QvJ Qns Qzu.
+Import Qbbu QacU QI7 QHC Qbt Qag Qbl Qa4 Qbc5 Qab Qaa Qb5 QbC QJf ProtectedGlobal QgK QaW QdM.
 Open Scope N_scope.
 Local Abbreviation body:=(function_body guestFn_create_finish).
-Import Qbx QsH QqR QaI QaT QblZ Qbg Q08 QU Qaf Qat Qau QnC Ql7.
+Import Qbx QsQ Qq3 QaI QaU Qbm1 Qbg Q1A QU Qaf Qat Qau QnO Ql5.
 Import extra.
 Local Opaque evaluate guest_table.
 Section Return.
@@ -10609,10 +11334,10 @@ apply(Move last t (mapped_preserved _ _ _ _ Install Mc));[exact(eq_sym End)| | |
 - rewrite Bt,Bl;exact(eq_sym(Qbg.reached_byte_order _ _ _ _ Visit)).
 Qed.
 End Return.
-End QbQh.
+End QbRE.
 
-Module Qah6.
-Import Qbo Qvn QY QZ.
+Module Qaiy.
+Import Qbo QvJ QY QZ.
 Import Base Classical.
 Import words alignment.
 Import finite_map.
@@ -10622,11 +11347,11 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo Qvn Qnh QyX.
-Import Qbav Qacb QIB QG8 Qbt Qag Qbp Qa4 Qbb3 Qab Qaa Qb5 QbC QIL ProtectedGlobal QgC QaW QdO.
+Import QaK QZ Qaq Qae Qbk Qad QJ QQ QG QN QT Qbo QvJ Qns Qzu.
+Import Qbbu QacU QI7 QHC Qbt Qag Qbl Qa4 Qbc5 Qab Qaa Qb5 QbC QJf ProtectedGlobal QgK QaW QdM.
 Open Scope N_scope.
 Local Abbreviation body:=(function_body guestFn_create_finish).
-Import Qafe QU QeX Qan.
+Import QafM QU QeR Qan.
 Import extra.
 Local Opaque evaluate guest_table.
 Definition outside_fee_words (child a:word 64):=forall i,List.In i [64;72;184;192] ->a<>(child+n2w i)%w.
@@ -10726,9 +11451,9 @@ apply caught_seq;[reflexivity|];apply caught_seq;[reflexivity|].
 intros s t err M L E;exfalso;exact(creation_install_avoids_evm s t err(proj1 M)E).
 Qed.
 End Caught.
-End Qah6.
+End Qaiy.
 
-Module Q4i.
+Module Q4P.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10738,7 +11463,7 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QaK QIB Qakt QbQh Qah6 QU QdB QaQ QQ QG Qad QJ Qag Qaa QaY Qaf Qan Qbk Qa4 QT QN Qaq Qae Qaim Qab.
+Import QaK QI7 Qak3 QbRE Qaiy QU Qdw QaQ QQ QG Qad QJ Qag Qaa QaY Qaf Qan Qbk Qa4 QT QN Qaq Qae QaiT Qab.
 Open Scope N_scope.
 Section Registration.
 Context {F:Type}(entry:state 64 F)(lower:N)
@@ -10793,9 +11518,9 @@ exact(conj R(fun a K=>eq_trans(W a K)(proj2 At a K))).
 exact(caught_deposit_prefix P child ChildPlaced Move Heap Transfer entry last err M (conj P0 Active) Run).
 Qed.
 End Registration.
-End Q4i.
+End Q4P.
 
-Module QZJ.
+Module Q0q.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10805,10 +11530,10 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import Qvg QU QQ QG QT QN Qah QaW QIo Qqn.
+Import Qvx QU QQ QG QT QN Qah QaW QIV Qqk.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qa8E QbK5 Qacs QdB QaQ QW0 QZy QaG Qh4 Qar QbK Qdh Qam Qf7 Qc6 Qcw QdC Qdf Qad QJ QaF QaO Qaq QY Qhu Qby Qae.
+Import Qa9E QbMe Qads Qdw QaQ QX9 Q0i QaG Qia Qar QbL Qdh Qam Qgh Qc5 Qcw QdE Qde Qad QJ QaF QaN Qaq QY Qhq Qby Qae.
 Section Rollback.
 Context {F:Type}(call:state 64 F)(bs pl rows n bo arr tx log buf ws dir:word 64)(floor:N)
 (msg fence first packet:word 64)(bytes:N)(owns:word 64->N->Prop)(watch:word 64->Prop).
@@ -10842,9 +11567,9 @@ M Catalog Layout Cold _ Dom Byte _ _).
 - intros ix Name Ready b len S a C;apply Write;exact(Index hp ix (proj1 Layout) Name Ready b len S a C).
 Qed.
 End Rollback.
-End QZJ.
+End Q0q.
 
-Module QHA.
+Module QH0.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10854,40 +11579,40 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qkx Qaj Qan QN QT Qel QIP QZU QjL Qbt QeX Qbp Qag Qac Qa4 QbC QG QQ QJ.
-Import QGB Qmf Qvk Qa9 Qbg Qab Qaa Qaf.
+Import QkI Qaj Qan QN QT Qel QJh Q0D QjH Qbt QeR Qbl Qag Qac Qa4 QbC QG QQ QJ.
+Import QGY QlY QuT Qa7 Qbg Qab Qaa Qaf.
 Import Parameters.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import list.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
+Import Q3z Q0E.
 
-Import Q1H QHO QkK QbG Qkx Qi0 Qnk QbL QGB Qmf Qa9.
+Import Q2c QH6 QkS QbK QkI QiZ Qnw QbM QGY QlY Qa7.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst arithmetic_reader arithmetic_read_only.
 
@@ -10903,9 +11628,9 @@ Definition watch_kept {F}(fin z:state 64 F) parent prev:=(forall a,parent_watch 
 
 
  
-End QHA.
+End QH0.
 
-Module Q4j.
+Module Q4Q.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -10917,42 +11642,42 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H QHO QkK QbG Qkx Qi0 QbL QGB Qmf Qa9.
+Import Q3z Q0E.
+Import Q2c QH6 QkS QbK QkI QiZ QbM QGY QlY Qa7.
 
-Import QJm QK5 QHA QcM Qnk QlM Qff.
+Import QJP QLG QH0 QcO Qnw QlQ Qfc.
 Open Scope N_scope.
 
 Definition watch_offsets:list N:=[8;24;32;40;232;112].
@@ -11083,7 +11808,7 @@ pose proof(proj1 active_writer_table)as Closed.
 pose proof(allowed_callee _ _ Closed _ _ _ _ _ _(proj1 M)Enter Active)as Keep.
 pose proof(proj2(reached_keeps_key _ _ Closed body en _ _(proj1 M)Keep(lreach_reached _ _ _ _ At)))as G.
 rewrite(ev_offset_eval u e k cur dst Off(eq_trans G Ev)Dst).
-destruct(lexical_ev_store_avoids body en u(params f)e e0 k val Avoid(Qqy.entry_sok x f args body ls rt(proj1 M)Enter)At Off Val)as(Fit & Av).
+destruct(lexical_ev_store_avoids body en u(params f)e e0 k val Avoid(QqF.entry_sok x f args body ls rt(proj1 M)Enter)At Off Val)as(Fit & Av).
 rewrite LENGTH_length in Fit,Av.
 destruct Which as[-> | ->].
 * apply(frame_words_miss child a(w2n k)(flatten val)FrC Fit);right;exact(watch_above_child child prev parent a FrP Gc Gp A).
@@ -11093,9 +11818,9 @@ destruct Which as[-> | ->].
 - pose proof(globals_check_sound(strlit "evm_empty")_(routine_keeps_global_sound(strlit "evm_empty")3)body EmptyK en z _(proj1 M)Run)as Ge.
 destruct Em as(w & Ew);exists w;rewrite Ge;exact Ew.
 Qed.
-End Q4j.
+End Q4Q.
 
-Module Q5C.
+Module Q6j.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11107,44 +11832,44 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H QkK QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkS QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -11171,9 +11896,9 @@ Qed.
 
  
 Definition finish_rest f:=finish_allow f=true /\member_name finish_frame_helpers f<>true /\finish_release f<>true /\f<>strlit "frame_exception".
-End Q5C.
+End Q6j.
 
-Module Q5D.
+Module Q6k.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11182,24 +11907,24 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import lemmas.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
 
-Import QkK QoX.
+Import QkS Qpf.
 Open Scope N_scope.
 Local Opaque guest_table guestAst evaluate dispatcher.
 
@@ -11333,9 +12058,9 @@ assert(Av:memcpy_avoids x args a).
 { intros d' src' n' A';rewrite A in A';injection A' as <- <- <-;split;[exact Nb|split;[exact Db|right;lia]]. }
 exact(run_memory_cell p(set_locals ls(dec_clock x))a C(memcpy_summary x args p ls rt a C En Av)(p,set_locals ls(dec_clock x))(reached_root _ _)(Qbo.checked_callee _ _ _ _ _ _ C En)o z Run).
 Qed.
-End Q5D.
+End Q6k.
 
-Module Q5e.
+Module Q5N.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11345,7 +12070,7 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import Parameters.
 Import alignment.
 Import lemmas.
@@ -11355,183 +12080,183 @@ Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP Qbn QlQ Qjg.
+Import Quy Qhl QcS Qbp QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm.
-Import QWB.
-Import QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9.
-Import QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QaE QiL Qas QaD.
-Import QJO Q3G Q2L QG4 Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X Qdb.
-Import QXq Q1e QlX QjA QaM QXp Qui.
-Import QhD QhP.
-Import Qcn ProtectedGlobal.
-Import QeO Qfd.
-Import Qiw QiD Qei.
-Import Qel Qa7.
-Import Qee Qjf.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH QaW Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qm6 QlM QiG Qox Qov QeJ Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF QgR Qe5 QnU QoN Qc0 Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 Qnc Qbo Qdv Qom.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz.
+Import QXP.
+Import QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh.
+Import QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QaE QiL Qas QaD.
+Import QKj Q4d Q3n QHw Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x Qc8.
+Import QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QhJ QhQ.
+Import Qco ProtectedGlobal.
+Import QeH Qff.
+Import QiA QiG Qeg.
+Import Qel Qa6.
+Import Qee Qjn.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH QaW Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 Qne QlQ QiK QoM QoL QeT Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP QgV Qe5 Qn1 Qo3 Qc7 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 Qnn Qbo Qdy QoD.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QkK QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QkS QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
+Import Q4Q QKL QJP QrP QH6.
 
-Import Q5C QHA Qiw Qg0 QdU Qei QBr.
+Import Q6j QH0 QiA Qg1 QdZ Qeg QB3.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -11559,9 +12284,9 @@ exact(returning_stack_push_frame en z cur base cap sp rv M Fr Ev Base Sp Cap Roo
 destruct(caught_stack_push en z cur sp cap exn M Fr Ev Sp Cap ltac:(lia)Lim Run)as(_ & _ & Eq).
 split;[|exact Ez];intros a A;rewrite <-(W a A);now rewrite(f_equal fst Eq:memory z=memory en).
 Qed.
-End Q5e.
+End Q5N.
 
-Module QKD.
+Module QK7.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -11570,204 +12295,204 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import lemmas.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
 Import asm.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU Qei QBr.
-Import QT QN QU Qmy QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaO QdD Qa8 Qfi Qi3 Qah QaW QaM Qa1 QaI.
-Import QgT QaT Q2g Qo2 Qji Qaj QG1 Qat Qc0 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import QkK Qoz Q26.
+Import Q4Q QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ Qeg QB3.
+Import QT QN QU QmE QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaN QdG Qa9 Qfo Qi9 Qah QaW QaM Qa1 QaI.
+Import QgH QaU Q2N Qo5 Qjp Qaj QHz Qat Qc7 QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import QkS QoQ Q3A.
 
-Import Q5D QHA QNG Q5Q Q5e Qjw Qpy.
+Import Q6k QH0 QOy Q6y Q5N QjC QpA.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -11811,10 +12536,10 @@ exact(set_retdata_wkeep en z parent prev nv rd cp hp ew rv(proj1 M)Ev Ln Nfit R1
 - change(tag=strlit "EvmErr")in Flow;subst tag;exfalso.
 exact(primitive_evm_error_free_sound _(primitive_evm_safe_callee_sound 4)(function_body guestFn_set_retdata)ltac:(vm_compute;reflexivity)en z _(proj1 M)Run).
 Qed.
-End QKD.
+End QK7.
 
-Module QIx.
-Import Qdk.
+Module QG7.
+Import Qdg.
 Import Base Classical.
 Import words.
 Import string.
@@ -11824,314 +12549,314 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QG Qai QNu Qxx Qpk QG2 Qfb QJ Qaf Qaa Qax Qak Qav QbM Qbf QdL Qb3 QiW Qqo Qc1 QyL Qsd Qg1 QtJ Qrk Qmt QcU QbJ QbN QjK Qj4 QmT Qac QQ Qab QN QT Qa0 Qcm QiQ QaS QaP Qxm QY QU Qaj QaK QbB Qag Qah QyZ.
+Import QG Qai QNJ QxL QoS QHe QeP QJ Qaf Qaa Qay Qak Qav QbF Qbf QdF Qb1 Qi2 Qqb QcX QxG QrR QgU Qtc QrH Qmz QcZ QbH QbJ QjM Qkd QmZ Qac QQ Qab QN QT Qa0 Qcm QiO QaR QaO QxJ QY QU Qaj QaK QbA Qag Qah QzA.
 Import alignment.
-Import Qabq Qih Qaq QbE QZ QbL Qae QR2 QSE QfE QbS Qwv Qmz Qwa Qco QiQ QG2 QoS Qlu.
-Import QGw QkF Qcu Qdo QnN QcY Qsd.
+Import QabZ Qio Qaq QbE QZ QbM Qae QSm QTq QfH QbS QwM Qmn Qvu Qcn QiO QHe Qos Qlt.
+Import QGL QkP Qct Qdm QnS Qc6 QrR.
 Import lemmas.
-Import QdM Qs5 QvL Quz QbD QcW QdT.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QdP Qtr QvY QuO QbD QcQ QdR.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import QiH Qaw Qcn Qbk QQ Qah ProtectedGlobal QbG Qad Qae Qaa.
-Import QeO Qfd.
-Import Qaj Qez Qim Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qa4 Qab QhH Qe5.
-Import QdU Qir Qee QbL QaU Qjf QaO QaF QbC Qag.
-Import Qii QiR QdM Qhp.
-Import Qvv.
-Import QB3 Qk4.
-Import Quq Qok QsI.
-Import QrZ QbS QaC QfH Qcm Qlu Qcu QwD Qca Qbz.
-Import Qnw QCT Qfr Qc5 Qa6.
-Import QHM Qv7 QnN.
-Import Qi0 Qnk Qdo QqU Qj4 QbD QcW Qjy Qff QEw QFx.
-Import QhB Qqi Qij Qdy Qai QeD Qb3 QG Qaf Qav QbB Qak QdL Qax QbM.
+Import QiH Qaw Qco Qbk QQ Qah ProtectedGlobal QbK Qad Qae Qaa.
+Import QeH Qff.
+Import Qaj QeK Qiu QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qa4 Qab QhF Qe5.
+Import QdZ Qiv Qee QbM QaT Qjn QaN QaF QbC Qag.
+Import Qir QiU QdP Qht.
+Import QvO.
+Import QCm Qld.
+Import QuD Qoz QsR.
+Import Qr5 QbS QaC QfD Qcm Qlt Qct QwQ Qca Qbz.
+Import QnF QDa Qfm QcY Qa8.
+Import QIi Qwk QnS.
+Import QiZ Qnw Qdm Qrb Qkd QbD QcQ Qjt Qfc QEV QFX.
+Import QhB Qp7 Qh3 Qdv Qai Qeq Qb1 QG Qaf Qav QbA Qak QdF Qay QbF.
 Import SourceSemantics.
-Import QxI Quz QeS Qpk QuQ Qs5 QvL Qdm.
+Import Qx5 QuO QeB QoS Qu2 Qtr QvY Qdl.
 Import panSem.
-Import QFr QbE QvL Qs5 QcW Qax Qj8 Qd6 QdM Qnw Qaq QZ QY QbD QaC Qac.
-Import QEw Qcu.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QFP QbE QvY Qtr QcQ Qay Qkn Qd7 QdP QnF Qaq QZ QY QbD QaC Qac.
+Import QEV Qct.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi.
-Import QvQ QcG QrL QrR QgF QdG.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3.
+Import QvI QcE QrC QrV Qgw QdD.
 
 
-Import Qhz.
-Import Qmy.
+Import QhC.
+Import QmE.
 
 
-Import QgP QgO QgR QfG.
+Import QgW QgQ QgV QfP.
 
 
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd.
-Import Qc1.
+Import Ql8 Qcm.
+Import Qw0 QjD QlD QbK Qno.
+Import QcX.
 
-Import QId QI0 QdM Qt8 QjJ QaK QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC Qba Qmc Qyn.
-Import QK9.
-Import QNE QtN QsD Qny Q3U Ql7.
-Import QIL Qbo Qnu QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Import QgK QRE.
-Import QpV QPC Q5x Qf1 QZy.
+Import QIO QJu QdP QtC QjA QaK QeH.
+Import QE1 QOQ QvO Q3I QND Qmz QjH Qi2 Qbf Qfm.
+Import Qrh QgU Qea Qcu Qel QdZ QbC Qba Qmg QyL.
+Import QLM.
+Import QOw Qt9 QsO QnI Q4u Ql5.
+Import QJf Qbo Qnz QZW.
+Import Q6v QLN Q5Z QQP QMr Qwu QNO Q6e Qvx Qux Qnb.
+Import QgD QSv.
+Import Qp9 QQk Q6f Qgc Q0i.
 
-Import QEv.
-Import Qm8 Qai.
-Import QaF QaO Qqj Qg0 Qa1.
-Import QhG Qc0 QbD Qq2 QuC.
-Import Qkd Qhf QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qbz Qa5 Qbs QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak Qjn Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad.
-Import Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QEY.
+Import Qnc Qai.
+Import QaF QaN Qqs Qg1 Qa1.
+Import QhI Qc7 QbD Qrm QuR.
+Import Qko Qhj QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qbz Qa5 Qbs QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa Qay QbE QdR Qfv Qak Qjl Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad.
+Import Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import QkF Quz Qct.
-Import QcY QP5 Qk1 QJj Qzn.
-Import Qg8.
+Import QJM.
+Import QkP QuO Qcq.
+Import Qc6 QQM Qk3 QJC QzT.
+Import Qhe.
 Import QaB.
-Import QSV Qj8 QLO.
+Import QTG Qkn QMn.
 
-Import QUn QaN.
-Import QT QN QU QY QSa Qat QK8 QIX QT1 QaC QaI Qkc Qaj QQ Qa6 Qaq QZ.
-Import QHe QUO QTh QbL QbV Qca QQh QP6 Qd6 ProtectedGlobal QaW Qac.
-Import QB6 QCN Qsz.
-Import QQu QtT.
+Import QVl QaP.
+Import QT QN QU QY QSV Qat QLJ QJq QU4 QaC QaI Qkk Qaj QQ Qa8 Qaq QZ.
+Import QHK QVU QT9 QbM QbW Qca QQZ QQN Qd7 ProtectedGlobal QaW Qac.
+Import QCv QDi QsK.
+Import QRn Que.
 Import ffi.
-Import QvA QrM.
-Import Qpo QsY Qc5 QaF QaB.
-Import QB1 Qqz QeP.
-Import QpO.
-Import QvS.
-Import QvT.
-Import QzN QBj Qob Qtz QiW.
-Import ProtectedGlobal Qe6 QBd QAE QhV.
-Import Qfd QfH.
-Import Qdm QQ QBL.
-Import QDN Qvd QsN Qev Qee.
-Import QpP QoA.
-Import Qco Qau QeW Qbs Qaf QG.
+Import QvW Qr3.
+Import Qpx Qta QcY QaF QaB.
+Import QCp QqK QeW.
+Import Qp4.
+Import Qwc.
+Import Qwd.
+Import QAq QBO Qn7 QtS Qi2.
+Import ProtectedGlobal QeN QBH QA2 QhV.
+Import Qff QfD.
+Import Qdl QQ QCd.
+Import QEa Qvp Qs2 Qex Qee.
+Import QpW QoN.
+Import Qcn Qau QeV Qbs Qaf QG.
 Import Qak.
 Import Qcm Qbt Qan.
-Import QeS QrK Qoe Qck Qx7 QmT.
-Import QoU QRP QFs.
-Import QaC QcY QhG Qca QbL QbS QTU.
-Import QB6 QCN QUx QK8 Qkc.
-Import QVg QaN Qlp.
-Import QQu QUZ Qw8 QtT Qsz QRF QbE.
-Import QVu QTk QQj QFC QLO Qwk QtK QFH Qfu Qad.
-Import Qo6 QTl Qqb.
+Import QeB Qr4 Qow Qcl Qyv QmZ.
+Import Qox QSG QFQ.
+Import QaC Qc6 QhI Qca QbM QbS QUU.
+Import QCv QDi QVu QLJ Qkk.
+Import QWw QaP Qlu.
+Import QRn QWb Qxq Que QsK QSw QbE.
+Import QWK QUe QRe QF7 QMn QwD Qt6 QF5 Qfq Qad.
+Import Qpg QUf QpQ.
 
-Import Qk4 Qj6.
-Import Qeg QID QKh Qcu.
-Import QmQ QgU.
-Import QrZ Qnw QMR QM8.
-Import QKs QNd QKk QnN QuQ Qv7.
-Import QqU Qks QjF QcW QrS QbD Qff.
-Import QwD Qj4 QbM.
-Import Ql3 Qi0 QhB Qnk.
-Import QT QN QU QbO Qc7 QhD Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qld Qj6.
+Import Qef QJa QKP Qct.
+Import QmO QgM.
+Import Qr5 QnF QNM QN1.
+Import QKX QN7 QKQ QnS Qu2 Qwk.
+Import Qrb Qks QjJ QcQ Qsc QbD Qfc.
+Import QwQ Qkd QbF.
+Import Ql7 QiZ QhB Qnw.
+Import QT QN QU QbO Qdd QhJ Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import list.
 Import alist.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU Qei QBr.
-Import QT QN QU Qmy QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaO QdD Qa8 Qfi Qi3 Qah QaW QaM Qa1 QaI.
-Import QgT QaT Q2g Qo2 Qji Qaj QG1 Qat Qc0 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import QkK Qoz Q26.
-Import Q5D QHA QNG Q5Q Q5e Qjw Qpy.
-Import QQm QgQ Qdo QnN QKD Qd6 Qcu QvL Qs5.
+Import Q4Q QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ Qeg QB3.
+Import QT QN QU QmE QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaN QdG Qa9 Qfo Qi9 Qah QaW QaM Qa1 QaI.
+Import QgH QaU Q2N Qo5 Qjp Qaj QHz Qat Qc7 QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import QkS QoQ Q3A.
+Import Q6k QH0 QOy Q6y Q5N QjC QpA.
+Import QRh Qgu Qdm QnS QK7 Qd7 Qct QvY Qtr.
 Open Scope N_scope.
 
  
@@ -12189,9 +12914,9 @@ split;[exact PlP|split;[exact B|split;[exact S|split;[exact C|]]]].
 split;[lia|split;[lia|split;[exact Stop|split;[exact End|]]]].
 split;[exact PB|split;[lia|split;[exact Rlo|lia]]].
 Qed.
-End QIx.
+End QG7.
 
-Module Q6B.
+Module Q7u.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -12205,10 +12930,10 @@ Import Ast.
 Import Parameters.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
 
-Import QLp QTX Qy7 QnV.
+Import QLU QUY QzB Qn6.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12326,9 +13051,9 @@ as[Kind|Done];[|exact Done].
 pose proof(proj1 M)as _;
 exact(creation_push_height e u q args rec parent prev ew M Cur Word Fr Low Gap Emp Creation CRoll CMerge Site Here Kind).
 Qed.
-End Q6B.
+End Q7u.
 
-Module Q8i.
+Module Q87.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12338,7 +13063,7 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import Parameters.
 Import alignment.
 Import lemmas.
@@ -12348,184 +13073,184 @@ Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP Qbn QlQ Qjg.
+Import Quy Qhl QcS Qbp QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm.
-Import QWB.
-Import QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9.
-Import QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QaE QiL Qas QaD.
-Import QJO Q3G Q2L QG4 Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X Qdb.
-Import QXq Q1e QlX QjA QaM QXp Qui.
-Import QhD QhP.
-Import Qcn ProtectedGlobal.
-Import QeO Qfd.
-Import Qiw QiD Qei.
-Import Qel Qa7.
-Import Qee Qjf.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH QaW Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qm6 QlM QiG Qox Qov QeJ Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF QgR Qe5 QnU QoN Qc0 Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 Qnc Qbo Qdv Qom.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz.
+Import QXP.
+Import QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh.
+Import QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QaE QiL Qas QaD.
+Import QKj Q4d Q3n QHw Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x Qc8.
+Import QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QhJ QhQ.
+Import Qco ProtectedGlobal.
+Import QeH Qff.
+Import QiA QiG Qeg.
+Import Qel Qa6.
+Import Qee Qjn.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH QaW Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 Qne QlQ QiK QoM QoL QeT Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP QgV Qe5 Qn1 Qo3 Qc7 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 Qnn Qbo Qdy QoD.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QkK QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QkS QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU QBr.
+Import Q4Q QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ QB3.
 
-Import Q5e QHA Qei.
+Import Q5N QH0 Qeg.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12556,9 +13281,9 @@ split;[unfold outside_interval;rewrite Po;lia|intro E;apply(f_equal(@w2n 64))in 
 + assert(Pi:w2n(parent+n2w i)%w=w2n parent+i)by(rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;destruct I as[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]];lia);reflexivity).
 split;[unfold outside_interval;rewrite Pi;right;lia|intro E;apply(f_equal(@w2n 64))in E;rewrite Pi,P16 in E;destruct I as[<-|[<-|[<-|[<-|[<-|[<-|[]]]]]]];lia].
 Qed.
-End Q8i.
+End Q87.
 
-Module Q7D.
+Module Q8q.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -12567,207 +13292,207 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import lemmas.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
 Import asm.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H Qi0 QbL QGB Qmf.
-Import QK5 Qnk Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QiZ QbM QGY QlY.
+Import QLG Qnw Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU Qei QBr.
-Import QT QN QU Qmy QY QaC Qau Qaq QaK QaZ QQ QaF QaO Qfi Qi3 QaW QaM QaI.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom QkK Qs9 Qte Qcj QlP Qk9 Qg9 QsC Qah QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
+Import Q4Q QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ Qeg QB3.
+Import QT QN QU QmE QY QaC Qau Qaq QaK QaZ QQ QaF QaN Qfo Qi9 QaW QaM QaI.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD QkS Qtu QtB Qcj QlW Qlh Qhk QsJ Qah QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
 
-Import QKD Q5D QHA Quv.
+Import QK7 Q6k QH0 QuE.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12807,9 +13532,9 @@ intros a A;rewrite <-(W a A).
 apply(memcpy_wkeep x z args body ls rt r prev prev d src n(proj1 M)Enter Av Nb Db Run a).
 pose proof(proj1(watch_at_or_above_prev parent prev a Fr Gp A))as Up;lia.
 Qed.
-End Q7D.
+End Q8q.
 
-Module Q7E.
+Module Q8r.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -12820,10 +13545,10 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import Parameters.
-Import QI3 QJO QlX QqX QU Qmy QaK QZ Qaq Qbz QY Qa9 Q6U QJ QQ QT QN Qan Qaa Qab QbE QdT Qc0 Qny QsD Qah ProtectedGlobal Qcm.
+Import QJl QKj Ql8 Qrh QU QmE QaK QZ Qaq Qbz QY Qa7 Q7N QJ QQ QT QN Qan Qaa Qab QbE QdR Qc7 QnI QsO Qah ProtectedGlobal Qcm.
 Import QaG.
 
-Import QRd QDD Qct.
+Import QR8 QDP Qcq.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -12877,9 +13602,9 @@ unfold base,off,size in *.
 pose proof Fr as(_ & Hp & _);change(w2n parent+280<=2965299200)in Hp.
 repeat split;lia.
 Qed.
-End Q7E.
+End Q8r.
 
-Module Q7S.
+Module Q8I.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -12890,205 +13615,205 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QbE QaZ Qau Qci QlX Qnu QqX Qny QsD QtN Qwe QabF Qaj9 QEP QMT Q1c QNG QkK Qcu QgK QRt QRE Qar Qb0 Qh4 Qmy.
-Import QNE QaaU QLQ.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QbE QaZ Qau Qci Ql8 Qnz Qrh QnI QsO Qt9 Qwu Qacx QakK QFe QNO Q1V QOy QkS Qct QgD QSk QSv Qar Qb2 Qia QmE.
+Import QOw Qabt QMr.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
 Import asm.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import Q4j QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU Qei QBr.
-Import QT QN QU Qmy QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaO QdD Qa8 Qfi Qi3 Qah QaW QaM Qa1 QaI.
-Import QgT QaT Q2g Qo2 Qji Qaj QG1 Qat Qc0 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import QkK Qoz Q26.
-Import Q5D QNG Q5Q Q5e Qjw Qpy.
+Import Q4Q QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ Qeg QB3.
+Import QT QN QU QmE QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaN QdG Qa9 Qfo Qi9 Qah QaW QaM Qa1 QaI.
+Import QgH QaU Q2N Qo5 Qjp Qaj QHz Qat Qc7 QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import QkS QoQ Q3A.
+Import Q6k QOy Q6y Q5N QjC QpA.
 
-Import Qy7 QKD QHA QdT Qad.
+Import QzB QK7 QH0 QdR Qad.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -13123,9 +13848,9 @@ destruct Room as[Z|(rd & cp & A & B & C)].
 - exact(retdata_watch fin x z args body ls rt r parent prev(load_table(memory x)parent 144)(n2w 0)hp M Fr Gp Low Ev(load_cell_word _ _ _)Z(or_introl eq_refl)Hp Hpl Wk Enter Run Flow).
 - exact(retdata_watch fin x z args body ls rt r parent prev rd cp hp M Fr Gp Low Ev A B(or_intror C)Hp Hpl Wk Enter Run Flow).
 Qed.
-End Q7S.
+End Q8I.
 
-Module Q7F.
+Module Q8s.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -13134,205 +13859,205 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import lemmas.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
 Import asm.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QbL QGB Qmf Qa9.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QbM QGY QlY Qa7.
+Import QLG QcO Qnw QlQ Qfc.
 Import Qan.
-Import QKz QJm Qru QHO.
-Import Q5C Qiw Qg0 QdU Qei QBr.
-Import QT QN QU Qmy QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaO QdD Qa8 Qfi Qi3 Qah QaW QaM Qa1 QaI.
-Import QgT QaT Q2g Qo2 Qji Qaj QG1 Qat Qc0 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import QkK Qoz Q26.
-Import QNG Q5e Qjw.
+Import QKL QJP QrP QH6.
+Import Q6j QiA Qg1 QdZ Qeg QB3.
+Import QT QN QU QmE QY QaC Qau Qaq QaK Qao QaZ QQ QaF QaN QdG Qa9 Qfo Qi9 Qah QaW QaM Qa1 QaI.
+Import QgH QaU Q2N Qo5 Qjp Qaj QHz Qat Qc7 QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import QkS QoQ Q3A.
+Import QOy Q5N QjC.
 
-Import QKD Q5D Q4j QHA Q5Q Qpy.
+Import QK7 Q6k Q4Q QH0 Q6y QpA.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -13392,9 +14117,9 @@ exact(set_retdata_zero_wkeep en z cur ew rv(proj1 M)Ev Ln Emp Frc Run a Off).
 - change(tag=strlit "EvmErr")in Flow;subst tag;exfalso.
 exact(primitive_evm_error_free_sound _(primitive_evm_safe_callee_sound 4)(function_body guestFn_set_retdata)ltac:(vm_compute;reflexivity)en z _(proj1 M)Run).
 Qed.
-End Q7F.
+End Q8s.
 
-Module Q5T.
+Module Q6B.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -13406,11 +14131,11 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 QKz Qa9 QxA QdR QzM Qdv QlX QjA QqX QsD Qnu Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK.
-Import QMC QaZ Qy7 QAb Qac.
+Import QJl QKL Qa7 QxW QdS QAl Qdy Ql8 QjD Qrh QsO Qnz Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD.
+Import QNo QaZ QzB QyB Qac.
 
 
-Import Q6A QLp QTX QtN Qny.
+Import Q7t QLU QUY Qt9 QnI.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -13426,7 +14151,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 u=ds /\q=rollback_child_call.
 Proof.
 intros R Here.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -13476,7 +14201,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 u=set_var(strlit "empty")v ds /\q=rollback_child_call.
 Proof.
 intros R Here(ds0 & w0z & D0 & T0 & C0).
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -13520,9 +14245,9 @@ destruct(negb(bool_decide(aw=n2w 0)))eqn:Failed.
 destruct(call_leaf _ _ _ _ _ _ Rx Logic.I)as(Eq & ->);split;[reflexivity|rewrite Eq;reflexivity].
 - destruct(tseq _ _ _ _ _ _ _ Pa Ra)as[(-> & _)|[Rx|(a & Ea & Pa1 & Ra1)]];[notsite Here|exfalso;pose proof(allcalls_reach _ _ _ _ _ _ Rx Here)as I;vm_compute in I;exact I|exfalso;pose proof(allcalls_reach _ _ _ _ _ _ Ra1 Here)as I;vm_compute in I;exact I].
 Qed.
-End Q5T.
+End Q6B.
 
-Module Q7T.
+Module Q8J.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -13531,250 +14256,250 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
 Import Parameters.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import lemmas.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
 Import asm.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QGB Qmf.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QGY QlY.
+Import QLG QcO Qnw QlQ Qfc.
 
-Import QJm Qru QHO.
-Import Q5C Qiw Qg0 Qei QBr.
-Import Qao QdD Qa8 Qfi.
-Import Q2g Qo2 Qji QG1 Qc0 Qpz.
-Import QZ3 QEI Q54 Qug.
-Import Q4P.
+Import QJP QrP QH6.
+Import Q6j QiA Qg1 Qeg QB3.
+Import Qao QdG Qa9 Qfo.
+Import Q2N Qo5 Qjp QHz Qc7 QpI.
+Import Q0L QE2 Q6Q Qux.
+Import Q5s.
 
-Import QkK Qoz Q26.
-Import QNG Q5e Qjw.
-Import QKD Q5D Q5Q.
-Import QI3 Qy7 QLp QKz Qa9 QxA QdR QzM Qdv QlX QjA QqX QsD Qnu QtN Qwe Qan QdU QbL Ql7 Qaa Qci QgK.
-Import QMC Qf7 Q2l QAc QMT QEP.
-Import Qqa Qrl.
-Import QG Qab QblZ Qa1 QW8 QaXG Qbx8 QbFR QPH.
-Import Qad Qgz QaZ Q1v.
-Import QbKu Qb0 Qd1 QbKv QbFU Qh4 Qar Qbi Qef Qa1o Qkl.
-Import QbUN Quo QaH Qam QaX QcE Qcq Qvr.
-Import Qcu QdM.
-Import Qac Qhx Qft.
-Import QkD QgB.
-Import QGc.
-Import QGD Qgu.
-Import Qdw.
+Import QkS QoQ Q3A.
+Import QOy Q5N QjC.
+Import QK7 Q6k Q6y.
+Import QJl QzB QLU QKL Qa7 QxW QdS QAl Qdy Ql8 QjD Qrh QsO Qnz Qt9 Qwu Qan QdZ QbM Ql5 Qaa Qci QgD.
+Import QNo Qgh Q23 QAs QNO QFe.
+Import Qqo QrG.
+Import QG Qab Qbm1 Qa1 QYi QaYT Qbzh QbGY QQm.
+Import Qad QgE QaZ Q1Y.
+Import QbLD Qb2 Qd4 QbLE QbG1 Qia Qar Qbh Qeh Qa1k Qkw.
+Import QbWb QuG QaH Qam QaX QcF Qcr QvN.
+Import Qct QdP.
+Import Qac Qhv Qfv.
+Import QkN Qgz.
+Import QGC.
+Import QG0 Qgr.
+Import QdA.
 Import Qba.
-Import QH4.
-Import QDt QcG QbB QaF QaO QfG.
-Import QuX QJ QGW.
-Import Qa3Z.
-Import Qbra Qhc QblT Qbq8.
+Import QID.
+Import QDM QcE QbA QaF QaN QfP.
+Import QuP QJ QHn.
+Import Qa5e.
+Import Qbr4 Qhm QbmV Qbr2.
 
 
-Import Q9H QaAG QbbD Qbc8 Qah1.
-Import QFr Qa72 QatH Qaoz.
-Import QarD.
-Import QarE Qbc9.
-Import Q09 QbO9 QamH.
-Import QbUM Qa6D Qmy QbE QgT.
-Import QcjA.
-Import Qcwa QaW Qah Qny.
-Import Qpw.
-Import Qmc Qt8 QaK.
-Import QT QN QU QaT Qaj Qat QgR Qau Qbn Qda Qdj QhS Qcs QY QbO.
-Import Qn4.
-Import QlF QaM QcY.
-Import QkH QaI QaC Qhz QoD Qfn QhX Qaq Qa6.
-Import Qvw Qe5 QxR.
-Import MessageFields QgP QZ QaB.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import Q93 QaBn QbcE Qbei QaiE.
+Import QFP Qa82 Qauh QaoX.
+Import Qar3.
+Import Qar4 Qbej.
+Import Q1B QbQw Qana.
+Import QbWa Qa7N QmE QbE QgH.
+Import Qclt.
+Import QcxR QaW Qah QnI.
+Import QpE.
+Import Qmg QtC QaK.
+Import QT QN QU QaU Qaj Qat QgV Qau Qbp Qdf Qdk QhS Qcu QY QbO.
+Import Qoe.
+Import QlI QaM Qc6.
+Import QkE QaI QaC QhC QoY Qfn Qh0 Qaq Qa8.
+Import QvM Qe5 Qxv.
+Import MessageFields QgW QZ QaB.
+Import QGt Qi9.
+Import QzT QqQ.
 Import QQ.
-Import Qax Qae.
-Import QcX.
-Import QnS Qih QOI.
+Import Qay Qae.
+Import Qc2.
+Import QnW Qio QPG.
 Import Qee.
 
-Import Q7F Q4j QHA QAb QZy QabF Qvg QbP Qpy QaG.
+Import Q8s Q4Q QH0 QyB Q0i Qacx Qvx QbP QpA QaG.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -13813,9 +14538,9 @@ apply Wr;intros[I|I].
 - change(tag=strlit "EvmErr")in Flow;subst tag;exfalso.
 exact(primitive_evm_error_free_sound _(primitive_evm_safe_callee_sound 4)(function_body guestFn_rollback_child_access)ltac:(vm_compute;reflexivity)en z _(proj1 M)Run).
 Qed.
-End Q7T.
+End Q8J.
 
-Module Q4x.
+Module Q44.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -13827,11 +14552,11 @@ Import asm.
 Import panSem panProps.
 Import Ast.
 Import Parameters.
-Import QI3 QKz Qa9 QxA QdR QzM Qdv QlX QjA QqX QsD Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK.
-Import QMC QaZ Qy7 QAb Qac.
+Import QJl QKL Qa7 QxW QdS QAl Qdy Ql8 QjD Qrh QsO Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD.
+Import QNo QaZ QzB QyB Qac.
 
 
-Import Qnu Q6A QLp QTX QtN Qny.
+Import Qnz Q7t QLU QUY Qt9 QnI.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -13847,7 +14572,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 u=ds /\q=incorporate_success_call.
 Proof.
 intros R Here.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -13897,7 +14622,7 @@ gas_cell e rec 0=panSem.Word parent ->FLOOKUP(globals ds)(strlit "ev")=Some(ValW
 u=set_var(strlit "empty")v ds /\q=incorporate_success_call.
 Proof.
 intros R Here(ds0 & w0z & D0 & T0 & C0).
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)e)as P.
 unfold function_body in R;cbn[guestFn_finish_child body]in R.
 match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
 do 11 adv P R Here.
@@ -13941,9 +14666,9 @@ destruct(negb(bool_decide(aw=n2w 0)))eqn:Failed.
 - destruct(tseq _ _ _ _ _ _ _ Pa Ra)as[(-> & _)|[Rx|(a & Ea & Pa1 & Ra1)]];[notsite Here| |exfalso;pose proof(allcalls_reach _ _ _ _ _ _ Ra1 Here)as I;vm_compute in I;exact I].
 destruct(call_leaf _ _ _ _ _ _ Rx Logic.I)as(Eq & ->);split;[reflexivity|rewrite Eq;reflexivity].
 Qed.
-End Q4x.
+End Q44.
 
-Module Qait.
+Module QaiZ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -13951,69 +14676,69 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import Ast.
-Import QN QT QJ QG QQ Qdq Qbw QaJ Qb9 Qeb Qad Qae Qac QaD QU Qam Qej QZ QY.
-Import QcF Qe7 Qfp Qe4 Qgf QhE Qt1 QcO.
-Import QcS Qcf Qe9 Qcr QaC QmU QmE Qi2 QcE QeN.
+Import QN QT QJ QG QQ Qdu Qbw QaJ Qb9 Qeb Qad Qae Qac QaD QU Qam Qei QZ QY.
+Import QcH Qe9 Qft Qe8 Qgi QhE Quq QcU.
+Import QcV Qcg Qfd Qcs QaC Qm2 QmH Qi8 QcF QeQ.
 Import lemmas.
-Import Qbx QaA QeZ Qat Qp4 Qi2.
+Import Qbx QaA QeY Qat Qqc Qi8.
 Import panLang.
-Import QjZ Qej QbH Qah Qqk.
+Import Qj3 Qei QbI Qah QqC.
 Import Parameters.
 Import alignment.
-Import Qfe Qa0 Qhk Qb6 Qs2 QcU QaR.
-Import QdP Qe4.
-Import Qba Qao QOL QEj Qbp Qaf Qab QcP QqB Qcv Qbn Qfx.
-Import QFo Qi9 Qa8.
-Import QW7 QIO.
-Import Qxo Qqg.
-Import QSP.
-Import Qfy QfB QVQ QbI Qaz.
-Import Qvx Qbd.
-Import QsG Q1Q.
-Import Qg6 QI7 QgW Qcf.
-Import Qar Qbe Qup.
-Import QaX Qpg Qb0 Qaw.
-Import QQB QWN.
-Import Qsf.
-Import Qh3 Qj3 QIE Qs3 Qd1.
-Import Qgo.
-Import QDC.
-Import Qhj Qkq Qa2 QbT.
-Import QhW QO5.
-Import QaH QjJ Qja Q2f QbE.
-Import Qa1C Qazt.
-Import QaRA Qeg Qbi QeO.
-Import Qbk Qmc QaK.
+Import Qfi Qa0 Qhp Qb7 Qtn QcZ QaS.
+Import QdO Qe8.
+Import Qba Qao QPQ QER Qbl Qaf Qab QcS QqR Qcz Qbp QfB.
+Import QFS Qi1 Qa9.
+Import QYu QJr.
+Import Qxb Qql.
+Import QTH.
+Import QfF Qfy QXb QbN Qaz.
+Import QvX Qbd.
+Import Qsp Q2y.
+Import Qg2 QJy Qg0 Qcg.
+Import Qar Qbe Quz.
+Import QaX Qpt Qb2 Qaw.
+Import QRD QX7.
+Import Qsl.
+Import Qh6 Qke QJd Qto Qd4.
+Import Qgn.
+Import QD4.
+Import Qhn QkB Qa2 QbU.
+Import QhL QQb.
+Import QaH QjA Qi5 Q21 QbE.
+Import Qa35 QaAD.
+Import QaTz Qef Qbh QeH.
+Import Qbk Qmg QaK.
 Import Qdh QaG Qam.
-Import Qb8 Qa3 Qh4 QaNU QabF Qbae Quo Qf7 Qc6 Qvg Qny QZy.
-Import QaO Qcu Qaq Qacs QJE QbK.
-Import QhG QK4 QLQ Qa5M QasJ QEP Q2l QaM6 Qnu Qct.
-Import Q1c Qae.
-Import QFH Q9Q Qfu QH6 Qoq.
-Import QtK Qa4k Qi3 Qbt QcR QbC Qyn Qag Qa4 Qp8 Qjw Qm1 Qbde Qah Qcm ProtectedGlobal Qaa.
-Import Qaj QaF QQj Q4f Qmy QiK Qa0h QTU QUV QaA Qau Qpw.
-Import QbCb QB6 QtT QsS.
+Import Qb8 Qa3 Qia QaPN Qacx QbcY QuG Qgh Qc5 Qvx QnI Q0i.
+Import QaN Qct Qaq Qads QKc QbL.
+Import QhI QLN QMr Qa77 Qatw QFe Q23 QaOQ Qnz Qcq.
+Import Q1V Qae.
+Import QF5 QaaM Qfq QHN Qof.
+Import Qt6 Qa62 Qi9 Qbt QcM QbC QyL Qag Qa4 Qqr QjC Qnb Qbf8 Qah Qcm ProtectedGlobal Qaa.
+Import Qaj QaF QRe Q4v QmE QiN Qa2G QUU QV4 QaA Qau QpE.
+Import QbDs QCv Que Qs6.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
+Import QhI.
 Import QY.
-Import Qc0 QbD QhV QaC.
-Import QbJN QbJO QJ Qaa.
-Import Qaq QZ Qdj QaG QbbG QEP.
-Import QbjJ Qb9S.
-Import Qpw Qab Qug Qbz QaM6 Qbde ProtectedGlobal Qah Qcm QaK Qvg Qny Qnu QbL.
-Import Qad Qae Q4f QtK.
-Import QQj.
+Import Qc7 QbD QhV QaC.
+Import QbK5 QbK6 QJ Qaa.
+Import Qaq QZ Qdk QaG QbcH QFe.
+Import QbkQ Qcbu.
+Import QpE Qab Qux Qbz QaOQ Qbf8 ProtectedGlobal Qah Qcm QaK Qvx QnI Qnz QbM.
+Import Qad Qae Q4v Qt6.
+Import QRe.
 
-Import QKt Qa26 QadK.
+Import QKS Qa4e Qad3.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 
@@ -14090,9 +14815,9 @@ destruct(success_merge_cut en z parent child rv (proj1 Me) Evc Ch Sep)as(u & las
 pose proof(owned_log_repayment_scratch s u last parent hp rv P M Fr Ev Hp Hi Band Pub (fun a I=>proj2(Away a I)) Union (reached_trans _ _ _ _ _ _ Visit At) Owned Cut)as Keep.
 intros a A;rewrite Back,(Keep a A),(Prefix a(proj1(Away a A)));reflexivity.
 Qed.
-End Qait.
+End QaiZ.
 
-Module Q4y.
+Module Q45.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14100,312 +14825,312 @@ Import string.
 Import mlstring.
 Import panSem panProps.
 Import Ast.
-Import QN QT QJ QG QQ Qdq Qbw QaJ Qb9 Qeb Qad Qae Qac QaD QU Qam Qej QZ QY.
-Import QcF Qe7 Qfp Qe4 Qgf QhE Qt1 QcO.
-Import QcS Qcf Qe9 Qcr QaC QmU QmE Qi2 QcE QeN.
+Import QN QT QJ QG QQ Qdu Qbw QaJ Qb9 Qeb Qad Qae Qac QaD QU Qam Qei QZ QY.
+Import QcH Qe9 Qft Qe8 Qgi QhE Quq QcU.
+Import QcV Qcg Qfd Qcs QaC Qm2 QmH Qi8 QcF QeQ.
 Import lemmas.
-Import Qbx QaA QeZ Qat Qp4 Qi2.
+Import Qbx QaA QeY Qat Qqc Qi8.
 Import panLang.
-Import QjZ Qej QbH Qah Qqk.
+Import Qj3 Qei QbI Qah QqC.
 Import Parameters.
 Import alignment.
-Import Qfe Qa0 Qhk Qb6 Qs2 QcU QaR.
-Import QdP Qe4.
-Import Qba Qao QOL QEj Qbp Qaf Qab QcP QqB Qcv Qbn Qfx.
-Import QFo Qi9 Qa8.
-Import QW7 QIO.
-Import Qxo Qqg.
-Import QSP.
-Import Qfy QfB QVQ QbI Qaz.
-Import Qvx Qbd.
-Import QsG Q1Q.
-Import Qg6 QI7 QgW Qcf.
-Import Qar Qbe Qup.
-Import QaX Qpg Qb0 Qaw.
-Import QQB QWN.
-Import Qsf.
-Import Qh3 Qj3 QIE Qs3 Qd1.
-Import Qgo.
-Import QDC.
-Import Qhj Qkq Qa2 QbT.
-Import QhW QO5.
-Import QaH QjJ Qja Q2f QbE.
-Import Qa1C Qazt.
-Import QaRA Qeg Qbi QeO.
-Import Qbk Qmc QaK.
+Import Qfi Qa0 Qhp Qb7 Qtn QcZ QaS.
+Import QdO Qe8.
+Import Qba Qao QPQ QER Qbl Qaf Qab QcS QqR Qcz Qbp QfB.
+Import QFS Qi1 Qa9.
+Import QYu QJr.
+Import Qxb Qql.
+Import QTH.
+Import QfF Qfy QXb QbN Qaz.
+Import QvX Qbd.
+Import Qsp Q2y.
+Import Qg2 QJy Qg0 Qcg.
+Import Qar Qbe Quz.
+Import QaX Qpt Qb2 Qaw.
+Import QRD QX7.
+Import Qsl.
+Import Qh6 Qke QJd Qto Qd4.
+Import Qgn.
+Import QD4.
+Import Qhn QkB Qa2 QbU.
+Import QhL QQb.
+Import QaH QjA Qi5 Q21 QbE.
+Import Qa35 QaAD.
+Import QaTz Qef Qbh QeH.
+Import Qbk Qmg QaK.
 Import Qdh QaG Qam.
-Import Qb8 Qa3 Qh4 QaNU QabF Qbae Quo Qf7 Qc6 Qvg Qny QZy.
-Import QaO Qcu Qaq Qacs QJE QbK.
-Import QhG QK4 QLQ Qa5M QasJ QEP Q2l QaM6 Qnu Qct.
-Import Q1c Qae.
-Import QFH Q9Q Qfu QH6 Qoq.
-Import QtK Qa4k Qi3 Qbt QcR QbC Qyn Qag Qa4 Qp8 Qjw Qm1 Qbde Qah Qcm ProtectedGlobal Qaa.
-Import Qaj QaF QQj Q4f Qmy QiK Qa0h QTU QUV QaA Qau Qpw.
-Import QbCb QB6 QtT QsS.
+Import Qb8 Qa3 Qia QaPN Qacx QbcY QuG Qgh Qc5 Qvx QnI Q0i.
+Import QaN Qct Qaq Qads QKc QbL.
+Import QhI QLN QMr Qa77 Qatw QFe Q23 QaOQ Qnz Qcq.
+Import Q1V Qae.
+Import QF5 QaaM Qfq QHN Qof.
+Import Qt6 Qa62 Qi9 Qbt QcM QbC QyL Qag Qa4 Qqr QjC Qnb Qbf8 Qah Qcm ProtectedGlobal Qaa.
+Import Qaj QaF QRe Q4v QmE QiN Qa2G QUU QV4 QaA Qau QpE.
+Import QbDs QCv Que Qs6.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QdG.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QdD.
 Import Qfn.
 Import QaI.
-Import Qhz.
-Import Qmy.
+Import QhC.
+Import QmE.
 
-Import QhG.
+Import QhI.
 
 Import QbD QhV QaC.
-Import QbJN QbJO.
-Import Qdj QbbG QEP.
-Import QbjJ Qb9S.
-Import Qpw Qug QaM6 Qbde Qcm Qvg Qny Qnu.
-Import Q4f QtK.
-Import QQj.
-Import QKt Qa26 QadK.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QbK5 QbK6.
+Import Qdk QbcH QFe.
+Import QbkQ Qcbu.
+Import QpE Qux QaOQ Qbf8 Qcm Qvx QnI Qnz.
+Import Q4v Qt6.
+Import QRe.
+Import QKS Qa4e Qad3.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import list.
 Import alist.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qaq QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac.
-Import Qki SiteEm QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qf3 Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3 Qnc QhC Qa8 QiG Qox Qov QeJ Qa4.
-Import QkK QoX.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qaq QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac.
+Import Qkq SiteEm Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qgf Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3 Qnn QhG Qa9 QiK QoM QoL QeT Qa4.
+Import QkS Qpf.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import panSem.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import extra.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qat Qa1 Qha QcP Qbn QlQ QdR Qdv Qjg.
+Import Quy Qat Qa1 Qhl QcS Qbp QlH QdS Qdy Qjj.
 
-Import QbU QlG QeE QdD Qap.
-Import QnM Qez QhI QkJ Qjv QhC.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qjk Qbh QBI Qa7 Qbv.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qa8 Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qlp QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qbl QbT Qbd Qbi.
-Import QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
+Import QbT QlM QeJ QdG Qap.
+Import QnR QeK QhH QkR QjB QhG.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qjq Qbi QB2 Qa6 Qbv.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Qa9 Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qlu Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qbn QbU Qbd Qbh.
+Import QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM.
-Import QZn QKI.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc.
+Import QZY QKR.
 
-Import Qn5.
-Import QAM Qwm Qg0 QiD Qiw.
-Import QWB.
-Import QbP QeL QgS QdK QeT Qqy QK5 Qcm Qru.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX.
-Import Qmf Qvk.
-Import Qr0 QLR QKd QBr QPA Qlj QeO QaE QiL ProtectedGlobal Qas Qbp QaD.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw.
-Import Qci QaL Q3X QeJ Qay QcM Qdb.
-Import Qa9 QXq Q1e QlX QjA QaM QXp Qui.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import Qod.
+Import QBf Qwz Qg1 QiG QiA.
+Import QXP.
+Import QbP QeM QgO QdL QeX QqF QLG Qcm QrP.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR.
+Import QlY QuT.
+Import Qr7 QMo QKJ QB3 QQf Qlp QeH QaE QiL ProtectedGlobal Qas Qbl QaD.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0.
+Import Qci QaL Q4x QeT Qax QcO Qc8.
+Import Qa7 QYz Q1F Ql8 QjD QaM QYy Qut.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp QeL.
-Import Q25 QZV.
-Import Q1H QbG Qkx Qi0 QGB Qmf.
-Import QK5 QcM Qnk QlM Qff.
+Import QI0 Q3y Q4P Q0q QZ0 QeM.
+Import Q3z Q0E.
+Import Q2c QbK QkI QiZ QGY QlY.
+Import QLG QcO Qnw QlQ Qfc.
 
-Import QJm Qru QHO.
-Import Q5C Qiw Qg0 Qei QBr.
-Import Qao QdD Qa8 Qfi.
-Import Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 QEI Q54 Qug.
-Import Q4P.
+Import QJP QrP QH6.
+Import Q6j QiA Qg1 Qeg QB3.
+Import Qao QdG Qa9 Qfo.
+Import Q2N Qo5 Qjp QHz QpI.
+Import Q0L QE2 Q6Q Qux.
+Import Q5s.
 
-Import QkK Qoz Q26.
-Import QNG Q5e Qjw.
-Import Q5D Q5Q.
-Import QI3 Qy7 QLp QKz Qa9 QxA QdR QzM Qdv QjA QqX QsD QtN Qwe Qan QdU QbL Ql7 Qaa Qci QgK.
-Import QMC Qf7 Q2l QAc QMT.
-Import Qqa Qrl.
-Import QG Qab QblZ Qa1 QW8 QaXG Qbx8 QbFR QPH.
-Import Qad Qgz QaZ Q1v.
-Import QbKu Qb0 Qd1 QbKv QbFU Qh4 Qar Qbi Qef Qa1o Qkl.
-Import QbUN Quo QaH Qam QaX QcE Qcq Qvr.
-Import Qcu QdM.
-Import Qac Qhx Qft.
-Import QkD QgB.
-Import QGc.
-Import QGD Qgu.
-Import Qdw.
+Import QkS QoQ Q3A.
+Import QOy Q5N QjC.
+Import Q6k Q6y.
+Import QJl QzB QLU QKL Qa7 QxW QdS QAl Qdy QjD Qrh QsO Qt9 Qwu Qan QdZ QbM Ql5 Qaa Qci QgD.
+Import QNo Qgh Q23 QAs QNO.
+Import Qqo QrG.
+Import QG Qab Qbm1 Qa1 QYi QaYT Qbzh QbGY QQm.
+Import Qad QgE QaZ Q1Y.
+Import QbLD Qb2 Qd4 QbLE QbG1 Qia Qar Qbh Qeh Qa1k Qkw.
+Import QbWb QuG QaH Qam QaX QcF Qcr QvN.
+Import Qct QdP.
+Import Qac Qhv Qfv.
+Import QkN Qgz.
+Import QGC.
+Import QG0 Qgr.
+Import QdA.
 Import Qba.
-Import QH4.
-Import QDt QcG QbB QaF QaO.
-Import QuX QJ QGW.
-Import Qa3Z.
-Import Qbra Qhc QblT Qbq8.
+Import QID.
+Import QDM QcE QbA QaF QaN.
+Import QuP QJ QHn.
+Import Qa5e.
+Import Qbr4 Qhm QbmV Qbr2.
 
 
-Import Q9H QaAG QbbD Qbc8 Qah1.
-Import QFr Qa72 QatH Qaoz.
-Import QarD.
-Import QarE Qbc9.
-Import Q09 QbO9 QamH.
-Import QbUM Qa6D Qmy QbE QgT.
-Import QcjA.
-Import Qcwa QaW Qah Qny.
-Import Qpw.
-Import Qmc Qt8 QaK.
-Import QT QN QU QaT Qaj Qat Qau Qbn Qda Qdj QhS Qcs QbO.
-Import Qn4.
-Import QlF.
-Import QkH QaI QaC Qhz QoD Qfn QhX Qa6.
-Import Qvw Qe5 QxR.
+Import Q93 QaBn QbcE Qbei QaiE.
+Import QFP Qa82 Qauh QaoX.
+Import Qar3.
+Import Qar4 Qbej.
+Import Q1B QbQw Qana.
+Import QbWa Qa7N QmE QbE QgH.
+Import Qclt.
+Import QcxR QaW Qah QnI.
+Import QpE.
+Import Qmg QtC QaK.
+Import QT QN QU QaU Qaj Qat Qau Qbp Qdf Qdk QhS Qcu QbO.
+Import Qoe.
+Import QlI.
+Import QkE QaI QaC QhC QoY Qfn Qh0 Qa8.
+Import QvM Qe5 Qxv.
 Import MessageFields QaB.
-Import QFZ Qi3.
-Import Qzn QqD.
+Import QGt Qi9.
+Import QzT QqQ.
 Import QQ.
 Import Qae.
-Import QcX.
-Import QnS Qih QOI.
+Import Qc2.
+Import QnW Qio QPG.
 Import Qee.
-Import Q7F QAb QZy QabF Qvg QaG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import Q8s QyB Q0i Qacx Qvx QaG.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import Qaq.
-Import QcY.
-Import QlX Qc0.
+Import Qc6.
+Import Ql8 Qc7.
 
-Import Qait Q7T QKD QHA Q4j QEP Qnu QtK QKt QbP Qpy.
+Import QaiZ Q8J QK7 QH0 Q4Q QFe Qnz Qt6 QKS QbP QpA.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -14458,9 +15183,9 @@ rewrite frame_slot_offset by(pose proof(proj1(proj2 FrP));change scratchEnd with
 - change(tag=strlit "EvmErr")in Flow;subst tag;exfalso.
 exact(primitive_evm_error_free_sound _(primitive_evm_safe_callee_sound 8)(function_body guestFn_incorporate_child_on_success)ltac:(vm_compute;reflexivity)en z _(proj1 M)Run).
 Qed.
-End Q4y.
+End Q45.
 
-Module Q8j.
+Module Q88.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14470,10 +15195,10 @@ Import asm.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import Qkx Qaj Qan QN QT Qel QIP QZU QjL Qbt QeX Qbp Qag Qac Qa4 QbC QG QQ QJ.
-Import Qvk Qbg Qab Qaa Qaf.
+Import QkI Qaj Qan QN QT Qel QJh Q0D QjH Qbt QeR Qbl Qag Qac Qa4 QbC QG QQ QJ.
+Import QuT Qbg Qab Qaa Qaf.
 
-Import Qn5 Q1H QGB QAb QuG Qmf Qa9.
+Import Qod Q2c QGY QyB QuM QlY Qa7.
 Open Scope N_scope.
 
  
@@ -14490,7 +15215,7 @@ Hypothesis transfer:forall x y,memory_globals y=memory_globals x ->memaddrs y=me
 Hypothesis framed:forall x y,state_frame y=state_frame x ->P x ->P y.
 Local Lemma lexical_handled_call f args tag key h:tag=strlit "EvmErr" ->
 preserves_lexical_invocation root start P(panLang.Call(Some(None,Some(tag,(key,h))))f args)f args ->
-ProofBatch0063.Qmf.preserves_lexical_phrase root start P h ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P(panLang.Call(Some(None,Some(tag,(key,h))))f args).
+ProofBatch0063.QlY.preserves_lexical_phrase root start P h ->ProofBatch0063.QlY.preserves_lexical_phrase root start P(panLang.Call(Some(None,Some(tag,(key,h))))f args).
 Proof.
 intros Tg Fn Hp s r t At Live E Flow;rewrite evaluate_eqn in E;cbn [evaluate_body] in E.
 destruct(extra.OPT_MMAP _ _) as [vs|] eqn:A in E;[|injection E as <- <-;contradiction].
@@ -14514,12 +15239,12 @@ pose proof(Fn _ _ _ _ _ _ At Live Enter B Flow)as Before.
 match goal with |-P ?z=>exact(framed u z eq_refl Before) end.
 Qed.
 
-Hypothesis global:forall k e,k=strlit "ev" \/k=strlit "cur_cont" ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P(Assign Global k e).
-Hypothesis store:forall de dv,return_store(panLang.Store de dv)=true ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P(panLang.Store de dv).
+Hypothesis global:forall k e,k=strlit "ev" \/k=strlit "cur_cont" ->ProofBatch0063.QlY.preserves_lexical_phrase root start P(Assign Global k e).
+Hypothesis store:forall de dv,return_store(panLang.Store de dv)=true ->ProofBatch0063.QlY.preserves_lexical_phrase root start P(panLang.Store de dv).
 Hypothesis calls:forall site f args,suffix_allow f=true ->calls_here site f args ->preserves_lexical_invocation root start P site f args.
 Local Lemma checked_finish_phrase leaf q:
-(forall p,leaf p=true ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P p) ->
-invariant_check leaf(writes_or_reads suffix_allow)q=true ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P q.
+(forall p,leaf p=true ->ProofBatch0063.QlY.preserves_lexical_phrase root start P p) ->
+invariant_check leaf(writes_or_reads suffix_allow)q=true ->ProofBatch0063.QlY.preserves_lexical_phrase root start P q.
 Proof.
 intros Leaves Check s r z Route Live E Flow.
 pose proof(path_mapped _ _ _ _ M (lreach_reached _ _ _ _ Route))as Ms.
@@ -14533,13 +15258,13 @@ destruct En as(vs & _ & Lookup & _);rewrite C in Lookup.
 destruct(evaluate_invariants _ _ _ _ R)as(D & _ & B & _).
 exact(transfer x t(arithmetic_reader_sound 5 f Read vs body ls rt Lookup (set_locals ls(dec_clock x))t o C R) D B Own).
 Qed.
-Local Lemma lexical_read p:base_leaf p=true ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P p.
+Local Lemma lexical_read p:base_leaf p=true ->ProofBatch0063.QlY.preserves_lexical_phrase root start P p.
 Proof.
 intros Read x r z At L E _;destruct(evaluate_invariants _ _ _ _ E)as(D & _ & B & _).
 apply(transfer x z);[|exact D|exact B|exact L].
 exact(arithmetic_read_only_sound _(arithmetic_reader_sound 5)p Read x z r(proj1(path_mapped _ _ _ _ M(lreach_reached _ _ _ _ At)))E).
 Qed.
-Theorem suffix_lexical_effects:ProofBatch0063.Qmf.preserves_lexical_phrase root start P creation_rest.
+Theorem suffix_lexical_effects:ProofBatch0063.QlY.preserves_lexical_phrase root start P creation_rest.
 Proof.
 refine(checked_finish_phrase suffix_leaf _ _ suffix_checked).
 intros p Pass;unfold suffix_leaf in Pass;apply andb_true_iff in Pass as(Test & NC).
@@ -14552,9 +15277,9 @@ match goal with |-P ?z=>exact(framed x z eq_refl L) end.
 - exfalso;cbn[is_call_to]in NC;rewrite bd_true in NC by reflexivity;discriminate NC.
 Qed.
 End SuffixEffects.
-End Q8j.
+End Q88.
 
-Module Q1X.
+Module Q2h.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14563,23 +15288,23 @@ Import mlstring.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QG QT QN QQ Qaq QZ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf Qaa QhT QbM Qbf QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ Qaq QZ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf Qaa QhW QbF Qbf QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qab Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
+Import Qld QaT Qht Qea Qaq QZ Qab Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
 Import Parameters.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QqZ QAc QdK QeT Qdg QyL Qah Qcm.
-Import QJs QxK QjA QLH Qbg Qbs.
-Import Qb5 QIL Qbo ProtectedGlobal QaW Qaj.
-Import Q08 Qbb3 QIB Qafe Qbp Qaf.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QqB QAs QdL QeX Qdj QxG Qah Qcm.
+Import QJj QxC QjD QMg Qbg Qbs.
+Import Qb5 QJf Qbo ProtectedGlobal QaW Qaj.
+Import Q1A Qbc5 QI7 QafM Qbl Qaf.
 Section Deposit.
 Context {F:Type}(start:state 64 F)(child:word 64)(out:result 64).
 Let root:=function_body guestFn_create_finish.
@@ -14596,9 +15321,9 @@ Hypothesis Fr:frame_record child.
 
 
 End Deposit.
-End Q1X.
+End Q2h.
 
-Module Q8U.
+Module Q9J.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14608,20 +15333,20 @@ Import panSem panProps.
 Import Parameters.
 Import panLang.
 Import Ast.
-Import QN QT QU Qad Qae QbE Qaq QZ Qf7 QcP Qa8 Qar Qam Qb0 Qd1.
+Import QN QT QU Qad Qae QbE Qaq QZ Qgh QcS Qa9 Qar Qam Qb2 Qd4.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qbi QaQ QaBH QBZ Qfw QaE QaX QqZ.
-Import QaDk QQ QJ Qaf Qab Qac QAc Qhq QaGh QaAk QaRD Qwp Qrh.
-Import QaH QOZ Qef.
-Import QaXS QaHP QAN QoG QbK Qtc.
-Import Qckj QG Qbo2.
-Import Qa5D Qbx Qaa Qbfr Qckk QE2 QaEl.
-Import Qau QbQ Ql7 QdK.
+Import Qbh QaQ QaA8 QzQ Qfx QaE QaX QqB.
+Import QaCu QQ QJ Qaf Qab Qac QAs Qhr QaGz QazW QaRy QwI Qrt.
+Import QaH QN2 Qeh.
+Import QaXH QaIH QBg QoW QbL QtD.
+Import Qcmc QG Qbp4.
+Import Qa6T Qbx Qaa Qbgs Qcmd QEx QaFs.
+Import Qau QbQ Ql5 QdL.
 Local Abbreviation direct_set off key value:=(panLang.Call(Some(None,None))(strlit "jset")[journal_table_field off;key;value]).
-End Q8U.
+End Q9J.
 
-Module Qpq.
+Module Qpa.
 Import Base.
 Import words.
 Import list.
@@ -14629,9 +15354,9 @@ Import string.
 Import mlstring.
 Import panSem panProps pan_commonProps.
 Import Ast.
-Import Qdq Qaw Qa3 Qas QY QT QU QjZ QZ Qake Qgo QaD QQ QgW Qg6 Qac Qaih QaH Qam Qar QaJ Qad QaR Qb0.
+Import Qdu Qaw Qa3 Qas QY QT QU Qj3 QZ QakQ Qgn QaD QQ Qg0 Qg2 Qac QaiM QaH Qam Qar QaJ Qad QaS Qb2.
 
-Import QPs QQF.
+Import QOH QRw.
 Open Scope N_scope.
 
 Definition table_resident_key_at {F}(s:state 64 F)base off bytes key:=
@@ -14751,9 +15476,9 @@ intros Ptr Slot Row Size Align Width Room Apart.
 exists hp,item;refine(conj Ptr(conj Slot(conj Row(conj Size _)))).
 exact(allocated_region_supplies_resident_query hp item key 3 Align ltac:(rewrite Size;exact Width) Room Apart).
 Qed.
-End Qpq.
+End Qpa.
 
-Module QaCe.
+Module QaBz.
 Import Base Classical.
 Import words.
 Import string.
@@ -14761,12 +15486,12 @@ Import mlstring.
 Import panLang.
 Import panSem.
 Import Ast.
-Import Qas Qdq QaA Qb6 QT QU QQ Qp6 QGg Qab Qg6 QJ Qac QaH QN QaJ Qae QaR Qaw Qbi Qa1.
-Import Qpq.
+Import Qas Qdu QaA Qb7 QT QU QQ Qp3 QGz Qab Qg2 QJ Qac QaH QN QaJ Qae QaS Qaw Qbh Qa1.
+Import Qpa.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Local Abbreviation optional_tail:=(after_account_mark(function_body guestFn_get_account_optional)).
-Import Q1V QqZ Qf7 Qc6 Qaut QqE Qg6 Qaq QaQ QbE.
+Import Q2d QqB Qgh Qc5 QauP QqM Qg2 Qaq QaQ QbE.
 Section OptionalRows.
 Context {F:Type}.
 Variables bs pl rows n bo arr tx log:word 64.
@@ -14835,9 +15560,9 @@ Qed.
 
 
 End OptionalRows.
-End QaCe.
+End QaBz.
 
-Module Q8V.
+Module Q9K.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14847,16 +15572,16 @@ Import panLang.
 Import panSem.
 Import Ast.
 Import Parameters.
-Import QDC QLt QGg Q47 Qb6 Qhw QaH Qbi Qajf Qg6 Qdq Qbx Qfx QJ Qan Qaf QaA Qac QaJ QU Qae Qaa Q3a QN QT Qat QQ Qab.
+Import QD4 QL8 QGz Q5I Qb7 Qhy QaH Qbh QajL Qg2 Qdu Qbx QfB QJ Qan Qaf QaA Qac QaJ QU Qae Qaa Q3F QN QT Qat QQ Qab.
 
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Local Definition optional_tail:=after_account_mark(function_body guestFn_get_account_optional).
 
-Import Qp6 QaCe Qpq.
-End Q8V.
+Import Qp3 QaBz Qpa.
+End Q9K.
 
-Module Q7G.
+Module Q8t.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -14868,218 +15593,218 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP Qbn QlQ Qjg.
+Import Quy Qhl QcS Qbp QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QaB QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP QbC.
-Import Qn5 Qbk Qad.
-Import Qf1 QAM Qwm QiD.
-Import QWB Qaf.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 QbO Qc7 QhD QhP Qec QaS QaU Qbf Qac.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QaB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QaC Qau QaZ QaF QaO Qfi Qi3 QaW QaM QaI.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat Qbq QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom QkK Qs9 Qte Qcj QlP Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QlX QqX QU Qmy QaK QZ Qaq Qbz QY Qa9 Q6U QJ QQ QT QN Qan Qaa Qab QbE QdT Qc0 QsD Qah ProtectedGlobal Qcm.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh QbC.
+Import Qod Qbk Qad.
+Import Qgc QBf Qwz QiG.
+Import QXP Qaf.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 QbO Qdd QhJ QhQ Qec QaR QaT Qbf Qac.
+
+
+Import QaC Qau QaZ QaF QaN Qfo Qi9 QaW QaM QaI.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat Qbq Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD QkS Qtu QtB Qcj QlW Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Ql8 Qrh QU QmE QaK QZ Qaq Qbz QY Qa7 Q7N QJ QQ QT QN Qan Qaa Qab QbE QdR Qc7 QsO Qah ProtectedGlobal Qcm.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QKD QHO Qy7 QTX.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y Qnu QtK QKt.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QK7 QH6 QzB QUY.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qnz Qt6 QKS.
 
-Import Q8j QHA Q5C QAb.
+Import Q88 QH0 Q6j QyB.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -15090,7 +15815,7 @@ mapped fin ->FLOOKUP(globals fin)(strlit "ev")=Some(ValWord child) ->FLOOKUP(glo
 memory fin rec=Word parent ->frame_record child ->frame_record parent ->w2n child+280<=w2n prev ->w2n prev+104<=w2n parent ->
 (forall site f args,suffix_allow f=true ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp FrC FrP Gc Gp Calls.
 apply(suffix_lexical_effects(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)M).
@@ -15116,7 +15841,7 @@ mapped fin ->FLOOKUP(globals fin)(strlit "ev")=Some(ValWord child) ->FLOOKUP(glo
 memory fin rec=Word parent ->frame_record child ->frame_record parent ->w2n child+280<=w2n prev ->w2n prev+104<=w2n parent ->
 (forall site f args,suffix_rest f ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp FrC FrP Gc Gp Rest.
 apply(suffix_watch fin child rec parent prev M Ev Cur Mp FrC FrP Gc Gp).
@@ -15165,7 +15890,7 @@ evaluate(rollback_child_call,set_var(strlit "empty")v ds)=(None,a) ->parent_fiel
 evaluate(incorporate_success_call,set_var(strlit "empty")v ds)=(None,a) ->parent_fields(set_var(strlit "empty")v ds)a parent) ->
 (forall site f args,suffix_rest f ->f<>strlit "stack_push" ->f<>strlit "memcpy" ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep
 Roll Merge Creation CRoll CMerge Rest.
@@ -15213,7 +15938,7 @@ evaluate(rollback_child_call,set_var(strlit "empty")v ds)=(None,a) ->parent_fiel
 evaluate(incorporate_success_call,set_var(strlit "empty")v ds)=(None,a) ->parent_fields(set_var(strlit "empty")v ds)a parent) ->
 (forall site f args,suffix_rest f ->f<>strlit "stack_push" ->f<>strlit "memcpy" ->f<>strlit "set_retdata" ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep
 Roll Merge Creation CRoll CMerge Rest.
@@ -15297,7 +16022,7 @@ rollback_ready fin child ->
 evaluate(creation_finish_prefix,sn)=(None,mid) ->rollback_ready mid child) ->
 (forall site f args,suffix_rest f ->f<>strlit "stack_push" ->f<>strlit "memcpy" ->f<>strlit "set_retdata" ->f<>strlit "rollback_child_access" ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge ReadyFin ReadyC Rest.
 apply(suffix_watch4 fin child rec parent prev rd cp hp ew base sp cap fp M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge).
@@ -15367,7 +16092,7 @@ QJ.entry_call x(strlit "incorporate_child_on_success")args body ls rt ->
 owned_merge_log(set_locals ls(dec_clock x))parent(incorp_watch parent prev) /\repayment_union_sites x(incorp_watch parent prev)) ->
 (forall site f args,suffix_rest f ->f<>strlit "stack_push" ->f<>strlit "memcpy" ->f<>strlit "set_retdata" ->f<>strlit "rollback_child_access" ->f<>strlit "incorporate_child_on_success" ->calls_here site f args ->
 preserves_lexical_invocation(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)site f args) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge ReadyFin ReadyC IncCB Rest.
 apply(suffix_watch5 fin child rec parent prev rd cp hp ew base sp cap fp M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge ReadyFin ReadyC).
@@ -15438,7 +16163,7 @@ evaluate(creation_finish_prefix,sn)=(None,mid) ->rollback_ready mid child) ->
 (forall x args body ls rt,lreach(function_body guestFn_finish_child)fin incorporate_success_call x ->
 QJ.entry_call x(strlit "incorporate_child_on_success")args body ls rt ->
 owned_merge_log(set_locals ls(dec_clock x))parent(incorp_watch parent prev) /\repayment_union_sites x(incorp_watch parent prev)) ->
-ProofBatch0063.Qmf.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
+ProofBatch0063.QlY.preserves_lexical_phrase(function_body guestFn_finish_child)fin(fun z=>watch_kept fin z parent prev)creation_rest.
 Proof.
 intros M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge ReadyFin ReadyC IncCB.
 apply(suffix_watch6 fin child rec parent prev rd cp hp ew base sp cap fp M Ev Cur Mp Word FrC FrP Gc Gp Low Placed R144 R216 Old Hp Hpl Emp B0 S0 C0 Room Lim Below Side Fits Sus Buf Fpe FpP Keep Roll Merge Creation CRoll CMerge ReadyFin ReadyC IncCB).
@@ -15449,9 +16174,9 @@ apply existsb_exists in Allow as(g & In & Eq);apply bool_decide_spec in Eq;subst
 cbn in In;repeat destruct In as[<-|In];try contradiction;
 first[apply NH;vm_compute;reflexivity|apply NR;vm_compute;reflexivity|vm_compute in Ns;discriminate Ns|vm_compute in Nc;discriminate Nc].
 Qed.
-End Q7G.
+End Q8t.
 
-Module QcxK.
+Module Qczs.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -15462,34 +16187,34 @@ Import panLang.
 Import panSem panProps.
 Import Ast.
 Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
 Import asm.
 Import panLang.
 Open Scope N_scope.
 
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
 
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
 Local Opaque evaluate.
-Import Qmy.
+Import QmE.
 
 
-Import QhG.
+Import QhI.
 
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import alignment.
 Local Opaque guest_table.
 
 Import Qaq.
 
-Import QcY.
-Import QlX Qcm.
-Import QwA QjA Ql7 QlA Qbo QbG Qnd QJ Qau.
-Import Qc1 Qnu.
-Import QUV Qag.
+Import Qc6.
+Import Ql8 Qcm.
+Import Qw0 QjD Ql5 QlD Qbo QbK Qno QJ Qau.
+Import QcX Qnz.
+Import QV4 Qag.
 Lemma decl_return_reached_frame {F} root(start:state 64 F) key sh e q (s t:state 64 F) ret:
 reached root start(Dec key sh e q)s ->evaluate(Dec key sh e q,s)=(Some(panSem.Return ret),t) ->
 exists x u,eval s e=Some x /\reached root start q(set_var key x s) /\evaluate(q,set_var key x s)=(Some(panSem.Return ret),u) /\memory_globals t=memory_globals u.
@@ -15561,9 +16286,9 @@ destruct(is_valid_value _ _ _ _) in SetRec;[injection SetRec as <-|discriminate 
 lazymatch type of Dispatch with evaluate(_,?ds)=(_,?z)=>exists entry,mid,ds,z end.
 cbn [set_kvar set_global set_globals globals];rewrite !FLOOKUP_UPDATE;repeat split;try assumption;try reflexivity;try congruence.
 Qed.
-End QcxK.
+End Qczs.
 
-Module Q7U.
+Module Q8K.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -15575,258 +16300,258 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP QlQ Qjg.
+Import Quy Qhl QcS QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qf7 Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS QaH.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP QbC.
-Import Qn5 Qbk Qad.
-Import Qf1 QAM Qwm QiD.
-Import QWB.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 Qc7 QhD QhP Qec QaS QaU Qbf Qac.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qgh Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM QaH.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import Qfi Qi3.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx QiG Qox Qov QeJ Qa4 Qae Qbq QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF Qe5 QnU QoN QdR QkJ Qls QjR Qpn Qoy QeE QdD Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaA Qnc Qdv Qom QkK Qs9 Qte Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QqX QaK Qbz Q6U Qab QbE Qc0 QsD.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh QbC.
+Import Qod Qbk Qad.
+Import Qgc QBf Qwz QiG.
+Import QXP.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 Qdd QhJ QhQ Qec QaR QaT Qbf Qac.
+
+
+Import Qfo Qi9.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI QiK QoM QoL QeT Qa4 Qae Qbq Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP Qe5 Qn1 Qo3 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaA Qnn Qdy QoD QkS Qtu QtB Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Qrh QaK Qbz Q7N Qab QbE Qc7 QsO.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QKD QHO Qy7 QTX.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y QtK QKt.
-Import Q8j QHA Q5C.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QK7 QH6 QzB QUY.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qt6 QKS.
+Import Q88 QH0 Q6j.
 Import QhS QbO.
-Import Qn4.
-Import QlF.
-Import QlO QaW QkH Qca QnT Qff Qah.
-Import QtB QqR Qr6.
-Import Qaa QpQ Qjk QcM QlP QlM Qm6 Qr8 QwL Qd6 Qj8 QnX Qcx QnS Qay QuU QxE QwM QxS Qg8 Qw1 QdT QqD Qdj Qcj ProtectedGlobal Quu.
-Import QnL QjU Qiy QiJ.
+Import Qoe.
+Import QlI.
+Import QlU QaW QkE Qca QnJ Qfc Qah.
+Import QtT Qq3 Qsr.
+Import Qaa Qp0 Qjq QcO QlW QlQ Qne Qss Qw1 Qd7 Qkn QnY Qcv QnW Qax Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ Qdk Qcj ProtectedGlobal Quv.
+Import QnD Qj0 Qiz QiP.
 Import Qaf.
-Import QpL.
+Import QpT.
 
 Import QbR.
-Import QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan.
-Import QiQ Qbn QEi QaB.
-Import Qda QEL Qao.
-Import QrH Qhb QbS.
-Import QyZ QGI QbL.
+Import Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan.
+Import QiO Qbp QEP QaB.
+Import Qdf QDW Qao.
+Import QrW Qhb QbS.
+Import QzA QG5 QbM.
 
 
-Import Qcs.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import Qcu.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn Qaj QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QZ QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QZ QgW Qay QgQ QgV QaM QfP.
 Import Qaq.
-Import QcY.
-Import QlX Qcm.
-Import QwA Ql7 QlA Qbo QbG Qnd QJ Qau.
-Import Qc1 Qnu.
-Import QUV Qag.
+Import Qc6.
+Import Ql8 Qcm.
+Import Qw0 Ql5 QlD Qbo QbK Qno QJ Qau.
+Import QcX Qnz.
+Import QV4 Qag.
 
-Import Q7G QvP QjA QcxK QAb Qa9.
+Import Q8t Qv3 QjD Qczs QyB Qa7.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -15856,7 +16581,7 @@ evaluate(creation_finish_prefix,sn)=(None,mid) /\lreach(function_body guestFn_fi
 evaluate(creation_rest,mid)=(Some(panSem.Return rv),u) /\memory t=memory u /\clock t=clock u /\globals t=globals u.
 Proof.
 intros E.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)fin)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)fin)as P.
 unfold function_body in E;cbn[guestFn_finish_child body]in E.
 match type of E with evaluate(?bd,_)=_=>change(lreach(function_body guestFn_finish_child)fin bd fin)in P end.
 assert(Exit:memory t=memory t /\clock t=clock t /\globals t=globals t)by exact(conj eq_refl(conj eq_refl eq_refl)).
@@ -15869,9 +16594,9 @@ eexists;split;[exact(lrs _ _ _ _ _ _ P(l_seql _ _ _))|split;[reflexivity|split;[
 cbn[set_var set_locals locals];rewrite !FLOOKUP_UPDATE;change(Some v0=FLOOKUP(globals fin)(strlit "ev"));
 change(FLOOKUP(globals fin)(strlit "ev")=Some v0)in Ev0;rewrite Ev0;reflexivity.
 Qed.
-End Q7U.
+End Q8K.
 
-Module Q98.
+Module QaaQ.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -15882,12 +16607,12 @@ Import panLang.
 Import panSem panProps.
 Import ffi.
 Import Ast.
-Import QT QN Qaa QJ QQz Qjg.
+Import QT QN Qaa QJ QRr Qjj.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qm1.
-Import Qp8 Qjw QjA QxK.
-Import Qaf Q9t QsD.
+Import Qnb.
+Import Qqr QjC QjD QxC.
+Import Qaf Qaac QsO.
 Definition avoids_reached {F} root(start:state 64 F)(p:prog 64):=forall s,reached root start p s ->
 forall t exn,evaluate(p,s)<>(Some(Exception(strlit "EvmErr")exn),t).
 Lemma reached_avoids_global {F} root(start:state 64 F) p:code start=guest_table ->@avoids_evm_error F p ->avoids_reached root start p.
@@ -15921,9 +16646,9 @@ destruct(evaluate(q,_)) as[o u] eqn:Q in E;injection E as -> _.
 exact(H _ (reached_child _ _ _ _ _ _ At (continuation_run _ _ _ _ _ _ _ _ _ _ _ Entry B S R)) _ _ Q).
 - injection E as -> -> _;pose proof(path_code _ _ Code _ _ At) as C;rewrite C in L;exact(Fn _ _ _ _ L (set_locals ls(dec_clock s)) _ _ C B).
 Qed.
-End Q98.
+End QaaQ.
 
-Module QUG.
+Module QVz.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -15934,13 +16659,13 @@ Import panLang.
 Import panSem panProps.
 Import ffi.
 Import Ast.
-Import QT QN Qaa QJ QQz Qjg.
+Import QT QN Qaa QJ QRr Qjj.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
-Import Qm1.
-Import Qp8 Qjw QxK.
-Import Qaf Q9t QsD.
-Import Q98 QJs QRt Qc1 QQ Qaq Qq2 QiW Qdm Qbs Qa1 QbD QaM Qaj QaC Qng QY QtN QjA.
+Import Qnb.
+Import Qqr QjC QxC.
+Import Qaf Qaac QsO.
+Import QaaQ QJj QSk QcX QQ Qaq Qrm Qi2 Qdl Qbs Qa1 QbD QaM Qaj QaC Qnj QY Qt9 QjD.
 Definition finish_push_arguments:list(exp 64):=[message_flag_argument 0;message_flag_argument 1;Var Local(strlit "av")].
 Definition finish_push_room {F}(s:state 64 F):=forall arg u,List.In arg finish_push_arguments ->
 reached finish_body s (discard "stack_push"[arg])u ->
@@ -15965,9 +16690,9 @@ solve[apply reached_avoids_global;[exact C|apply creation_prefix_avoids_evm]]
 |apply reached_avoids_global;[exact C|apply(evm_error_free_sound _ (@evm_safe_callee_sound F 16));vm_compute;reflexivity]].
 finish_safe F C Push.
 Qed.
-End QUG.
+End QVz.
 
-Module Qvy.
+Module QuZ.
 Import Base Classical.
 Import words.
 Import finite_map alist.
@@ -15979,35 +16704,35 @@ Import panSem panProps.
 Import Ast.
 Import QN QT QJ Qaf QU.
 Open Scope N_scope.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
 Import asm.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi QaB QY.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag QbS.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP QaB QY.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag QbS.
 Import list.
-Import QQ QyZ QGI QbL.
+Import QQ QzA QG5 QbM.
 
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm.
-Import Qj4 QKF QjA QwA.
-Import Q9N Qa4 Qsd QbS.
-Import Qbf QbM Qau QY Qe6 Qac Qaj Qc1 QaB QbQ Qee Qg1 QmT QiO Qfr QiW Qec QJ QN QG Qmj Qug Qc5 QaF QaO QT Qaf.
-Import Qmt.
-Import QF8 QaZ Qa0 Qqo QGK Qu4 QpT QjL QC6.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ.
+Import Qkd QLg QjD Qw0.
+Import Qaaw Qa4 QrR QbS.
+Import Qbf QbF Qau QY QeN Qac Qaj QcX QaB QbQ Qee QgU QmZ QiR Qfm Qi2 Qec QJ QN QG Qmq Qux QcY QaF QaN QT Qaf.
+Import Qmz.
+Import QGy QaZ Qa0 Qqb QG8 Qur Qpj QjH QDw.
 
 
  
 Lemma clean_finish_route {F}(s mid ep last:state 64 F):
 evaluate(frame_step_select,before_selection s)=(None,mid) ->has_word mid(strlit "done")(n2w 1) ->
 evaluate(frame_finish_select,mid)=(None,last) ->~has_word last(strlit "go")(n2w 0) ->
-evaluate(Qg1.epilogue_call,mid)=(None,ep) ->
+evaluate(QgU.epilogue_call,mid)=(None,ep) ->
 follows_route finish_edges frame_iteration s finish_invocation(set_var(strlit "err2")(ValWord(n2w 0))ep).
 Proof.
 intros Sel Dn E Again Epi.
@@ -16017,7 +16742,7 @@ change(evaluate(If finish_condition finish_when_done panLang.Skip,mid)=(None,las
 rewrite evaluate_eqn in E;cbn [evaluate_body] in E;rewrite On in E;change(evaluate(finish_when_done,mid)=(None,last)) in E.
 rewrite choose_child_shape in E;destruct(seq_done _ _ _ _ E) as (z & Sk & Work);pose proof Sk as S0;rewrite evaluate_eqn in S0;injection S0 as <-.
 destruct(seq_done _ _ _ _ Work) as(ep' & Epi' & Do).
-assert(Eq:ep'=ep) by(change(evaluate(Qg1.epilogue_call,mid)=(None,ep')) in Epi';congruence);subst ep'.
+assert(Eq:ep'=ep) by(change(evaluate(QgU.epilogue_call,mid)=(None,ep')) in Epi';congruence);subst ep'.
 assert(K:exists w,eval ep kind_test=Some(ValWord w) /\negb(bool_decide(w=n2w 0))=false).
 { change(evaluate(If kind_test root_finish child_arm,ep)=(None,last)) in Do.
 rewrite evaluate_eqn in Do;cbn[evaluate_body] in Do.
@@ -16030,7 +16755,7 @@ cbn[follows_route finish_edges].
 exists(Seq frame_step_select frame_finish_select),(before_selection s);split;[reflexivity|split;[apply dec_run with (val:=ValWord(n2w 0));reflexivity|]].
 exists frame_finish_select,mid;split;[reflexivity|split;[apply seq_right_run;exact Sel|]].
 exists finish_when_done,mid;split;[reflexivity|split;[exact Arm1|]].
-exists(Seq Qg1.epilogue_call choose_child),mid;split;[reflexivity|split;[apply seq_right_run;rewrite evaluate_eqn;reflexivity|]].
+exists(Seq QgU.epilogue_call choose_child),mid;split;[reflexivity|split;[apply seq_right_run;rewrite evaluate_eqn;reflexivity|]].
 exists choose_child,ep;split;[reflexivity|split;[apply seq_right_run;exact Epi|]].
 exists child_arm,ep;split;[reflexivity|split;[exact Arm|]].
 exists child_invoke,(set_var(strlit "err2")(ValWord(n2w 0))ep);split;[reflexivity|split;[apply dec_run;reflexivity|]].
@@ -16064,7 +16789,7 @@ Qed.
 Theorem continuing_epilogue_trace_timed {F}(s t:state 64 F) k:code s=guest_table ->evaluate(frame_iteration,s)=(None,t) ->
 driver_active t ->cleanup_step s t k ->exists mid ep en,
 reached frame_iteration s frame_finish_select mid /\state_frame mid=state_frame s /\evaluate(frame_step_select,before_selection s)=(None,mid) /\
-evaluate(Qg1.epilogue_call,mid)=(None,ep) /\
+evaluate(QgU.epilogue_call,mid)=(None,ep) /\
 follows_route finish_edges frame_iteration s finish_invocation(set_var(strlit "err2")(ValWord(n2w 0))ep) /\
 child_run finish_invocation(set_var(strlit "err2")(ValWord(n2w 0))ep)finish_body en /\
 reached frame_iteration s finish_body en /\state_frame en=state_frame ep /\
@@ -16090,9 +16815,9 @@ destruct Result as[(rv & z & Eval & Eq & Ck)|(exn & z & Raised & (h & last & Cat
 - left;exists rv,z;split;[exact Eval|split;[rewrite End,Z;exact Eq|rewrite End,Z;exact Ck]].
 - right;exists exn,z;split;[exact Raised|split;[exists h,last;split;[exact CatchSite|split;[exact He|split;[exact Hlocal|split;[exact Catch|rewrite End,Z;exact Et]]]]|rewrite End,Z;exact Ck]].
 Qed.
-End Qvy.
+End QuZ.
 
-Module QUR.
+Module QV0.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -16104,242 +16829,242 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP Qbn QlQ Qjg.
+Import Quy Qhl QcS Qbp QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QaB QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP.
-Import Qn5 Qbk.
-Import Qf1 QAM Qwm QiD.
-Import QWB Qaf.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 QbO Qc7 QhD QhP Qec QaS QaU Qbf Qac.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QaB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QaC Qau QaZ QaF QaO Qfi Qi3 QaW QaM QaI.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Ql7 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU QcM QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qax Qat Qbq QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom QkK Qs9 Qte Qcj QlP Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QlX QqX QU Qmy QaK QZ Qaq Qbz QY Qa9 Q6U QJ QQ QT QN Qaa Qab QbE QdT Qc0 QsD ProtectedGlobal.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh.
+Import Qod Qbk.
+Import Qgc QBf Qwz QiG.
+Import QXP Qaf.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 QbO Qdd QhJ QhQ Qec QaR QaT Qbf Qac.
+
+
+Import QaC Qau QaZ QaF QaN Qfo Qi9 QaW QaM QaI.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L Ql5 QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 QcO Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qay Qat Qbq Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD QkS Qtu QtB Qcj QlW Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Ql8 Qrh QU QmE QaK QZ Qaq Qbz QY Qa7 Q7N QJ QQ QT QN Qaa Qab QbE QdR Qc7 QsO ProtectedGlobal.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QHO Qy7.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y Qnu QtK QKt.
-Import Q8j QHA Q5C QAb.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QAc QdK QeT Qdg QyL Qah Qcm.
-Import QIm QxK QjA Qbs.
-Import QtJ Qfb Qdk Qoa Qak Qav Qai.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QH6 QzB.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qnz Qt6 QKS.
+Import Q88 QH0 Q6j QyB.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QAs QdL QeX Qdj QxG Qah Qcm.
+Import QG6 QxC QjD Qbs.
+Import Qtc QeP Qdg Qoh Qak Qav Qai.
 
 
 Import QbS Qaj Qae.
-Import Q1X QLH Qbg QbC QIB.
-Import QDH Qad QW1 QYn Q8h Q5d Q8U.
-Import QSE Q8V Qd6 QaY.
-Import Q7G Q7U QqZ QTX Qc1 QKD.
+Import Q2h QMg Qbg QbC QI7.
+Import QDT Qad QYb QZj Q86 Q5M Q9J.
+Import QTq Q9K Qd7 QaY.
+Import Q8t Q8K QqB QUY QcX QK7.
 Import ffi.
-Import QT QN Qaa QJ QQz Qjg.
-Import Qm1.
-Import Qp8 Qjw QxK.
-Import Qaf Q9t QsD.
-Import Q98 QJs QRt QQ Qaq QiW Qdm Qbs QbD QaM Qaj QaC Qng QY QtN QjA.
+Import QT QN Qaa QJ QRr Qjj.
+Import Qnb.
+Import Qqr QjC QxC.
+Import Qaf Qaac QsO.
+Import QaaQ QJj QSk QQ Qaq Qi2 Qdl Qbs QbD QaM Qaj QaC Qnj QY Qt9 QjD.
 
-Import Qdb QuG Qc1 QUG Qq2 Qn5 Qa1.
+Import Qc8 QuM QcX QVz Qrm Qod Qa1.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -16386,9 +17111,9 @@ exists parent;split;[exact Act|split;[exact Fr|split]].
 - unfold stack_in_bounds,cell_nat;rewrite H16,H232,S0,C0;lia.
 - unfold cell_nat;rewrite H16,S0;lia.
 Qed.
-End QUR.
+End QV0.
 
-Module Q30.
+Module Q4i.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -16400,274 +17125,274 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP QlQ Qjg.
+Import Quy Qhl QcS QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP.
-Import Qn5 Qbk.
-Import Qf1 QAM Qwm QiD.
-Import QWB.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 Qc7 QhD QhP Qec QaS QaU Qbf Qac.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import Qfi Qi3.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Qgz QEI Q54 Qug QtN Qpw.
-Import Q4P Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx QiG Qox Qov QeJ Qa4 Qbq QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF Qe5 QnU QoN QdR QkJ Qls QjR Qpn Qoy QeE QdD Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaA Qnc Qdv Qom QkK Qs9 Qte Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QqX QaK Qbz Q6U Qab QbE Qc0 QsD.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh.
+Import Qod Qbk.
+Import Qgc QBf Qwz QiG.
+Import QXP.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 Qdd QhJ QhQ Qec QaR QaT Qbf Qac.
+
+
+Import Qfo Qi9.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L QgE QE2 Q6Q Qux Qt9 QpE.
+Import Q5s Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI QiK QoM QoL QeT Qa4 Qbq Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP Qe5 Qn1 Qo3 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaA Qnn Qdy QoD QkS Qtu QtB Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Qrh QaK Qbz Q7N Qab QbE Qc7 QsO.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QKD QHO Qy7 QTX.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y QtK QKt.
-Import Q8j QHA Q5C.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QK7 QH6 QzB QUY.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qt6 QKS.
+Import Q88 QH0 Q6j.
 Import QhS QbO.
-Import Qn4.
-Import QlF.
-Import QlO QaW QkH Qca QnT Qff.
-Import QtB QqR Qr6.
-Import Qaa QpQ Qjk QcM QlP QlM Qm6 Qr8 QwL Qj8 QnX Qcx QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD Qdj Qcj ProtectedGlobal Quu.
-Import QnL QjU Qiy QiJ.
+Import Qoe.
+Import QlI.
+Import QlU QaW QkE Qca QnJ Qfc.
+Import QtT Qq3 Qsr.
+Import Qaa Qp0 Qjq QcO QlW QlQ Qne Qss Qw1 Qkn QnY Qcv QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ Qdk Qcj ProtectedGlobal Quv.
+Import QnD Qj0 Qiz QiP.
 Import Qaf.
-Import QpL.
+Import QpT.
 
 Import QbR.
-Import QcX.
-Import QDz QcB.
-Import QDu QG.
-Import QlR Qru QEr.
-Import QjK.
-Import QiQ Qbn QEi QaB.
-Import Qda QEL Qao.
-Import QrH Qhb.
-Import QyZ QGI QbL.
+Import Qc2.
+Import QDV QcC.
+Import QDO QG.
+Import Ql1 QrP QET.
+Import QjM.
+Import QiO Qbp QEP QaB.
+Import Qdf QDW Qao.
+Import QrW Qhb.
+Import QzA QG5 QbM.
 
 
-Import Qcs.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn QaC.
-Import QaI Qa6.
-Import Qhz.
-Import Qmy.
+Import Qcu.
+Import QT QN QU Qk2 Qnj QQ QBN Qy9 QaZ Qa1 QmS Qmo Qgz.
+Import QEA Qlj Qhv QtF QqU Qrv Qu3 QbW.
+Import QvI QcE QrC QrV Qgw QaF QaN QdD.
+Import QaU Qat Qfn QaC.
+Import QaI Qa8.
+Import QhC.
+Import QmE.
 
-Import QhG.
-Import QY QgP Qax QgO QgR QaM QfG.
+Import QhI.
+Import QY QgW Qay QgQ QgV QaM QfP.
 Import Qaq.
-Import QcY.
+Import Qc6.
 
-Import QwA Ql7 QlA Qbo QbG Qnd QJ Qau.
-Import Qnu.
-Import QUV Qag.
-Import Q7G QvP QcxK QAb Qa9.
-Import QDQ Qmt Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN Qb3.
-Import Qtw.
-Import Qan Qay Qa0 QcU QKi Qc1 QeW QHI QbJ.
-Import Qqo QKT Qf7 Qu9.
-Import Qg1 Qe6 Qc5.
-Import QAc QdK QeT Qdg QyL Qah Qcm.
-Import QIm QxK QjA Qbs.
-Import QtJ Qfb Qdk Qoa Qak Qav Qai.
+Import Qw0 Ql5 QlD Qbo QbK Qno QJ Qau.
+Import Qnz.
+Import QV4 Qag.
+Import Q8t Qv3 Qczs QyB Qa7.
+Import QD3 Qmz Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ Qb1.
+Import QtP.
+Import Qan Qax Qa0 QcZ QKG QcX QeV QGb QbH.
+Import Qqb QLh Qgh Qvk.
+Import QgU QeN QcY.
+Import QAs QdL QeX Qdj QxG Qah Qcm.
+Import QG6 QxC QjD Qbs.
+Import Qtc QeP Qdg Qoh Qak Qav Qai.
 
 
 Import QbS Qaj Qae.
-Import Q1X QLH Qbg QbC QIB.
-Import QDH Qad QW1 QYn Q8h Q5d Q8U.
-Import QSE Q8V Qd6 QaY.
-Import Q7U QKF QlX QqZ QZ.
+Import Q2h QMg Qbg QbC QI7.
+Import QDT Qad QYb QZj Q86 Q5M Q9J.
+Import QTq Q9K Qd7 QaY.
+Import Q8K QLg Ql8 QqB QZ.
 Open Scope N_scope.
 Local Opaque evaluate guest_table guestAst.
 
@@ -16681,7 +17406,7 @@ evaluate(creation_rest,mid)=(Some(panSem.Return rv),u) /\memory t=memory u /\clo
 has_word sn(strlit "rec")rec /\has_word sn(strlit "parent")parent.
 Proof.
 intros Cur P0 E.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)fin)as P.
+pose proof(Qa7.lr0(function_body guestFn_finish_child)fin)as P.
 unfold function_body in E;cbn[guestFn_finish_child body]in E.
 match type of E with evaluate(?bd,_)=_=>change(lreach(function_body guestFn_finish_child)fin bd fin)in P end.
 assert(Exit:memory t=memory t /\clock t=clock t /\globals t=globals t)by exact(conj eq_refl(conj eq_refl eq_refl)).
@@ -16722,9 +17447,9 @@ cbn [set_kvar set_global set_globals globals];rewrite !FLOOKUP_UPDATE;split;refl
 Qed.
 
  
-End Q30.
+End Q4i.
 
-Module Q3w.
+Module Q3N.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -16736,16 +17461,16 @@ Import panSem panProps.
 Import Ast.
 Import SourceSemantics.
 Import asm.
-Import QT QN QU QaT Qaj Qat QgR Qbn Qda QhS Qcs QY QbO.
-Import Qn4.
-Import QlF QaM.
-Import QlO QaW QkH Qhb QQ Qca QnT QcY Qff Qah Qcm Qag.
-Import QJ Qaf QbG QtB QqR Qr6.
-Import Qaa Qbo Qaq QpQ Qjk QcM QlP QlM Qm6 Qr8 QwL QjU Qd6 Qj8 QbL Qiy QnX Qcx QnS QiJ Qay QuU QxE QwM QxS Qg8 Qw1 QdT QqD Qdj Qcj ProtectedGlobal Quu Qau.
+Import QT QN QU QaU Qaj Qat QgV Qbp Qdf QhS Qcu QY QbO.
+Import Qoe.
+Import QlI QaM.
+Import QlU QaW QkE Qhb QQ Qca QnJ Qc6 Qfc Qah Qcm Qag.
+Import QJ Qaf QbK QtT Qq3 Qsr.
+Import Qaa Qbo Qaq Qp0 Qjq QcO QlW QlQ Qne Qss Qw1 Qj0 Qd7 Qkn QbM Qiz QnY Qcv QnW QiP Qax Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ Qdk Qcj ProtectedGlobal Quv Qau.
 Import Parameters.
 Import alignment.
-Import QnL QjU Qiy QiJ.
-Import QvP QdT QbE.
+Import QnD Qj0 Qiz QiP.
+Import Qv3 QdR QbE.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Local Opaque fin_pre fin_post fin_tail finish_core strip_decs ld finish_pop_ev finish_pop_cont.
@@ -16842,9 +17567,9 @@ destruct(decide _)as[Eq|_];[discriminate Eq|].
 rewrite Y5;cbn [set_locals globals];rewrite Gz1;cbn [set_locals globals dec_clock set_clock];rewrite FLOOKUP_UPDATE.
 destruct(decide _)as[_|D];[reflexivity|contradiction D;reflexivity].
 Qed.
-End Q3w.
+End Q3N.
 
-Module QC4.
+Module QC0.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -16856,267 +17581,267 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP QlQ Qjg.
+Import Quy Qhl QcS QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP.
-Import Qn5 Qbk.
-Import Qf1 QAM Qwm QiD.
-Import QWB.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 QbO Qc7 QhD QhP.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QaC Qfi Qi3 QaW QaI.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Qgz QEI Q54 QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU QcM QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qax Qat Qbq QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF QgR Qe5 QnU QoN Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qdv Qom QkK Qs9 Qte Qcj QlP Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QqX Qmy Qa9 Q6U QbE QdT Qc0 QsD ProtectedGlobal.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh.
+Import Qod Qbk.
+Import Qgc QBf Qwz QiG.
+Import QXP.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 QbO Qdd QhJ QhQ.
+
+
+Import QaC Qfo Qi9 QaW QaI.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L QgE QE2 Q6Q Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 QcO Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qay Qat Qbq Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP QgV Qe5 Qn1 Qo3 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qdy QoD QkS Qtu QtB Qcj QlW Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Qrh QmE Qa7 Q7N QbE QdR Qc7 QsO ProtectedGlobal.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QHO Qy7.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y Qnu QtK QKt.
-Import Q8j QHA Q5C QAb.
-Import QDQ Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN.
-Import Qtw.
-Import Qay QKi QeW.
-Import QKT Qf7 Qu9.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QH6 QzB.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qnz Qt6 QKS.
+Import Q88 QH0 Q6j QyB.
+Import QD3 Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ.
+Import QtP.
+Import Qax QKG QeV.
+Import QLh Qgh Qvk.
 
-Import QAc QdK QeT Qdg.
-Import QxK Qbs.
-Import Qfb Qdk Qoa Qav.
+Import QAs QdL QeX Qdj.
+Import QxC Qbs.
+Import QeP Qdg Qoh Qav.
 
 
 
-Import Q1X QLH Qbg QbC QIB.
-Import QDH Qad QW1 QYn Q8h Q5d Q8U.
-Import QSE Q8V Qd6 QaY.
-Import Q7G Q7U QTX QKD.
-Import QZ4 QyL Qab Qae QaU QZ QcU QbJ Qb3 QdL QbB Qak QHI QIm Qah Qcm QqZ Qaa QaS.
-Import QcW Qdm QKQ Qxx QbD Q6d QjF QaK Qbz.
+Import Q2h QMg Qbg QbC QI7.
+Import QDT Qad QYb QZj Q86 Q5M Q9J.
+Import QTq Q9K Qd7 QaY.
+Import Q8t Q8K QUY QK7.
+Import QXd QxG Qab Qae QaT QZ QcZ QbH Qb1 QdF QbA Qak QGb QG6 Qah Qcm QqB Qaa QaR.
+Import QcQ Qdl QLf QxL QbD Q67 QjJ QaK Qbz.
 Import Qai.
-Import QtJ.
+Import Qtc.
 Import QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag.
-Import QQ QyZ QGI QbL.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag.
+Import QQ QzA QG5 QbM.
 
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm.
-Import Qj4 QKF QjA QwA.
-Import Q9N Qa4 Qsd QbS.
-Import Qbf QbM Qau QY Qe6 Qac Qaj Qc1 QaB QbQ Qee Qg1 QmT QiO Qfr QiW Qec QJ QN QG Qmj Qug Qc5 QaF QaO QT Qaf.
-Import Qmt.
-Import QF8 QaZ Qa0 Qqo QGK Qu4 QpT QjL QC6.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ.
+Import Qkd QLg QjD Qw0.
+Import Qaaw Qa4 QrR QbS.
+Import Qbf QbF Qau QY QeN Qac Qaj QcX QaB QbQ Qee QgU QmZ QiR Qfm Qi2 Qec QJ QN QG Qmq Qux QcY QaF QaN QT Qaf.
+Import Qmz.
+Import QGy QaZ Qa0 Qqb QG8 Qur Qpj QjH QDw.
 Import ffi.
-Import QT QN Qaa QJ QQz Qjg.
-Import Qm1.
-Import Qp8 Qjw QxK.
-Import Qaf Q9t QsD.
-Import Q98 QJs QRt QQ Qaq Qdm Qbs QbD QaM Qaj QaC Qng QY QtN QjA.
-Import Qdb QuG Qc1 QUG Qq2 Qn5 Qa1.
-Import Q30 Qwv Qd6 Q3w QZ QbE Qvy QUR QeD QdL QiW QKD.
+Import QT QN Qaa QJ QRr Qjj.
+Import Qnb.
+Import Qqr QjC QxC.
+Import Qaf Qaac QsO.
+Import QaaQ QJj QSk QQ Qaq Qdl Qbs QbD QaM Qaj QaC Qnj QY Qt9 QjD.
+Import Qc8 QuM QcX QVz Qrm Qod Qa1.
+Import Q4i QwM Qd7 Q3N QZ QbE QuZ QV0 Qeq QdF Qi2 QK7.
 Open Scope N_scope.
 Local Opaque evaluate.
 
@@ -17180,9 +17905,9 @@ owned_merge_log(set_locals ls(dec_clock x))parent(incorp_watch parent prev) /\re
 
 
  
-End QC4.
+End QC0.
 
-Module QNB.
+Module QOm.
 Import Base Classical.
 Import words.
 Import finite_map.
@@ -17194,305 +17919,305 @@ Import panSem panProps.
 Import Ast.
 Import list.
 Import Parameters.
-Import QbP QaK QJ Qaf QN QT QIo Qqn Qaq QZ Qb5 QQ ProtectedGlobal Qah QeJ QeL QdO Qbp Qag QgS QdK QeT Qg9 Qqy Qkx QK5 QcM Qcm Qa9 Qan Qaa Qbt QbG QkK Qa4 QY Qru.
+Import QbP QaK QJ Qaf QN QT QIV Qqk Qaq QZ Qb5 QQ ProtectedGlobal Qah QeT QeM QdM Qbl Qag QgO QdL QeX Qhk QqF QkI QLG QcO Qcm Qa7 Qan Qaa Qbt QbK QkS Qa4 QY QrP.
 Import panSem.
-Import Qg9 Qk9 Qcj.
-Import Qel QIP QZU QeX QG.
-Import Qmf Qvk Qbg.
-Import Qr0 QLR QKd QBr QGB QJm QPA Qbt QbC Qa4 QaK QbL QU QN QT Qaf Qab QQ Qlj QeO QaE QiL QY QaU ProtectedGlobal QIo Qqn Qan Qaw Qas Qb5 Qf1 Qkx QkK QbS Qbp Qad Qae QaD Qac Qaq.
-Import QJO Q3G Q2L QG4 QaG Qft QPH QW8 QbE Q2k Q3H Q3I Qvg QIw Qaj.
-Import Qci QaL Qag Q3X QeJ Qay Qah QcM Qdb QjL QdO QRL QJ.
-Import Qa9 QXq Qaa Q1e QlX QjA QaM QXp Qui.
+Import Qhk Qlh Qcj.
+Import Qel QJh Q0D QeR QG.
+Import QlY QuT Qbg.
+Import Qr7 QMo QKJ QB3 QGY QJP QQf Qbt QbC Qa4 QaK QbM QU QN QT Qaf Qab QQ Qlp QeH QaE QiL QY QaT ProtectedGlobal QIV Qqk Qan Qaw Qas Qb5 Qgc QkI QkS QbS Qbl Qad Qae QaD Qac Qaq.
+Import QKj Q4d Q3n QHw QaG Qfv QQm QYi QbE Q2S Q4e Q4f Qvx QI0 Qaj.
+Import Qci QaL Qag Q4x QeT Qax Qah QcO Qc8 QjH QdM QSB QJ.
+Import Qa7 QYz Qaa Q1F Ql8 QjD QaM QYy Qut.
 Import lemmas.
-Import QT QN QU QbO Qc7 QhD Qaq QaK QhP Qec QaS Qbf QJ Qac.
-Import Qaw Qcn Qbk QQ ProtectedGlobal Qad Qaa.
-Import QeO Qfd.
-Import Qiw QiD Qei QY QZ.
-Import Qf1 Qd8 Qel Qbt Qan Qbg Qa7 Qab Qaf.
-Import QdU Qee QbL QaU Qjf QaO QaF QbC.
-Import Qii QdM.
-Import QpR Qg0 Qim QiR QiH Qb5 QaW Qhp Qir Qmu Qd6 QpM RunInvCont QmA QpW Qic Qpa.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU Qay QcM QoR PlacedSites Qm4 QlP HandlerFam3 Qnf QoE Qah QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qa4 Qae Qax Qat QbP Qcj Qbq Qa9 QoV Ql1 Qlc Qod Qaj QhI Qez QhH Qbp QoJ QoH Qf3 Qog Qao Qag QnF QgR Qe5 QnU QoN Qc0 Qbz Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 QaG Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qbo Qdv QbG Qom.
+Import QT QN QU QbO Qdd QhJ Qaq QaK QhQ Qec QaR Qbf QJ Qac.
+Import Qaw Qco Qbk QQ ProtectedGlobal Qad Qaa.
+Import QeH Qff.
+Import QiA QiG Qeg QY QZ.
+Import Qgc Qea Qel Qbt Qan Qbg Qa6 Qab Qaf.
+Import QdZ Qee QbM QaT Qjn QaN QaF QbC.
+Import Qir QdP.
+Import Qp1 Qg1 Qiu QiU QiH Qb5 QaW Qht Qiv Qmy Qd7 QpZ RunInvCont QmG Qp8 Qig Qpn.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 Qax QcO Qo7 PlacedSites Qna QlW HandlerFam3 Qnp QoV Qah QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qa4 Qae Qay Qat QbP Qcj Qbq Qa7 Qpe Qmb Qlk Qol Qaj QhH QeK QhF Qbl Qo1 QoZ Qgf Qon Qao Qag QnP QgV Qe5 Qn1 Qo3 Qc7 Qbz Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 QaG Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qbo Qdy QbK QoD.
 Import alignment.
 Import alist.
-Import QG QT QN QQ QbL QY Qeq Qc7 QoP QaK Qco QaS QJ Qaf QhT QbM QdL QaF QaO QbB Qca Qbz Qlu QBb Qac QaA Qau Qao QU.
+Import QG QT QN QQ QbM QY Qet Qdd Qpb QaK Qcn QaR QJ Qaf QhW QbF QdF QaF QaN QbA Qca Qbz Qlt QBv Qac QaA Qau Qao QU.
 Import Qaw.
-Import Qk4 QaU Qhp Qd8 Qaq QZ Qmj Qc5 Qbf QiO QaB QDJ Qag QbO QdU.
-Import QC6 Qg1 Qrk Qmt Qaa QjL Qu4 QaZ QpT Qec QF8 QDI QsI Qaj.
-Import QZT Qok Qah.
-Import Qem QaT Qc1 Qa4 QAR QKa.
-Import QdB Qhh QaQ Qbk Qad Qae QaY.
-Import QbS Q20 QZc QRL QJm Qb5 QbG Qf1 Qkx QkK QdO QGB QW0 Q1U QIo Qqn Qab Qan Qbt QbC QqV Qbg.
+Import Qld QaT Qht Qea Qaq QZ Qmq QcY Qbf QiR QaB QDZ Qag QbO QdZ.
+Import QDw QgU QrH Qmz Qaa QjH Qur QaZ Qpj Qec QGy QBT QsR Qaj.
+Import Q0C Qoz Qah.
+Import Qeo QaU QcX Qa4 QBs QIw.
+Import Qdw Qhg QaQ Qbk Qad Qae QaY.
+Import QbS Q3v QZK QSB QJP Qb5 QbK Qgc QkI QkS QdM QGY QX9 Q2r QIV Qqk Qab Qan Qbt QbC QqG Qbg.
 
-Import QIw Q23 Q4i QZJ QZp Qvg QeL.
+Import QI0 Q3y Q4P Q0q QZ0 Qvx QeM.
 Import extra.
-Import Q25 QZV.
-Import Q1H Qkx Qi0 QGB Qmf.
-Import QK5 Qnk QlM Qff.
+Import Q3z Q0E.
+Import Q2c QkI QiZ QGY QlY.
+Import QLG Qnw QlQ Qfc.
 
-Import Q4j QKz QHA QJm Qru QHO.
+Import Q4Q QKL QH0 QJP QrP QH6.
 
 
-Import QI3 QMC Qa9 QxA QdR QzM Qdv QlX QjA Qny QsD Qnu QtN Qwe QY Qmy Qaq QaK Qan QdM QdU QQ Qcu QbL Qad QN QT QJ Ql7 QU Qab Qaa Qci QbE QgK Qac Qag QcM Qah Qau QkK QnP.
-Import Ql0 Qcc QbV.
-Import QLp QTX Qy7 QnV.
-Import Qg9 Qya Qjr QhL Qay QgV Qcg QaN QA4 Qbh QbG.
+Import QJl QNo Qa7 QxW QdS QAl Qdy Ql8 QjD QnI QsO Qnz Qt9 Qwu QY QmE Qaq QaK Qan QdP QdZ QQ Qct QbM Qad QN QT QJ Ql5 QU Qab Qaa Qci QbE QgD Qac Qag QcO Qah Qau QkS QnU.
+Import Qmc Qce QbW.
+Import QLU QUY QzB Qn6.
+Import Qhk Qyp Qju QhN Qax QgR Qcf QaP QBk Qbi QbK.
 Import SourceSemantics Parameters.
 Import SourceSemantics.
 Import Base.
-Import QT QN QU Qb5 QaW Qbo QbO Qc7 QhD QaG Qmp Qaq.
-Import QZ QY QaK QhP Qec QaS QaU Qbf QJ Qac QiH Qaw.
-Import Qcn Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeO Qjf Qee QbL.
-Import Qfd QaF QaO Qaj Qez Qim Qa4 Qiw QiD Qei.
-Import Qf1 Qd8 Qel Qao Qbt Qan Qbg Qa7 Qab QhH Qe5 Qaf.
-Import QdU Qir QbC Qag Qii QiR QdM Qhp Qbp Qm4 Qnf PlacedSites.
-Import QpR QnP Qox Qg0 Qmu Qd6 Qa6 Qc0 Qbz QpM RunInvCont Qov.
-Import QeJ QmA SiteEm QoH QoJ QoN QpW Qic Qf3.
-Import Qog Qpa Qki QnV QoQ Qot QiC Qiy QiJ QjU QcM QoR.
-Import QlP HandlerFam3 QoE CoreSites2 Qon QoL Qkx Qm6 QlM Qjk CoreSites3.
-Import Qnc QhC Qa8 QiG QoX Qax Qat QbP Qoz Qcj Qbq Qa9.
-Import QoV Ql1 Qlc Qod QhI QnF QgR QnU QdR QkJ Qls QjR.
-Import Qpn Qoy QeE QdD Qa1 Qo5 Qjv QaT QaA Qdv Qom QkK.
-Import Qs9 Qte Qk9 QxO Qu6 QbA Qyt QcK Qce QbR QG Qcl.
-Import Qcx Qgh QAO QwQ QAo QAD Qr5 QcU QAG QA3 QsR.
-Import QrF Qs1 Qe9 Qcr Quy Qgt Qga QbF Qh2 QwV.
-Import QvO Qwd Qwr Qse Qp2 Qba QqL Qp9 Qea Qap.
-Import QaV Qak QaP QbX Qbb QpG Qbc Qoa Qpf QbS QbU QcF.
-Import Qg4 Qdg Qmx Qc8 Qoi Qeo Qtq Qkk Qcb Qwf Qdx.
-Import Qxt Qai Qnq Qh8 QfE QcL QeG Qxa QjK QbN.
-Import QwC QeT Qes Qbm QgG QaH Qf0 Qq5 Qqt Qwn Qch QjE.
-Import QAr Qx8 QAx Qnd Qau Qpi QsM Qwb Qhe Qw2.
-Import QxM QzV Qbn Qda Qdj QhS Qcs Qn4 QlF QaM QcY QlO.
-Import QkH Qhb Qca QnT Qff Qcm QtB QqR Qr6 QpQ Qr8.
-Import QwL Qj8 QnX QnS QuU QxE QwM QxS Qg8 Qw1 QdT QqD.
-Import Quu QvP QxF Qy0 Qo4 Qzr LowCells Qzy Qzz Qy1 Qy5 Qi6.
-Import QbE QyE QzP QyF Qh1 QuD QAn Qav QcI.
-Import QdX QAV QAP QzW QAm QmD Qk7 QyM QA2 QA1 QcC.
-Import Qd3 Qbd QbI QbT Qas Qaz Qik Qbx Qeu QkA QaY Qfx.
-Import QzQ QxT Qb6 Qqw Qdu QfF Qcd Qbr Qbv Qoj Qn3 QtI.
-Import QvB Qn7 Qmw QwF Qx0 QdH QnW QnR Qds Qdf Qcw QgA.
-Import Qd7 Qtv Qdq QvY Qhw QpA Qvc Qlr Qbe Qam Qhj QaR.
-Import Qa3 QaJ Qa2 QvF Qrl Qwy Qar QaD QbH QAT Qfq QeB.
-Import QfV QfN QaL QbY Qfa QbJ Qcz Qew Qfc Qa0 Qa5 QcH.
-Import QdF Qbw Qdl Qdi QdP Qb9 QdA QdZ Qdd QcN QeK.
-Import QdV Qex Qfj Qc9 Qfl Qcp QdW QfR Qfo QfO QfD Qfh.
-Import QfZ QeY Qf2 QfK Qf5 QfS QfM Qf6 QfT Qfv QfA Qd5.
-Import QeV Qgd Qge Qf8 Qgg Qgn Qgl Qgm Qfs Qek Qgp Qgi.
-Import Qc2 QfX QcT Qgq Qgj QfP QfI QfJ Qbu Qb7 Qdz Qgs.
-Import Qb4 Qf9 Qfz QgH Qb1 Qgv Qdr Qgk QgD QfQ QgE QgI.
-Import Qgw QdY QeQ Qb2 Qgr Qc4 QcV QdN QeI Qet QdC Qe2.
-Import QaE Qbj Qcq QcO QaX Qey Qgx QeM Qfk Qb8 Qil Qe8.
-Import QcB QcX Qe3 Qfg Qia Qfy QjM QcJ QqA QbQ QAU Qla.
-Import QAs QqO.
-Import Qlb.
+Import QT QN QU Qb5 QaW Qbo QbO Qdd QhJ QaG Qmv Qaq.
+Import QZ QY QaK QhQ Qec QaR QaT Qbf QJ Qac QiH Qaw.
+Import Qco Qbk QQ Qah ProtectedGlobal Qad Qae Qaa QeH Qjn Qee QbM.
+Import Qff QaF QaN Qaj QeK Qiu Qa4 QiA QiG Qeg.
+Import Qgc Qea Qel Qao Qbt Qan Qbg Qa6 Qab QhF Qe5 Qaf.
+Import QdZ Qiv QbC Qag Qir QiU QdP Qht Qbl Qna Qnp PlacedSites.
+Import Qp1 QnU QoM Qg1 Qmy Qd7 Qa8 Qc7 Qbz QpZ RunInvCont QoL.
+Import QeT QmG SiteEm QoZ Qo1 Qo3 Qp8 Qig Qgf.
+Import Qon Qpn Qkq Qn6 Qo6 QoI QiE Qiz QiP Qj0 QcO Qo7.
+Import QlW HandlerFam3 QoV CoreSites2 QoE Qo2 QkI Qne QlQ Qjq CoreSites3.
+Import Qnn QhG Qa9 QiK Qpf Qay Qat QbP QoQ Qcj Qbq Qa7.
+Import Qpe Qmb Qlk Qol QhH QnP QgV Qn1 QdS QkR Qlr QjR.
+Import Qpw QoO QeJ QdG Qa1 Qph QjB QaU QaA Qdy QoD QkS.
+Import Qtu QtB Qlh Qx4 Qvh QbB QyF QcK Qcd QbR QG Qck.
+Import Qcv Qf2 QA0 Qw5 QAD QAQ Qso QcZ QAT QBj Qs4.
+Import QrU Qtg Qfd Qcs QuF Qf8 QfZ QbG Qh2 Qw9.
+Import Qv2 Qwj QwH Qsw Qqf Qba QqZ Qqm Qd8 Qap.
+Import QaV Qak QaO QbY Qbb QpL Qbc Qoh Qpq QbS QbT QcH.
+Import Qg9 Qdj QmA Qda Qot Qem QtA Qkr Qcc Qwp Qdz.
+Import QxM Qai Qnl Qid QfH QcN QeD Qxm QjM QbJ.
+Import QwT QeX Qes Qbm QgN QaH Qf3 Qrn QqD Qwy Qch QjG.
+Import QAF Qyn QAN Qno Qau Qpk QsU Qwh Qhc Qxj.
+Import Qx1 QAn Qbp Qdf Qdk QhS Qcu Qoe QlI QaM Qc6 QlU.
+Import QkE Qhb Qca QnJ Qfc Qcm QtT Qq3 Qsr Qp0 Qss.
+Import Qw1 Qkn QnY QnW Qu9 QxR Qw2 Qx7 Qhe Qxi QdR QqQ.
+Import Quv Qv3 QxS Qzs QoB QzO LowCells QzR QzS Qzt Qzw Qi7.
+Import QbE QyU QAg QyV Qh5 QuL QAC Qav QcI.
+Import QdY QA9 QA1 QAh QAB QmM Qlc QyW QBi QBh QcB.
+Import Qd3 Qbd QbN QbU Qas Qaz Qh4 Qbx Qey Qkz QaY QfB.
+Import QAi Qx8 Qb7 QqA Qds QfI Qcb Qbr Qbv Qou Qn2 Qt2.
+Import QvE Qog Qmk QwU Qyc QdK Qn3 QnV Qdq Qde Qcw QgF.
+Import Qd9 QtO Qdu Qwb Qhy QpH Qvm Qlq Qbe Qam Qhn QaS.
+Import Qa3 QaJ Qa2 QvZ QrG QwN Qar QaD QbI QA5 Qfs QeF.
+Import QfY QfM QaL QbZ Qe7 QbH QcA QeA Qfb Qa0 Qa5 QcG.
+Import QdH Qbw Qdn Qdi QdO Qb9 QdB QdU Qdc QcL QeL.
+Import QdW Qez Qfg Qdb Qfj Qcp QdX QfU Qfp QfQ QfG Qfh.
+Import Qf1 QeZ Qf4 QfJ Qf5 QfW QfN Qf6 QfX Qfu QfC Qd6.
+Import Qe0 Qgb Qgd Qf7 Qge Qgs Qgp Qgq Qfr Qej Qgt Qgj.
+Import Qc0 Qf0 QcW Qgv Qgl QfR QfK QfL Qbu Qb6 QdC Qgy.
+Import Qb3 Qf9 Qfw QgJ Qb0 QgA Qdr Qgm QgG QfV QgI QgL.
+Import QgB Qd1 QeI Qb4 Qgx Qc4 QcR QdN QeG Qev QdE Qe3.
+Import QaE Qbj Qcr QcU QaX QeE QgC QeS Qfl Qb8 Qiq Qe6.
+Import QcC Qc2 Qe4 Qfk Qic QfF QjK QcJ QqI QbQ QA6 Qlf.
+Import QAG Qq4.
+Import QkO.
 Import panProps.
 Import finite_map alist.
 Import words alignment.
-Import QAS QBq QBG QBl QCv QC0.
-Import QBY QCC QvC QCE QC1 QCF QDe.
-Import QkX QDq Qpl QCD QCZ QDa.
-Import QnL QCs QCr QCY Qjn QkV QiU QbV Qko Qdy QBk.
-Import QeU QkT QgP QdS Qhn QaB QjG Qiv Qig Qkm Qhc.
-Import QkQ QgJ Qk2 QjO Qi5 Qje Qhg QcG Qg7 QeC Qgb.
-Import Qj5 QiY QlD Qkn QaI QeR QdQ QkU QaC Ql4 Qmv.
-Import QaZ Qd0 Qci Qld QjD Qjh Qer QlY QlS Qk5 Qmi.
-Import Qmh QmW Qmk Qmr Qmm QhJ QmI Ql8 Qj0 Qeh Qmo QlJ.
-Import QhA QkZ Qlz QmC QlV QjY Qmq Qnx QlE Qnl QnD.
-Import QnE QnH QmL QkM Qie Qiu Qkt Qjl Qjs QlR Qtt QlA.
-Import Qih Qsa Qsr QgZ QbM QsZ Qsl QtG Quh QuP.
-Import QBx QBD QrH QBP QlT QBF QCe QDb QlQ QhT QCJ QDo.
-Import Qj4 Qco QeW Qck QgN QeP Qcy Qcv QkN QbD Qfe.
-Import QgO Qlo Qm2 Qna QhX QcD Qk0 Qjb QeZ QoK Qn1 Qu1.
-Import QmX QmV Qns Qhk Qri QrJ QpL QdK Qem Qqd Qpc.
-Import QDK QDF.
-Import QCV Qtp Qs8 QDf QDp Qlv QCi QBH Qmg QDg QmS.
-Import QhN Qly Qso Qux QlG.
-Import QDL Qlt.
+Import QA4 QBK QB0 QBG QCL QDe.
+Import QCg QCR QvU QCT QDf QCU QDq.
+Import QkX QDA Qpp QCS QDd QDl.
+Import QnD QCI QCH QDc Qjl QkA QiV QbW Qkl Qdv QBF.
+Import QeU Qk5 QgW QdT Qho QaB QjL Qiw Qip Qkx Qhm.
+Import Qk4 QgS Qla QjP Qjc Qjk Qg6 QcE Qg8 QeC Qgg.
+Import Qkh Qi3 QlK Qky QaI Qe2 QdQ Qk6 QaC Qma Qmx.
+Import QaZ QdV Qci Qll QjI Qji Qeu Ql6 QlZ Qlb Qmm.
+Import Qml Qm3 Qmp Qmu Qmr QhM QmR Qme Qj5 Qek Qmt QlP.
+Import QhD Qk8 QlC QmJ Ql3 QjY Qmj QnC QlL Qnu QnK.
+Import QnL QnQ QmV QkY Qij Qis Qkt Qjh Qjs Ql1 QtL QlD.
+Import Qio Qsu QsD QgY QbF Qs8 Qsv QtM Qus Qu0.
+Import QBP QBU QrW QB8 QlS QBY QCr QDm QlH QhW QCX QDy.
+Import Qkd Qcn QeV Qcl QgT QeW Qcy Qcz QkT QbD Qfi.
+Import QgQ Qls Qm5 Qnf Qh0 QcD Qk7 Qja QeY QoU Qn9 Qve.
+Import Qm1 Qm0 Qnv Qhp Qrw Qr0 QpT QdL Qeo Qqp Qpo.
+Import QDQ QDK.
+Import QC7 QtH Qts QDr QDz Qlw QCu QB1 Qmo QDs QmX.
+Import QhR QkZ Qsx QuK QlM.
+Import QDR Qlv.
 Import Parameters SourceSemantics.
 Import option.
-Import QCK QoW QCa Qdb QBf QAZ QAu Qzo Qtu QAL Qo7 Qlx.
-Import Qbs Qyz QuR Qut QAY Qcc QsE QCI Qjt Qli QtQ Qq1.
-Import Qvt Qzl QCp QCQ QsF Qsv.
-Import QrP Qx4 QCH QdF QcT QmS Qbb QhN Qlt QDM.
-Import QhY QfY Qjc Qgc QjC Qj9 Qka QhE Qe7 Qcf.
-Import QcE QcS Qib Qfp QhO Qg3 QeN Qkb Qg2 QjQ Qke Qeb.
-Import Qgf QiK QjN Qkg Qkh QjS Qej Qe4 QcQ.
-Import Qdt QkR Qdw QiT QfW Qh7 QjW QkE Qju Qh9 Qjj QhM.
-Import Qg5 Qlk QmO QkO Qj1 Qrb QjB Qqh Qi7 Qoc QiS.
-Import Qt7 Qps Qwu QwJ QwK QwO Qwq Qwl QDP.
-Import Qno QqQ Qc2.
-Import QsO QrY Qrv QpH.
-Import Qy6 QDX.
-Import QDG Qne Ql6 QnQ Qjg QDr LinRel Qxh Qvs QwR Qx1 LinDom.
-Import Qyp Qzi QDh.
-Import QD7 Quv Qr3 QBg Qlv.
+Import QCY Qo8 QCn Qc8 QBw QBd QAI QzN QtN QAX QoH QlB.
+Import Qbs QyK Qu4 QuA QBc Qce QsG QCW Qje Qlj Qt7 Qq2.
+Import Qvy QzJ QCG QC4 QsP QsC.
+Import Qr6 Qyf QCF QdH QcW QmX Qbb QhR Qlv QDS.
+Import QhX QfS Qjd Qga QjF Qj7 Qj8 QhE Qe9 Qcg.
+Import QcF QcV Qie Qft QhO Qg5 QeQ Qj9 Qg4 QjO Qkg Qeb.
+Import Qgi QiN QjN Qki Qkj QjQ Qei Qe8 QcT.
+Import Qdt QkU QdA QiW QfT Qh9 QjW QkG Qjx Qib Qjo QhP.
+Import Qg7 Qln QmP QkQ Qj4 Qrf QjE Qqv Qjb Qoi QiM.
+Import Qun Qpv QwL QwY QwZ Qw4 QwF Qww QDY.
+Import Qnr Qq0 Qc0.
+Import QsX Qsi QrM QpK.
+Import Qzx QD5.
+Import QDL Qm8 Ql0 QnN Qjj QDB LinRel Qxx QvK Qw6 Qyd LinDom.
+Import QyE QzF QDt.
+Import QEk QuE Qsm QBy Qlw.
 Import ZArith.
-Import QsC QiV Qq3 Qyf Qyv Qww QyW QzY QAI QjT QqF QxU.
-Import QeL Qm7 QrI Qu5 QCw QBB RmdEffect ShaEffect.
-Import QD8.
-Import QDY QCA Qlt Qno QqQ Qc2 Qpl.
-Import Qvb Qyk Qx6 Qmb QCu QDv QmK Qwg Qp5 QyQ Qor.
-Import Qpv QyB Qyw QC2 QA0 QCS Qyg QDw QCR QDx QyR.
-Import QDS QBO Qqy QAB QDR QtU QDE QC9 QD9.
-Import Qn5 Qui QD3 QEa QCL QEk Qyd QEo QpS QEb.
-Import QoW Qg9 Qk9 QjR Qcj Qa9 Qdv Qo4.
-Import QcE QlB QnZ Qji QjP QcS Qad QaD Qi1 Qgz Qdw Qdt QY.
-Import Qdg Qmx QaW Qay Qbo QcM.
+Import QsJ QiS Qrk Qyx QyG QwO Qzk QAo QAV QjZ QqN Qya.
+Import QeM Qnd QrX Qvj QCM QBR RmdEffect ShaEffect.
+Import QEl.
+Import QD6 QCP Qlv Qnr Qq0 Qc0 Qpp.
+Import Qvl QyA Qyh Ql4 QCK QDF QmT Qwl Qqh Qy6 Qob.
+Import Qpz QyO QyH QDg QBe QC6 Qyy QDG QC5 QDH Qy7.
+Import QD2 QB7 QqF QAP QD0 Qud QDJ QDk QEm.
+Import Qod Qut QEd QEo QCZ QED Qyt QEL Qp2 QEp.
+Import Qo8 Qhk Qlh QjR Qcj Qa7 Qdy QoB.
+Import QcF QlF Qoa Qjp QjT QcV Qad QaD Qi6 QgE QdA Qdt QY.
+Import Qdj QmA QaW Qax Qbo QcO.
 Import Classical.
 
-Import Quw Qha QcP QlQ Qjg.
+Import Quy Qhl QcS QlH Qjj.
 
-Import QbU QlG Qap.
-Import QnM.
-Import QxN QEc Qa3.
-Import QBh QAe Qvo Qc6 Qbh QBI Qa7 Qbv QaE.
-Import QBQ Qwj Qzw QDi Qzm Qvq Qpg Qof Qt5 Qqf.
-Import QsP Qxd QxV Qr9 QpS Qdb Qlp Qas QgW.
-Import QFF QBc QFa QzG QcR QCh QB5 QCq Qht QAN Qrh.
-Import QxG.
-Import Qar Qaw Qbl QbT Qbd Qbi.
-Import QaQ QbK Qb0.
-Import QEg.
-Import QCg Qbx QiS.
-Import Qhq QyA QAH Qxg QfL Qbb QuF QFb QqG Qws.
-Import QE7.
-Import Qs3 QzD QsA Qj3 Qam.
-Import QFX QyG.
-Import QGA.
-Import Qa2 QaD Qd1 Qh3.
-Import Qyh.
-Import QC3 Qxz QzR QlK.
-
-
-Import QEX QGt Qbe.
-Import QGO.
-Import QG3 QDT QBU.
-Import QAC Qtc QzX.
-Import QF2 QHk.
-Import QzL QGL Qjq.
-Import QFe Qfw QlH.
-Import QGM QHl QBz Qos.
-Import QGS QiX Qlw Qh4.
-Import QH8 QHo QHb QG7 QoG.
-Import Qdl QaJ Qb9 QaR Qps.
-Import QIc QvM QCM Qn8 Qdh.
-Import QIv Qv0 Qw6 Qwp QIA QkV QuG QFM QiL.
-Import Qr0 QLR QZn QKI QKd Qbt.
-Import QdO QeX Qel QIP.
-Import Qn5 Qbk.
-Import Qf1 QAM Qwm QiD.
-Import QWB.
-Import Qiw Qg0 QdU QBr.
-Import Qei.
-Import Qb5 QbO Qc7 QhD QhP.
+Import QbT QlM Qap.
+Import QnR.
+Import QxT QEr Qa3.
+Import QBz QAu Qvv Qc5 Qbi QB2 Qa6 Qbv QaE.
+Import QCh QwC QzU QDI QzP QvB Qpt Qoy Quj Qqq.
+Import QsY Qxc QwS Qsj Qp2 Qc8 Qlu Qas Qg0.
+Import QF8 QBx QFB QAj QcM QCA QCt QCQ Qhw QBg Qrt.
+Import QxU.
+Import Qar Qaw Qbn QbU Qbd Qbh.
+Import QaQ QbL Qb2.
+Import QEM.
+Import QCz Qbx QiM.
+Import Qhr QyX QA8 QxA QfE Qbb QuV QFC QqW QwR.
+Import QFx.
+Import Qto QAc QsM Qke Qam.
+Import QGo Qy5.
+Import QGX.
+Import Qa2 QaD Qd4 Qh6.
+Import QyD.
+Import QDu QxY QAt QlT.
 
 
-Import QaC Qfi Qi3 QaW QaI.
-Import QgT Q2g Qo2 Qji QG1 Qpz.
-Import QZ3 Qgz QEI Q54 QtN Qpw.
-Import Q4P Qcs Qci.
-Import QxA.
-Import Q26.
-Import QNG Q5Q Q5e Qjw Qpy.
-Import SiteEm QnV Qot QiC Qiy QiJ QjU QcM QoR PlacedSites Qm4 HandlerFam3 Qnf QoE QnP CoreSites2 Qon QoL Qkx Qm6 QlM QiG Qox Qov QeJ Qax Qat Qbq QoV Ql1 Qlc Qod QhI Qez QhH Qbp QoJ QoH Qf3 Qog QnF QgR Qe5 QnU QoN Qjk Qa6 QdR QkJ Qls QjR Qpn Qoy QeE QdD Qa1 Qmp Qo5 Qjv QhC Qa8 QoX Qoz QoQ Qki CoreSites3 QaT QaA Qnc Qdv Qom QkK Qs9 Qte Qcj QlP Qk9 Qg9 QsC QvC QmS QiV.
-Import Qq3 Qyf QoW Qvs QwR Qx1 LinDom LinRel Qxh Qes Qtu Qyv.
-Import Q5D Quv.
-Import QI3 QJO QqX Qmy Qa9 Q6U QbE QdT Qc0 QsD ProtectedGlobal.
+Import QFq QGQ Qbe.
+Import QHf.
+Import QHv QEe QCl.
+Import QAZ QtD QAw.
+Import QGv QHU.
+Import QAp QHb Qjz.
+Import QFE Qfx QlN.
+Import QHc QHV QBQ QoG.
+Import QHj Qi4 Qlz Qia.
+Import QII QHZ QHF QHB QoW.
+Import Qdn QaJ Qb9 QaS Qpv.
+Import QIL Qv6 QDh Qn4 Qdh.
+Import QIZ Qwe Qxp QwI QI6 QkA QuM QGc QiL.
+Import Qr7 QMo QZY QKR QKJ Qbt.
+Import QdM QeR Qel QJh.
+Import Qod Qbk.
+Import Qgc QBf Qwz QiG.
+Import QXP.
+Import QiA Qg1 QdZ QB3.
+Import Qeg.
+Import Qb5 QbO Qdd QhJ QhQ.
+
+
+Import QaC Qfo Qi9 QaW QaI.
+Import QgH Q2N Qo5 Qjp QHz QpI.
+Import Q0L QgE QE2 Q6Q Qt9 QpE.
+Import Q5s Qcu Qci.
+Import QxW.
+Import Q3A.
+Import QOy Q6y Q5N QjC QpA.
+Import SiteEm Qn6 QoI QiE Qiz QiP Qj0 QcO Qo7 PlacedSites Qna HandlerFam3 Qnp QoV QnU CoreSites2 QoE Qo2 QkI Qne QlQ QiK QoM QoL QeT Qay Qat Qbq Qpe Qmb Qlk Qol QhH QeK QhF Qbl Qo1 QoZ Qgf Qon QnP QgV Qe5 Qn1 Qo3 Qjq Qa8 QdS QkR Qlr QjR Qpw QoO QeJ QdG Qa1 Qmv Qph QjB QhG Qa9 Qpf QoQ Qo6 Qkq CoreSites3 QaU QaA Qnn Qdy QoD QkS Qtu QtB Qcj QlW Qlh Qhk QsJ QvU QmX QiS.
+Import Qrk Qyx Qo8 QvK Qw6 Qyd LinDom LinRel Qxx Qes QtN QyG.
+Import Q6k QuE.
+Import QJl QKj Qrh QmE Qa7 Q7N QbE QdR Qc7 QsO ProtectedGlobal.
 Import QaG.
-Import QRd QDD Qct.
-Import Q6B Q8i Q7D Q7E.
-Import Q6A Q7S Q7F QHO Qy7.
-Import Q5T Q7T QAj Qny.
-Import QbP Q4x Q4y Qnu QtK QKt.
-Import Q8j QHA Q5C QAb.
-Import QDQ Qeg QgU QDn Qok Qrk QpI Qcu QaH.
-Import Qkr.
-Import QbX QaV Qck QbN.
-Import Qtw.
-Import Qay QKi QeW.
-Import QKT Qf7 Qu9.
+Import QR8 QDP Qcq.
+Import Q7u Q87 Q8q Q8r.
+Import Q7t Q8I Q8s QH6 QzB.
+Import Q6B Q8J QAJ QnI.
+Import QbP Q44 Q45 Qnz Qt6 QKS.
+Import Q88 QH0 Q6j QyB.
+Import QD3 Qef QgM QDE Qoz QrH QpN Qct QaH.
+Import Qku.
+Import QbY QaV Qcl QbJ.
+Import QtP.
+Import Qax QKG QeV.
+Import QLh Qgh Qvk.
 
-Import QAc QdK QeT Qdg.
-Import QxK Qbs.
-Import Qfb Qdk Qoa Qav.
+Import QAs QdL QeX Qdj.
+Import QxC Qbs.
+Import QeP Qdg Qoh Qav.
 
 
 
-Import Q1X QLH Qbg QbC QIB.
-Import QDH Qad QW1 QYn Q8h Q5d Q8U.
-Import QSE Q8V Qd6 QaY.
-Import Q7G Q7U QTX QKD.
-Import QZ4 QyL Qab Qae QaU QZ QcU QbJ Qb3 QdL QbB Qak QHI QIm Qah Qcm QqZ Qaa QaS.
-Import QcW Qdm QKQ Qxx QbD Q6d QjF QaK Qbz.
+Import Q2h QMg Qbg QbC QI7.
+Import QDT Qad QYb QZj Q86 Q5M Q9J.
+Import QTq Q9K Qd7 QaY.
+Import Q8t Q8K QUY QK7.
+Import QXd QxG Qab Qae QaT QZ QcZ QbH Qb1 QdF QbA Qak QGb QG6 Qah Qcm QqB Qaa QaR.
+Import QcQ Qdl QLf QxL QbD Q67 QjJ QaK Qbz.
 Import Qai.
-Import QtJ.
+Import Qtc.
 Import QU.
-Import QpL.
+Import QpT.
 Import QaM.
 Import QbR.
-Import Ql7 QcX.
-Import QDz QcB.
-Import QDu.
-Import QlR Qru QEr.
-Import QjK Qan QlA.
-Import QiQ Qbn QEi.
-Import Qda Qaq QEL Qao.
-Import QrH Qhb Qag.
-Import QQ QyZ QGI QbL.
+Import Ql5 Qc2.
+Import QDV QcC.
+Import QDO.
+Import Ql1 QrP QET.
+Import QjM Qan QlD.
+Import QiO Qbp QEP.
+Import Qdf Qaq QDW Qao.
+Import QrW Qhb Qag.
+Import QQ QzA QG5 QbM.
 
-Import QlX QcY Qbo QbG Qnd.
-Import Qxm.
-Import Qj4 QKF QjA QwA.
-Import Q9N Qa4 Qsd QbS.
-Import Qbf QbM Qau QY Qe6 Qac Qaj Qc1 QaB QbQ Qee Qg1 QmT QiO Qfr QiW Qec QJ QN QG Qmj Qug Qc5 QaF QaO QT Qaf.
-Import Qmt.
-Import QF8 QaZ Qa0 Qqo QGK Qu4 QpT QjL QC6.
+Import Ql8 Qc6 Qbo QbK Qno.
+Import QxJ.
+Import Qkd QLg QjD Qw0.
+Import Qaaw Qa4 QrR QbS.
+Import Qbf QbF Qau QY QeN Qac Qaj QcX QaB QbQ Qee QgU QmZ QiR Qfm Qi2 Qec QJ QN QG Qmq Qux QcY QaF QaN QT Qaf.
+Import Qmz.
+Import QGy QaZ Qa0 Qqb QG8 Qur Qpj QjH QDw.
 Import ffi.
-Import QQz Qjg.
-Import Qm1.
-Import Qp8 Qjw QxK.
-Import Q9t QsD.
-Import Q98 QJs QRt Qdm Qng QtN.
-Import Qdb QuG QUG Qn5.
-Import Qvy QUR QeD QiW QKD.
+Import QRr Qjj.
+Import Qnb.
+Import Qqr QjC QxC.
+Import Qaac QsO.
+Import QaaQ QJj QSk Qdl Qnj Qt9.
+Import Qc8 QuM QVz Qod.
+Import QuZ QV0 Qeq Qi2 QK7.
 Import QaY.
-Import Qsd QaP Qai QNu QiQ Qpk QfE.
-Import Qiy QiJ QFL Qj8 QjU QcM Qap QdL QE5 QoS Qwa Qco.
-Import Qcm QeX Q4c Qay Qa4 QbC QdO QbO.
-Import QacP QpQ Qc1 QjL Qbf.
-Import QadE Q9h Qab6 QjA Qa0 Qqy QlX QbN QaB Ql7 QaU Qc5.
-Import Qg1 QF8 Q9F Qbc Qe6 Qec QbM QaK.
-Import QqZ Qbo QbG.
-Import QC4 Qwv QR2 QbJ.
+Import QrR QaO Qai QNJ QiO QoS QfH.
+Import Qiz QiP QFW Qkn Qj0 QcO Qap QdF QFv Qos Qvu Qcn.
+Import Qcm QeR Q4J Qax Qa4 QbC QdM QbO.
+Import Qadq Qp0 QcX QjH Qbf.
+Import Qaeg Q96 QacO QjD Qa0 QqF Ql8 QbJ QaB Ql5 QaT QcY.
+Import QgU QGy Qaaq Qbc QeN Qec QbF QaK.
+Import QqB Qbo QbK.
+Import QC0 QwM QSm QbH.
 
-Import QaF QaO QT QN Qaj Qa1.
-Import QU QQ QY QhG Qaq QbD Qq2 QuC.
-Import Qkd Qhf Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau Qfn QrD.
-Import Qll Qr1 Qb7 Qcc QuJ Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import Qu7 Qvu QvH Qaf Qab Qaa QbE QdT Qft Qak Qg8 Qjn QbL Qqe QG QbS QJ.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
+Import QaF QaN QT QN Qaj Qa1.
+Import QU QQ QY QhI Qaq QbD Qrm QuR.
+Import Qko Qhj Qa8 QaZ QaM.
+Import Qo5 Qrr QmY QaU Qau Qfn QrT.
+Import Qlm QrZ Qb6 Qce Qu1 Qa5 Qbs Qat QeC Qcz Qeo QlS Qao.
+Import Qte.
+Import Qu5 QvR Qv1 Qaf Qab Qaa QbE QdR Qfv Qak Qhe Qjl QbM Qqg QG QbS QJ.
+Import Qvn Qti.
+Import QtV Qxo Qwt QvN Qad Qca.
+Import QaW Qqu Qkl Qct Qbh Qbg QqM QvD Qwq Qef Qgh Qc5 Qi7 Qwi Qah ProtectedGlobal Qar QaX Qeh Qb2.
+Import QyI QgM Quo QzH Qhb.
+Import QAa QfA.
+Import QmO QzV Qku.
+Import Qsf.
 Import Qac.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
+Import QzW QmN Qjf.
+Import QuH Qp6 QmK QaL Qbu QpV.
+Import QxK Qb5 Qrd Qxs Qan Qbt.
+Import QwA QEK.
+Import QJt QG2.
+Import QIF Qig.
+Import QYj.
 
-Import QJp.
-Import QdU QI5 QOh QcY Qei Qax Qk1.
-Import Qag Qg0 QNz QAv QAM Qwm Qqj QHs QBe QaC QaI Qbz Qc0.
-Import QsF Qsv.
-Import QZ QDD Qct QdM Qd6 QaG.
+Import QJM.
+Import QdZ QIh QPh Qc6 Qeg Qay Qk3.
+Import Qag Qg1 QOp QAS QBf Qwz Qqs QH2 QBI QaC QaI Qbz Qc7.
+Import QsP QsC.
+Import QZ QDP Qcq QdP Qd7 QaG.
 Open Scope N_scope.
 
 Section Cells.
@@ -17539,16 +18264,16 @@ Proof.
 unfold scratch_order;rewrite(Keys(strlit "scratch_ptr"))by(cbn;tauto);rewrite(Keys(strlit "frame_mem_ptr"))by(cbn;tauto);exact(fun R=>R).
 Qed.
 End Cells.
-End QNB.
+End QOm.
 
-Module QaQM.
-Import Qb2o QbjM QamQ Qq6.
-Import QyY.
-Import QalO QaQ.
+Module QaRF.
+Import Qb3U QbkT Qanl Qre.
+Import Qyb.
+Import Qamg QaQ.
 Import Qad.
-Import QaeJ.
-Import QboV.
-Import QiZ Qqb Qam QMJ.
+Import QaeW.
+Import QbpX.
+Import Qi0 QpQ Qam QNx.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -17564,13 +18289,13 @@ Import Parameters SourceSemantics.
 Import SourceAllocation.
 Import extra.
 Import alist.
-Import QN Qaq QaG Qc6 QpV Qct QrZ Qas Q2z QcY QED Qhl Qip QMO Qcu.
+Import QN Qaq QaG Qc5 Qp9 Qcq Qr5 Qas Q25 Qc6 QE1 Qhf Qih QNG Qct.
 Open Scope N_scope.
 Local Opaque guest_table evaluate.
 
-Import QmN Qac Qaj QpT.
-Import QaK QY QF5 QIx QQm QgQ QNB Qae Qdm QZ.
-Import QbE Q8F QaH Qkz.
+Import QmL Qac Qaj Qpj.
+Import QaK QY QGm QG7 QRh Qgu QOm Qae Qdl QZ.
+Import QbE Q9t QaH QkC.
 Lemma restored_links {F}(x s:state 64 F) child msg:
 frame_record child ->epilogue_protected x s ->
 (forall i,i=152 \/i=160 ->gas_cell s msg i=gas_cell x msg i) ->
@@ -17583,7 +18308,7 @@ destruct Fr as(Lo & Top & _);assert(S:scratchEnd<dimword 64)by(vm_compute;reflex
 rewrite frame_slot_offset by lia;lia. }
 unfold child_message_links,load_table;unfold gas_cell in E,Cells;rewrite !E by lia;rewrite !Cells by auto;exact(fun H=>H).
 Qed.
-Import Qdc Qo6.
+Import Qc1 Qpg.
 
 Lemma parked_packet {F}(x s:state 64 F)bs tx msg fence first p r:
 epilogue_protected x s ->preserves_reservations x s bs tx msg fence first ->
@@ -17776,1003 +18501,4 @@ refine(conj St(conj Lk(conj Kind(conj Above(conj _ (conj Fp(conj Low(conj Gp(con
 - exact(suspended_kept x s parent rec Hi Fp Rlo Top Out).
 Qed.
 End Parked.
-End QaQM.
-
-Module QcxL.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
-Import asm.
-Import panLang.
-Open Scope N_scope.
-
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Local Opaque evaluate.
-Import Qmy.
-
-
-Import QhG.
-
-Import QY QZ QgP Qax QgO QgR QaM QfG.
-Import alignment.
-Local Opaque guest_table.
-
-Import Qaq.
-
-Import QcY.
-Import QlX Qcm.
-Import QwA QjA QlA QbG Qnd QJ Qau.
-Import Qc1.
-Import Qac.
-Import QId QI0 Qcu QdM Qt8 QjJ QaK QbL QeO.
-Import QED QNX Qvv Q3d QMM Qmt QjL QiW Qbf Qfr Qaa Qaf.
-Import QqX Qg1 Qd8 Qcs Qel QdU QbC QaB Qba Qmc Qyn.
-Import QK9 QZ.
-Import QNE QtN QsD Qny Qab Q3U Ql7.
-Import Qb5 QIL QaW Qbo Qah Qnu QY QZl.
-Import Q5N QK4 Q5p QP9 QLQ Qwe QMT Q5w Qvg Qug Qm1.
-Theorem valid_message_result_entry {F} root(start s t:state 64 F) p ev rec r bs pl rows n bo arr tx log builder msg fence first:
-(p=failed_message_arm \/p=returned_message_arm) ->mapped s ->frame_record ev ->reached root start p s ->
-(forall f u,(f=rollback_child_call \/f=incorporate_success_call) ->reached root start f s ->
-evaluate(f,s)=(None,u) ->(indexed_stack_state u ev rec bs pl rows n bo arr tx log builder msg fence first /\ valid_return_buffer u ev bs pl rows n bo arr tx log builder msg fence first)) ->
-evaluate(p,s)=(r,t) ->(r=None \/exists exn,r=Some(Exception(strlit "EvmErr")exn)) ->
-exists q u,(q=failed_message_result \/q=cleanup_result) /\reached root start q u /\
-(indexed_stack_state u ev rec bs pl rows n bo arr tx log builder msg fence first /\ valid_return_buffer u ev bs pl rows n bo arr tx log builder msg fence first) /\evaluate(q,u)=(r,t).
-Proof.
-intros Which M Fr Site Keep Run Flow;destruct Which as[->| ->].
-- rewrite failed_message_code in Run,Site.
-destruct(cleanup_step_then rollback_child_call _ _ _ _ ltac:(apply cleanup_helpers_avoid_evm;unfold checked_cleanup_helpers;cbn[List.In];tauto) (proj1 M) Run Flow)as(a & Roll & After).
-pose proof(reached_child _ _ _ _ _ _ Site(seq_left_run _ _ _))as AtRoll.
-pose proof(reached_child _ _ _ _ _ _ Site(seq_right_run _ _ _ _ Roll))as AfterRoll.
-pose proof(mapped_preserved _ _ _ _ Roll M)as Ma.
-destruct(cleanup_step_then child_merge_call _ _ _ _ ltac:(apply cleanup_helpers_avoid_evm;unfold checked_cleanup_helpers;cbn[List.In];tauto) (proj1 Ma) After Flow)as(b & Merge & Next).
-pose proof(reached_child _ _ _ _ _ _ AfterRoll(seq_right_run _ _ _ _ Merge))as AfterMerge.
-destruct(cleanup_step_then refund_if_charged _ _ _ _ ltac:(apply cleanup_helpers_avoid_evm;unfold checked_cleanup_helpers;cbn[List.In];tauto) (eq_trans(evaluate_code_invariant _ _ _ _ Merge)(proj1 Ma)) Next Flow)as(c & Refund & End).
-assert(Account:evaluate(failed_accounting,a)=(None,c)).
-{ unfold failed_accounting;rewrite evaluate_eqn;cbn[evaluate_body];rewrite fix_clock_evaluate,Merge;exact Refund. }
-exists failed_message_result,c;split;[now left|split;[eapply reached_child;[exact AfterMerge|exact(seq_right_run _ _ _ _ Refund)]|split;[|exact End]]].
-destruct(Keep _ a (or_introl eq_refl) AtRoll Roll)as(Ia & Va);split.
-+ exact(failed_accounting_index a c ev rec None _ _ _ _ _ _ _ _ _ _ _ _ Ma Fr Ia Account).
-+ exact(accounting_valid_buffer a c None ev _ _ _ _ _ _ _ _ _ _ _ _ Ma Fr (proj1(proj1 Ia)) Va Account).
-- destruct(cleanup_step_then incorporate_success_call _ _ _ _ ltac:(apply cleanup_helpers_avoid_evm;unfold checked_cleanup_helpers;cbn[List.In];tauto) (proj1 M) Run Flow)as(a & Merge & End).
-exists cleanup_result,a;split;[now right|split;[eapply reached_child;[exact Site|exact(seq_right_run _ _ _ _ Merge)]|split;[|exact End]]].
-apply(Keep incorporate_success_call a (or_intror eq_refl));[eapply reached_child;[exact Site|apply seq_left_run]|exact Merge].
-Qed.
-
-Theorem valid_message_arm {F} root(start s t:state 64 F) p child ev rec r bs pl rows n bo arr tx log builder msg fence first:
-(p=failed_message_arm \/p=returned_message_arm) ->mapped start ->mapped s ->frame_record ev ->has_word s(strlit "child")child ->reached root start p s ->
-indexed_stack_state s ev rec bs pl rows n bo arr tx log builder msg fence first ->valid_return_buffer s ev bs pl rows n bo arr tx log builder msg fence first ->
-(forall f u,((f=rollback_child_call /\ ~unchanged_access_tables s child) \/
-(f=incorporate_success_call /\ ~empty_merge_collections s child ev)) ->reached root start f s ->
-evaluate(f,s)=(None,u) -> indexed_stack_state u ev rec bs pl rows n bo arr tx log builder msg fence first /\ valid_return_buffer u ev bs pl rows n bo arr tx log builder msg fence first) ->
-evaluate(p,s)=(r,t) ->(r=None \/exists exn,r=Some(Exception(strlit "EvmErr")exn)) ->
-indexed_stack_state t ev rec bs pl rows n bo arr tx log builder msg fence first /\ valid_return_buffer t ev bs pl rows n bo arr tx log builder msg fence first.
-Proof.
-intros Which M0 M Fr Ch At I V Changed Run Flow.
-destruct(valid_message_result_entry root start s t p ev rec r bs pl rows n bo arr tx log builder msg fence first Which M Fr At)as(q & u & Q & Visit & [Iu Vu] & Result);try assumption.
-{ intros f u [->| ->] Site E.
-- destruct(classic(unchanged_access_tables s child))as[[A B]|No].
-+ split;[exact(unchanged_rollback_index s u child ev rec _ _ _ _ _ _ _ _ _ _ _ _ M Ch A B I E)|exact(unchanged_rollback_valid s u ev child _ _ _ _ _ _ _ _ _ _ _ _ M Ch (conj A B) V E)].
-+ apply(Changed rollback_child_call u);auto.
-- destruct(classic(empty_merge_collections s child ev))as[Empty|No].
-+ split;[destruct Empty as(Gap & logs & tab & L & T & LC & TC);exact(empty_success_call_index s u child ev rec logs tab _ _ _ _ _ _ _ _ _ _ _ _ M Ch Fr Gap L T LC TC I E)|exact(empty_success_valid s u ev child _ _ _ _ _ _ _ _ _ _ _ _ M Fr (proj1(proj1 I)) Ch Empty V E)].
-+ apply(Changed incorporate_success_call u);auto. }
-exact(message_result_valid_buffer u t q ev rec r _ _ _ _ _ _ _ _ _ _ _ _ Q (path_mapped _ _ _ _ M0 Visit) Fr Iu Vu Result Flow).
-Qed.
-End QcxL.
-
-Module Qdib.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import asm.
-Import Ast.
-Import QaF QaO QT QN Qqj Qg0 Qaj Qa1.
-Open Scope N_scope.
-Import QU QQ QY QhG Qc0 Qaq QbD Qq2 QuC.
-Import Qkd Qhf QaI QaC Qa6 QaZ QaM.
-Import Qo2 Qrr QmZ QaT Qau QJ Qfn QrD.
-Import Qll Qqe Qr1 QaL Qbu Qb7 Qag Qcc QuJ Qk1 Qbz Qa5 Qbs Qat QeC Qcv Qem QlT Qao.
-Import Qth.
-Import alignment.
-Import Qu7 Qvu QvH Qaf Qab Qaa Qax QbE QdT Qft Qak QZ Qg8 Qjn QbL Qqe QG QbS QJ.
-Import SourceSemantics Parameters.
-Import Qu8 Qtm.
-Import QtZ Qw5 Qwc Qvr Qad Qca.
-Import QaW QcY Qqv Qko Qcu Qbi Qbg QqE Qvl Qv6 Qeg Qf7 Qc6 Qi6 QvZ Qah ProtectedGlobal Qar QaX Qef Qb0.
-Import Qyo QgU Qt2 Qy4 Qhb.
-Import Qzx QfC.
-Import QmQ Qzp Qkr.
-Import QrT.
-Import Qac Qag.
-Import Qzq QmY Qjo.
-Import Qur Qp7 QmM QaL Qbu Qqp.
-Import Qxn Qb5 Qrd Qxc Qan Qbt.
-Import Qwx QEC.
-Import QJl QGX.
-Import QIa Qic.
-Import QW9.
-
-Import QJp.
-Import QaK Qmy QZ QU Qct QK9 QdT QdM Qbz Qc0.
-Lemma requested_parent_copy_range {F}(s:state 64 F)parent size:
-mapped s ->frame_record parent ->active_child s parent ->placed_stack s parent ->
-has_word s(strlit "out_size")size ->
-(size=n2w 0 \/eval s(child_gas_load 128)=Some(ValWord(n2w 0)) \/
-(placed_frame_buffer s parent /\exists off,has_word s(strlit "out_start")off /\
-w2n off+w2n size<=w2n(load_table(memory s)parent 32))) ->
-selected_output_range s scratchStart(w2n parent).
-Proof.
-intros M Fr Active Stack Size Cases;exists size;split;[exact Size|intros len Len].
-destruct Cases as[->|[Zero|((fp & Fp & Low & Length & Capacity) & off & Off & Fit)]].
-- left;apply N.min_0_l.
-- rewrite Zero in Len;injection Len as <-;left;apply N.min_0_r.
-- destruct Stack as(b & sp & cap & saved & top & _ & _ & _ & _ & _ & _ & _ & _ & Saved & _ & Order & Roof).
-rewrite Fp in Saved;injection Saved as <-.
-set(base:=load_table(memory s)parent 24)in *.
-right;exists base,off;split.
-+ exact(frame_slot_read s parent 24 base Active (scalar_frame_access s parent 24 M Fr ltac:(lia) eq_refl)(load_cell_word s parent 24)).
-+ split;[exact Off|].
-assert(Add:w2n(base+off)%w=w2n base+w2n off).
-{ rewrite <-(n2w_w2n off)at 1;apply frame_slot_offset;pose proof(w2n_lt parent);lia. }
-rewrite Add;lia.
-Qed.
-End Qdib.
-
-Module Qcai.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import asm.
-Import alignment.
-Import Parameters SourceSemantics.
-Import SourceAllocation.
-Import extra.
-Import alist.
-Import QN QU Qaq QQ QJ QZ QaK QaG Qny Qc6 QpV Qmc Qct QK9 QpX QrZ Qas.
-Open Scope N_scope.
-Local Opaque guest_table evaluate.
-
-Import Q42 QcxL Q5x Qdib Qy7 QgK QK4 QsD QbE Ql7 QY QPC QaF QaO QJE QtK QKt Qnu Q1c.
-Theorem beacon_output_range {F}(head s u v:state 64 F) child parent previous rec p bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop:
-let builder:=BuilderKeyBuffer buf in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-joint_live bs pl rows n bo arr tx log builder msg fence first s ->active_child s child ->
-frame_record parent ->scratchStart<=w2n previous ->w2n previous+104<=w2n parent ->
-child_message_links s parent msg ->
-mapped u ->has_word u(strlit "child")child ->
-indexed_stack_state u parent previous bs pl rows n bo arr tx log builder msg fence first ->
-placed_frame_buffer u parent ->holds(suspended_output parent rec)(memory s) ->
-(memory u,memaddrs u,be u)=(memory s,memaddrs s,be s) ->
-w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->G u ->
-w2n child+280<=w2n parent ->
-(forall hp old fresh warm,indexed_lookup_layout u bs pl rows n bo arr tx log builder msg fence first hp old fresh warm ->
-let P:=beacon_success_cells bs tx msg ((old++fresh)++warm)parent fence in
-owned_merge_log u parent P /\repayment_union_sites u P) ->
-has_word u(strlit "out_start")(load_table(memory s)rec 72) ->has_word u(strlit "out_size")(load_table(memory s)rec 80) ->
-(p=failed_message_arm \/p=returned_message_arm) ->evaluate(p,u)=(None,v) ->
-selected_output_range v scratchStart(w2n parent).
-Proof.
-intros builder G Joint Ch Fr Low Gap Parent M Name Active Buf SO View Pl Bo Gu Above Sites Hoff Hsize Which Arm.
-pose proof View as View';injection View' as Mem Dom Be.
-destruct SO as(Zero & _ & Win).
-assert(Valid:valid_return_buffer u parent bs pl rows n bo arr tx log builder msg fence first)
-by(left;unfold gas_cell;rewrite Mem;exact Zero).
-assert(Prefix:forall f z,(f=rollback_child_call \/f=incorporate_success_call) ->evaluate(f,u)=(None,z) ->
-indexed_stack_state z parent previous bs pl rows n bo arr tx log builder msg fence first /\
-valid_return_buffer z parent bs pl rows n bo arr tx log builder msg fence first /\parent_memory_preserved u z parent).
-{ intros f z Case Run.
-assert(Post:indexed_stack_state z parent previous bs pl rows n bo arr tx log builder msg fence first /\
-valid_return_buffer z parent bs pl rows n bo arr tx log builder msg fence first /\
-(forall i,buffer_offset i ->gas_cell z parent i=gas_cell u parent i)).
-{ destruct Case as[->| ->].
-- destruct(source_work_total statement_steps rollback_child_call u)as(k & W).
-destruct(switched_access_rollback s u z child parent previous k bs pl rows n bo arr tx log builder msg fence first
-Joint Ch Fr Low Gap Parent M Name Active Buf Valid View Run W)as(_ & _ & Iz & Vz & High & _).
-split;[exact Iz|split;[exact Vz|]].
-pose proof Fr as(Pf & Roof & _);change(w2n parent+280<=2965299200)in Roof.
-intros i Off;unfold gas_cell;rewrite Mem;apply High;destruct Off as[->|[->| ->]];
-rewrite frame_slot_offset by(change(dimword 64)with 18446744073709551616;lia);lia.
-- destruct(beacon_success_merge head u z child parent previous bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
-M Fr Above Name Active Pl Bo Gu Sites Run)as(_ & Iz & Fields).
-split;[exact Iz|split].
-+ left;rewrite Fields by(unfold success_parent_fields;cbn;tauto);unfold gas_cell;rewrite Mem;exact Zero.
-+ intros i Off;apply Fields;destruct Off as[->|[->| ->]];unfold success_parent_fields;cbn;tauto. }
-destruct Post as(Iz & Vz & B);split;[exact Iz|split;[exact Vz|split;[exact B|]]].
-apply(buffer_fields_transfer u z parent);[|exact B].
-exact(pre_keys f u z None(proj1 M) ltac:(destruct Case as[->| ->];cbn;tauto) Run _ (or_introl eq_refl)). }
-destruct(message_arm_parent_memory u v p parent previous None bs pl rows n bo arr tx log builder msg fence first Which M Fr Prefix Arm (or_introl eq_refl))as(Fields & Transfer).
-assert(Pair:indexed_stack_state v parent previous bs pl rows n bo arr tx log builder msg fence first /\valid_return_buffer v parent bs pl rows n bo arr tx log builder msg fence first).
-{ refine(valid_message_arm p u u v p child parent previous None bs pl rows n bo arr tx log builder msg fence first Which M M Fr Name (reached_root _ _) Active Valid _ Arm (or_introl eq_refl)).
-intros f z Case _ Run;destruct(Prefix f z ltac:(tauto) Run)as(A & B & _);auto. }
-destruct Pair as(((Ev & Cur & Emp & StackP) & Handles) & Vw).
-assert(Words:forall key,(key=strlit "out_start" \/key=strlit "out_size") ->FLOOKUP(locals v)key=FLOOKUP(locals u)key).
-{ intros key Keys;refine(frame_slot_sound key p _ u v None Arm Logic.I);destruct Keys as[->| ->],Which as[->| ->];vm_compute;reflexivity. }
-apply(requested_parent_copy_range v parent (load_table(memory s)rec 80) (mapped_preserved _ _ _ _ Arm M) Fr Ev StackP).
-- unfold has_word;rewrite Words by auto;exact Hsize.
-- destruct Win as[Z|Fit];[now left|right;right;split;[exact(Transfer Buf)|]].
-exists(load_table(memory s)rec 72);split;[unfold has_word;rewrite Words by auto;exact Hoff|].
-unfold load_table;unfold gas_cell in Fields;rewrite Fields by(unfold buffer_offset;auto);rewrite Mem;exact Fit.
-Qed.
-End Qcai.
-
-Module Qafh.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import SourceSemantics Parameters.
-Import QT QN QU Qlm Qng QQ QBi QyT QaZ Qa1 Qm3 Qmg QgB.
-Import asm.
-Import panLang.
-Open Scope N_scope.
-
-Import QD5 Qli Qhx QtE Qq0 QrA Qvi QbV.
-
-Import QvQ QcG QrL QrR QgF QaF QaO QdG.
-Import QaT Qat Qfn Qaj QaC.
-Import QaI Qa6.
-Import Qhz.
-Local Opaque evaluate.
-Import Qmy.
-
-
-Import QhG.
-
-Import QY QZ QgP Qax QgO QgR QaM QfG.
-Import alignment.
-Local Opaque guest_table.
-
-Import Qaq.
-
-Import QcY.
-Import QlX Qcm.
-Import QwA QjA Ql7 QlA Qbo QbG Qnd QJ Qau.
-Import Qc1 Qnu.
-Import Qac.
-Import QId QdT QbE.
-Theorem message_parent_saved_words {F} (s t:state 64 F) child rec parent previous kind msg result :
-result<>Error ->
-FLOOKUP (globals s) (strlit "cur_cont")=Some(ValWord rec) ->
-FLOOKUP (globals s) (strlit "ev")=Some(ValWord child) ->
-frame_link s rec parent previous kind msg -> kind<>n2w 2 ->
-evaluate(function_body guestFn_finish_child,s)=(Some result,t) ->
-exists (u last:state 64 F),reached finish_body s finish_dispatch u /\FLOOKUP (globals u) (strlit "ev")=Some(ValWord parent) /\
-FLOOKUP (globals u) (strlit "cur_cont")=Some(ValWord previous) /\
-has_word u (strlit "child") child /\ has_word u (strlit "kind") kind /\
-has_word u (strlit "msg") msg /\ state_frame u=state_frame(switch_parent s parent previous) /\
-evaluate(finish_dispatch,u)=(Some result,last) /\ state_frame last=state_frame t /\
-code u=code s /\ memaddrs u=memaddrs s /\
-has_word u(strlit "child_mark")(load_table(memory s)rec 48) /\
-has_word u(strlit "child_mem_mark")(load_table(memory s)rec 56) /\
-has_word u(strlit "out_start")(load_table(memory s)rec 72) /\
-has_word u(strlit "out_size")(load_table(memory s)rec 80) /\
-(forall flag,gas_cell s rec 64=panSem.Word flag -> has_word u (strlit "new_account_charged") flag).
-Proof.
-intros OK Rec Child (Parent & Prev & Kind & Msg) NotCreate E.
-pose proof(reached_root finish_body s) as Path.
-destruct (decl_result_reached_frame _ _ _ _ _ _ _ _ _ OK Path E) as (r & z & R & Step & Body & M0);clear Path;rename Step into Path;change (FLOOKUP (globals s) (strlit "cur_cont")=Some r) in R;rewrite Rec in R;injection R as <-.
-destruct (decl_result_reached_frame _ _ _ _ _ _ _ _ _ OK Path Body) as (c & z' & C & Step & Body' & M1);clear Path;rename Step into Path;change (FLOOKUP (globals s) (strlit "ev")=Some c) in C;rewrite Child in C;injection C as <-.
-assert (P0:gas_cell s rec 0=panSem.Word parent) by (unfold gas_cell;rewrite (proj1 WORD_ADD_0);exact Parent).
-Ltac read_saved_binding rec E i cell site ok :=
-let val:=fresh "value" in let z:=fresh "result_state" in let V:=fresh "read" in let T:=fresh "tail" in
-let Mem:=fresh "mem" in destruct (decl_result_reached_frame _ _ _ _ _ _ _ _ _ ok site E) as (val & z & V & Step & T & Mem);clear site;rename Step into site;
-lazymatch type of V with eval ?st _=Some _=>
-let H:=fresh "record" in assert (H:has_word st (strlit "rec") rec) by
-(unfold has_word;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity);
-pose proof (record_value st rec i _ val H cell V) as Eq;subst val;clear H V
-end;clear E;rename T into E.
-read_saved_binding rec Body' 0 P0 Path OK. read_saved_binding rec Body' 16 Kind Path OK. read_saved_binding rec Body' 40 Msg Path OK.
-destruct (decl_result_reached_frame _ _ _ _ _ _ _ _ _ OK Path Body') as (refund & rz & ReadRefund & Step & RefundBody & RM);clear Path;rename Step into Path.
-assert (Refund:forall flag,gas_cell s rec 64=panSem.Word flag -> refund=ValWord flag).
-{ intros flag W;lazymatch type of ReadRefund with eval ?st _=Some _=>
-apply (record_value st rec 64 flag refund);[unfold has_word;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity|exact W|exact ReadRefund] end. }
-clear Body';rename RefundBody into Body'.
-read_saved_binding rec Body' 48 (load_cell_word s rec 48) Path OK.
-read_saved_binding rec Body' 56 (load_cell_word s rec 56) Path OK.
-read_saved_binding rec Body' 72 (load_cell_word s rec 72) Path OK.
-read_saved_binding rec Body' 80 (load_cell_word s rec 80) Path OK.
-do 1 (let val:=fresh "field" in let z:=fresh "last" in let T:=fresh "tail" in
-let Mem:=fresh "mem" in destruct (decl_result_reached_frame _ _ _ _ _ _ _ _ _ OK Path Body') as (val & z & _ & Step & T & Mem);clear Path;rename Step into Path;clear Body';rename T into Body').
-lazymatch type of Body' with evaluate(_,?st)=_=>set (entry:=st) in Body' end.
-assert (Words:has_word entry (strlit "rec") rec /\ has_word entry (strlit "child") child /\
-has_word entry (strlit "kind") kind /\ has_word entry (strlit "msg") msg /\ has_word entry (strlit "parent") parent)
-by (unfold entry,has_word;cbn [set_var set_locals locals];rewrite !FLOOKUP_UPDATE;repeat split;reflexivity).
-destruct Words as (Re & Ch & K & M & P).
-assert (Skip:eval entry (Cmp Equal (Var Local(strlit "kind")) (Const(n2w 2)))=Some(ValWord(n2w 0))).
-{ cbn [eval];rewrite K;cbn [ValWord word_cmp];unfold bool_decide;destruct (decide _);congruence || reflexivity. }
-assert(Pre:evaluate(creation_finish_prefix,entry)=(None,entry)).
-{ unfold creation_finish_prefix;cbn[drop_declarations function_body guestFn_finish_child body];rewrite evaluate_eqn;cbn[evaluate_body];rewrite Skip;change(evaluate(panLang.Skip,entry)=(None,entry));rewrite evaluate_eqn;reflexivity. }
-lazymatch type of Body' with evaluate(Seq ?q ?rest,_) = _ =>
-change q with creation_finish_prefix in Body';
-pose proof(reached_child _ _ _ _ _ _ Path (seq_right_run creation_finish_prefix rest entry entry Pre))as Visit end.
-rewrite evaluate_eqn in Body';cbn[evaluate_body]in Body';rewrite fix_clock_evaluate,Pre in Body';rename Body' into After.
-lazymatch type of After with evaluate(Seq ?q ?rest,_)=_=>destruct(seq_assignment_result _ _ _ rest entry _ _ OK After) as (u & SetEv & Next);pose proof(reached_child _ _ _ _ _ _ Visit (seq_right_run _ _ _ _ SetEv)) as V1 end.
-rewrite evaluate_eqn in SetEv;cbn [evaluate_body eval] in SetEv;rewrite P in SetEv;destruct(is_valid_value _ _ _ _) in SetEv;[injection SetEv as <-|discriminate SetEv].
-lazymatch type of Next with evaluate(Seq ?q ?rest,?ps)=_=>destruct(seq_assignment_result _ _ _ rest ps _ _ OK Next) as (d & SetRec & Dispatch);
-pose proof(reached_child _ _ _ _ _ _ V1 (seq_right_run _ _ _ _ SetRec)) as V2 end.
-rewrite evaluate_eqn in SetRec;cbn [evaluate_body] in SetRec.
-lazymatch type of SetRec with context[eval ?st ?e]=>destruct(eval st e) as [v|] eqn:Read in SetRec end;[|discriminate SetRec].
-pose proof(record_value _ rec 8 previous v Re Prev Read) as ->.
-destruct(is_valid_value _ _ _ _) in SetRec;[injection SetRec as <-|discriminate SetRec].
-lazymatch type of Dispatch with evaluate(_,?ds)=(_,?z)=>exists ds,z end.
-split;[exact V2|];cbn [set_kvar set_global set_globals globals];rewrite !FLOOKUP_UPDATE;repeat split;try assumption;try reflexivity;try congruence.
-all:try solve[unfold has_word;cbn[set_kvar set_global set_globals locals];unfold entry;cbn[set_global set_globals set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity].
-intros flag W;unfold has_word;cbn [set_kvar set_global set_globals locals];unfold entry;cbn [set_global set_globals set_var set_locals locals];rewrite !FLOOKUP_UPDATE;rewrite (Refund flag W);reflexivity.
-Qed.
-End Qafh.
-
-Module QbV0.
-Import Qa4j QaFF QaXP Qap.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import asm.
-Import alignment.
-Import Parameters SourceSemantics.
-Import SourceAllocation.
-Import extra.
-Import alist.
-Import QN Qaq QQ QaG Qc6 QpV Qmc Qct QpX QrZ Qas Q42 QgK QY QT Qcai Q2z Qafh QId QcY QED Qc1 Qhl Qip QMO Qcu QaCb Q4Y Qlj QeO Qby.
-Open Scope N_scope.
-Local Opaque guest_table evaluate.
-Theorem beacon_message_finish {F}(head s t:state 64 F) child rec parent previous kind message result bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop:
-let builder:=BuilderKeyBuffer buf in
-let G:=beacon_state head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop in
-mapped s ->G s ->joint_live bs pl rows n bo arr tx log builder msg fence first s ->
-startup_stack s child rec ->frame_link s rec parent previous kind message ->kind<>n2w 2 ->
-w2n child+280<=w2n parent ->suspended_operand_stack s parent ->frame_record parent ->
-scratchStart<=w2n previous ->w2n previous+104<=w2n parent ->
-child_message_links s parent msg ->placed_frame_buffer s parent ->holds(suspended_output parent rec)(memory s) ->
-w2n pl+64<=w2n fence ->w2n bo+72<=w2n fence ->
-reserved_chain s bs tx msg fence first [(parent,previous)] ->full_packet s parent previous ->
-parent_log_owned s parent bs pl rows n bo arr tx log builder msg fence first ->log_above s parent fence ->
-((exists rv,result=panSem.Return rv) \/ (exists exn,result=Exception(strlit "EvmErr")exn)) ->
-evaluate(function_body guestFn_finish_child,s)=(Some result,t) ->G t.
-Proof.
-intros builder G M Gs Joint Stack Link Kind Above Saved Fr Low Gap Parent Buf SO Pl Bo C Pk Logs Floor Flow Run.
-assert(OK:result<>Error)by(destruct Flow as[(v & ->)|(v & ->)];discriminate).
-destruct(message_parent_saved_words s t child rec parent previous kind message result OK (proj1(proj2 Stack))(proj1 Stack) Link Kind Run)
-as(u & last & At & Ev & Cur & Ch & Ki & Ms & Frame & Dispatch & End & Code & Dom & Mark & MemMark & Off & Size & _).
-assert(Mu:mapped u)by(unfold mapped;rewrite Code,Dom;exact M).
-assert(Mem:memory u=memory s)by exact(f_equal (@memory _ _) Frame).
-assert(Byte:be u=be s)by exact(f_equal (@be _ _) Frame).
-assert(View:(memory u,memaddrs u,be u)=(memory s,memaddrs s,be s))by(now rewrite Mem,Dom,Byte).
-assert(Keys:forall k,List.In k (builder_index_name true::catalog_opcode_keys) ->
-FLOOKUP(globals u)k=FLOOKUP(globals s)k).
-{ intros k InK;rewrite(f_equal (@globals _ _) Frame : globals u=globals(switch_parent s parent previous)).
-unfold switch_parent;cbn[set_global set_globals globals];rewrite !FLOOKUP_UPDATE.
-unfold catalog_opcode_keys,table_global_keys in InK;cbn in InK;repeat destruct InK as[<-|InK];try contradiction;reflexivity. }
-assert(Gu:G u).
-{ eapply beacon_heap_transfer;[exact M|exact Dom|exact Byte|intros;apply Keys;now right|apply Keys;now left|intros;now rewrite Mem|exact Gs]. }
-assert(Iu:indexed_stack_state u parent previous bs pl rows n bo arr tx log builder msg fence first).
-{ exact(indexed_stack_transfer _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Frame
-(parent_switch_index s child rec parent previous bs pl rows n bo arr tx log builder msg fence first Stack ltac:(lia) Saved (proj1 Joint))). }
-assert(Bu:placed_frame_buffer u parent).
-{ apply(buffer_fields_transfer s u parent);[rewrite(f_equal (@globals _ _) Frame : globals u=globals(switch_parent s parent previous));unfold switch_parent;cbn[set_global set_globals globals];rewrite !FLOOKUP_UPDATE;reflexivity|intros;unfold gas_cell;rewrite Mem;reflexivity|exact Buf]. }
-assert(Cu:reserved_chain u bs tx msg fence first [(parent,previous)]).
-{ eapply reserved_chain_frame;[exact C| |exact Dom|exact Byte| |intros;now rewrite Mem|intros;now rewrite Mem].
-- intros p r [E|[]];injection E as <- <-;exact Pk.
-- intros k InK;apply Keys;right;exact InK. }
-assert(Pu:full_packet u parent previous).
-{ apply(full_packet_frame s u parent previous Pk Dom);[|intros;now rewrite Mem].
-intros low (h & H & B);exists h;rewrite Keys by(right;now left);auto. }
-assert(Fu:log_above u parent fence)by(unfold log_above,gas_cell;rewrite Mem;exact Floor).
-pose proof(beacon_success_sites u child parent previous bs pl rows n bo arr tx log builder msg fence first [(parent,previous)]
-Cu (or_introl eq_refl) Pu Mu Fr Above Ch Iu (parent_log_owned_same s u parent bs pl rows n bo arr tx log builder msg fence first Mem Logs) Fu)as Sites.
-pose proof Fr as(_ & Roof & _);change(w2n parent+280<=2965299200)in Roof.
-assert(Gl:G last).
-{ refine(beacon_owned_dispatch head bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
-finish_body s s u last kind child parent previous rec result (w2n parent) Joint (proj1 Stack) Fr Low Gap Parent Mu Ch Ev Iu Bu SO View
-Pl Bo Gu Ki Kind At ltac:(change(dimword 64)with 18446744073709551616;lia) _ Above Sites Flow Dispatch).
-intros p v Which _ Arm.
-exact(beacon_output_range head s u v child parent previous rec p bs pl rows n bo arr tx log buf cell dir msg fence first floor packet stop
-Joint (proj1 Stack) Fr Low Gap Parent Mu Ch Iu Bu SO View Pl Bo Gu Above Sites Off Size Which Arm). }
-split.
-- eapply beacon_runtime_frame;[exact(eq_sym End)|exact(proj1 Gl)].
-- exact(driver_orders_memory bs pl bo msg tx head last t (f_equal (@memory _ _) (eq_sym End))(proj2 Gl)).
-Qed.
-End QbV0.
-
-Module Qdic.
-Import QaE.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import QT QN QU Qaq.
-Open Scope N_scope.
-Local Opaque guest_table evaluate.
-Import QY.
-Import asm.
-Import QQ.
-Import Qad.
-Import QZ.
-Import Qar Qam QY.
-Import alignment.
-Import Qjd.
-Import QcwJ Qbe Qb8 QtD Qdh Qar Qam Qa2 Qaw Qa3 QaR QZ QY QaJ Qaq.
-Import Parameters.
-Import QpF Qq6 Qari QEg.
-Theorem floored_warm_truncate {F}(s t:state 64 F)child ret bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo:
-mapped s ->has_word s(strlit "child")child ->frame_record child ->
-w2n log+journal_bytes<=w2n tx ->
-floored_live s bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo ->
-linked_slot s msg 152 ->linked_slot s msg 160 ->
-gas_cell s child 168=gas_cell s msg 152 ->gas_cell s child 176=gas_cell s msg 160 ->
-evaluate(function_body guestFn_rollback_child_access,s)=(Some(panSem.Return ret),t) ->
-floored_live t bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-Proof.
-intros M Ch Fr After Live L152 L160 C168 C176 Run.
-pose proof Live as(_ & (_ & _ & _ & _ & _ & _ & RT & _) & _).
-set(owns:=message_table_regions bs pl rows n bo arr tx log builder fence first).
-assert(Cover:forall b len,message_table_regions bs pl rows n bo arr tx log builder fence first b len ->owns b len)by auto.
-pose proof RT as(hp & old & fresh & warm & Hp & Al & Lim & BsTx & TxF & FM & MF & FH & Bs & Ts & Bo & Bf & Bw & G & U & OB).
-unfold message_access_rows in Bw.
-inversion Bw as[|xA wA lA wl RepA Bw2];subst.
-inversion Bw2 as[|xK wK lK wl2 RepK Bw3];subst.
-inversion Bw3;subst.
-set(members:=(old++fresh)++[wA;wK])in *.
-assert(Layout:runtime_lookup_layout s bs pl rows n bo arr tx log builder msg fence first hp old fresh[wA;wK]).
-{ refine(conj Hp(conj Al(conj Lim(conj BsTx(conj TxF(conj FM(conj MF(conj FH(conj Bs(conj Ts(conj Bo(conj Bf(conj Bw(conj(group_owners_weaken s hp _ _ _ Cover G)(conj U(fun b len X=>OB b len(Cover b len X))))))))))))))))). }
-assert(IA:List.In wA members)by(apply in_or_app;right;left;reflexivity).
-assert(IK:List.In wK members)by(apply in_or_app;right;right;left;reflexivity).
-assert(Ne:table_address wA<>table_address wK)by exact(nodup_pair_distinct _ _ _ U).
-pose proof RepA as((_ & SA0) & _ & _);pose proof RepK as((_ & SK0) & _ & _);cbn[record_offset]in SA0,SK0.
-
-destruct(L152 hp Hp)as(r1 & S1 & T1).
-assert(E1:r1=wA).
-{ apply(nodup_same_member members);[exact U| |exact IA|].
-- exact(linked_slot_in_items s bs pl rows n bo arr tx log _ msg fence first hp old fresh[wA;wK]msg 152 176 r1 Layout ltac:(cbn;tauto)S1(proj1 T1)).
-- rewrite S1 in SA0;injection SA0 as E;exact E. }
-subst r1.
-destruct(L160 hp Hp)as(r2 & S2 & T2).
-assert(E2:r2=wK).
-{ apply(nodup_same_member members);[exact U| |exact IK|].
-- exact(linked_slot_in_items s bs pl rows n bo arr tx log _ msg fence first hp old fresh[wA;wK]msg 160 176 r2 Layout ltac:(cbn;tauto)S2(proj1 T2)).
-- rewrite S2 in SK0;injection SK0 as E;exact E. }
-subst r2.
-assert(SA:gas_cell s child 168=Word(table_address wA))by(rewrite C168;exact S1).
-assert(SK:gas_cell s child 176=Word(table_address wK))by(rewrite C176;exact S2).
-pose proof(frame_record_excludes_row s hp wA child Fr (proj1 T1) Lim)as K176.
-destruct(rollback_access_runtime s t child ret hp owns members wA wK M Ch G U IA IK Ne T1 T2 SA SK K176 Run)as(Gt & TAt & TKt & Dt & Bt & Keep & Keys).
-pose proof(rollback_access_writes s t child ret hp owns members wA wK M Ch G IA IK Ne T1 T2 SA SK K176 Run)as W.
-assert(Hpt:heap_ptr_at t hp)by(unfold heap_ptr_at in *;rewrite Keys by(cbn;tauto);exact Hp).
-assert(Bst:FLOOKUP(globals t)(strlit "bs")=Some(ValWord bs))by(rewrite Keys by(cbn;tauto);exact Bs).
-assert(Tst:FLOOKUP(globals t)(strlit "ts")=Some(ValWord tx))by(rewrite Keys by(cbn;tauto);exact Ts).
-assert(Ht0:forall hp0,heap_ptr_at t hp0 ->hp0=hp)by(intros hp0 H0;unfold heap_ptr_at in *;rewrite Hpt in H0;inversion H0;reflexivity).
-assert(Fit80:w2n bs+80<=dimword 64)by(pose proof(w2n_lt tx);lia).
-assert(Fit72:w2n tx+72<=dimword 64)by(pose proof(w2n_lt fence);lia).
-assert(Fit176:w2n msg+176<=dimword 64)by(pose proof(w2n_lt first);lia).
-assert(OwnBs:owns bs 80)by(apply Cover;left;left;left;auto).
-assert(OwnTx:owns tx 72)by(apply Cover;left;right;auto).
-assert(OwnMsg:owns fence(w2n first-w2n fence))by(apply Cover;right;split;reflexivity).
-assert(Fbs:table_bindings_frame s t bs 80)by(split;[exact Dt|intros a C;exact(Keep bs 80 a OwnBs C)]).
-assert(Ftx:table_bindings_frame s t tx 72)by(split;[exact Dt|intros a C;exact(Keep tx 72 a OwnTx C)]).
-assert(Fmsg:table_bindings_frame s t msg 176).
-{ split;[exact Dt|intros a C;apply(Keep fence(w2n first-w2n fence)a OwnMsg);unfold contained_word in *;lia]. }
-assert(Bot:List.Forall2(represents_block_row t bs)(block_rows++[account_index_table])old).
-{ apply(transfer_table_bindings s t bs _ _ 80 Fit80);[|exact Fbs|exact Bo].
-intros row Irow;apply in_app_or in Irow as[Old|[<-|[]]];[exact(planned_offsets _ _ block_rows_checked _ Old)|reflexivity]. }
-assert(Bft:List.Forall2(represents_block_row t tx)tx_rows fresh).
-{ apply(transfer_table_bindings s t tx _ _ 72 Fit72);[|exact Ftx|exact Bf].
-intros row Irow;unfold tx_rows in Irow;cbn[List.In]in Irow;repeat destruct Irow as[<-|Irow];try contradiction;reflexivity || (vm_compute;discriminate). }
-assert(Bwt:List.Forall2(represents_block_row t msg)message_access_rows[wA;wK]).
-{ apply(transfer_table_bindings s t msg _ _ 176 Fit176);[|exact Fmsg|exact Bw].
-intros row Irow;cbn[message_access_rows List.In]in Irow;destruct Irow as[<-|[<-|[]]];cbn;lia. }
-assert(New:runtime_lookup_layout t bs pl rows n bo arr tx log builder msg fence first hp old fresh [wA;wK]).
-{ exact(conj Hpt(conj Al(conj Lim(conj BsTx(conj TxF(conj FM(conj MF(conj FH(conj Bst(conj Tst(conj Bot(conj Bft(conj Bwt(conj Gt(conj U OB))))))))))))))). }
-destruct Live as(prior & (rn & L & Live) & Floor).
-refine(floored_cold_rows s t bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo hp hp old fresh [wA;wK] L
-(ex_intro _ prior(conj(ex_intro _ rn Live)Floor)) Layout New (N.le_refl _) After Dt Bt
-(fun k I=>Keys k ltac:(cbn in I|-*;tauto)) (fun a=>Keep tx 72 a OwnTx)
-(fun a=>Keep log journal_bytes a ltac:(apply Cover;left;left;right;right;right;left;right;split;reflexivity)) _).
-intro Ext.
-destruct(Ext hp old fresh [wA;wK] Layout)as(Gr & Sep).
-assert(Cold:forall q,List.In q (L++fresh) ->forall b len cell,instance_segments q b len ->contained_word b len cell ->memory t cell=memory s cell).
-{ intros q I.
-assert(Q:List.In q(L++members)).
-{ apply in_or_app;apply in_app_or in I as[I|I];[now left|right;apply in_or_app;left;apply in_or_app;now right]. }
-assert(Diff:forall z,List.In z[wA;wK] ->table_address q<>table_address z).
-{ intros z Z;apply in_app_or in I as[I|I].
-- apply(Sep q z I);apply in_or_app;now right.
-- apply(nodup_app_distinct (old++fresh)[wA;wK] q z U);[apply in_or_app;now right|exact Z]. }
-exact(writes_apart_cells _ _ wA wK q W
-(proj2 Gr q wA Q (in_or_app _ _ _(or_intror IA))(Diff wA ltac:(now left)))
-(proj2 Gr q wK Q (in_or_app _ _ _(or_intror IK))(Diff wK ltac:(right;now left)))). }
-split;[|exact Cold].
-intros h o f w Lay.
-pose proof Lay as(H & _ & _ & _ & _ & _ & _ & _ & _ & _ & Bl & Tr & Wa & G2 & _).
-rewrite(Ht0 h H)in *.
-assert(O:o=old).
-{ apply(rows_unique t bs _ hp hp o old Bl Bot);intros q I;
-[refine(proj1(proj1 G2 q _))|refine(proj1(proj1 Gt q _))];apply in_or_app;left;apply in_or_app;now left. }
-assert(Ff:f=fresh).
-{ apply(rows_unique t tx _ hp hp f fresh Tr Bft);intros q I;
-[refine(proj1(proj1 G2 q _))|refine(proj1(proj1 Gt q _))];apply in_or_app;left;apply in_or_app;now right. }
-assert(Ww:w=[wA;wK]).
-{ apply(rows_unique t msg _ hp hp w [wA;wK] Wa Bwt);intros q I;
-[refine(proj1(proj1 G2 q _))|refine(proj1(proj1 Gt q _))];apply in_or_app;now right. }
-subst o f w;split;[split;[|exact(proj2 Gr)]|exact Sep].
-intros q I;apply in_app_or in I as[I|I];[|exact(proj1 Gt q I)].
-destruct(proj1 Gr q(in_or_app _ _ _(or_introl I)))as((Base & Width & Wide & Rep) & Apart).
-split;[|exact Apart];split;[exact Base|split;[exact Width|split;[exact Wide|]]].
-apply(reusable_contents_frame s t hp hp _ _ _ (table_lanes q)_ Rep(N.le_refl _)Width eq_refl Dt Bt).
-exact(Cold q(in_or_app _ _ _(or_introl I))).
-Qed.
-End Qdic.
-
-Module QckD.
-Import QbG.
-Import SourceSemantics.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Parameters.
-Import QLR QBr QGB QRL Qbt Qa4 QaK QbL QN QT QJ Qab QQ QaE QiL ProtectedGlobal QdO Qan Qaw Qas Qf1 Qkx QkK QbS Qad Qae Qaq.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Import Qq6 QaFC QkV QeJ QKI Qag Qn5.
-Import Q2k.
-Theorem floored_live_keys {F}(x y:state 64 F) bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo:
-floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo ->
-memory y=memory x ->memaddrs y=memaddrs x ->be y=be x ->
-(forall k,List.In k[journal_key;strlit "journal";strlit "journal_cap";strlit "ts";strlit "bs";strlit "heap_ptr"] ->FLOOKUP(globals y)k=FLOOKUP(globals x)k) ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-floored_live y bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-Proof.
-intros Live Mem Dom Byt Keys Before After.
-pose proof Live as(pr0 & (rn0 & L0 & N0 & C0 & D0 & T0 & R & O0) & _).
-pose proof R as(hp & old & fresh & warm & H & Al & Lim & _).
-apply(floored_live_heap x y hp hp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Live);[|apply Keys;cbn;tauto..|exact Before|exact After].
-constructor;try assumption.
-- unfold heap_ptr_at in *;rewrite Keys by(cbn;tauto);exact H.
-- split;[lia|exact Lim].
-- apply Keys;cbn;tauto.
-- apply Keys;cbn;tauto.
-- intros a _;rewrite Mem;reflexivity.
-Qed.
-Lemma floored_store_sound {F} root(start:state 64 F) bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo de dv:
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-(forall x dst v,reached root start(panLang.Store de dv)x ->floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo ->
-eval x de=Some(ValWord dst) ->eval x dv=Some v ->forall y,w2n y+8<=w2n heap_limit ->misses_words y dst(flatten v)) ->
-preserves_phrase root start(fun x=>floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo)(panLang.Store de dv).
-Proof.
-intros Before After Placed x r z At L E Flow.
-destruct r as[res|];[destruct res;cbn in Flow;try contradiction;
-rewrite evaluate_eqn in E;cbn[evaluate_body]in E;repeat match type of E with context[match ?c with _=>_ end]=>destruct c end;discriminate E|].
-destruct(store_eval_frame x z de dv E)as(Lc & G & C & Keep).
-pose proof L as(pr0 & (rn0 & L0 & N0 & C0 & D0 & T0 & R & O0) & _).
-pose proof R as(hp & old & fresh & warm & Hp & Al & Lim & _).
-apply(floored_live_heap x z hp hp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ L);[|rewrite G;reflexivity..|exact Before|exact After].
-constructor;try assumption.
-- unfold heap_ptr_at;rewrite G;exact Hp.
-- split;[lia|exact Lim].
-- rewrite G;reflexivity.
-- rewrite G;reflexivity.
-- exact(proj1(evaluate_invariants _ _ _ _ E)).
-- exact(proj1(proj2(proj2(evaluate_invariants _ _ _ _ E)))).
-- intros a Ba;apply Keep;intros dst v De Dv;exact(Placed x dst v At L De Dv a ltac:(change(w2n hp<=w2n heap_limit)in Lim;lia)).
-Qed.
-Theorem floored_restore_invocation {F} root(start:state 64 F) bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo site args:
-mapped start ->88<=w2n tx ->w2n tx+72<=w2n address ->88<=w2n log ->
-message_table_regions bs pl rows n bo arr tx log builder fence first log journal_bytes ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-preserves_invocation root start(fun x=>floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo)
-site(strlit "state_restore")args.
-Proof.
-intros Ms Tx Ord Low Regs Before After s p ls rt r t At Live En Run Fin.
-pose proof(path_mapped _ _ _ _ Ms At)as M.
-pose proof(restore_lookup s args p ls rt(proj1 M)En)as ->.
-destruct r as[[| | | |v|tag exn|evt]|];cbn in Fin;try contradiction.
-- destruct(restore_exit _ _ _ Run)as(w & W & _ & ->).
-apply(floored_live_frame w(empty_locals w) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _);[reflexivity|].
-match type of W with witer _ _ ?st _=>set(e:=st)in W end.
-destruct(floored_live_frame s e _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl Live)as(prior & (rn & L & N & Cap & D & T & R & O & E & Cv) & Floor).
-exists prior;split;[|exact Floor].
-assert(Me:mapped e)by exact M.
-exact(restore_head_live_p e w tx floor log kbuf address prior rn bs pl rows n bo arr builder msg fence first L
-Me Tx Ord Low Cap N D T Regs Before After R O E Cv W).
-- subst tag;exfalso.
-refine(evm_free_sound(function_body guestFn_state_restore,set_locals ls(dec_clock s))(proj1 M)_ _ _ Run exn eq_refl).
-exact(quiet_callee s _ args _ ls rt(proj1 M)En restore_quiet).
-Qed.
-Import Q1H Qmf Qa9 Qbc.
-Local Definition binding_check f:=forallb(fun k=>globals_check k(routine_keeps_global k 6)(ep_bodyof f))journal_binding_keys.
-Local Example nonjournal_finish:forallb(fun f=>match classify_finish f with
-|finish_other=>true|_=>binding_check f end)finish_names=true.
-Proof. vm_compute;reflexivity. Qed.
-
-Section Finish.
-Context {F:Type}(root:prog 64)(start:state 64 F)(bs pl rows n bo arr tx floor log kbuf address:word 64)
-(builder:builder_region)(msg fence first:word 64)(lo:N).
-Let P:=fun x:state 64 F=>floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-Lemma floored_transfer(x y:state 64 F):w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->memory_globals y=memory_globals x ->memaddrs y=memaddrs x ->be y=be x ->P x ->P y.
-Proof.
-intros Before After E D B L;apply(floored_live_keys x y _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ L(f_equal fst E)D B);[|exact Before|exact After].
-intros k _;rewrite(f_equal snd E:globals y=globals x);reflexivity.
-Qed.
-Definition floored_finish_sites:=
-(forall site f args x body ls rt r z,finish_allow f=true ->lreach root start site x ->calls_here site f args ->
-P x ->QJ.entry_call x f args body ls rt ->evaluate(body,set_locals ls(dec_clock x))=(r,z) ->
-finish_or_error r ->match classify_finish f with
-|finish_free=>True|finish_other=>f<>strlit "state_restore" ->P z|_=>finish_layout x f args end) /\
-(forall de dv x,return_store(panLang.Store de dv)=true ->lreach root start(panLang.Store de dv)x ->
-P x ->exists ev,active_child x ev /\frame_record ev).
-
-Theorem classified_floored_finish:mapped start ->empty_word start ->
-88<=w2n tx ->w2n tx+72<=w2n address ->88<=w2n log ->
-message_table_regions bs pl rows n bo arr tx log builder fence first log journal_bytes ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-floored_finish_sites ->ProofBatch0063.Qmf.preserves_lexical_phrase root start P(function_body guestFn_finish_child).
-Proof.
-intros M Empty Tx Ord Low Regs Before After (Calls & Stores).
-refine(lexical_finish_effects root start P M
-(fun x y=>floored_transfer x y Before After)
-(fun s t E=>floored_live_frame s t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ E) _ _ _).
-- intros k e K x r z Visit L E Flow;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-destruct(eval x e)as[v|];[|injection E as <- <-;contradiction].
-destruct(is_valid_value _ _ _ _);injection E as <- <-;[|contradiction].
-apply(floored_live_keys x(set_global k v x)_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ L eq_refl eq_refl eq_refl);[|exact Before|exact After].
-intros key I;cbn[set_global globals set_globals];rewrite FLOOKUP_UPDATE.
-destruct(decide(k=key));[subst key|reflexivity];destruct K as[->| ->];cbn in I;
-repeat destruct I as[I|I];try contradiction;injection I as I;discriminate I.
-- intros de dv H x r z Visit Live E Flow.
-refine(floored_store_sound (panLang.Store de dv) x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo de dv Before After _ x r z (reached_root _ _) Live E Flow).
-intros u dst val At L Dst Val a Below.
-destruct(reach_first _ _ _ _ At)as[(_ & <-)|(q & m & Edge & _)];[|inversion Edge].
-destruct(Stores _ _ _ H Visit L)as(ev & Ev & Fr);destruct(reached_global_word _ _ _ _ _ (lreach_reached _ _ _ _ Visit) Empty)as(empty & Name).
-cbn[return_store]in H;destruct(ev_offset de)as[k|]eqn:Off in H;[|discriminate H].
-assert(Word:w2n k<280 /\exists w,val=ValWord w).
-{ destruct dv;cbn[return_value]in H;try discriminate H.
-- apply andb_true_iff in H as[O _];apply N.eqb_eq in O;split;[lia|exact(vw_const _ _ _ Val)].
-- destruct v;cbn in H;try discriminate H;apply andb_true_iff in H as[O K];apply N.eqb_eq in O;apply bool_decide_spec in K;subst.
-split;[lia|exact(vw_global _ _ _ Name _ Val)]. }
-destruct Word as(Offset & w & ->);rewrite(ev_offset_eval x de k ev dst Off Ev Dst).
-cbn;split;[apply(scratch_frame_slot_disjoint ev (w2n k) a Fr Offset);change(w2n a+8<=scratchStart)in Below;lia|exact Logic.I].
-- intros site f args Pick Here x body ls rt r z At L En Run Flow.
-pose proof(lreach_reached _ _ _ _ At)as Path.
-pose proof(path_mapped _ _ _ _ M Path)as Mx.
-pose proof(Calls site f args x body ls rt r z Pick At Here L En Run Flow)as Site.
-destruct(decide(f=strlit "state_restore"))as[->|Other].
-{ exact(floored_restore_invocation root start bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo site args
-M Tx Ord Low Regs Before After x body ls rt r z Path L En Run Flow). }
-destruct(classic(classify_finish f=finish_other))as[Special|Standard].
-{ rewrite Special in Site;exact(Site Other). }
-assert(Layout:finish_layout x f args).
-{ destruct(classify_finish f)eqn:Kind;try contradiction;try exact Site.
-unfold finish_layout;rewrite Kind;exact Logic.I. }
-pose proof(laid_out_finish_frame x z f args body ls rt r Mx (reached_global_word _ _ _ _ _ Path Empty)En Layout Run Flow)as S.
-destruct S as(Keys & Words);pose proof Pick as Choice;unfold finish_allow,QGB.finish_allow in Choice;
-apply existsb_exists in Choice as(g & In & Same);apply bool_decide_spec in Same;subst g;
-pose proof(proj1(forallb_forall _ _)nonjournal_finish f In)as Static;change(match classify_finish f with finish_other=>true|_=>binding_check f end=true)in Static;
-assert(Bind:binding_check f=true)by(destruct(classify_finish f);try exact Static;contradiction);
-apply(floored_dispatch_words bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo Before After
-(set_locals ls(dec_clock x))z body r (floored_live_frame x (set_locals ls(dec_clock x)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl L)Run);
-[intros key I;apply Keys;cbn in I|-*;tauto|
-intros key I;pose proof(proj1(forallb_forall _ _)Bind key I)as Checked;
-rewrite <-(ep_entry_body x f args body ls rt(proj1 Mx)En)in Checked;
-exact(globals_check_sound key _ (routine_keeps_global_sound key 6)body Checked (set_locals ls(dec_clock x)) z r (proj1 Mx) Run)|exact Words].
-Qed.
-End Finish.
-End QckD.
-
-Module QckE.
-Import QY.
-Import Qdic QtD.
-Import Qa4 Qan QJ Qab.
-Import QckD QaFC Qq6 Qb1P QJO QRL QGB Qa9.
-Import Base Classical.
-Import words.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import panSem panProps.
-Import Ast.
-Import Parameters.
-Import QaE Qas Qaq QaK QQ QaW Qvg QZp QIw Q2l Qo2 QbL Qf1 QT QN Qa4 QU QbS.
-Open Scope N_scope.
-Local Opaque evaluate guest_table.
-Import alignment.
-Import Qaj QaaU Qa8e QNG Qbk Qad Qae.
-Section Footprints.
-Context {F:Type}(bs pl rows n bo arr tx floor log kbuf address:word 64)(builder:builder_region)(msg fence first:word 64)(lo:N).
-Let P:=fun x:state 64 F=>floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-Hypothesis Before:w2n bs+80<=w2n log.
-Hypothesis After:w2n log+journal_bytes<=w2n tx.
-
-Lemma matched_access_floored_live (s t:state 64 F) child rv:
-mapped s ->has_word s(strlit "child")child ->
-snapshot_covers(memory s)child 168 264 ->snapshot_covers(memory s)child 176 272 ->
-evaluate(function_body guestFn_rollback_child_access,s)=(Some(panSem.Return rv),t) ->P s ->P t.
-Proof.
-intros M Child A B Run L.
-destruct(matched_access_frame s t child rv M Child A B Run)as(Keys & Words).
-apply(floored_dispatch_words bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo Before After s t _ _ L Run).
-- intros k In;apply Keys;cbn in In|-*;tauto.
-- intros k In;refine(full_globals_sound k _ (preserves_key_sound k 12)(function_body guestFn_rollback_child_access) _ s t _ (proj1 M) Run).
-destruct In as[<-|[<-|[<-|[]]]];vm_compute;reflexivity.
-- exact Words.
-Qed.
-
-Lemma empty_merge_floored_live (s t:state 64 F) ev rv:
-mapped s ->active_child s ev ->frame_record ev ->empty_merge_input s ev ->
-evaluate(function_body guestFn_incorporate_child_on_success,s)=(Some(panSem.Return rv),t) ->P s ->P t.
-Proof.
-intros M Ev Fr Input Run L.
-destruct(empty_registered_merge s t ev rv M Ev Fr Input Run)as((_ & Words) & _).
-destruct Input as(child & Ch & Gap & logs & tab & LogFit & TabFit & Logs & Table).
-pose proof(proj1(proj2 Fr))as Roof;change(w2n ev+280<=2965299200)in Roof.
-destruct(empty_child_success_state s t ev child logs tab rv (proj1 M)Ev Ch
-ltac:(change(dimword 64)with 18446744073709551616;lia) Gap LogFit TabFit Logs Table Run)as(G & _).
-apply(floored_dispatch_words bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo Before After s t _ _ L Run);
-[intros;now rewrite G|intros;now rewrite G|exact Words].
-Qed.
-
-Lemma clear_retdata_floored_live (s t:state 64 F) ev rv:
-active_child s ev ->frame_record ev ->empty_word s ->has_word s(strlit "n")(n2w 0) ->
-evaluate(function_body guestFn_set_retdata,s)=(Some(panSem.Return rv),t) ->P s ->P t.
-Proof.
-intros Ev Fr (empty & Empty) Arg Run L.
-destruct(clear_return_footprint s t ev empty rv Arg Ev Empty Run)as(G & Words).
-apply(floored_dispatch_words bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo Before After s t _ _ L Run);
-[intros;now rewrite G|intros;now rewrite G|].
-intros a Low;apply Words;intros i In;apply(scratch_frame_slot_disjoint ev i a Fr);
-[destruct In as[<-|[<-|[<-|[]]]]|];lia.
-Qed.
-Theorem growing_retdata_floored_live(call z:state 64 F) ev len cap rv:
-mapped call ->active_child call ev ->frame_record ev ->has_word call(strlit "n")len ->
-eval call(gas_load(strlit "ev")216)=Some(ValWord cap) ->w2n cap<w2n len ->
-evaluate(function_body guestFn_set_retdata,call)=(Some(panSem.Return rv),z) ->P call ->P z.
-Proof.
-intros M Ev Fr Arg Cap Grow Run L.
-pose proof L as(prior & (rn & rows0 & _ & _ & _ & _ & (hp & old & fresh & warm & Ptr & Al & Max & _) & _) & _).
-assert(Away:forall a,w2n a+8<=scratchStart ->forall i,List.In i [144;152;216] ->a<>(ev+n2w i)%w).
-{ intros a Low i In;apply(scratch_frame_slot_disjoint ev i a Fr);[destruct In as[<-|[<-|[<-|[]]]]|];lia. }
-pose proof(returned_retdata_body_length call z len rv M Arg Run)as Len.
-assert(Small:w2n len+32<dimword 64)by(change(w2n len<=33806089704+31)in Len;change(dimword 64)with 18446744073709551616;lia).
-pose proof Fr as(Lo & Hi & _);change(w2n ev+280<=2965299200)in Hi.
-destruct(fresh_retdata_body call z ev hp len cap rv (proj1 M) Ev Ptr Max Lo ltac:(change(dimword 64)with 18446744073709551616;lia) Arg Cap Grow Small Run)
-as(Keys & Bounds & Destination & Used & Capacity & W).
-set(top:=grown_retdata_heap hp len)in *.
-assert(Keep:forall a,w2n a+8<=w2n hp ->memory z a=memory call a).
-{ intros a Low;apply W;[now left|apply Away;change(w2n hp<=scratchStart)in Max;lia]. }
-destruct(evaluate_invariants _ _ _ _ Run)as(Dom & _ & Byte & _).
-assert(Frame:table_heap_frame call z hp top).
-{ constructor;[exact Ptr|unfold heap_ptr_at;rewrite Keys,FLOOKUP_UPDATE;reflexivity|
-unfold top,grown_retdata_heap,heap_next;apply aligned_align|lia|now rewrite Keys,FLOOKUP_UPDATE|
-now rewrite Keys,FLOOKUP_UPDATE|exact Dom|exact Byte|exact Keep]. }
-apply(floored_live_heap call z hp top bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L Frame);
-[now rewrite Keys,FLOOKUP_UPDATE|now rewrite Keys,FLOOKUP_UPDATE|now rewrite Keys,FLOOKUP_UPDATE|exact Before|exact After].
-Qed.
-End Footprints.
-
-Import QcPs QpF Qnu Qdh QtK QKt.
-Import QamQ QyY Qmc Qhl Qip QF5 Qac.
-Section Finish.
-Context {F:Type}(root:prog 64)(start:state 64 F)(bs pl rows n bo arr tx floor log kbuf address:word 64)
-(builder:builder_region)(msg fence first:word 64)(lo:N).
-Let P:=fun x:state 64 F=>floored_live x bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-
-Definition warm_return (s:state 64 F) body (result:option(panSem.result 64)):=
-exists child rv,body=function_body guestFn_rollback_child_access /\result=Some(panSem.Return rv) /\
-has_word s(strlit "child")child /\frame_record child /\linked_slot s msg 152 /\linked_slot s msg 160 /\
-gas_cell s child 168=gas_cell s msg 152 /\gas_cell s child 176=gas_cell s msg 160.
-
- 
-Definition merge_return (x s:state 64 F) body (result:option(panSem.result 64)):=
-exists child parent rv hp old fresh warm L,
-body=function_body guestFn_incorporate_child_on_success /\result=Some(panSem.Return rv) /\
-reached incorporate_success_call x(function_body guestFn_incorporate_child_on_success)s /\
-frame_record parent /\w2n child+280<=w2n parent /\active_child s parent /\has_word s(strlit "child")child /\
-floored_rows s bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L /\
-runtime_lookup_layout s bs pl rows n bo arr tx log builder msg fence first hp old fresh warm /\
-let R:=merge_protected bs tx msg (L++(old++fresh)++warm)parent fence in
-owned_merge_log s parent R /\repayment_union_sites x R.
-
-Definition packet_return (x s:state 64 F) body (result:option(panSem.result 64)):=
-exists child parent previous rv,
-body=function_body guestFn_incorporate_child_on_success /\result=Some(panSem.Return rv) /\
-reached incorporate_success_call x(function_body guestFn_incorporate_child_on_success)s /\
-frame_record parent /\w2n child+280<=w2n parent /\has_word x(strlit "child")child /\has_word s(strlit "child")child /\
-indexed_stack_state x parent previous bs pl rows n bo arr tx log builder msg fence first /\
-reserved_chain x bs tx msg fence first [(parent,previous)] /\full_packet x parent previous /\
-reserved_log x bs tx msg fence first parent /\
-packet_live x s parent bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-
-Lemma packet_return_merge x s body result:mapped x ->state_frame s=state_frame x ->
-packet_return x s body result ->merge_return x s body result.
-Proof.
-intros M Same(child & parent & prev & rv & -> & -> & Visit & Fr & Gap & Cx & Cs & Stack & Chain & Full & Logs & Live).
-destruct(packet_live_rows x s parent bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo Live)as(L & Rows & Apart).
-destruct(packet_merge_sites x s child parent prev bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo L
-M Same Fr Gap Cx Stack Chain Full Logs Rows Apart)as(hp & old & fresh & warm & Lay & Both).
-exists child,parent,rv,hp,old,fresh,warm,L.
-assert(Ev:active_child s parent)by(unfold active_child;rewrite(f_equal (@globals 64 F)Same:globals s=globals x);exact(proj1(proj1 Stack))).
-exact(conj eq_refl(conj eq_refl(conj Visit(conj Fr(conj Gap(conj Ev(conj Cs(conj Rows(conj Lay Both))))))))).
-Qed.
-
-Definition floored_local_sites:=
-(forall site f args x body ls rt r z,finish_allow f=true ->Qa9.lreach root start site x ->calls_here site f args ->
-P x ->QJ.entry_call x f args body ls rt ->evaluate(body,set_locals ls(dec_clock x))=(r,z) ->
-finish_or_error r ->match classify_finish f with
-|finish_free=>True|finish_copy=>finish_copy_above x args|finish_other=>f<>strlit "state_restore" ->~handled_child_return (set_locals ls(dec_clock x)) body r ->~warm_return (set_locals ls(dec_clock x)) body r ->~merge_return x (set_locals ls(dec_clock x)) body r ->~packet_return x (set_locals ls(dec_clock x)) body r ->P z|_=>finish_layout x f args end) /\
-(forall de dv x,return_store(panLang.Store de dv)=true ->Qa9.lreach root start(panLang.Store de dv)x ->
-P x ->exists ev,active_child x ev /\frame_record ev).
-
-Theorem floored_local_classified:mapped start ->empty_word start ->
-w2n bs+80<=w2n log ->w2n log+journal_bytes<=w2n tx ->
-floored_local_sites ->floored_finish_sites root start bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo.
-Proof.
-intros M Empty Before After (Calls & Stores);split;[|exact Stores].
-intros site f args x body ls rt r z Pick Path Here L En Run Flow.
-pose proof(Calls site f args x body ls rt r z Pick Path Here L En Run Flow)as H.
-apply Qa9.lreach_reached in Path.
-destruct(classify_finish f)eqn:Kind;try exact H.
-{ pose proof(classified_copy_name f Kind)as ->;change(finish_copy_layout x args).
-exact(finish_copy_extent x z args body ls rt r (path_mapped _ _ _ _ M Path) En Run Flow H). }
-intro Other;set(call:=set_locals ls(dec_clock x))in *.
-assert(Mc:mapped call)by exact(path_mapped _ _ _ _ M Path).
-assert(Ec:empty_word call)by exact(reached_global_word _ _ _ _ _ Path Empty).
-assert(Lc:P call)by exact(floored_live_frame x call _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ eq_refl L).
-destruct(classic(warm_return call body r))as[(child & rv & -> & -> & Ch & Fr & A & B & C & D)|Cold].
-{ exact(floored_warm_truncate call z child rv bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo
-Mc Ch Fr After Lc A B C D Run). }
-destruct(classic(merge_return x call body r))as[(ch & p & rv & hp & old & fresh & warm & rows0 & -> & -> & Visit & Fr & Gap & Ev & Ch & Live & Lay & Own & Union)|NoMerge].
-{ exact(floored_success_body x call z ch p rv bs pl rows n bo arr tx floor log kbuf address builder msg fence first lo hp old fresh warm rows0
-Mc eq_refl Visit Fr Gap Ev Ch After Live Lay Own Union Run). }
-destruct(classic(handled_child_return call body r))as[Done|No];[|exact(H Other No Cold NoMerge (fun R=>NoMerge(packet_return_merge x call body r Mc eq_refl R)))].
-destruct Done as[child rv Ch A B|ev rv Ev Fr Input|ev rv Ev Fr Arg|ev len cap rv Ev Fr Arg Cap Grow].
-- exact(matched_access_floored_live _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After call z child rv Mc Ch A B Run Lc).
-- exact(empty_merge_floored_live _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After call z ev rv Mc Ev Fr Input Run Lc).
-- exact(clear_retdata_floored_live _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After call z ev rv Ev Fr Ec Arg Run Lc).
-- exact(growing_retdata_floored_live _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Before After call z ev len cap rv Mc Ev Fr Arg Cap Grow Run Lc).
-Qed.
-End Finish.
-End QckE.
-
-Module Qa4u.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import asm.
-Import panSem panProps.
-Import Ast.
-Import Parameters.
-Import QxA QdR.
-Import Qa9 QzM Qdv QlX QY Qan QN QT QU.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Lemma message_no_create {F}(e u:state 64 F) q args rec kind:
-FLOOKUP(globals e)(strlit "cur_cont")=Some(ValWord rec) ->
-gas_cell e rec 16=panSem.Word kind ->kind<>n2w 2 ->
-lreach(function_body guestFn_finish_child)e q u ->calls_here q(strlit "create_finish")args ->False.
-Proof.
-intros Cur Tag Other R Here.
-pose proof(Qa9.lr0(function_body guestFn_finish_child)e)as P.
-unfold function_body in R;cbn[guestFn_finish_child body]in R.
-match type of R with lreach ?bd _ _ _=>change(lreach(function_body guestFn_finish_child)e bd e)in P end.
-do 11 adv P R Here.
-destruct(tseq _ _ _ _ _ _ _ P R)as[(-> & _)|[Rl|(wz & _ & _ & Rr)]];[notsite Here| |].
-2:{ pose proof(allcalls_reach _ _ _ _ _ _ Rr Here)as I;vm_compute in I;exact I. }
-pose proof(lrs _ _ _ _ _ _ P(l_seql _ _ _))as Pi.
-destruct(tif _ _ _ _ _ _ _ _ Pi Rl)as[(-> & _)|(gwz & Test & Pb & Rb)];[notsite Here|].
-change(FLOOKUP(globals e)(strlit "cur_cont")=Some v)in Ev;rewrite Cur in Ev;injection Ev as <-.
-lazymatch type of Ev2 with eval ?sn _=Some ?a =>
-assert(T:a=ValWord kind)by(apply(record_value sn rec 16 kind a);[unfold has_word;cbn[set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity|exact Tag|exact Ev2]) end.
-subst v2.
-cbn[eval set_var set_locals locals]in Test;rewrite !FLOOKUP_UPDATE in Test.
-change(Some(ValWord(if asm.word_cmp asm.Equal kind(n2w 2)then n2w 1 else n2w 0))=Some(ValWord gwz))in Test.
-assert(Z:asm.word_cmp asm.Equal kind(n2w 2)=false)by(cbn[asm.word_cmp];unfold bool_decide;destruct(decide _);congruence || reflexivity).
-rewrite Z in Test;injection Test as <-.
-pose proof(allcalls_reach _ _ _ _ _ _ Rb Here)as I;vm_compute in I;exact I.
-Qed.
-End Qa4u.
-
-Module Qdid.
-Import QAj Q0Z.
-Import Base Classical.
-Import words.
-Import lemmas.
-Import finite_map.
-Import string.
-Import mlstring.
-Import panLang.
-Import asm.
-Import panSem panProps.
-Import Ast.
-Import Parameters.
-Import Qa9 Qny QY Qaq QaK Qan QQ Qad QN QT QJ Qab.
-Open Scope N_scope.
-Import Qb0.
-Open Scope N_scope.
-Local Opaque evaluate guest_table guestAst.
-
-Import QAb.
-Import QcxJ Q5T QckE QbP QtD QdT Qc6 Qpy Qa4.
-Import extra.
-Lemma message_rollback_warm {F}(e x z:state 64 F) q args rec kind child msg body ls rt r:
-mapped e ->active_child e child ->frame_record child ->
-FLOOKUP(globals e)(strlit "cur_cont")=Some(ValWord rec) ->gas_cell e rec 16=panSem.Word kind ->kind<>n2w 2 ->
-child_message_links e child msg ->linked_slot e msg 152 ->linked_slot e msg 160 ->
-lreach(function_body guestFn_finish_child)e q x ->calls_here q(strlit "rollback_child_access")args ->
-QJ.entry_call x(strlit "rollback_child_access")args body ls rt ->
-evaluate(body,set_locals ls(dec_clock x))=(r,z) ->finish_or_error r ->
-warm_return msg (set_locals ls(dec_clock x))body r.
-Proof.
-intros M Ev Fr Cur Tag Kind (A & B) AA AK At Here Enter Run Flow.
-pose proof(lreach_reached _ _ _ _ At)as Path.
-pose proof(path_mapped _ _ _ _ M Path)as Mx.
-destruct(finish_rollback_message_reach e x q args At Here)as[Bad|(ds & Ds & Mem & _ & Keys & -> & ->)].
-{ exact(False_rect _ (no_creation_dispatch e rec kind Cur Tag Kind Bad)). }
-cbn[calls_here rollback_child_call unary_statement]in Here;destruct Here as(_ & <-).
-destruct Enter as(vs & Args & Lk & _);rewrite(proj1 Mx)in Lk.
-assert(Fn:FLOOKUP guest_table(strlit "rollback_child_access")=Some([(strlit "child",One)],(function_body guestFn_rollback_child_access,One)))by(vm_compute;reflexivity).
-destruct(unary_entry_value _ _ _ _ _ _ _ _ Fn Lk)as(m & -> & Lm & ->).
-cbn[extra.OPT_MMAP eval]in Args;unfold active_child in Ev;rewrite(dispatch_child e ds Ds),Ev in Args;injection Args as <-.
-set(en:=set_locals ls(dec_clock ds))in *.
-destruct r as[[| | | |rv|tag ex|evt]|];try contradiction Flow.
-2:{ change(tag=strlit "EvmErr")in Flow;subst tag;exfalso.
-exact(primitive_evm_error_free_sound _(primitive_evm_safe_callee_sound 4)(function_body guestFn_rollback_child_access)ltac:(vm_compute;reflexivity)en z _(proj1 Mx)Run). }
-assert(Link:forall off,linked_slot e msg off ->linked_slot en msg off).
-{ intros off L hp H.
-change(heap_ptr_at ds hp)in H;unfold heap_ptr_at in H;rewrite Keys in H by discriminate.
-destruct(L hp H)as(row & Slot & R);exists row;split.
-- unfold gas_cell;rewrite (Mem:memory en=memory e);exact Slot.
-- exact(truncate_row_data e en hp row Mem(eq_trans(proj2 Mx)(eq_sym(proj2 M)))(reached_be _ _ _ _ Path)R). }
-exists child,rv;refine(conj eq_refl(conj eq_refl(conj Lm(conj Fr(conj(Link 152 AA)(conj(Link 160 AK)_)))))).
-split;rewrite !load_cell_word,(Mem:memory en=memory e);[now rewrite A|now rewrite B].
-Qed.
-End Qdid.
+End QaRF.

@@ -41,13 +41,13 @@ From Galette.cakeml.semantics Require fpSem.
 From Galette.cakeml.compiler.backend.proofs Require stack_allocProof stack_removeProof stack_namesProof stack_rawcallProof word_gcFunctions lab_filterProof stack_to_labProof backendProof.
 From Galette.cakeml.pancake.proofs Require pan_to_targetProof.
 
-Module QcJl.
+Module QcLB.
 Import Base.
 Import panSem.
 Import ffi.
 Import Ast HostMemory.
 Import Parameters SourceSemantics.
-Import QQ Qhm QN QT Qf4 QlN QafM Qalw.
+Import QQ Qg3 QN QT Qfz Qly QadT QajC.
 Open Scope N_scope.
 
 Import Classical.
@@ -57,9 +57,9 @@ Import mlstring.
 Import panLang.
 Import panProps.
 Import extra.
-Import Qly Qlm QaF Qm3 Qaf7 Q1u Qnt Qmg Qxp.
+Import QkZ Qk2 QaF QmS Qacr Q0o Qnk Qmo Qw3.
 Local Opaque guest_table evaluate.
-Import Qahv Qb7s Qb0e QNZ QbOj Qly QdG QgF QcG QiU QQ Qa1 QtW QL6 Q0E QQf QFq QlN Qat QIs Qgz.
+Import Qae5 Qb84 Qb1L QMP QbPC QkZ QdD Qgw QcE QiV QQ Qa1 Qtv QLI Q0W QPV QDN Qly Qat QId QgE.
 Lemma same_oversize input (s t:state 64 HostMemory):oversized_host input s ->
 panSem.ffi t=panSem.ffi s ->sh_memaddrs t=sh_memaddrs s ->oversized_host input t.
 Proof. intros (O & H & D & B) E S;unfold oversized_host;rewrite E,S;auto. Qed.
@@ -107,9 +107,9 @@ intros s M Big;apply(seq_after_work _ _ _ 299 (2+(2+oversized_main_suffix_price)
 pose proof(same_oversize input s u Big (host_check_sound _ _ (startup_host_sound (panSem.ffi s)) _ clear_host_checked s u None M eq_refl E I) Sh) as Hu.
 exact(oversized_local_prefix input _ _ _ (oversized_local_prefix input _ _ _ (fun st Map B=>oversized_main_suffix_work input st after_decode Map B)) u (mapped_preserved _ _ _ _ E M) Hu).
 Qed.
-End QcJl.
+End QcLB.
 
-Module Qbbt.
+Module Qa8W.
 Import Base.
 Import words.
 Import list.
@@ -119,7 +119,7 @@ Import finite_map alist.
 Import panLang.
 Import panSem panProps.
 Import Ast.
-Import QN QaF Qjt QbB QaO.
+Import QN QaF Qje QbA QaN.
 Open Scope N_scope.
 
 Import mlstring.
@@ -177,9 +177,9 @@ Context {F:Type}.
 End Simulation.
 
 Definition clock_quote fine := (3*fine)/4.
-End Qbbt.
+End Qa8W.
 
-Module Qaie.
+Module Qagb.
 Import Base Classical.
 Import words.
 Import string.
@@ -193,7 +193,7 @@ Import alist.
 Import option.
 Import panLang.
 Import panProps.
-Import Qbbt QN QaF Qjt QbB QaO.
+Import Qa8W QN QaF Qje QbA QaN.
 Open Scope N_scope.
 
 Fixpoint segment_base (p:prog 64):N:=statement_steps p+match p with
@@ -326,9 +326,9 @@ assert(H:forall d p,segment_run(work_at statement_steps d)p).
 apply H.
 Qed.
 End Work.
-End Qaie.
+End Qagb.
 
-Module Qhg.
+Module Qg6.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -340,14 +340,14 @@ Import panSem.
 Import asm.
 Import Ast.
 Import panProps.
-Import Qa1 QU QT QdG Qxp Qf4 QaF QQ QN Qhm QgF Qm5 QIs QL6 QcG Qm3 Qlm QQf QdQ Qq1 QgT QaO.
+Import Qa1 QU QT QdD Qw3 Qfz QaF QQ QN Qg3 Qgw Qm4 QId QLI QcE QmS Qk2 QPV QdQ Qq2 QgH QaN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import extra.
 Import SourceSemantics Parameters.
-Import Qalw Qaf7 QagQ Q1u Qal1 QFq Qgz QtW.
-Import Qly.
-Import Qaie Qhx QrR Qq0 QagP.
+Import QajC Qacr QaeP Q0o Qakm QDN QgE Qtv.
+Import QkZ.
+Import Qagb Qhv QrV QqU Qafl.
 Import list.
 Definition segment_price p ticks:=segment_base p+13580*ticks.
 Lemma tick_work {F} p n:segments_ok p=true ->@terminating_budget F p n ->@fine_budget F statement_steps p (segment_price p n).
@@ -371,9 +371,9 @@ Proof.
 eapply(tick_callee_work (strlit "htr_new_payload_request") [(strlit "si",One);(strlit "out",One)] _ One);[vm_compute;reflexivity|reflexivity|].
 intros vs p ls sh L;apply terminating_of_mapped;exact(@full_hash_cost F _ _ _ _ L).
 Qed.
-End Qhg.
+End Qg6.
 
-Module QbTZ.
+Module QbPE.
 Import Base Classical.
 Import words.
 Import lemmas.
@@ -385,13 +385,13 @@ Import panSem.
 Import asm.
 Import Ast.
 Import panProps.
-Import Qa1 QU QT QdG Qxp Qf4 QaF QQ QN Qhm QgF Qm5 QIs QL6 QcG Qm3 Qlm QQf QdQ Qq1 QgT QaO.
+Import Qa1 QU QT QdD Qw3 Qfz QaF QQ QN Qg3 Qgw Qm4 QId QLI QcE QmS Qk2 QPV QdQ Qq2 QgH QaN.
 Open Scope N_scope.
 Local Opaque evaluate guest_table.
 Import extra.
 Import SourceSemantics Parameters.
-Import Qalw Qaf7 QrR QagQ Q1u Qal1 QFq Qgz QtW.
-Import QJ QaTn.
+Import QajC Qacr QrV QaeP Q0o Qakm QDN QgE Qtv.
+Import QJ QaUo.
 Definition only_call (f:mlstring) (price:N) (g:mlstring):=if bool_decide(g=f) then Some price else None.
 Definition wrapper_fine child price decl:=normal_quote_using (fun _ _=>None) (only_call(strlit child)price) (function_body decl).
 Lemma wrapper_fine_sound {F} root (s:state 64 F) child child_decl args shape price decl n:
@@ -430,9 +430,9 @@ next_wrapper "attempt_l7" guestFn_attempt_l7 guestFn_verify_stateless_new_payloa
 match goal with Paid:reached_budget _ _ (function_body guestFn_verify_stateless_new_payload) ?cost |- _=>
 replace (n+119) with cost by lia;exact Paid end.
 Qed.
-End QbTZ.
+End QbPE.
 
-Module Qb7u.
+Module Qb86.
 Import Base Classical.
 Import words.
 Import string.
@@ -446,7 +446,7 @@ Import alist.
 Import option.
 Import panLang.
 Import panProps.
-Import Qbbt QN QaF Qjt QbB QaO.
+Import Qa8W QN QaF Qje QbA QaN.
 Open Scope N_scope.
 
  
@@ -504,9 +504,9 @@ intros C;unfold lookup_code;rewrite C;destruct(FLOOKUP guest_table name) as [[ar
 destruct (andb _ _);[|discriminate];intros [= <- <- <-];exact(rate_lookup _ _ _ _ L).
 Qed.
 Local Opaque guest_table guest_allow statement_steps evaluate.
-End Qb7u.
+End Qb86.
 
-Module QcgP.
+Module QciH.
 Import Base Classical.
 Import words.
 Import string.
@@ -520,10 +520,10 @@ Import alist.
 Import option.
 Import panLang.
 Import panProps.
-Import Qbbt QN QaF Qjt QbB QaO.
+Import Qa8W QN QaF Qje QbA QaN.
 Open Scope N_scope.
 
-Import Qb7u.
+Import Qb86.
 Local Opaque guest_table guest_allow statement_steps evaluate.
 Section Simulation.
 Context {F:Type}.
@@ -628,21 +628,21 @@ assert (H:forall d p,priced_run (work_at statement_steps d) p).
 apply H.
 Qed.
 End Simulation.
-End QcgP.
+End QciH.
 
-Module QN0.
+Module QNB.
 Import Base.
 Import words.
 Import list.
 Import finite_map.
 Import panLang.
 Import panSem panProps.
-Import QaF QbB.
+Import QaF QbA.
 Open Scope N_scope.
 
 Import option.
 Import extra.
-Import QaO Qjt.
+Import QaN Qje.
 Definition clock_charge (p : prog 64) : N :=
 match p with Tick | While _ _ | Call _ _ _ | DecCall _ _ _ _ _ => 1 | _ => 0 end.
 Section Covers.
@@ -661,7 +661,7 @@ End Covers.
 
 Import Ast.
 Import SourceSemantics.
-Import QG Qak Qhx.
+Import QG Qak Qhv.
 
  
 Definition input_work_budget input out budget :=
@@ -670,9 +670,9 @@ decs_stcnames [] guestAst=Some ctxt ->
 evaluate_decls (set_structs ctxt (sourceInitialState input)) guestAst=Some s0 ->
 evaluate (entry_call,set_clock k s0)=(res,t) -> source_outcome res out ->
 source_work statement_steps entry_call (set_clock k s0)=Some work -> work<=budget.
-End QN0.
+End QNB.
 
-Module QcJm.
+Module QcLC.
  
 Import Base.
 Import Lia.
@@ -755,9 +755,9 @@ refine (reduced_path_asserts2 s1.(mem_domain) env Henv instructions s
 (A0_of s1 (embedriscv_state s)) _ Hr0 _).
 apply run_ok_ok2 with (PA_of s1 i); exact Hrun.
 Qed.
-End QcJm.
+End QcLC.
 
-Module QcsE.
+Module Qcuo.
  
 Import Base.
 Import arithmetic.
@@ -780,7 +780,7 @@ Open Scope N_scope.
 Import riscv_targetProof.
 Import Configuration StateEmbedding StateAgreement TargetProperties ReducedEncoderPaths.
 Import ReducedEncoderCases.
-Import QcJm.
+Import QcLC.
 
  
 Lemma priced_alu s1 ii s2 ms l :
@@ -1377,9 +1377,9 @@ cbn [fp_reg_count riscv_config] in Hok; rewrite ?ltb0, ?Bool.andb_false_r in Hok
 - apply priced_jumpreg; assumption.
 - apply priced_loc; assumption.
 Qed.
-End QcsE.
+End Qcuo.
 
-Module Qb0f.
+Module Qb1M.
 Import Base.
 Import arithmetic.
 Import words alignment byte.
@@ -1405,7 +1405,7 @@ Import targetProps.
 Import SubmissionModel.
 Import Configuration TargetProperties.
 Import Submission BootstrapComposition BootstrapEvaluator BootstrapSteps.
-Import QcJm QcsE.
+Import QcLC Qcuo.
 Open Scope N_scope.
 
 
@@ -1428,7 +1428,7 @@ target_state_rel c.(target) s2 ms2 /\ l <> 0.
 Proof.
 intros Et [[Hok _] [Hdm [Hdis [Hint [Hstep Hrel]]]]] s2.
 assert (priced : priced_encoding s1 i s2 ms1).
-{ unfold s2; rewrite Et. apply QcsE.priced_all; rewrite Et in Hstep,Hrel; assumption. }
+{ unfold s2; rewrite Et. apply Qcuo.priced_all; rewrite Et in Hstep,Hrel; assumption. }
 destruct priced as [n [bound Hn]]. cbv zeta in Hn. rewrite <- Et in Hn.
 pose proof Hstep as (Hb & _ & _ & _ & _ & _ & Hasm_ok).
 assert (Hne : encode (config c.(target)) i <> []).
@@ -1483,9 +1483,9 @@ exists n,ms2. split; [exact bound|]. split.
 - intros k. rewrite (proj1 (E k)),identity_interference_shift by reflexivity. reflexivity.
 - exact (proj1 (proj2 (proj2 (E 0)))).
 Qed.
-End Qb0f.
+End Qb1M.
 
-Module QcsF.
+Module Qcup.
 Import Base.
 Import arithmetic.
 Import words alignment byte.
@@ -1524,7 +1524,7 @@ Import labSem labProps.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic.
 
 Import ReducedTypes Configuration.
-Import Qb0f.
+Import Qb1M.
 Open Scope N_scope.
 Section Padding.
 Context {Ffi : Type}.
@@ -1680,7 +1680,7 @@ replace y with x; [exact (fun H => H)|] end.
 f_equal. rewrite Hbytes, LENGTH_app, LENGTH_FLAT_REPLICATE. fold ei sk. word_arith.
 Qed.
 End Padding.
-End QcsF.
+End Qcup.
 
 Module LabPrice.
 Import Base Classical.
@@ -1715,7 +1715,7 @@ Open Scope N_scope.
 
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm.
 Import ReducedTypes Configuration ReducedEncoderCases.
-Import Qb0f QcsF.
+Import Qb1M Qcup.
 
  
 Section LabPrice.
@@ -1843,7 +1843,7 @@ Qed.
 End LabPrice.
 End LabPrice.
 
-Module Qbq0.
+Module QbrU.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -1878,7 +1878,7 @@ Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_jump.
 
 Import ReducedTypes Configuration ReducedEncoderCases.
-Import LabPrice Qb0f QcsF.
+Import LabPrice Qb1M Qcup.
 Section ControlPrices.
 Context {Ffi : Type}.
 Theorem price_Jump p code2 labs (s1 : labSem.state 64 config Ffi) l1 l2 w bytes n x :
@@ -2164,9 +2164,9 @@ destruct (decide (w0 = n2w 0)) as [E|E].
 - rewrite (bool_decide_false _ E). reflexivity.
 Qed.
 End ControlPrices.
-End Qbq0.
+End QbrU.
 
-Module QbT0.
+Module QbVo.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2207,7 +2207,7 @@ next_interfer halt_pc ccache_pc ccache_interfer mmio_info] in *.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_ffi.
 
 Import Configuration ReducedEncoderCases.
-Import LabPrice Qbq0 Qb0f.
+Import LabPrice QbrU Qb1M.
 Section External.
 Context {Ffi : Type}.
 Theorem external_price p code2 labs tail res io (s1 : labSem.state 64 config Ffi) name w bytes n wl wp wl2 wp2 n1 n2 xb xb2 new_pc :
@@ -2395,9 +2395,9 @@ replace (k+1-1) with k by lia. exact E.
 rewrite (proj1 (Hl 1)),Hstep by lia. reflexivity.
 Qed.
 End External.
-End QbT0.
+End QbVo.
 
-Module QbT1.
+Module QbVp.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2433,7 +2433,7 @@ Open Scope N_scope.
 
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_share.
 Import Configuration ReducedEncoderCases.
-Import Qbq0.
+Import QbrU.
 Section SharedPrice.
 Context {Ffi : Type}.
 Theorem shared_price p code2 labs tail res s2 (s1 : labSem.state 64 config Ffi) m r ad bytes len :
@@ -2687,9 +2687,9 @@ rewrite Hwr. unfold wbytes in Ecall. rewrite Ecall. reflexivity.
 Qed.
 
 End SharedPrice.
-End QbT1.
+End QbVp.
 
-Module QbT2.
+Module QbVq.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2722,7 +2722,7 @@ Open Scope N_scope.
 
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm.
 Import ReducedTypes Configuration ReducedEncoderCases.
-Import LabPrice Qb0f QcsF.
+Import LabPrice Qb1M Qcup.
 Import wordLang (Word).
 
 Section BufferPrice.
@@ -2823,9 +2823,9 @@ rewrite APPLY_UPDATE_THM. destruct (decide (w1 = w1)); [reflexivity|congruence].
 Qed.
 
 End BufferPrice.
-End QbT2.
+End QbVq.
 
-Module QbE6.
+Module QbGa.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -2860,7 +2860,7 @@ Open Scope N_scope.
 
 
 Import Configuration.
-Import LabPrice Qbq0 QbT0 QbT1 QbT2.
+Import LabPrice QbrU QbVo QbVp QbVq.
 Section BoundedLab.
 Context {Ffi : Type}.
 
@@ -2982,9 +2982,9 @@ Qed.
 
 
 End BoundedLab.
-End QbE6.
+End QbGa.
 
-Module Qb0g.
+Module Qb1N.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3019,13 +3019,13 @@ Open Scope N_scope.
 
 
 Import Configuration.
-Import LabPrice Qbq0 QbT0 QbT1 QbT2.
-Import QbE6.
+Import LabPrice QbrU QbVo QbVp QbVq.
+Import QbGa.
 
  
-End Qb0g.
+End Qb1N.
 
-Module QbJD.
+Module QbKU.
  
 Import Base.
 Import NArith Lia.
@@ -3046,7 +3046,7 @@ Import Metadata Submission SubmissionFacts BootstrapMemory BootstrapProgram Boot
 Open Scope N_scope.
 
 Import BootstrapFfiTrace.
-Import QcsE Qb0f.
+Import Qcuo Qb1M.
 Local Opaque after copyState copyIteration.
 Fixpoint native_cost (instructions : list (asm.asm 64)) : N :=
 match instructions with
@@ -3131,7 +3131,7 @@ Qed.
 
 Import GasLimit.
 Import NatE Challenge Observations SourceSemantics.
-Import QoZ.
+Import Qpc.
 
 Theorem finite_of_native_budget k : Certificate baselineSubmission infinity ->
 (forall input, declaredGasLimit input <= 200000000 ->
@@ -3148,16 +3148,16 @@ pose proof (timeout_downward baselineSubmission (sourceFfi input) (k+n) (23077+k
 ltac:(lia) timeout) as T.
 unfold timed_out in *. rewrite shift in T. exact T.
 Qed.
-End QbJD.
+End QbKU.
 
-Module QbJE.
+Module QbKV.
 Import Base.
 Import list.
 Import sptree.
 Import backend lab_filter lab_to_target.
 Import CompilerConfig Sections.
 Import BaselineCompiler.
-Import Qb0g.
+Import Qb1N.
 Import Metadata.
 Open Scope N_scope.
 
@@ -3172,9 +3172,9 @@ Definition guest_layout := remove_labels (init_clock baseline_lab_config) ac 0 L
 
 
 Local Opaque guest_layout.
-End QbJE.
+End QbKV.
 
-Module Qb7v.
+Module Qb87.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3209,10 +3209,10 @@ Open Scope N_scope.
 
 
 Import Configuration.
-Import LabPrice Qbq0 QbT0 QbT1 QbT2.
-Import QbE6.
+Import LabPrice QbrU QbVo QbVp QbVq.
+Import QbGa.
 
-Import Qb0g QbJD QoZ.
+Import Qb1N QbKU Qpc.
 Import Configuration ReducedTypes.
 Import Challenge NatE SourceSemantics Observations SubmissionModel.
 Import GasLimit.
@@ -3235,9 +3235,9 @@ Import Submission BootstrapCopyChecked.
 
 
  
-End Qb7v.
+End Qb87.
 
-Module Qa9M.
+Module Qbf2.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3272,17 +3272,17 @@ Open Scope N_scope.
 
 
 Import Configuration.
-Import LabPrice Qbq0 QbT0 QbT1 QbT2.
-Import QbE6.
+Import LabPrice QbrU QbVo QbVp QbVq.
+Import QbGa.
 
-Import Qb0g QbJD QoZ.
+Import Qb1N QbKU Qpc.
 Import Configuration ReducedTypes.
 Import Challenge NatE SourceSemantics Observations SubmissionModel.
 Import GasLimit.
 Import Submission BootstrapCopyChecked.
 
 
-Import QbJE Qb7v.
+Import QbKV Qb87.
 Local Opaque guest_layout filtered_guest.
 
 
@@ -3291,12 +3291,12 @@ Local Opaque guest_layout filtered_guest.
 
 
 Definition guest_native_budget ticks := 23077 + 7*(1+ticks).
-End Qa9M.
+End Qbf2.
 
-Module QS8.
+Module QUm.
 Import Base.
 Import arithmetic.
-Import Qa9M Qak.
+Import Qbf2 Qak.
 Open Scope N_scope.
 
 Definition lab_budget_from_attempt attempt :=
@@ -3308,9 +3308,9 @@ guest_native_budget (lab_budget_from_attempt attempt).
 
 
  
-End QS8.
+End QUm.
 
-Module QaRo.
+Module QaSl.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3349,8 +3349,8 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
 
 Definition guest_labels_checked : labels_ok Sections.sections.
@@ -3387,9 +3387,9 @@ apply set_ext;intros n;apply MEM_set.
 + rewrite cod;exact (proj1 (labels_ok_imp _ guest_labels_checked)).
 + unfold good_dimindex;vm_compute;auto.
 Qed.
-End QaRo.
+End QaSl.
 
-Module QbJF.
+Module QbKW.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3538,9 +3538,9 @@ rewrite N.mod_small in Hz by exact Hlt. rewrite N.mod_small in Hz by lia.
 unfold X, ffi_offset in Hz. lia.
 Qed.
 End Entry.
-End QbJF.
+End QbKW.
 
-Module QbJG.
+Module QbKX.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3604,9 +3604,9 @@ change (labSem.evaluate(labSem.set_clock (fuel+extra) original)=(targetSem.Halt 
 rewrite grown in replay. injection replay as <- <-. exists v;split;[reflexivity|exact trace].
 Qed.
 End Filtering.
-End QbJG.
+End QbKX.
 
-Module QaI4.
+Module QaJS.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3645,11 +3645,11 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
 
-Import QaRo QaGA.
+Import QaSl QaHj.
 Import CompilerConfig.
 Import BaselineCompiler SourceDeclarations.
 
@@ -3693,9 +3693,9 @@ sourceDeclarations (asm.ISA ac) Frontend.words [] WordPipeline.optimized (fst St
 split; [exact source_distinct_names|]. split; [discriminate|]. split;[exact Frontend.frontend_eq|].
 split;[exact WordPipeline.word_pipeline_eq|exact Stack.stackResult_eq].
 Qed.
-End QaI4.
+End QaJS.
 
-Module QaNH.
+Module QaOL.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3734,12 +3734,12 @@ Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
 
  
-Import QbJF QbJG.
+Import QbKW QbKX.
 
 Import CompilerConfig.
 Import BaselineCompiler.
 Import Artifacts Metadata.
-Import QbJE.
+Import QbKV.
 Local Opaque Target.targetResult nativeCode bitmaps baselineBackendConfig.
 Definition guest_target_config := match Target.targetResult with Some (_,cfg)=>cfg|None=>baseline_lab_config end.
 Lemma target_config_binding : Target.targetResult=Some(nativeCode,guest_target_config) /\
@@ -3755,9 +3755,9 @@ change (target=backend.lab_conf cfg) in C. split;[reflexivity|]. rewrite C;exact
 Qed.
 Lemma guest_lab_compilation : lab_to_target.compile ac baseline_lab_config Sections.sections=Some(nativeCode,guest_target_config).
 Proof. unfold baseline_lab_config; rewrite Target.targetResult_eq;exact (proj1 target_config_binding). Qed.
-End QaNH.
+End QaOL.
 
-Module Qb7w.
+Module Qb88.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3796,16 +3796,16 @@ Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
 
  
-Import QbJF QbJG.
+Import QbKW QbKX.
 Section Entry.
 Context {a : N} {B C Ffi : Type}.
 
 
 
 End Entry.
-End Qb7w.
+End Qb88.
 
-Module QaOD.
+Module QaPC.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3844,27 +3844,27 @@ Open Scope N_scope.
 Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
 
  
-Import QbJF QbJG.
+Import QbKW QbKX.
 
 Import CompilerConfig.
 Import BaselineCompiler.
 Import Artifacts Metadata.
-Import QbJE.
+Import QbKV.
 Import Configuration ReducedTypes.
 Import Challenge NatE Parameters SubmissionModel SourceSemantics Observations MachineConfigCorrect MachineInterference.
 Import GasLimit.
 Import Submission SubmissionFacts NativeCompilerCorrectness BootstrapMemory BootstrapCopyChecked BootstrapInstalledMemory PackedWordMemory InstallationDomains GoodInitState PanInstallation.
 
 
-Import QaI4 QaNH Qa9M Qb7w QoZ.
+Import QaJS QaOL Qbf2 Qb88 Qpc.
 Local Opaque guest_target_config Sections.sections baselineSubmission nativeCode bitmaps bootstrapEndpoint installedMemory.
 Definition guest_lab_start input ms :=
 align_dm (align_sdm (make_init (machineConfig baselineSubmission) (sourceFfi input) bootstrapEndpoint
 (packedWordMemory installedMemory) baselineDataDomain submissionSharedDomain ms Sections.sections (lab_to_target.compile ac)
 (get_pc riscvTarget ms+n2w (LENGTH nativeCode))%w 3788 (fun _=>(guest_target_config,[])))).
-End QaOD.
+End QaPC.
 
-Module QaUf.
+Module QaVe.
 Import Base Classical.
 Import Setoid.
 Import arithmetic.
@@ -3903,11 +3903,11 @@ Open Scope N_scope.
 
 Import stack_to_labProof.
 Open Scope N_scope.
-Import Qavr QavO QaEQ QaFk QaGB QaGC QaIo.
-Import QaIZ.
+Import Qawt QawN QaGe QaGP QaHM QaHN QaJO.
+Import QaKt.
 
 
-Import QaRo QaGA.
+Import QaSl QaHj.
 Import CompilerConfig.
 Import BaselineCompiler SourceDeclarations.
 
@@ -3918,7 +3918,7 @@ Import pan_to_targetProof.
 Local Opaque Stack.stackResult RawCalls.rawCalls StackAllocation.allocated StackRemoval.removed StackNames.renamed Sections.sections.
 Import SourceFacts BackendConfigFacts MachineConfigCorrect SubmissionModel.
 Import Submission SubmissionFacts.
-Import QaOD QaNH QaI4.
+Import QaPC QaOL QaJS.
 Import HostMemory.
 Import Artifacts.
 Import lab_to_target.
@@ -3940,7 +3940,7 @@ apply installed_renamed; try reflexivity;try discriminate.
 Qed.
 Lemma named_entry_location input ms : loc_to_pc 0 0 (labSem.code (guest_lab_start input ms))=Some(pc (guest_lab_start input ms)).
 Proof. exact guest_entry_pc. Qed.
-Lemma checked_guest_stack : stack_to_labProof.good_code guest_frame_reg QaI4.guest_stack.
+Lemma checked_guest_stack : stack_to_labProof.good_code guest_frame_reg QaJS.guest_stack.
 Proof. unfold stack_to_labProof.good_code;repeat split;vm_compute;reflexivity. Qed.
 Definition removed_start input ms :=
 stack_namesProof.make_init guest_names (fromAList StackRemoval.removed) stack_oracle (named_start input ms).
@@ -3948,13 +3948,13 @@ Lemma named_discharge input ms :
 stack_removeProof.discharge_these false (asm.addr_offset ac) guest_gen guest_heap_limit guest_frame_reg bvl_to_bvi.InitGlobals_location stack_oracle StackAllocation.allocated (removed_start input ms).
 Proof.
 pose proof (stack_to_labProof.initialization_discharge guest_names (backend.data_conf baselineBackendConfig) false (asm.addr_offset ac)
-guest_gen guest_heap_limit guest_frame_reg bvl_to_bvi.InitGlobals_location QaI4.guest_stack stack_oracle
+guest_gen guest_heap_limit guest_frame_reg bvl_to_bvi.InitGlobals_location QaJS.guest_stack stack_oracle
 (fromAList StackNames.renamed) stack_oracle guest_saved (guest_lab_start input ms) checked_guest_stack) as D.
 assert (saved : EVERY (fun r=>@bool_decide (stack_names.find_name guest_names (r+guest_frame_reg-2) IN guest_saved) (classical_decision _)) [2;3;4]).
 { apply EVERY_Forall;rewrite Forall_forall;intros r H;apply bool_decide_spec;apply MEM_set.
 cbn in H;destruct H as [<-|[<-|[<-|H]]];try contradiction;vm_compute;reflexivity. }
 specialize (D ltac:(intros;repeat split;reflexivity) ltac:(vm_compute;discriminate) ltac:(vm_compute;discriminate) riscv_names_bijective saved).
-unfold QaI4.guest_stack in D. rewrite RawCalls.rawCalls_eq,StackAllocation.allocated_eq in D.
+unfold QaJS.guest_stack in D. rewrite RawCalls.rawCalls_eq,StackAllocation.allocated_eq in D.
 unfold removed_start,named_start. rewrite <-StackRemoval.removed_eq. exact D.
 Qed.
-End QaUf.
+End QaVe.
