@@ -1,3507 +1,2155 @@
-From Candidate Require Import ProofBatch0014 ProofBatch0000 ProofBatch0004 ProofBatch0001 ProofBatch0007.
+From Candidate Require Import ProofBatch0000 ProofBatch0004 ProofBatch0006 ProofBatch0014 ProofBatch0011 ProofBatch0005 ProofBatch0007 ProofBatch0009 ProofBatch0013 ProofBatch0012 ProofBatch0003 ProofBatch0008 ProofBatch0001 ProofBatch0010.
 From Galette Require Base Classical.
-From Galette.HOL.src.n_bit Require words alignment byte bitstring.
+From Galette.HOL.src.n_bit Require words alignment.
+From Galette.HOL.src.n_bit.words Require lemmas.
+From Galette.HOL.src.finite_maps Require finite_map.
 From Galette.HOL.src.string Require string.
-From Galette.HOL.src.finite_maps Require finite_map alist sptree.
 From Galette.cakeml.basis.pure Require mlstring.
-From Galette.cakeml.pancake.semantics Require panSem panProps crepSem crepProps pan_commonProps loopSem loopProps.
+From Galette.cakeml.compiler.encoders.asm Require asm.
+From Galette.cakeml.pancake Require panLang.
+From Galette.cakeml.pancake.semantics Require panSem panProps.
 From InitE.Guest Require Ast GasLimit HostMemory.
-From Galette.HOL.src.list.src Require list rich_list.
-From Galette.HOL.src.list.src.list Require extra list_to_set.
-From Galette.HOL.src.coretypes Require option pair.
-From Galette.cakeml.pancake Require panLang pan_to_word pan_common crepLang loopLang crep_to_loop.
-From InitE.InitE Require SourceSemantics BaselineCompiler SourceDeclarations SourceFacts BackendConfigFacts MachineConfigCorrect SubmissionModel Challenge NatE Parameters Observations MachineInterference BaselineArtifactLayout.
-From Stdlib Require Setoid.
-From Galette.HOL.src.num.theories Require arithmetic.
-From Galette.HOL.src.combin Require combin.
-From Galette.HOL.src.n_bit.words Require lemmas fcp_defs.
-From Galette.HOL.src.pred_set.src Require pred_set.
-From Galette.HOL.examples.machine_code.hoare_triple Require set_sep.
-From Galette.HOL.src.coalgebras Require llist.
-From Galette.HOL.examples.pl_semantics.lprefix_lub Require lprefix_lub.
-From Galette.HOL.src.floating_point Require binary_ieee machine_ieee.
-From Galette.cakeml.misc Require misc.
+From InitE.InitE Require SourceSemantics Parameters.
+From Galette.HOL.src.list.src Require list.
+From Galette.HOL.src.coretypes Require option.
+From Galette.cakeml.compiler.backend Require wordLang.
 From Galette.cakeml.semantics.ffi Require ffi.
-From Galette.cakeml.semantics Require fpSem.
-From Galette.cakeml.compiler.encoders.asm Require asm asmSem asmProps.
-From Galette.cakeml.compiler.backend Require backend_common labLang stack_to_lab stackLang wordLang stack_alloc stack_remove stack_names stack_rawcall data_to_word bvl_to_bvi backend lab_filter lab_to_target word_to_word.
-From Galette.cakeml.compiler.backend.semantics Require labSem labProps wordSem targetSem backendProps stackSem stackProps targetProps.
-From Galette.cakeml.compiler.backend.proofs Require stack_allocProof stack_removeProof stack_namesProof stack_rawcallProof word_gcFunctions lab_filterProof stack_to_labProof backendProof.
-From InitE.Compilation Require StackNames Sections StackAllocation CompilerConfig StackRemoval Frontend WordPipeline Stack RawCalls Target Complete ConcreteCertificate.
-From InitE.Target Require RegisterNameFacts Configuration ReducedTypes.
-From Galette.HOL.src.num.extra_theories Require bit.
-From Galette.HOL.src.relation Require relation.
-From Galette.cakeml.semantics.proofs Require evaluateProps semanticsProps.
-From Galette.cakeml.compiler.backend.proofs.lab_to_targetProof Require basic bytes inst compile_lemmas rl_syntax rl_invariants rl_nop rl_labels rl_compute rl_remove code_props pos_props shmem cc_setup cc_asm cc_jump cc_ffi cc_install cc_share compile_correct sem_machine init_defs init_state_rel filter_skip semantics_compile.
-From Galette.cakeml.pancake.proofs Require pan_to_targetProof loop_liveProof crep_arithProof crep_to_loopProof.
-From InitE.Baseline Require Submission SubmissionFacts Artifacts Metadata NativeCompilerCorrectness BootstrapMemory BootstrapCopyChecked BootstrapInstalledMemory PackedWordMemory InstallationDomains GoodInitState PanInstallation HeaderInstallation BitmapSeparation ArtifactFacts.
+From Galette.cakeml.semantics.proofs Require semanticsProps.
+From Galette.HOL.src.list.src.list Require extra.
 
-Module Qa3g.
+Module QnH.
 Import Base Classical.
 Import words.
+Import lemmas.
+Import finite_map.
 Import string.
-Import finite_map.
 Import mlstring.
-Import panSem.
-Import Ast.
-Import list.
-Import extra.
-Import alist.
-Import option.
-Import panLang.
-Import panProps.
-Import Qa3e QN Qat Qg1 Qa4 QaE.
-Open Scope N_scope.
-
- 
-Fixpoint reserve a b(allow:funname->N) (p:prog 64):N:=
-let own:=a*YI p in
-match p with
-|Seq x _=>own+reserve a b allow x
-|While _ q=>N.min own(own+reserve a b allow q-b)
-|Call _ f _|DecCall _ _ f _ _=>N.min own(own+allow f-b)
-|_=>own end.
-Definition YajC a b(allow:funname->N) (p:prog 64)f:=b<=?a*YI p+allow f.
-Fixpoint affordable a b allow(p:prog 64):bool:=match p with
-|Tick=>false
-|Seq x y|If _ x y=>affordable a b allow x&&affordable a b allow y
-|Dec _ _ _ q=>affordable a b allow q
-|While _ q=>(b<=?a*YI p+reserve a b allow q)&&affordable a b allow q
-|Call k f _=>YajC a b allow p f&&match k with
-|Some(_,Some(_,(_,h)))=>affordable a b allow h|_=>true end
-|DecCall _ _ f _ q=>YajC a b allow p f&&affordable a b allow q
-|_=>true end.
-Definition YajD(table:fmap funname N)f:=match FLOOKUP table f with Some n=>n|None=>0 end.
-Definition YajE a b table:=FUPDATE_LIST FEMPTY
-(List.map(fun fn=>let '(f,(_, (p,_))):=fn in(f,reserve a b(YajD table)p)) (functions guestAst)).
-Fixpoint reserves a b depth:=match depth with O=>FEMPTY|S d=>YajE a b(reserves a b d)end.
-Definition YajF a b allow(fn:funname*(list(varname*shape)*(prog 64*shape))):=
-let '(f,(_, (p,_))):=fn in affordable a b allow p&& (allow f<=?reserve a b allow p).
-
-
-
-Definition guest_allow:=YajD(reserves 1 2 2).
-Definition surplus:=reserve 1 2 guest_allow.
-Definition valid:=affordable 1 2 guest_allow.
-Example guest_rate:List.forallb(YajF 1 2 guest_allow) (functions guestAst)=true.
-Proof. vm_compute;reflexivity. Qed.
-Local Opaque reserves guest_allow.
-Lemma checked_lookup(fs:list(funname*(list(varname*shape)*(prog 64*shape))))a b allow name args p rt:
-List.forallb(YajF a b allow)fs=true ->
-FLOOKUP(FUPDATE_LIST FEMPTY fs)name=Some(args,(p,rt)) ->
-affordable a b allow p=true/\ allow name<=reserve a b allow p.
-Proof.
-intros H;rewrite FLOOKUP_FUPDATE_LIST.
-destruct(ALOOKUP _ _)as[v|]eqn:L;[|discriminate].
-intros[= ->];apply ALOOKUP_In in L;apply List.in_rev in L.
-rewrite List.forallb_forall in H;specialize(H _ L).
-apply Bool.andb_true_iff in H as[A B];split;[exact A|apply N.leb_le,B].
-Qed.
-Lemma rate_lookup name args p rt:FLOOKUP Yi name=Some(args,(p,rt)) ->
-valid p=true/\ guest_allow name<=surplus p.
-Proof. exact(checked_lookup(functions guestAst)1 2 guest_allow name args p rt guest_rate). Qed.
-Lemma rate_callee {F} (s:state 64 F)name(vs:list(v 64))p ls rt:
-code s=Yi ->lookup_code(code s)name vs=Some(p,(ls,rt)) ->
-valid p=true/\ guest_allow name<=surplus p.
-Proof.
-intros C;unfold lookup_code;rewrite C;destruct(FLOOKUP Yi name)as[[args[q sh]]|]eqn:L;[|discriminate].
-destruct(andb _ _);[|discriminate];intros[= <- <- <-];exact(rate_lookup _ _ _ _ L).
-Qed.
-Local Opaque Yi guest_allow YI evaluate.
-End Qa3g.
-
-Module Qa3h.
-Import Base Classical.
-Import words.
-Import string.
-Import finite_map.
-Import mlstring.
-Import panSem.
-Import Ast.
-Import list.
-Import extra.
-Import alist.
-Import option.
-Import panLang.
-Import panProps.
-Import Qa3e QN Qat Qg1 Qa4 QaE.
-Open Scope N_scope.
-
-Import Qa3g.
-Local Opaque Yi guest_allow YI evaluate.
-Section Simulation.
-Context {F:Type}.
-Definition priced_run(f:@subrun F)p:=forall st k,valid p=true ->code st=Yi ->
-f p st=Some k ->2*clock st+surplus p<=k+2*clock(snd(evaluate(p,st))).
-Lemma priced_layer lower: (forall p,priced_run lower p) ->
-forall p,priced_run(work_layer YI lower)p.
-Proof.
-intros low p;induction p;intros st k V M W.
-all:try discriminate V.
-all:try solve[lazymatch type of W with work_layer _ _ ?q _=_=>
-pose proof(YDQ q 0 eq_refl st)end;
-cbn[work_layer]in W;injection W as<-;unfold surplus;cbn[reserve];lia].
-all:pose proof V as Whole.
-all:unfold valid in V;cbn[affordable]in V;try apply Bool.andb_true_iff in V as[V1 V2].
-all:try match type of V1 with YajC _ _ _ ?q ?f=true=>
-unfold YajC in V1;apply N.leb_le in V1;
-assert(P:2+surplus q<=YI q+guest_allow f)by
-(unfold surplus;cbn[reserve];lia)end.
-all:try match type of W with work_layer _ _(While ?e ?q)_=_=>
-apply N.leb_le in V1;
-assert(P:2+surplus(While e q)<=YI(While e q)+surplus q)by
-(unfold surplus;cbn[reserve];lia)end.
-all:try match type of W with work_layer _ _(Seq ?q ?r)_=_=>
-assert(Cseq:surplus(Seq q r)=1*YI(Seq q r)+surplus q)by reflexivity end.
-all:try lazymatch type of W with work_layer _ _ ?q _=_=>
-assert(cap:surplus q<=YI q)by(unfold surplus;cbn[reserve];lia)end.
-all:rewrite evaluate_eqn;cbn[evaluate_body];rewrite ?fix_clock_evaluate;
-cbn[work_layer]in W.
-- destruct(eval st e)as[v|]; [destruct(bool_decide _)|];try(try injection W as<-;cbn[snd];lia).
-destruct(work_layer YI lower p _)as[n|]eqn:A; [|discriminate W].
-pose proof(IHp(set_locals(locals st|+ (m,v))st)_ V M A)as C. destruct(evaluate(p,_));injection W as<-.
-cbn[snd clock set_locals]in*;lia.
-- destruct(work_layer YI lower p1 st)as[n|]eqn:A;
-destruct(evaluate(p1,st))as[[r|]t]eqn:E;try discriminate W;
-pose proof(IHp1 _ _ V1 M A)as C;rewrite E in C;cbn[snd]in*.
-+injection W as<-;lia.
-+destruct(work_layer YI lower p2 t)as[more|]eqn:B; [|discriminate].
-pose proof(IHp2 _ _ V2(eq_trans(evaluate_code_invariant _ _ _ _ E)M)B);injection W as<-;lia.
-- destruct(eval st e)as[[[w]|fs|name fs]|];try(try injection W as<-;cbn[snd];lia).
-destruct(negb _);match type of W with context[work_layer _ _ ?q ?t] =>
-destruct(work_layer YI lower q t)eqn:A; [|discriminate W];
-match goal with IH:priced_run _ q|- _=>pose proof(IH _ _ ltac:(assumption)M A)end end;
-injection W as<-;lia.
-- unfold Yao in W. destruct(eval st e)as[[[w]|fs|name fs]|];try(try injection W as<-;cbn[snd];lia).
-destruct(negb(bool_decide _)); [|try injection W as<-;cbn[snd];lia].
-destruct(clock st=? 0)eqn:Z; [apply N.eqb_eq in Z;injection W as<-;cbn[snd];lia|].
-cbn[negb andb]in W. rewrite ?fix_clock_evaluate.
-destruct(work_layer YI lower p(dec_clock st))as[n|]eqn:A;
-destruct(evaluate(p,dec_clock st))as[r t]eqn:E;try discriminate W.
-pose proof(IHp(dec_clock st)_ V2 M A)as C. rewrite E in C. change(2*(clock st-1)+surplus p<=n+2*clock t)in C.
-destruct r as[[]|];cbn[Yli]in W;
-try solve[injection W as<-;cbn[snd];lia].
-all:destruct(lower(While e p)t)as[more|]eqn:B; [|discriminate W];
-pose proof(low(While e p)t _ Whole(eq_trans(evaluate_code_invariant _ _ _ _ E)M)B);injection W as<-;lia.
-- unfold Yih in W.
-destruct(OPT_MMAP _ _)as[vs|]; [|try injection W as<-;cbn[snd];lia].
-destruct(lookup_code _ _ _)as[[body[ls sh]]|]eqn:L; [|try injection W as<-;cbn[snd];lia].
-destruct(clock st=? 0)eqn:Z; [apply N.eqb_eq in Z;injection W as<-;cbn[snd];lia|].
-rewrite ?fix_clock_evaluate.
-set(entry:=set_locals ls(dec_clock st))in*.
-destruct(lower body entry)as[n|]eqn:A; [|destruct(evaluate(body,entry));discriminate W].
-destruct(rate_callee _ _ _ _ _ _ M L)as[valid credit].
-pose proof(low _ entry _ valid M A)as C.
-destruct(evaluate(body,entry))as[r t]eqn:E. change(2*(clock st-1)+surplus body<=n+2*clock t)in C.
-destruct r as[[]|];destruct o as[[dest[[tag[var h]]|]]|];cbn beta iota in W,V2;
-try solve[injection W as<-;cbn[snd clock empty_locals set_locals];lia].
-all:repeat match goal with
-| |- context[if ?test then _ else _] =>destruct test
-|dest:option(varkind*_) |- _=>destruct dest as[[? ?]|]
-| |- context[FLOOKUP ?m ?v] =>destruct(FLOOKUP m v)
-end;try match goal with|- context[set_kvar ?vk _ _ _] =>destruct vk end;
-try solve[injection W as<-;cbn[snd clock set_kvar set_var set_global upd_locals set_locals set_globals empty_locals];lia].
-all:match goal with|- context[evaluate(?h,?u)] =>
-destruct(lower h u)as[more|]eqn:B; [|discriminate W];
-pose proof(low h u _ V2(eq_trans(evaluate_code_invariant _ _ _ _ E)M)B)as D end;
-injection W as<-;cbn[clock set_var upd_locals set_locals]in D;lia.
-- unfold Yih in W.
-destruct(OPT_MMAP _ _)as[vs|]; [|try injection W as<-;cbn[snd];lia].
-destruct(lookup_code _ _ _)as[[body[ls sh]]|]eqn:L; [|try injection W as<-;cbn[snd];lia].
-destruct(clock st=? 0)eqn:Z; [apply N.eqb_eq in Z;injection W as<-;cbn[snd];lia|].
-rewrite ?fix_clock_evaluate.
-set(entry:=set_locals ls(dec_clock st))in*.
-destruct(lower body entry)as[n|]eqn:A; [|destruct(evaluate(body,entry));discriminate W].
-destruct(rate_callee _ _ _ _ _ _ M L)as[valid credit].
-pose proof(low _ entry _ valid M A)as C.
-destruct(evaluate(body,entry))as[r t]eqn:E. change(2*(clock st-1)+surplus body<=n+2*clock t)in C.
-destruct r as[[]|];cbn beta iota in W;
-try solve[injection W as<-;cbn[snd clock empty_locals set_locals];lia].
-destruct(andb _ _); [|injection W as<-;cbn[snd];lia].
-match type of W with context[lower ?q ?u] =>
-destruct(lower q u)as[more|]eqn:B; [|discriminate W];
-pose proof(low q u _ V2(eq_trans(evaluate_code_invariant _ _ _ _ E)M)B)as D;destruct(evaluate(q,u))end.
-injection W as<-;cbn[snd clock set_var upd_locals set_locals]in*;lia.
-Qed.
-Theorem priced_work_clock p(s:state 64 F)k:
-valid p=true ->code s=Yi ->source_work YI p s=Some k ->
-2*clock s+surplus p<=k+2*clock(snd(evaluate(p,s))).
-Proof.
-assert(H:forall d p,priced_run(YbL YI d)p).
-{ induction d;apply priced_layer;[intros q st n V M bad;discriminate bad|exact IHd]. }
-apply H.
-Qed.
-End Simulation.
-End Qa3h.
-
-Module Qqo.
-Import Base.
-Import words.
-Import list.
-Import finite_map.
+Import asm.
 Import panLang.
 Import panSem panProps.
-Import Qat Qa4.
+Import Ast.
+Import QU QaJ QaF Qgk QT.
 Open Scope N_scope.
 
+Definition YyK(base:mlstring) (a:exp 64) : option N :=
+match a with
+|Var Local k=>if decide(k=base)then Some 0 else None
+|Op Add[Var Local k;Const w]=>if decide(k=base)then Some(w2n w)else None
+| _=>None end.
+Lemma YamU {F} key a off(s:state 64 F)base :
+YyK key a=Some off -> Ya s key base -> eval s a=Some(ValWord(base+n2w off)%w).
+Proof.
+destruct a;cbn[YyK];try discriminate.
+- destruct v;try discriminate;destruct(decide _)as[->|];[|discriminate];intros[= <-]K;rewrite(proj1 WORD_ADD_0);exact K.
+- destruct b;try discriminate;destruct l as[|x[|y rest]];try discriminate;destruct x;try discriminate;destruct v;try discriminate;destruct y;try discriminate;destruct rest;try discriminate.
+destruct(decide _)as[->|];[|discriminate];intros[= <-]K;rewrite n2w_w2n;apply Ybc,K.
+Qed.
+
+Definition Ybyz(e:exp 64) :=
+match e with Op _ _|panLang.Shift _ _ _|Const _=>true|_=>false end.
+Lemma YbyA {F} e(s:state 64 F)v :
+Ybyz e=true -> eval s e=Some v -> exists w,v=ValWord w.
+Proof.
+destruct e;cbn[Ybyz];try discriminate;intros _ E.
+- injection E as <-;eauto.
+- eapply Yxb;exact E.
+- cbn[eval]in E;destruct(eval s e1)as[[[a]| | ]|],(eval s e2)as[[[b]| | ]|];try discriminate.
+destruct(wordLang.word_sh _ _ _)in E;[injection E as <-;eauto|discriminate].
+Qed.
+
+ 
+Fixpoint fixed_stores(base:mlstring) (p:prog 64) : option(list N) :=
+match p with
+|Seq(Store a e)b=>match YyK base a,fixed_stores base b with
+|Some off,Some rest=>if Ybyz e then Some(off::rest)else None |_,_=>None end
+|panLang.Return _=>Some[] | _=>None end.
+Lemma Ycnd {F} key p offsets :
+fixed_stores key p=Some offsets -> forall(s t:state 64 F)base addr r,
+Ya s key base -> (forall i,List.In i offsets -> addr<>(base+n2w i)%w) ->
+evaluate(p,s)=(r,t) -> memory t addr=memory s addr.
+Proof.
+revert offsets;induction p;intros offsets Q st t base addr r K Out E;try discriminate Q.
+- destruct p1;try discriminate Q;cbn[fixed_stores]in Q.
+destruct(YyK key e)as[off|]eqn:A;[|discriminate].
+destruct(fixed_stores key p2)as[rest|]eqn:Tail;[|discriminate].
+destruct(Ybyz e0)eqn:S;[|discriminate];injection Q as <-.
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E.
+destruct(evaluate(Store e e0,st))as[res u]eqn:B.
+assert(Frame:locals u=locals st /\ memory u addr=memory st addr).
+{ rewrite evaluate_eqn in B;cbn[evaluate_body]in B;rewrite(YamU _ _ _ _ _ A K)in B.
+destruct(eval st e0)as[v|]eqn:V;[|injection B as <- <-;auto].
+destruct(YbyA _ _ _ S V)as[w ->];cbn[ValWord flatten mem_stores]in B;unfold mem_store in B.
+destruct(classical_dec _);[|injection B as <- <-;auto];injection B as <- <-;split;[reflexivity|].
+cbn[set_memory memory];rewrite combin.APPLY_UPDATE_THM;destruct(decide _)as[Eq|];[exfalso;exact(Out off(or_introl eq_refl) (eq_sym Eq))|reflexivity]. }
+destruct Frame as(Loc & M);destruct res;[injection E as <- <-;exact M|].
+rewrite(IHp2 rest eq_refl u t base addr r);[exact M|unfold Ya;rewrite Loc;exact K|intros i In;apply Out;right;exact In|exact E].
+- rewrite evaluate_eqn in E;cbn[evaluate_body]in E;destruct(eval st e);[destruct(_<=?_)|];injection E as <- <-;reflexivity.
+Qed.
+Example digit_offsets : fixed_stores(strlit "p") (Yh guestFn_u256_to_digits)=Some[0;8;16;24;32;40;48;56].
+Proof. reflexivity. Qed.
+
+Import Qg1 QnN.
+Definition YcOr key(n:N) : prog 64 :=
+While(Cmp Lower(Var Local(strlit "i")) (Const(n2w n)))
+(Seq(Store(indexed_address key(strlit "i")8) (Const(n2w 0)))
+(Assign Local(strlit "i") (increment(strlit "i") (n2w 1)))).
+
+Lemma Yh3D {F} key n(s t:state 64 F)addr r :
+key<>strlit "i" -> n<dimword 64 ->
+(forall base i,Ya s key base -> w2n i<n -> addr<>Ygh base i 8) ->
+evaluate(YcOr key n,s)=(r,t) -> memory t addr=memory s addr.
+Proof.
+intros Different Small;unfold YcOr;remember(clock s)as fuel;revert s Heqfuel.
+induction fuel as[fuel IH]using(well_founded_induction N.lt_wf_0);intros st -> Safe Run.
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;rewrite fix_clock_evaluate in Run.
+destruct(eval st(Cmp _ _ _))as[[[w]| | ]|]eqn:G;try solve[injection Run as <- <-;reflexivity].
+destruct(negb _)eqn:Z;[|injection Run as <- <-;reflexivity].
+destruct(clock st=?0)eqn:C;[injection Run as <- <-;reflexivity|apply N.eqb_neq in C].
+destruct(evaluate(Seq _ _,dec_clock st))as[o u]eqn:B.
+pose proof(evaluate_clock _ _ _ _ B)as Time;change(clock u<=clock st-1)in Time.
+assert(Facts:memory u addr=memory st addr /\ FLOOKUP(locals u)key=FLOOKUP(locals st)key).
+{ rewrite evaluate_eqn in B;cbn[evaluate_body]in B;rewrite fix_clock_evaluate in B.
+rewrite(evaluate_eqn(Store _ _))in B;cbn[evaluate_body]in B.
+destruct(eval(dec_clock st) (indexed_address key(strlit "i")8))as[a|]eqn:A;[|injection B as <- <-;auto].
+destruct(YajT _ _ _ _ _ A)as(base & i & Base & Id & ->).
+assert(Less:w2n i<n).
+{ cbn[eval]in G;rewrite Id in G;cbn[ValWord word_cmp]in G;rewrite word_lo_w2n,w2n_n2w,N.mod_small in G by exact Small.
+destruct(N.ltb_spec(w2n i)n);[assumption|injection G as <-;discriminate Z]. }
+cbn[eval ValWord flatten mem_stores]in B;unfold mem_store in B.
+destruct(classical_dec _)in B;[|injection B as <- <-;auto].
+rewrite evaluate_eqn in B;cbn[evaluate_body]in B.
+destruct(eval _(increment _ _));[destruct(is_valid_value _ _ _ _)|];injection B as <- <-;
+split;cbn[set_var set_locals locals set_memory set_clock dec_clock memory];try reflexivity.
+all:try solve[rewrite FLOOKUP_UPDATE;destruct(decide _);congruence].
+all:rewrite combin.APPLY_UPDATE_THM;destruct(decide _)as[Eq|];[exfalso;exact(Safe _ _ Base Less(eq_sym Eq))|reflexivity]. }
+destruct Facts as(Mem & Slot);destruct o as[[]|];try solve[injection Run as <- <-;exact Mem].
+all:refine(eq_trans(IH(clock u)ltac:(lia)u eq_refl _ Run)Mem);
+intros base i Base Lt;apply Safe;[unfold Ya in *;rewrite <-Slot;exact Base|exact Lt].
+Qed.
+End QnH.
+
+Module QrR.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem.
+Import Ast.
+Import QT QN QJ Qaf QfI Qag Qcv QpY Qkp QnH QU Qg1 QbP.
+Open Scope N_scope.
+
+Inductive template :=
+| literal(n:N) | local(k:mlstring) | plus(a b:template) | product(a b:template) | lower(a b:template).
+Fixpoint expression(pat:template) : exp 64 := match pat with
+| literal n=>Const(n2w n) |local k=>Var Local k
+|plus a b=>Op Add[expression a;expression b] |product a b=>Panop Mul[expression a;expression b]
+|lower a b=>Cmp Lower(expression a) (expression b)end.
+Fixpoint matches(pat:template) (e:exp 64) :=match pat,e with
+|literal n,Const w=>bool_decide(w=n2w n) |local k,Var Local x=>bool_decide(x=k)
+|plus a b,Op Add[x;y]|product a b,Panop Mul[x;y]|lower a b,Cmp Lower x y=>matches a x && matches b y
+|_,_=>false end.
+Lemma YjDN pat e:matches pat e=true -> e=expression pat.
+Proof.
+revert e;induction pat;intros e;destruct e;cbn[matches];try discriminate.
+- intro H;apply bool_decide_spec in H;subst;reflexivity.
+- destruct v;try discriminate;intro H;apply bool_decide_spec in H;subst;reflexivity.
+- destruct b;try discriminate;destruct l as[|x[|y[|z l]]];try discriminate.
+intros H;apply Bool.andb_true_iff in H as[A B];rewrite(IHpat1 _ A),(IHpat2 _ B);reflexivity.
+- destruct p;try discriminate;destruct l as[|x[|y[|z l]]];try discriminate.
+intros H;apply Bool.andb_true_iff in H as[A B];rewrite(IHpat1 _ A),(IHpat2 _ B);reflexivity.
+- destruct c;try discriminate;intros H;apply Bool.andb_true_iff in H as[A B];rewrite(IHpat1 _ A),(IHpat2 _ B);reflexivity.
+Qed.
+Definition Yh3s b := strlit(if b:bool then "q" else "r").
+Definition Yh3z b : N := if b:bool then 16 else 8.
+Definition Ygda b(p:prog 64) := let i:=local(strlit "i")in match p with
+|While g(Seq(Store a e) (Assign Local k next))=>
+matches(lower i(literal(Yh3z b)))g && matches(plus(local(Yh3s b)) (product i(literal 8)))a &&
+matches(literal 0)e && bool_decide(k=strlit "i") && matches(plus i(literal 1))next
+| _=>false end.
+
+
+Definition Yh3y p:=if Ygda true p then Some true else if Ygda false p then Some false else None.
+Definition clear_site p:=match Yh3y p with Some _=>true|_=>false end.
+
+
+
+Definition named(a b:mlstring):=bool_decide(a=b).
+
+
+
+
+
+
+
+
+
+Local Opaque Yh evaluate Yi.
+Lemma lookup_body f ps body sh(vs:list(panSem.v 64))p ls rt :
+FLOOKUP Yi f=Some(ps,(body,sh)) -> lookup_code Yi f vs=Some(p,(ls,rt)) -> p=body.
+Proof. intros D L;unfold lookup_code in L;rewrite D in L;destruct(_ && _)%bool in L;congruence. Qed.
+Definition Yi8Q i := product i(literal 8).
+Definition sym k := local(strlit k).
+Definition indexed k i := plus(sym k) (Yi8Q i).
+Definition YcOR :=
+[indexed "q" (sym "j");sym "r";indexed "vn" (sym "i");sym "vn";indexed "un" (sym "m");
+indexed "un" (sym "i");sym "un";indexed "un" (plus(sym "i") (sym "j"));
+indexed "un" (plus(sym "j") (sym "n"));indexed "r" (sym "i")].
+Definition YixS(a e:exp 64) := existsb(fun pat=>matches pat a)YcOR.
+
+
+
+
+
+
+
+
+Section Blob.
+Context {F:Type} (root:prog 64) (start:state 64 F) (addr:word 64).
+Hypothesis Code:code start=Yi.
+
+
+
+
+
+
+
+
+
+
+End Blob.
+End QrR.
+
+Module QdhQ.
+Import Base.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem.
+Import Ast.
+Import Qaf QT QN Qac Qag QfI QrR QJ.
+Open Scope N_scope.
+
+
+
+Definition YiU9 f := existsb(fun k=>bool_decide(f=strlit k))
+["get_account";"get_code";"calculate_blob_gas_price"].
+
+
+
+
+
+
+
+
+
+
+ 
+End QdhQ.
+
+Module Qam.
+Import Base.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem.
+Import Ast.
+Import Qhj Qc2 QaM Qa8 QU QJ QT QN QcN Q4S Qid Q7h Qag QY Qaf QdhQ.
+Open Scope N_scope.
+Definition Yar:=Yh guestFn_process_transaction.
+Definition Yr5:=match find_binding(strlit "price")Yar with
+|Some(DecCall _ _ _ _ b)=>b | _=>Skip end.
+
+
+Definition after_gas:=match declaration_named(strlit "gas")Yr5 with
+|Some(Dec _ _ _ b)=>b | _=>Skip end.
+Definition Yay9: list(exp 64):=[loc "tx";loc "sender"].
+Definition YfP:=DecCall(strlit "price") (Comb[One;One;One;One]) (strlit "check_transaction")Yay9 Yr5.
+Definition Yjie:=Op Add[RField 0(loc "intrinsic");RField 1(loc "intrinsic")].
+Definition Ybcq:=DecCall(strlit "intrinsic") (Comb[One;One;One]) (strlit "validate_transaction")Yay9
+(Seq Skip(Dec(strlit "intrinsic_gas")One Yjie YfP)).
+Definition Yfy k(p:prog 64):= match p with DecCall x _ _ _ _ =>bool_decide(x=strlit k)|_=>false end.
+Definition Ya3x k(p:prog 64):= match p with Dec x _ _ _=>bool_decide(x=strlit k)|_=>false end.
+
+
+
+
+
+
+Lemma Yai {F} (s:state 64 F)name(args:list(panSem.v 64))ps body proto b ls rt :
+code s=Yi -> FLOOKUP Yi name=Some(ps,(body,proto)) ->
+lookup_code(code s)name args=Some(b,(ls,rt)) -> b=body.
+Proof. intros C Fn L;unfold lookup_code in L;rewrite C,Fn in L;destruct(_ && _)%bool in L;congruence. Qed.
+
+
+
+Definition Ysz {F} root(start validation admission debit:state 64 F)checked gas :=
+eval admission Yd28=Some(ValWord checked) /\
+exists tx,Ya validation(strlit "tx")tx /\ Ya admission(strlit "tx")tx /\
+Ya debit(strlit "tx")tx /\ Yj admission tx 144=panSem.Word checked /\
+Yj debit tx 144=panSem.Word gas /\
+(cell_calls root start(tx+n2w 144)%w YiU9 -> checked=gas).
+
+ 
+
+
+
+Lemma YkQB {F} root(start launch t:state 64 F)gas i tail ret :
+code launch=Yi -> reached root start(Ycbp tail)launch ->
+Ya launch(strlit "gas")gas -> Ya launch(strlit "intrinsic_gas")i ->
+eval launch(RField 0(loc "intrinsic"))=Some(ValWord i) ->
+evaluate(Ycbp tail,launch)=(Some(panSem.Return ret),t) ->
+exists u last,reached root start tail u /\ Ya u(strlit "gas")gas /\ Ya u(strlit "mgas") (YbNW gas i i) /\
+Ya u(strlit "reservoir") (Ycf9 gas i i) /\ evaluate(tail,u)=(Some(panSem.Return ret),last).
+Proof.
+intros C R G I Field Run.
+destruct(YES _ _ _ _ _ _ _ _ _ R Run)as(exec & l1 & E & _ & D1 & B1).
+cbn[sub loc eval extra.OPT_MMAP]in E;rewrite G,I in E;injection E as <-.
+destruct(YES _ _ _ _ _ _ _ _ _ D1 B1)as(budget & l2 & V & _ & D2 & B2).
+cbn[sub loc eval extra.OPT_MMAP set_var set_locals locals]in V;rewrite FLOOKUP_UPDATE in V.
+destruct(decide(strlit "execution_gas"=strlit "intrinsic"))as[Bad|]in V;[discriminate Bad|]. cbn[eval loc]in Field;rewrite Field in V;injection V as <-.
+destruct(YAU _ _ _ _ _ _ _ _ _ _ D2 B2)as(vs & pc & ls & sh & val & z & l3 & A & L & _ & Min & D3 & B3).
+cbn[loc eval extra.OPT_MMAP set_var set_locals locals]in A;rewrite !FLOOKUP_UPDATE in A;injection A as <-.
+cbn[set_var set_locals code]in L;rewrite C in L.
+lazymatch type of Min with evaluate(_,set_locals _ ?st)=_ =>pose proof(YbZ9 true _ _ _ _ _ st _ _ L Min)as -> end.
+destruct(YES _ _ _ _ _ _ _ _ _ D3 B3)as(bank & last & BV & _ & DT & BT).
+cbn[sub loc eval extra.OPT_MMAP set_var set_locals locals]in BV;rewrite !FLOOKUP_UPDATE in BV;injection BV as <-.
+lazymatch type of DT with reached _ _ _ ?u=>exists u,last end.
+split;[exact DT|];split;[|split;[|split;[|exact BT]]];unfold Ya;cbn[set_var set_locals locals];rewrite !FLOOKUP_UPDATE;first[exact G|reflexivity].
+Qed.
+Lemma returning_launch {F} root(start launch t:state 64 F)gas i tail ret :
+code launch=Yi -> reached root start(Ycbp tail)launch ->
+Ya launch(strlit "gas")gas -> Ya launch(strlit "intrinsic_gas")i ->
+eval launch(RField 0(loc "intrinsic"))=Some(ValWord i) ->
+evaluate(Ycbp tail,launch)=(Some(panSem.Return ret),t) ->
+exists u last,reached root start tail u /\ Ya u(strlit "mgas") (YbNW gas i i) /\
+Ya u(strlit "reservoir") (Ycf9 gas i i) /\ evaluate(tail,u)=(Some(panSem.Return ret),last).
+Proof.
+intros C R G I V E;destruct(YkQB _ _ _ _ _ _ _ _ C R G I V E)
+as(u & last & Site & _ & Reg & Bank & Run);exists u,last;auto.
+Qed.
+End Qam.
+
+Module Qaa.
+Import Base.
+Import panSem.
+Import QJ.
+Lemma Yn {F} root(start:state 64 F)p s q t :
+reached root start p s -> reached p s q t -> reached root start q t.
+Proof. intros Head Tail;induction Tail;[exact Head|eapply reached_child;eassumption]. Qed.
+End Qaa.
+
+Module QhF.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qbc QA2 QT Qat QU QZ Qav Qap QaC QN QQ Qdr Qak QaF QaJ Qbd.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+
+Definition YbJs key k:exp 64 :=
+if k=?0 then Var Local key else Op Add[Var Local key;Const(n2w k)].
+Lemma YaWO {F} (s:state 64 F)key k p:
+Ya s key p -> eval s(YbJs key k)=Some(ValWord(p+n2w k)%w).
+Proof.
+intros P;unfold YbJs;destruct(N.eqb_spec k 0)as[->|_].
+- rewrite(proj1 WORD_ADD_0);exact P.
+- cbn[eval extra.OPT_MMAP];rewrite P;change(Some(ValWord(p+(n2w k+n2w 0))%w)=Some(ValWord(p+n2w k)%w));rewrite(proj1 WORD_ADD_0);reflexivity.
+Qed.
+Definition YML {F} (s t:state 64 F)base size:=
+globals t=globals s /\ YdA s t base size.
+Lemma Ychd {F} (s t:state 64 F)key off p dst value tail ret base size:
+dst=YbJs key off -> Ya s key p -> w2n p+off<dimword 64 ->
+base<=w2n p+off<base+size ->
+(forall u:state 64 F,Ya u key p -> evaluate(tail,u)=(Some(panSem.Return ret),t) ->
+YML u t base size) ->
+evaluate(Seq(StoreByte dst value)tail,s)=(Some(panSem.Return ret),t) ->
+YML s t base size.
+Proof.
+intros -> P Fit In IH E.
+destruct(Ydl _ _ _ _ _(fun a b v R=>YY6(StoreByte(YbJs key off)value)eq_refl a b _ R)E)as(u & Write & End).
+assert(R:base<=w2n(p+n2w off)%w<base+size)by(rewrite Yq by lia;exact In).
+destruct(YDQ _ _ s u _ _ _(YaWO _ _ _ _ P)R Write)as(L & G & Outside).
+assert(Pu:Ya u key p)by(unfold Ya;rewrite L;exact P).
+destruct(IH u Pu End)as(Gt & Ot);split;[congruence|intros a A;rewrite Ot by exact A;exact(Outside a A)].
+Qed.
+Lemma YbxY {F} (s t:state 64 F)e ret base size:
+evaluate(panLang.Return e,s)=(Some(panSem.Return ret),t) -> YML s t base size.
+Proof.
+rewrite evaluate_eqn;cbn[evaluate_body];destruct(eval s e);try discriminate;destruct(_<=?_);try discriminate.
+intros[= <- <-];split;[reflexivity|intros a A;reflexivity].
+Qed.
+Lemma st_be32_writes {F} (s t:state 64 F)p ret base size:
+Ya s(strlit "p")p -> w2n p+4<=dimword 64 ->
+base<=w2n p -> w2n p+4<=base+size ->
+evaluate(Yh guestFn_st_be32,s)=(Some(panSem.Return ret),t) -> YML s t base size.
+Proof.
+intros P Fit Lo Hi;unfold Yh;cbn[guestFn_st_be32 body].
+eapply(Ychd _ _ _ 0 _ _ _ _ _ _ _ eq_refl P);[lia|lia|intros u P1].
+eapply(Ychd _ _ _ 1 _ _ _ _ _ _ _ eq_refl P1);[lia|lia|intros v P2].
+eapply(Ychd _ _ _ 2 _ _ _ _ _ _ _ eq_refl P2);[lia|lia|intros w P3].
+eapply(Ychd _ _ _ 3 _ _ _ _ _ _ _ eq_refl P3);[lia|lia|intros z P4].
+apply YbxY.
+Qed.
+
+Import Qac QmM Qgk QcE.
+Lemma YeeA {F}:@Yag5 F(Yh guestFn_bswap64).
+Proof.
+assert(Env:@Ybu6 F _(fun s=>s) (fun _=>false))by(intros f Bad;discriminate Bad).
+exact(@YBX F _(fun s=>s) (fun _=>false)Env(Yh guestFn_bswap64)eq_refl).
+Qed.
+Lemma YdkJ {F} (s t:state 64 F)ret:
+evaluate(Yh guestFn_bswap64,s)=(Some(panSem.Return ret),t) -> exists w,ret=ValWord w.
+Proof.
+intro Run;do 2(lazymatch type of Run with evaluate(?p,_) = _ =>
+let E:=fresh in pose proof Run as E;cbv[Yh guestFn_bswap64 body]in E;
+lazymatch type of E with evaluate(Seq ?a _,_)=_ =>
+destruct(Ydl _ _ _ _ _(fun st en v H=>Yih a eq_refl st en _ H)E)as(? & _ & Run');clear E Run;rename Run' into Run end end).
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;destruct(eval _ _)as[v|]eqn:V;try discriminate Run.
+destruct(_<=?_);try discriminate Run;injection Run as <- _;exact(Yxb _ _ _ _ V).
+Qed.
+
+Lemma YaTG {F} f body(s t:state 64 F)dst value tail ret p base size:
+FLOOKUP Yi f=Some([(strlit "p",One);(strlit "v",One)],(body,One)) ->
+code s=Yi -> eval s dst=Some(ValWord p) ->
+(forall(u z:state 64 F)rv,code u=Yi -> Ya u(strlit "p")p ->
+evaluate(body,u)=(Some(panSem.Return rv),z) -> YML u z base size) ->
+evaluate(Seq(Call(Some(None,None))f[dst;value])tail,s)=(Some(panSem.Return ret),t) ->
+exists u,locals u=locals s /\ code u=Yi /\ YML s u base size /\
+evaluate(tail,u)=(Some(panSem.Return ret),t).
+Proof.
+intros Fn Code D Price E.
+destruct(Yp5 _ _ _ _ _ _ E)as(vs & pc & ls & sh & rv & z & Args & L & Call & Run).
+cbn[extra.OPT_MMAP]in Args;rewrite D in Args;destruct(eval s value);try discriminate Args;injection Args as <-.
+unfold lookup_code in L;rewrite Code,Fn in L;destruct(_ && _)%bool in L;[injection L as <- <- <-|discriminate L].
+lazymatch type of Call with evaluate(_,?entry)=_=>pose proof(Price entry z rv Code eq_refl Call)as Effect end.
+exists(set_locals(locals s)z);split;[reflexivity|split;[|split;[exact Effect|exact Run]]].
+change(code z=Yi);rewrite(evaluate_code_invariant _ _ _ _ Call);exact Code.
+Qed.
+Lemma Yais {F} (s u t:state 64 F)base size:
+YML s u base size -> YML u t base size -> YML s t base size.
+Proof. intros(G & U) (G' & T);split;[congruence|intros a R;rewrite T by exact R;exact(U a R)]. Qed.
+Lemma YbQ4:FLOOKUP Yi(strlit "st_be32")=Some([(strlit "p",One);(strlit "v",One)],(Yh guestFn_st_be32,One)).
+Proof. vm_compute;reflexivity. Qed.
+Definition YcHi:prog 64:=DecCall(strlit "w")One(strlit "bswap64") [Var Local(strlit "v")]
+(Seq(Store(Var Local(strlit "p")) (Var Local(strlit "w"))) (panLang.Return(Const(n2w 0)))).
+Lemma YhzZ {F} (s t:state 64 F)p ret base size:
+code s=Yi -> Ya s(strlit "p")p -> base<=w2n p -> w2n p+8<=base+size ->
+evaluate(YcHi,s)=(Some(panSem.Return ret),t) -> YML s t base size.
+Proof.
+intros Code P Lo Hi E.
+destruct(Ya8 _ _ _ _ _ _ _ _ E)as(vs & b & ls & sh & rv & z & u & _ & L & Call & Run & ->).
+assert(Fn:FLOOKUP Yi(strlit "bswap64")=Some([(strlit "x",One)],(Yh guestFn_bswap64,One)))by(vm_compute;reflexivity).
+unfold lookup_code in L;rewrite Code,Fn in L;destruct(_ && _)%bool in L;[injection L as <- _ <-|discriminate L].
+destruct(YdkJ _ _ _ Call)as(w & ->).
+pose proof(YeeA(set_locals ls(dec_clock s))_ _ Code Call)as Frame.
+destruct(YcM _ _ _ _ _ _ Run)as(v & Write & End).
+lazymatch type of Write with evaluate(_,?st)=_=>set(st0:=st)in * end.
+assert(Base:Ya st0(strlit "p")p)by(unfold st0,Ya;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;exact P).
+assert(Val:Ya st0(strlit "w")w)by apply YaS.
+destruct(YbE st0 v(Var Local(strlit "p")) (Var Local(strlit "w"))p w Base Val Write)as(_ & _ & Other).
+destruct(Ybi _ _ _ _ Write)as(_ & G).
+destruct(YbxY _ _ _ _ base size End)as(Gu & Ou).
+assert(Gz:globals z=globals s)by exact(f_equal(@globals 64 F)Frame).
+assert(Mz:memory z=memory s)by exact(f_equal(@memory 64 F)Frame).
+split;[change(globals u=globals s);change(globals v=globals z)in G;congruence|].
+intros a A;change(memory u a=memory s a);rewrite Ou by exact A;rewrite Other by(intro Eq;subst a;lia).
+change(memory z a=memory s a);rewrite Mz;reflexivity.
+Qed.
+
+Lemma YgVu {F} key sh f es a b v(s t:state 64 F):
+evaluate(DecCall key sh f es(Seq(Store a b) (panLang.Return v)),s)<>(None,t).
+Proof.
+rewrite evaluate_eqn;cbn[evaluate_body];destruct(extra.OPT_MMAP _ _);try discriminate;
+destruct(lookup_code _ _ _)as[[pc[ls rt]]|];try discriminate;destruct(clock s=?0);try discriminate.
+rewrite fix_clock_evaluate;destruct(evaluate(pc,_))as[[r|]z];[destruct r|];try discriminate.
+destruct(_ && _)%bool;try discriminate;rewrite(evaluate_eqn(Seq _ _));cbn[evaluate_body];rewrite fix_clock_evaluate.
+destruct(evaluate(Store a b,_))as[[r|]z'];try discriminate.
+rewrite(evaluate_eqn(panLang.Return _));cbn[evaluate_body];destruct(eval _ _);try discriminate;destruct(_<=?_);discriminate.
+Qed.
+Lemma st_be64_writes {F} (s t:state 64 F)p ret base size:
+code s=Yi -> Ya s(strlit "p")p -> w2n p+8<=dimword 64 ->
+base<=w2n p -> w2n p+8<=base+size ->
+evaluate(Yh guestFn_st_be64,s)=(Some(panSem.Return ret),t) -> YML s t base size.
+Proof.
+intros Code P Fit Lo Hi Run.
+cbv[Yh guestFn_st_be64 body]in Run;fold YcHi in Run.
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;rewrite fix_clock_evaluate,(evaluate_eqn(If _ _ _))in Run;cbn[evaluate_body]in Run.
+lazymatch type of Run with context[eval s ?g]=>destruct(eval s g)as[[[v]| | ]|]in Run end;try discriminate Run.
+destruct(negb _)in Run.
+- destruct(evaluate(YcHi,s))as[[r|]z]eqn:Aligned in Run.
++ injection Run as -> ->;exact(YhzZ _ _ _ _ _ _ Code P Lo Hi Aligned).
++ exfalso;exact(YgVu _ _ _ _ _ _ _ _ _ Aligned).
+- rewrite(evaluate_eqn panLang.Skip)in Run;cbn[evaluate_body]in Run.
+destruct(YaTG _ _ s t(Var Local(strlit "p"))_ _ _ p base size YbQ4 Code P
+(fun u z rv _ Pu B=>st_be32_writes u z p rv base size Pu ltac:(lia)Lo ltac:(lia)B)Run)
+as(u & Lu & Cu & W & Tail).
+assert(Pu:Ya u(strlit "p")p)by(unfold Ya;rewrite Lu;exact P).
+pose proof(YaWO u(strlit "p")4 p Pu)as A.
+assert(Off:w2n(p+n2w 4)%w=w2n p+4)by(apply Yq;lia).
+destruct(YaTG _ _ _ _ _ _ _ _(p+n2w 4)%w base size YbQ4 Cu A
+(fun v z rv _ Pv B=>st_be32_writes v z _ rv base size Pv ltac:(lia)ltac:(lia)ltac:(lia)B)Tail)
+as(v' & _ & _ & V & End).
+exact(Yais _ _ _ _ _ W(Yais _ _ _ _ _ V(YbxY _ _ _ _ _ _ End))).
+Qed.
+End QhF.
+
+Module Qrq.
+Import Base Classical.
+Import finite_map.
+Import panLang.
+Import panSem.
+Import QN QuL Qb6 Qay QaH QQ.
+Import SourceSemantics.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+Definition Yw5 {F} (s cont:state 64 F)key f es :=
+exists vs b ls sh val z,extra.OPT_MMAP(eval s)es=Some vs /\
+lookup_code(code s)f vs=Some(b,(ls,sh)) /\ evaluate(b,set_locals ls(dec_clock s))=(Some(panSem.Return val),z) /\
+cont=set_var key val(set_locals(locals s)z).
+
+
+Lemma YP6 {F} (s cont:state 64 F)key f es:
+mapped s -> Yw5 s cont key f es -> mapped cont.
+Proof.
+intros M(vs & b & ls & sh & val & z & Args & Lookup & Call & ->).
+exact(YP _(set_locals ls(dec_clock s))_ _ Call M).
+Qed.
+End Qrq.
+
+Module QhY.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qa0 QZn Qb3 Qdn QQ QfX Qay QaH QT QU Qrp Qu6 QaC QN QXz QaJ Qdx.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+Import Qex QGK QtJ Qa5 QaX Qdz.
+Import QaGq QDq QgP Qbd.
+Import QvE QsR QayG Qc9 Qds Qad QaI Qat QaF QaP Qac.
+Import QX4 QnO Qae Qak Qgn QmG QY.
+Import QaJy QaWz QmM QaoU Qb6 QmE QhQ QdG.
+Import QKv Qd0 Qid QuL QsO QkN Qfi Qme.
+Import QbmF Qdl Qea QnG QfZ.
+Import QaY QcE Qap.
+Import Qnr Qbc Qgk QZ QcZ Qa7.
+Lemma YI8 {F} (s t:state 64 F)ev ret:
+FLOOKUP(globals s)(strlit "ev")=Some(ValWord ev) ->
+evaluate(Yh guestFn_charge_gas,s)=(Some(panSem.Return ret),t) ->
+globals t=globals s /\ forall a,a<>(ev+n2w 64)%w -> a<>(ev+n2w 184)%w -> memory t a=memory s a.
+Proof.
+intros Ev E;destruct(returned_decl _ _ _ _ _ _ _ E)as(gl & fin & _ & Run & ->).
+lazymatch type of Run with evaluate(_,?st)=_=>set(entry:=st)in * end.
+destruct(YK6 _ _ _ _ _ _ _ Run)as(_ & Stores).
+destruct(YcM _ _ _ _ _ _ Stores)as(x & Put & Tail).
+destruct(Yuk _ _ _ _ Put)as(val & Diff);destruct(Yxb _ _ _ _ Diff)as(v & ->).
+destruct(YbE _ _ _ _ _ _(Ydy entry _ ev 64 Ev)Diff Put)as(_ & _ & Other1).
+pose proof(proj2(Ybi _ _ _ _ Put))as G1.
+destruct(YcM _ _ _ _ _ _ Tail)as(y & Put2 & End).
+destruct(Yuk _ _ _ _ Put2)as(val & Sum);destruct(Yxb _ _ _ _ Sum)as(v2 & ->).
+assert(Ex:FLOOKUP(globals x)(strlit "ev")=Some(ValWord ev))by(rewrite G1;exact Ev).
+destruct(YbE _ _ _ _ _ _(Ydy x _ ev 184 Ex)Sum Put2)as(_ & _ & Other2).
+pose proof(proj2(Ybi _ _ _ _ Put2))as G2.
+rewrite evaluate_eqn in End;cbn[evaluate_body eval]in End;destruct(_<=?_)in End;try discriminate End;injection End as _ <-.
+split;[change(globals y=globals entry);congruence|intros a D1 D2;change(memory y a=memory entry a);rewrite Other2,Other1 by assumption;reflexivity].
+Qed.
+
+
+
+
+
+Lemma YbaZ {F} (s t:state 64 F)v:
+evaluate(Yh guestFn_access_gas_cost,s)=(Some(panSem.Return v),t) ->
+v=ValWord(n2w 100) \/ v=ValWord(n2w 3000).
+Proof.
+intro E;destruct(Ya8 _ _ _ _ _ _ _ _ E)as(vs & b & ls & sh & rv & z & fin & _ & _ & _ & Run & _).
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;rewrite fix_clock_evaluate,(evaluate_eqn(If _ _ _))in Run;cbn[evaluate_body]in Run.
+lazymatch type of Run with context[eval ?st ?g]=>destruct(eval st g)as[[[w]| | ]|]in Run end;try discriminate Run;destruct(negb _)in Run.
+- rewrite(evaluate_eqn(panLang.Return _))in Run;cbn[evaluate_body eval]in Run;destruct(_<=?_)in Run;try discriminate Run;injection Run as <- _;auto.
+- rewrite(evaluate_eqn panLang.Skip)in Run;cbn[evaluate_body]in Run;rewrite evaluate_eqn in Run;cbn[evaluate_body eval]in Run;destruct(_<=?_)in Run;try discriminate Run;injection Run as <- _;auto.
+Qed.
+
+
+
+
+
+Lemma Ya6H {F} f params d sh:
+FLOOKUP Yi f=Some(params,(Yh d,sh)) ->
+@Yag5 F(Yh d) -> @Yctv F _(fun s=>s)f.
+Proof.
+intros Fn Pure vs b ls rt L;unfold lookup_code in L;rewrite Fn in L;destruct(_ && _)%bool in L;[injection L as <- _ <-|discriminate L];exact Pure.
+Qed.
+End QhY.
+
+Module Qbtb.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qa0 QZn Qb3 Qdn QQ QfX Qay QaH QT QU Qrp Qu6 QaC QN QXz QaJ Qdx.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+Import Qex QGK QtJ Qa5 QaX Qdz.
+Import QaGq QDq QgP Qbd.
+Import QvE QsR QayG Qc9 Qds Qad QaI Qat QaF QaP Qac.
+Import QX4 QnO Qae Qak Qgn QmG QY.
+Import QaJy QaWz QmM QaoU Qb6 QmE QhQ QdG.
+Import QKv Qd0 Qid QuL QsO QkN Qfi Qme.
+Import QbmF Qdl Qea QnG QfZ.
+Import QaY QcE Qap.
+Import Qnr Qbc Qgk QZ QcZ Qa7.
+Import QhY QaZz.
+Definition YiZ2:=DecCall(strlit "eq")One(strlit "memeq")
+[YpW;Var Local(strlit "key");Var Local(strlit "klen")] (panLang.Return(Var Local(strlit "eq"))).
+Definition Ydyp:=Dec(strlit "klen")One(YeB 0) (Dec(strlit "stride")One(YeB 8)
+(Dec(strlit "keys")One(YeB 32)YiZ2)).
+Definition Ydys:=Seq(If no_leaf(panLang.Return(Const(n2w 0)))panLang.Skip)Ydyp.
+Lemma YiZ8:Yh guestFn_htab_has=DecCall(strlit "leaf")One(strlit "htab_find_leaf")
+[Var Local(strlit "t");Var Local(strlit "key")]Ydys.
+Proof. reflexivity. Qed.
+Lemma YiZ3 {F} (s t:state 64 F)tab size ret k price:
+mapped s -> Ya s(strlit "t")tab -> Yaj s tab 0(n2w size) -> size+32<dimword 64 ->
+YXh size=Some price ->
+evaluate(Ydyp,s)=(Some(panSem.Return ret),t) ->
+source_work YI Ydyp s=Some k -> k<=25+price.
+Proof.
+intros M T(D & Len)Fit P E W.
+destruct(YaKm _ _ _ _ _ _ _ _ E W)as(v & a & j & Read & Run & J & ->).
+rewrite(Ydn _ _ _ _ T D Len)in Read;injection Read as <-.
+destruct(YaKm _ _ _ _ _ _ _ _ Run J)as(stride & b & h & _ & Body & H & ->).
+destruct(YaKm _ _ _ _ _ _ _ _ Body H)as(keys & c & g & _ & End & G & ->).
+lazymatch type of End with evaluate(_,?st)=_=>set(pre:=st)in * end.
+assert(Size:eval pre(Var Local(strlit "klen"))=Some(ValWord(n2w size)))by(unfold pre;cbn[eval set_var set_locals locals];rewrite !FLOOKUP_UPDATE;reflexivity).
+destruct(Yczn _ _ _ _ _ _ _ _ _ End G)as(vs & fn & ls & sh & rv & z & fin & n & m & Args & L & Call & Cost & Last & LastCost & ->).
+cbn[extra.OPT_MMAP]in Args;rewrite Size in Args;destruct(eval pre YpW),(eval pre(Var Local(strlit "key")));try discriminate Args;injection Args as <-.
+assert(Fn:FLOOKUP Yi(strlit "memeq")=Some([(strlit "a",One);(strlit "b",One);(strlit "n",One)],(Yh guestFn_memeq,One)))by(vm_compute;reflexivity).
+unfold lookup_code in L;change(code pre)with(code s)in L;rewrite(proj1 M),Fn in L;destruct(_ && _)%bool in L;[injection L as <- <- <-|discriminate L].
+lazymatch type of Call with evaluate(_,?st)=_=>pose proof(Yci4 st size price n P eq_refl Fit Cost)end.
+rewrite Ybn in LastCost;injection LastCost as <-;change(5+(5+(5+(8+(n+2))))<=25+price);lia.
+Qed.
+Lemma YiZ9 {F} (s t:state 64 F)tab size ret k price:
+mapped s -> Ya s(strlit "t")tab -> Yaj s tab 0(n2w size) -> size+32<dimword 64 ->
+YXh size=Some price -> evaluate(Ydys,s)=(Some(panSem.Return ret),t) ->
+source_work YI Ydys s=Some k -> k<=31+price.
+Proof.
+intros M T L Fit P E W;unfold Ydys in E,W;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate,(evaluate_eqn(If _ _ _))in E;cbn[evaluate_body]in E.
+rewrite Ybn in W;cbn[work_layer]in W;rewrite(evaluate_eqn(If _ _ _))in W;cbn[evaluate_body]in W.
+destruct(eval s no_leaf)as[[[w]| | ]|]in E,W;try discriminate E;destruct(negb _)in E,W.
+- rewrite(evaluate_eqn(panLang.Return _))in W;cbn[evaluate_body eval]in W;destruct(_<=?_)in W;injection W as <-;change(7<=31+price);lia.
+- rewrite(evaluate_eqn panLang.Skip)in E,W;cbn[evaluate_body]in E,W;rewrite <-Ybn in W.
+destruct(YaQ YI Ydyp s)as(j & J);rewrite J in W;injection W as <-.
+pose proof(YiZ3 s t tab size ret j price M T L Fit P E J);change(1+(5+j)<=31+price);lia.
+Qed.
+Definition YbJ5 size root:=option_map(fun p=>3+YMl root(size*8)+(31+p)) (YXh size).
+End Qbtb.
+
+Module Qzz.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qa0 QZn Qb3 Qdn QQ QfX Qay QaH QT QU Qrp Qu6 QaC QN QXz QaJ Qdx.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+Import Qex QGK QtJ Qa5 QaX Qdz.
+Import QaGq QDq QgP Qbd.
+Import QvE QsR QayG Qc9 Qds Qad QaI Qat QaF QaP Qac.
+Import QX4 QnO Qae Qak Qgn QmG QY.
+Import QaJy QaWz QmM QaoU Qb6 QmE QhQ QdG.
+Import QKv Qd0 Qid QuL QsO QkN Qfi Qme.
+Import QbmF Qdl Qea QnG QfZ.
+Import QaY QcE Qap.
+Import Qnr Qbc Qgk Qa7.
+Import QhY QaZz.
+Import Qbtb QZ QcZ.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Import GasLimit.
+ 
+Inductive access_debits(rate:N):N -> N -> N -> N -> Prop :=
+| access_end available:access_debits rate available available 0 0
+| access_paid available before after remaining work rest cold cost:
+before<=available -> (cost=100 \/ cost=3000) -> after+cost=before ->
+work<=rate*cost -> access_debits rate after remaining rest cold ->
+access_debits rate available remaining(work+rest) ((if cost=?3000 then 1 else 0)+cold)
+| access_burn available remaining:remaining<=available -> access_debits rate available remaining 0 0
+| access_split a b x y m n p q:
+access_debits rate a x m p -> access_debits rate b y n q ->
+access_debits rate(a+b) (x+y) (m+n) (p+q).
+End Qzz.
+
+Module QeN.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import asm.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import Qa0 QZn Qb3 Qdn QQ QfX Qay QaH QT QU Qrp Qu6 QaC QN QXz QaJ Qdx.
+Open Scope N_scope.
+Local Opaque evaluate Yi.
+Import Qex QGK QtJ Qa5 QaX Qdz.
+Import QaGq QDq QgP Qbd.
+Import QvE QsR QayG Qc9 Qds Qad QaI Qat QaF QaP Qac.
+Import QX4 QnO Qae Qak Qgn QmG QY.
+Import QaJy QaWz QmM QaoU Qb6 QmE QhQ QdG.
+Import QKv Qd0 Qid QuL QsO QkN Qfi Qme.
+Import QbmF Qdl Qea QnG QfZ.
+Import QaY QcE Qap.
+Import Qnr Qbc Qgk Qa7.
+Import QhY QaZz.
+Import Qbtb QZ QcZ.
+Import Qzz Qiz.
+Import Parameters SourceSemantics.
+Lemma YDF {F} (s t:state 64 F)ev sp ret:
+FLOOKUP(globals s)(strlit "ev")=Some(ValWord ev) ->
+eval s(Ya7(strlit "ev")16)=Some(ValWord sp) ->
+evaluate(Yh guestFn_stack_pop,s)=(Some(panSem.Return ret),t) ->
+globals t=globals s /\ Yj t ev 16=panSem.Word(sp-n2w 1)%w /\
+forall x,x<>(ev+n2w 16)%w -> memory t x=memory s x.
+Proof.
+intros Ev Stack E.
+destruct(returned_decl _ _ _ _ _ _ _ E)as(v & fin & Read & Body & ->).
+change(eval s(Ya7(strlit "ev")16)=Some v)in Read;rewrite Stack in Read;injection Read as <-.
+set(entry:=set_var(strlit "sp")(ValWord sp)s)in *.
+destruct(YK6 _ _ _ _ _ _ _ Body)as(_ & Run).
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run;rewrite fix_clock_evaluate in Run.
+assert(Sp:Ya entry(strlit "sp")sp)by apply YaS.
+assert(Sub:eval entry(Op Sub[Var Local(strlit "sp");Const(n2w 1)])=Some(ValWord(sp-n2w 1)%w))
+by(cbn[eval extra.OPT_MMAP];rewrite Sp;reflexivity).
+rewrite(evaluate_eqn(Assign _ _ _))in Run;cbn[evaluate_body]in Run;rewrite Sub in Run.
+destruct(is_valid_value _ _ _ _)in Run;[|discriminate Run].
+destruct(YcM _ _ _ _ _ _ Run)as(u & Write & End).
+pose proof(Ybi _ _ _ _ Write)as(_ & Gl).
+lazymatch type of Write with evaluate(_,?st)=_=>set(mid:=st)in * end.
+assert(Nsp:eval mid(Var Local(strlit "sp"))=Some(ValWord(sp-n2w 1)%w))by apply YaS.
+destruct(YbE _ _ _ _ _ _(Ydy mid _ ev 16 Ev)Nsp Write)as(_ & Slot & Other).
+rewrite evaluate_eqn in End;cbn[evaluate_body]in End.
+destruct(eval u _)as[r|];try discriminate End;destruct(_<=?_);try discriminate End;injection End as <- <-.
+split;[exact Gl|split;[exact Slot|exact Other]].
+Qed.
+
+Import Qrq.
+End QeN.
+
+Module QJg.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem.
+Import Ast.
+Import Qrq Qzz Qex QQ Qb6 QT Qay QaH Qak QY QaI.
+Open Scope N_scope.
+Local Opaque evaluate.
+Definition balance_tail:=site[nested;nested;nested;right_seq;right_seq] (Yh guestFn_op_balance).
+End QJg.
+
+Module QbVW.
+Import Base.
+Import words.
+Import lemmas.
+Import finite_map.
+Import list.
 Import option.
-Import extra.
-Import QaE Qg1.
-Definition YajG(p:prog 64) :N:=
-match p with Tick|While _ _|Call _ _ _|DecCall _ _ _ _ _=>1|_=>0 end.
-Section Covers.
-Context {F:Type}.
-Variable charge:prog 64 ->N.
-Hypothesis pays_clock:forall p,YajG p<=charge p.
-Definition covers(f: @subrun F)p:=
-forall s k,f p s=Some k ->clock s<=k+clock(snd(evaluate(p,s))).
+Import mlstring.
+Import asm.
+
+Import panLang.
+Import panSem.
+Import QhQ.
+Open Scope N_scope.
+
+Import QU.
+
+Import Qdz.
+Import Ast.
+Import string.
+
+Import panProps.
+Import QT QN QtJ QoM.
+
+Import Qa0.
+Import Qwm.
+
+
+Import QkY Qmq Qdt.
+Local Opaque Yi guestAst.
 
 
 
+Import Qbar QQ Qaqf QaY.
+Import QaZw QG.
+Import SourceSemantics.
+Import HostMemory.
+Import QTQ.
+Import ffi.
+Import semanticsProps.
+Local Opaque Yi guestAst YoD Y6M.
 
+Import QfX.
+Import Qay Qa5 Qxv.
 
+Import Qbbx Qaj.
 
-End Covers.
+Import Q2H Qex.
 
+Import QDq QFl.
+Definition YgBd {F} cursor parent old(s:state 64 F)r t :=
+clock t=clock s /\ (YmW r=true -> exists addr,memaddrs s addr /\
+t=YMR cursor parent(ValWord old) (panSem.Val(memory s addr))s).
+Lemma YkGB {F} cursor parent g l h(s : state 64 F)r t old : Ya s cursor old ->
+evaluate(Seq(Assign Local parent(Var Local cursor)) (If g(Assign Local cursor(panLang.Load One l)) (Assign Local cursor(panLang.Load One h))),s)=(r,t) ->
+YgBd cursor parent old s r t.
+Proof.
+intro W. rewrite evaluate_eqn;cbn[evaluate_body];rewrite fix_clock_evaluate.
+rewrite(evaluate_eqn(Assign _ _ _));cbn[evaluate_body eval];rewrite W.
+destruct(is_valid_value _ _ _ _); [|intro E;injection E as <- <-;split; [reflexivity|discriminate]].
+intro E. exact(Ygki _ _ _ _ _ _ _ E).
+Qed.
+
+Lemma YgbP {F} (s : state 64 F)r t old : Ya s(strlit "n")old ->
+evaluate(YHJ,s)=(r,t) -> YgBd(strlit "n") (strlit "p")old s r t.
+Proof.
+intro W. let literal := eval cbv[YHJ YrD Ybs7 site Yh guestFn_htab_set panLang.body]in YHJ in change YHJ with literal.
+rewrite evaluate_eqn;cbn[evaluate_body].
+match goal with |- context[match eval s ?e with _ => _ end] => destruct(eval s e)as[v|]end;
+[|intros E;injection E as <- <-;split; [reflexivity|discriminate]].
+destruct(bool_decide _); [|intros E;injection E as <- <-;split; [reflexivity|discriminate]].
+match goal with |- context[evaluate(Seq ?first ?second,?st)] =>
+set(inner := st);destruct(evaluate(Seq first second,inner))as[o u]eqn:S end.
+intros E;injection E as <- <-. rewrite evaluate_eqn in S;cbn[evaluate_body]in S;rewrite fix_clock_evaluate in S.
+match type of S with context[evaluate(If ?g panLang.Break panLang.Skip,inner)] =>
+rewrite(evaluate_eqn(If g panLang.Break panLang.Skip))in S;cbn[evaluate_body]in S;
+destruct(eval inner g)as[[[w]|xs|nm xs]|]end;
+try solve[injection S as <- <-;split; [reflexivity|discriminate]].
+destruct(negb _).
+- rewrite evaluate_eqn in S;cbn[evaluate_body]in S;injection S as <- <-;split; [reflexivity|discriminate].
+- rewrite(evaluate_eqn panLang.Skip)in S;cbn[evaluate_body]in S.
+assert(I : Ya inner(strlit "n")old).
+{ unfold Ya,inner;cbn[set_locals locals];rewrite FLOOKUP_UPDATE;exact W. }
+apply(YkGB _ _ _ _ _ _ _ _ old I)in S. destruct S as[C U];split; [exact C|].
+intro repeat;destruct(U repeat)as(addr & D & ->). exists addr;split;[exact D|apply Yczg;discriminate].
+Qed.
+
+Lemma YeBi {F} (s:state 64 F)r t : evaluate(YrD,s)=(r,t) ->
+clock s<=1+clock t \/ exists old addr,Ya s(strlit "n")old /\ memaddrs s addr /\ 0<clock s /\
+evaluate(YrD,YMR(strlit "n") (strlit "p") (ValWord old) (panSem.Val(memory s addr)) (dec_clock s))=(r,t).
+Proof.
+rewrite insert_shape;intro Run.
+destruct(FLOOKUP(locals s) (strlit "n"))as[[[old]|fs|nm fs]|]eqn:W.
+2-4: rewrite YcH8 in Run;[injection Run as <- <-;left;lia|intros w H;unfold ValWord in H;congruence].
+rewrite evaluate_eqn in Run;cbn[evaluate_body]in Run.
+destruct(eval s(YAG(strlit "n")))as[[[v]|fs|nm fs]|]eqn:G;try(injection Run as <- <-;left;lia).
+destruct(negb _)in Run;[|injection Run as <- <-;left;lia].
+destruct(clock s=?0)eqn:C in Run;[apply N.eqb_eq in C;left;lia|apply N.eqb_neq in C].
+rewrite fix_clock_evaluate in Run;destruct(evaluate(YHJ,dec_clock s))as[o u]eqn:B in Run.
+destruct(YgbP(dec_clock s)o u old W B)as(Cl & Next);cbn[clock dec_clock set_clock]in Cl.
+destruct(YmW o)eqn:A.
+- destruct(Next eq_refl)as(addr & Dom & ->);right;exists old,addr;split;[exact W|split;[exact Dom|split;[lia|]]].
+destruct o as[exit|];[destruct exit|];try discriminate A;exact Run.
+- destruct o as[exit|];[destruct exit|];try discriminate A;injection Run as <- <-;left;lia.
+Qed.
+Definition YagT:=1+YAg.
+Definition YcZ8 {F} (s:state 64 F)i :=
+if i=?0 then match FLOOKUP(locals s) (strlit "n")with Some v=>v|None=>ValWord(n2w 0)end
+else panSem.Val(memory s(Ybg7(i-1))).
+Definition Ybf9 {F} (s:state 64 F)i:=if i=?0 then s else
+YMR(strlit "n") (strlit "p") (YcZ8 s(i/YagT)) (YcZ8 s(i mod YagT))s.
+Lemma YjfS {F} (s:state 64 F)i old :
+Ya(Ybf9 s i) (strlit "n")old -> YcZ8 s(i mod YagT)=ValWord old.
+Proof.
+unfold Ybf9;destruct(N.eqb_spec i 0)as[->|NZ].
+- intro W;change(match FLOOKUP(locals s) (strlit "n")with Some v=>v|None=>ValWord(n2w 0)end=ValWord old);rewrite W;reflexivity.
+- unfold YMR,Ya;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;intros[= Eq];exact Eq.
+Qed.
+Definition YdJp p n:=n+p*YagT.
+Lemma YjfT {F} (s:state 64 F)p j : j<YAg ->
+Ybf9 s(YdJp p(1+j))=
+YMR(strlit "n") (strlit "p") (YcZ8 s p) (panSem.Val(memory s(Ybg7 j)))s.
+Proof.
+intro Small;unfold Ybf9,YdJp;assert(NZ:YagT<>0)by discriminate.
+replace(1+j+p*YagT=?0)with false by(symmetry;apply N.eqb_neq;lia).
+rewrite N.div_add,N.Div0.mod_add by exact NZ;rewrite N.div_small,N.mod_small by(unfold YagT;lia).
+rewrite N.add_0_l;unfold YcZ8 at 2;replace(1+j=?0)with false by(symmetry;apply N.eqb_neq;lia).
+replace(1+j-1)with j by lia;reflexivity.
+Qed.
+Definition YeBg:=1+YagT*YagT.
+Theorem YjfR {F}:@Ysi F YrD YeBg.
+Proof.
+intros s r t M Run Good.
+assert(adv:forall i k o u,i<YagT*YagT -> evaluate(YrD,set_clock k(Ybf9 s i))=(o,u) ->
+o<>Some TimeOut -> k<=1+clock u \/ exists j,j<YagT*YagT /\ 0<k /\ evaluate(YrD,set_clock(k-1) (Ybf9 s j))=(o,u)).
+{ intros i k o u _ E _;destruct(YeBi _ _ _ E)as[Stop|(old & addr & Old & Dom & Pos & Next)];[left;exact Stop|].
+pose proof(YjfS s i old Old)as Decode.
+assert(D:ordinaryDomain addr).
+{ change(memaddrs(Ybf9 s i)addr)in Dom;unfold Ybf9 in Dom;destruct(i=?0);change(memaddrs s addr)in Dom;rewrite(proj2 M)in Dom;exact Dom. }
+destruct(Ycsd _ D)as(j & Fit & ->).
+right;exists(YdJp(i mod YagT) (1+j));split.
+- pose proof(N.mod_lt i YagT ltac:(discriminate)).
+assert(1+j<YagT)by(unfold YagT;lia);unfold YdJp;nia.
+- split;[exact Pos|];rewrite YjfT by exact Fit;rewrite Decode.
+unfold Ybf9 in Next;destruct(i=?0);[exact Next|].
+rewrite YgBj in Next;exact Next. }
+eapply(Yb07 YrD(Ybf9 s) (YagT*YagT)adv(clock s)0);
+[unfold YagT,YAg;lia| |exact Good].
+change(evaluate(YrD,set_clock(clock s)s)=(r,t));replace(set_clock(clock s)s)with s by(destruct s;reflexivity);exact Run.
+Qed.
+
+Import Qdn Qb6 Qb3 QaH Qgn.
+Definition YgbJ(_:exp 64) (_:prog 64):=Some(46*YeBg).
+Lemma YjfQ {F}:@loop_obligations YgbJ F(Yh guestFn_htab_set).
+Proof.
+cbn[Yh guestFn_htab_set body loop_obligations];repeat split;intros extra H;injection H as <-.
+change(@Ycm F YI YrD(4+46*YeBg)).
+intros s r t k M E good W.
+destruct(Yb3d YI(YAG(strlit "n"))YHJ 42(proj2 insert_prices)s)as(j & Loop & Bound).
+pose proof(YcBV _ _ _ _ _ Loop)as Work.
+change(source_work YI YrD s=Some j)in Work;rewrite W in Work;injection Work as <-.
+rewrite <- insert_shape in Bound;rewrite(proj1 insert_prices),E in Bound;cbn[snd]in Bound;pose proof(YjfR s r t M E good);lia.
+Qed.
+End QbVW.
+
+Module QHs.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
 Import Ast.
 Import SourceSemantics.
-Import QG Qaj QfG.
-
- 
-Definition YajH input out budget:=
-forall ctxt s0 k res t work,
-decs_stcnames[]guestAst=Some ctxt ->
-evaluate_decls(set_structs ctxt(sourceInitialState input))guestAst=Some s0 ->
-evaluate(entry_call,set_clock k s0)=(res,t) ->YTP res out ->
-source_work YI entry_call(set_clock k s0)=Some work ->work<=budget.
-End Qqo.
-
-Module Qa3i.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
 Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
+Import panLang.
+Import QT QN Qsx QQ Qb3 Qay Qdt QdG Qb6 QAi Qrp Qdx QaH.
 Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Section FlatPricing.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-
- 
-Definition YajI(budget:N) (x:prog a*stackSem.state a c ffi_t) :Prop:=
-forall(t:bool)r s2 n l cs bs t1,
-evaluate x= (r,s2) ->r<>SOME Error ->state_rel(snd x)t1 ->
-call_args(fst x) (ptr_reg t1) (len_reg t1) (ptr2_reg t1) (len2_reg t1) (link_reg t1) ->
-code_installed(pc t1) (append(FST(flatten t(fst x)n l cs bs))) (labSem.code t1) ->
-EVERY(fun k=>IS_SOME(loc_to_pc n k(labSem.code t1))) (cs++bs++ [0]) ->
-exists ck t2,ck<=budget/\ (halt_view r<>None ->clock s2<=labSem.clock t2) /\
-fc_post r s2 t1 t2 ck(append(FST(flatten t(fst x)n l cs bs)))n cs bs.
-
-Ltac ci_norm_in H:=
-rewrite ?append_Append, ?append_List, <- ?app_assoc in H;cbn[app]in H.
-
-Ltac ci_split:=
-repeat match goal with
-|H:code_installed _(append _)_|- _=>progress ci_norm_in H
-|H:code_installed _(_++_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-apply code_installed_append_imp in H;destruct H as[H1 H2]
-|H:code_installed _(_::_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-cbn[code_installed is_Label]in H;rewrite ?not_is_Label_compile_jump in H;cbn beta iota in H;
-lazymatch type of H with _/\ _=>destruct H as[H1 H2]end
-|H:code_installed _[]_|- _=>clear H
-|H: ?A/\ ?B|- _=>
-lazymatch A with
-|context[code_installed] =>destruct H
-|context[asm_fetch_aux] =>destruct H
-|context[loc_to_pc] =>destruct H
-end
-end.
-
-Ltac lab_cbn:=
-cbn[labSem.regs labSem.fp_regs mem mem_domain shared_mem_domain pc labSem.be labSem.ffi
-io_regs cc_regs io_fp_regs cc_fp_regs labSem.code labSem.compile labSem.compile_oracle
-labSem.code_buffer labSem.clock failed ptr_reg len_reg ptr2_reg len2_reg link_reg
-labSem.set_regs labSem.set_fp_regs set_mem set_mem_domain set_shared_mem_domain set_pc
-labSem.set_be labSem.set_ffi set_io_regs set_cc_regs set_io_fp_regs set_cc_fp_regs
-labSem.set_code labSem.set_compile labSem.set_compile_oracle labSem.set_code_buffer
-labSem.set_clock set_failed set_ptr_reg set_len_reg set_ptr2_reg set_len2_reg set_link_reg
-upd_pc upd_reg upd_mem upd_fp_reg labSem.dec_clock inc_pc labSem.assert]in*.
-
-Ltac sr_destruct H:=
-let Hregs:=fresh "Hregs" in let Hfp:=fresh "Hfp" in let Hmem:=fresh "Hmem" in
-let Hmd:=fresh "Hmd" in let Hsmd:=fresh "Hsmd" in let Hbe:=fresh "Hbe" in
-let Hffi:=fresh "Hffi" in let Hclk:=fresh "Hclk" in let Hcode:=fresh "Hcode" in
-let Hdom:=fresh "Hdom" in let Hsok:=fresh "Hsok" in let Hfail:=fresh "Hfail" in
-let Hl1:=fresh "Hl1" in let Hl2:=fresh "Hl2" in let Hl3:=fresh "Hl3" in
-let Hl4:=fresh "Hl4" in let Hlsr:=fresh "Hlsr" in let Hio:=fresh "Hio" in
-let Hcc:=fresh "Hcc" in let Hal:=fresh "Hal" in let Hsal:=fresh "Hsal" in
-let Hcb:=fresh "Hcb" in let Hcomp:=fresh "Hcomp" in let Hco:=fresh "Hco" in
-let Hcos:=fresh "Hcos" in let Hus:=fresh "Hus" in let Hust:=fresh "Hust" in
-let Hua:=fresh "Hua" in let Hgd:=fresh "Hgd" in
-destruct H as(Hregs&Hfp&Hmem&Hmd&Hsmd&Hbe&Hffi&Hclk&Hcode&Hdom&Hsok&
-Hfail&Hl1&Hl2&Hl3&Hl4&Hlsr&Hio&Hcc&Hal&Hsal&Hcb&Hcomp&
-Hco&Hcos&Hus&Hust&Hua&Hgd).
-
-Ltac sr_split:=
-unfold state_rel;lab_cbn;stk_fields;
-repeat(match goal with|- _/\ _=>split end).
-
-Ltac post_split:=
-refine(conj _(conj _(conj _(conj _(conj _(conj _(conj _ _))))))).
-
-Ltac fc_intro:=
-let t:=fresh "t" in let r:=fresh "r" in let s2:=fresh "s2" in let n:=fresh "n" in
-let l:=fresh "l" in let cs:=fresh "cs" in let bs:=fresh "bs" in let t1:=fresh "t1" in
-intros t r s2 n l cs bs t1 He Hr Hs Hca Hci Hev;cbn[fst snd]in*.
-
-Ltac fl_norm H:=cbn[flatten FST SND fst snd]in H;rewrite ?append_Append, ?append_List in H.
-
-Ltac len_tac:=
-timeout 20(repeat(progress(rewrite ?LENGTH_FILTER_app;cbn[List.filter is_Label negb LENGTH app];
-rewrite ?not_is_Label_compile_jump));lia).
-
-Ltac ci_at:=
-cbn[pc upd_pc set_pc labSem.code FST fst];
-match goal with
-| |- code_installed ?P ?L ?C=>
-match goal with H:code_installed ?Q L C|- _=>replace P with Q by(cbn;lia);exact H end
-end.
-
-
-Lemma flat_Skip s:YajI 0(Skip,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He. injection He as<- <-.
-exists 0,t1. split; [lia|]. split; [intros nz;exfalso;apply nz;reflexivity|]. cbn[fc_post halt_view OPTION_MAP]. post_split;
-try reflexivity;try apply isPREFIX_REFL.
-- intros ck1;rewrite N.add_0_r;reflexivity.
-- split; [|exact Hs]. cbn[flatten FST fst]. rewrite append_List. cbn. lia.
-Qed.
-
-Lemma flat_Halt v s:YajI 1(stackLang.Halt v,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-destruct(get_var v s)as[w|]eqn:Ev;injection He as<- <-; [|congruence].
-fl_norm Hci. ci_split.
-cbn[call_args]in Hca. apply bool_decide_spec in Hca. subst v.
-exists 1, (labSem.set_clock(labSem.clock t1+1)t1). split; [lia|]. split; [intros _;pose proof(sr_clock _ _ Hs);change(clock s<=labSem.clock t1+1);lia|]. cbn[fc_post halt_view].
-split.
-- rewrite(lev_halt _(n2w 0) []0); [|cbn;lia|eassumption].
-cbn[labSem.regs labSem.set_clock ptr_reg]. unfold get_var in Ev. rewrite(sr_regs _ _ _ _ Hs Ev).
-destruct w as[w|];cbn[halt_word_view]; [destruct(bool_decide _)|];reflexivity.
-- sr_destruct Hs. lab_cbn. stk_fields. exact Hffi.
-Qed.
-
-Lemma flat_Inst i s:YajI 1(stackLang.Inst i,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-destruct(inst i s)as[s'|]eqn:Ei;injection He as<- <-; [|congruence].
-fl_norm Hci. ci_split.
-pose proof(inst_correct i s s' t1(conj Ei Hs))as Hs'.
-pose proof(sr_failed _ _ Hs')as Hf.
-pose proof(asm_inst_consts i t1)as(Ip&Icd&Ick&Iffi&_&_&_&_&Iptr&Ilen&Iptr2&Ilen2&Ilink).
-exists 1, (inc_pc(asm_inst i t1)). split; [lia|]. split; [intros nz;exfalso;apply nz;reflexivity|]. cbn[fc_post halt_view OPTION_MAP]. post_split.
-- intros ck1. rewrite(lev_inst _ i[]0); [|cbn;lia|eassumption].
-rewrite asm_inst_with_clock. cbn[failed labSem.set_clock]. rewrite Hf.
-rewrite linc_pc_clock. f_equal. cbn[inc_pc set_pc labSem.set_clock labSem.clock]. rewrite Ick.
-f_equal;lia.
-- exact Ilen.
-- exact Iptr.
-- exact Ilen2.
-- exact Iptr2.
-- exact Ilink.
-- cbn[inc_pc set_pc labSem.code]. rewrite Icd. apply isPREFIX_REFL.
-- split.
-+cbn[inc_pc set_pc pc]. rewrite Ip. cbn. lia.
-+sr_destruct Hs'. sr_split;try assumption.
-Qed.
-
-
-
-
-Lemma flat_Continue k s:YajI 0(stackLang.Continue k,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He. injection He as<- <-.
-fl_norm Hci.
-exists 0,t1. split; [lia|]. split; [intros nz;exfalso;apply nz;reflexivity|]. unfold fc_post. cbn[halt_view OPTION_MAP result_view].
-post_split;try reflexivity;try apply isPREFIX_REFL.
-- intros ck1. rewrite N.add_0_r. reflexivity.
-- split; [exact Hs|exact Hci].
-Qed.
-
-Lemma flat_LocValue r0 l1 l2 s:YajI 1(stackLang.LocValue r0 l1 l2,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-destruct(classical_dec _)as[Hlc|];injection He as<- <-; [|congruence].
-fl_norm Hci. ci_split.
-destruct(loc_check_IMP_loc_to_pc s t1 l1 l2(conj Hlc Hs))as[v Hv].
-exists 1, (inc_pc(upd_reg r0(Loc l1 l2)t1)). split; [lia|]. split; [intros nz;exfalso;apply nz;reflexivity|]. unfold fc_post. cbn[halt_view OPTION_MAP].
-post_split;try reflexivity;try apply isPREFIX_REFL.
-- intros ck1. rewrite(lev_locvalue _ r0 l1 l2(n2w 0) []0); [|cbn;lia|eassumption].
-cbn[labSem.code labSem.set_clock]. rewrite Hv,lupd_reg_clock,linc_pc_clock. f_equal. cbn. f_equal. lia.
-- split; [cbn;lia|]. apply(state_rel_with_pc(pc t1+1)),set_var_upd_reg,Hs.
-Qed.
-
-Lemma flat_CodeBufferWrite r1 r2 s:YajI 1(CodeBufferWrite r1 r2,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He. unfold get_var in He.
-destruct(FLOOKUP(regs s)r1)as[[w1|]|]eqn:E1;try(injection He as<- <-;congruence).
-destruct(FLOOKUP(regs s)r2)as[[w2|]|]eqn:E2;try(injection He as<- <-;congruence).
-destruct(buffer_write(code_buffer s)w1(w2w w2))as[cb|]eqn:Eb;injection He as<- <-; [|congruence].
-fl_norm Hci. ci_split.
-pose proof(sr_regs _ _ _ _ Hs E1)as R1. pose proof(sr_regs _ _ _ _ Hs E2)as R2.
-exists 1, (inc_pc(labSem.set_code_buffer cb t1)). split; [lia|]. split; [intros nz;exfalso;apply nz;reflexivity|]. unfold fc_post. cbn[halt_view OPTION_MAP].
-post_split;try reflexivity;try apply isPREFIX_REFL.
-- intros ck1. rewrite(lev_cbw _ r1 r2[]0); [|cbn;lia|eassumption].
-cbn[labSem.regs labSem.set_clock labSem.code_buffer]. rewrite R1,R2.
-replace(labSem.code_buffer t1)with(code_buffer s)by(sr_destruct Hs;exact Hcb).
-rewrite Eb,lset_cb_clock,linc_pc_clock. f_equal. cbn. f_equal. lia.
-- split; [cbn;lia|]. sr_destruct Hs. sr_split;try assumption;reflexivity.
-Qed.
-
-Lemma YajJ s t1 r lines n0 cs bs L1 L2:
-state_rel s t1 ->
-OPTION_MAP(fun w=>result_view w n0 cs bs)r=SOME(Vloc L1 L2) ->halt_view r=NONE ->
-(forall K,K<>0 ->labSem.evaluate(labSem.set_clock K t1) =
-match loc_to_pc L1 L2(labSem.code t1)with
-|NONE=> (targetSem.Error,labSem.set_clock K t1)
-|SOME p=>labSem.evaluate(upd_pc p(labSem.dec_clock(labSem.set_clock K t1)))
-end) ->
-exists ck t2,ck<=1/\ (halt_view r<>None ->clock s<=labSem.clock t2) /\ fc_post r s t1 t2 ck lines n0 cs bs.
-Proof.
-intros Hs Hv Hh Hstep. unfold fc_post. rewrite Hh,Hv.
-destruct(loc_to_pc L1 L2(labSem.code t1))as[p|]eqn:El.
-- exists 1, (upd_pc p t1). split; [lia|]. split; [congruence|]. post_split;try reflexivity;try apply isPREFIX_REFL.
-+intros ck1. rewrite Hstep by lia. rewrite lupd_pc_clock. f_equal. cbn. f_equal. lia.
-+split; [intros n1 Hn1;exact(sr_code_loc _ _ _ Hs Hn1)|].
-intros w Hw. cbn[upd_pc set_pc labSem.code pc]in Hw|- *. rewrite El in Hw. injection Hw as<-.
-split; [reflexivity|apply state_rel_with_pc,Hs].
-- exists 1, (labSem.set_clock(labSem.clock t1+1)t1). split; [lia|]. split; [congruence|]. post_split;try reflexivity;try apply isPREFIX_REFL.
-+split; [intros n1 Hn1;exact(sr_code_loc _ _ _ Hs Hn1)|].
-intros w Hw. cbn[labSem.code labSem.set_clock]in Hw. rewrite El in Hw. discriminate.
-Qed.
-
-Lemma flat_Return n0 s:YajI 1(Return n0,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-destruct(get_var n0 s)as[[w|l1 l2]|]eqn:Ev;injection He as<- <-;try congruence.
-fl_norm Hci. ci_split. unfold get_var in Ev. pose proof(sr_regs _ _ _ _ Hs Ev)as Er.
-apply(YajJ _ _ _ _ _ _ _ l1 l2 Hs); [reflexivity|reflexivity|].
-intros K HK. rewrite(lev_jumpreg _ n0[]0); [|exact HK|eassumption]. cbn[labSem.regs labSem.set_clock].
-rewrite Er. reflexivity.
-Qed.
-
-Lemma flat_Raise n0 s:YajI 1(Raise n0,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-destruct(get_var n0 s)as[[w|l1 l2]|]eqn:Ev;injection He as<- <-;try congruence.
-fl_norm Hci. ci_split. unfold get_var in Ev. pose proof(sr_regs _ _ _ _ Hs Ev)as Er.
-apply(YajJ _ _ _ _ _ _ _ l1 l2 Hs); [reflexivity|reflexivity|].
-intros K HK. rewrite(lev_jumpreg _ n0[]0); [|exact HK|eassumption]. cbn[labSem.regs labSem.set_clock].
-rewrite Er. reflexivity.
-Qed.
-
-Lemma flat_Break k s:YajI 1(stackLang.Break k,s).
-Proof.
-fc_intro. rewrite evaluate_eqn in He. cbn[evaluate_body]in He. injection He as<- <-.
-fl_norm Hci. ci_split.
-apply(YajJ _ _ _ _ _ _ _ n(find_lab k bs)Hs); [reflexivity|reflexivity|].
-intros K HK. rewrite(lev_jump _ n(find_lab k bs) (n2w 0) []0); [|exact HK|eassumption].
-reflexivity.
-Qed.
-
-
-
-
-Definition YajK(x y:prog a) (left right:N) :=
-N.max left right+if is_Skip x then(if is_Skip y then 0 else 1)
-else(if is_Skip y then 1 else 2).
-
-
-
-
-
-
-
-Lemma flat_FFI idx ptr len ptr2 len2 ret s:YajI 2(FFI idx ptr len ptr2 len2 ret,s).
-Proof.
-fc_intro. pose proof(evaluate_clock _ _ _ _ He)as spent. rewrite evaluate_eqn in He. cbn[evaluate_body]in He. unfold get_var in He.
-cbn[call_args]in Hca. repeat(apply Bool.andb_true_iff in Hca as[Hca ?]).
-repeat match goal with H:bool_decide(_=_) =true|- _=>apply bool_decide_spec in H;subst end.
-pose proof Hs as Hs'. sr_destruct Hs'.
-destruct(FLOOKUP(regs s) (len_reg t1))as[[w|]|]eqn:E1;try(injection He as<- <-;congruence).
-destruct(FLOOKUP(regs s) (ptr_reg t1))as[[w2|]|]eqn:E2;try(injection He as<- <-;congruence).
-destruct(FLOOKUP(regs s) (len2_reg t1))as[[w3|]|]eqn:E3;try(injection He as<- <-;congruence).
-destruct(FLOOKUP(regs s) (ptr2_reg t1))as[[w4|]|]eqn:E4;try(injection He as<- <-;congruence).
-destruct(read_bytearray w2(w2n w) (mem_load_byte_aux(memory s) (mdomain s) (be s)))as[bytes|]eqn:B1;
-[|injection He as<- <-;congruence].
-destruct(read_bytearray w4(w2n w3) (mem_load_byte_aux(memory s) (mdomain s) (be s)))as[bytes2|]eqn:B2;
-[|injection He as<- <-;congruence].
-fl_norm Hci. ci_split.
-match goal with Hl:loc_to_pc n l(labSem.code t1) =SOME ?P|- _=>rename Hl into Hll end.
-set(ta:=inc_pc(upd_reg(link_reg t1) (Loc n l)t1)).
-assert(Hst1:forall K,labSem.evaluate(labSem.set_clock(labSem.clock t1+1+K)t1) =
-labSem.evaluate(labSem.set_clock(labSem.clock t1+K)ta)).
-{ intros K. rewrite(lev_locvalue _(link_reg t1)n l(n2w 0) []0); [|cbn;lia|eassumption].
-cbn[labSem.code labSem.set_clock]. rewrite Hll,lupd_reg_clock,linc_pc_clock.
-f_equal. f_equal. lia. }
-assert(Rta:forall k,k<>link_reg t1 ->labSem.regs ta k=labSem.regs t1 k).
-{ intros k Hk. subst ta. cbn[inc_pc set_pc upd_reg labSem.set_regs labSem.regs].
-rewrite APPLY_UPDATE_THM. destruct(decide(link_reg t1=k)); [congruence|reflexivity]. }
-assert(Hlink:labSem.regs ta(link_reg t1) =Loc n l).
-{ subst ta. cbn[inc_pc set_pc upd_reg labSem.set_regs labSem.regs]. rewrite APPLY_UPDATE_THM.
-destruct(decide(link_reg t1=link_reg t1)); [reflexivity|congruence]. }
-assert(Hstep2:forall K,labSem.evaluate(labSem.set_clock(labSem.clock t1+1+K)ta) =
-match call_FFI(ffi s) (ExtCall idx)bytes bytes2 with
-|FFI_final outcome=> (targetSem.Halt(FFI_outcome outcome),labSem.set_clock(labSem.clock t1+1+K)ta)
-|FFI_return new_ffi new_bytes=>
-labSem.evaluate(labSem.mk_state
-(fun a0=>targetSem.get_reg_value(io_regs t1 0(ExtCall idx)a0) (labSem.regs ta a0)Word)
-(fun n=>io_fp_regs t1 0 n)
-(write_bytearray w4 new_bytes(memory s) (mdomain s) (be s))
-(mdomain s) (shared_mem_domain t1) (pc t1+1+1) (be s)new_ffi
-(shift_seq 1(io_regs t1)) (cc_regs t1) (shift_seq 1(io_fp_regs t1)) (cc_fp_regs t1)
-(labSem.code t1) (labSem.compile t1) (labSem.compile_oracle t1) (labSem.code_buffer t1)
-(labSem.clock t1+K) (failed t1) (ptr_reg t1) (len_reg t1) (ptr2_reg t1) (len2_reg t1)
-(link_reg t1))
-end).
-{ intros K. rewrite(lev_callffi _ idx(n2w 0) []0); [|cbn;lia|subst ta;cbn;eassumption].
-cbn[labSem.regs labSem.set_clock len_reg ptr_reg len2_reg ptr2_reg link_reg].
-change(len_reg ta)with(len_reg t1). change(ptr_reg ta)with(ptr_reg t1).
-change(len2_reg ta)with(len2_reg t1). change(ptr2_reg ta)with(ptr2_reg t1).
-change(link_reg ta)with(link_reg t1).
-rewrite(Rta _(not_eq_sym Hl1)), (Rta _(not_eq_sym Hl2)), (Rta _(not_eq_sym Hl3)), (Rta _(not_eq_sym Hl4)),Hlink.
-rewrite(sr_regs _ _ _ _ Hs E1), (sr_regs _ _ _ _ Hs E2), (sr_regs _ _ _ _ Hs E3), (sr_regs _ _ _ _ Hs E4).
-change(mem(labSem.set_clock(labSem.clock t1+1+K)ta))with(mem t1).
-change(mem_domain(labSem.set_clock(labSem.clock t1+1+K)ta))with(mem_domain t1).
-change(labSem.be(labSem.set_clock(labSem.clock t1+1+K)ta))with(labSem.be t1).
-change(labSem.code(labSem.set_clock(labSem.clock t1+1+K)ta))with(labSem.code t1).
-change(labSem.ffi(labSem.set_clock(labSem.clock t1+1+K)ta))with(labSem.ffi t1).
-rewrite Hmem,Hmd,Hbe,Hffi,B1,B2,Hll.
-destruct(call_FFI(ffi s) (ExtCall idx)bytes bytes2); [|reflexivity].
-apply(f_equal labSem.evaluate). apply state_eq_intro.
-all:try(cbn[labSem.clock labSem.set_clock];lia).
-all:reflexivity. }
-destruct(call_FFI(ffi s) (ExtCall idx)bytes bytes2)as[new_ffi new_bytes|outcome]eqn:Ecf;
-injection He as<- <-.
-- set(t2:=labSem.mk_state
-(fun a0=>targetSem.get_reg_value(io_regs t1 0(ExtCall idx)a0) (labSem.regs ta a0)Word)
-(fun n=>io_fp_regs t1 0 n)
-(write_bytearray w4 new_bytes(memory s) (mdomain s) (be s))
-(mdomain s) (shared_mem_domain t1) (pc t1+1+1) (be s)new_ffi
-(shift_seq 1(io_regs t1)) (cc_regs t1) (shift_seq 1(io_fp_regs t1)) (cc_fp_regs t1)
-(labSem.code t1) (labSem.compile t1) (labSem.compile_oracle t1) (labSem.code_buffer t1)
-(labSem.clock t1) (failed t1) (ptr_reg t1) (len_reg t1) (ptr2_reg t1) (len2_reg t1)
-(link_reg t1)).
-exists(1+1),t2. split; [lia|]. split; [intros bad;contradiction bad;reflexivity|]. cbn[fc_post halt_view OPTION_MAP]. post_split;try reflexivity;try apply isPREFIX_REFL.
-+intros ck1. replace(labSem.clock t1+ (1+1) +ck1)with(labSem.clock t1+1+ (1+ck1))by lia.
-rewrite Hst1. replace(labSem.clock t1+ (1+ck1))with(labSem.clock t1+1+ck1)by lia.
-rewrite Hstep2. reflexivity.
-+split; [cbn;lia|].
-subst t2. unfold state_rel. lab_cbn. stk_fields.
-refine(conj _(conj _(conj eq_refl(conj eq_refl(conj Hsmd(conj eq_refl(conj eq_refl(conj Hclk
-(conj Hcode(conj Hdom(conj Hsok(conj Hfail(conj Hl1(conj Hl2(conj Hl3(conj Hl4(conj Hlsr
-(conj _(conj Hcc(conj Hal(conj Hsal(conj Hcb(conj Hcomp(conj Hco(conj Hcos(conj Hus
-(conj Hust(conj Hua Hgd)))))))))))))))))))))))))))).
-*intros k v Hk. rewrite FLOOKUP_DRESTRICT in Hk. destruct(classical_dec _)as[Hin|]; [|discriminate].
-rewrite(Hio k(ExtCall idx)0 Hin). cbn[targetSem.get_reg_value].
-rewrite Rta by(intros ->;exact(Hlsr Hin)). exact(Hregs k v Hk).
-*intros k v Hk. discriminate Hk.
-*intros k i n0 Hk. unfold shift_seq. exact(Hio k i(n0+1)Hk).
-- exists(1+1), (labSem.set_clock(labSem.clock t1+1+0)ta). split; [lia|]. split; [intros _;cbn[labSem.clock labSem.set_clock];lia|]. cbn[fc_post halt_view].
-split.
-+replace(labSem.clock t1+ (1+1))with(labSem.clock t1+1+ (1+0))by lia.
-rewrite Hst1. replace(labSem.clock t1+ (1+0))with(labSem.clock t1+1+0)by lia.
-rewrite Hstep2. reflexivity.
-+subst ta. cbn. exact Hffi.
-Qed.
-
- 
-Fixpoint YW2(p:prog a) :option N:=
+Definition YbgO(p:prog 64):option N:=
+let price b r(w:word 64):= if w2n w+32 <? dimword 64 then Some(YI p+scan_steps b r(w2n w))else None in
 match p with
-|Skip|stackLang.Continue _|ShMemOp _ _ _=>Some 0
-|stackLang.Halt _|stackLang.Inst _|Tick|Return _|Raise _|stackLang.Break _
-|stackLang.LocValue _ _ _|CodeBufferWrite _ _=>Some 1
-|FFI _ _ _ _ _ _=>Some 2
-|Seq x y=>match YW2 x,YW2 y with
-|Some m,Some b=>Some(m+b) |_,_=>None end
-|If _ _ _ x y=>match YW2 x,YW2 y with
-|Some m,Some b=>Some(YajK x y m b) |_,_=>None end
+|panLang.Call(Some(None,None))f[dst;len]=>match len with panLang.Const n=>if bool_decide(f=strlit "memzero")then price 36 65 n else None|_=>None end
+|panLang.Call(Some(None,None))f[dst;src;len]=>match len with panLang.Const n=>if bool_decide(f=strlit "memcpy")then price 38 96 n else None|_=>None end
 |_=>None end.
-
-
-
-
-
-
-Lemma YajL budget res s' t1 t1' ck0(L L' :list(line a))n cs bs n' cs' bs' :
-bad_fun_return res=false ->
-(forall K,labSem.evaluate(labSem.set_clock(labSem.clock t1+ck0+K)t1) =
-labSem.evaluate(labSem.set_clock(labSem.clock t1' +K)t1')) ->
-len_reg t1' =len_reg t1 ->ptr_reg t1' =ptr_reg t1 ->len2_reg t1' =len2_reg t1 ->
-ptr2_reg t1' =ptr2_reg t1 ->link_reg t1' =link_reg t1 ->
-isPREFIX(labSem.code t1) (labSem.code t1') ->
-(exists ck t2,ck<=budget/\ (halt_view res<>None ->clock s' <=labSem.clock t2) /\ fc_post res s' t1' t2 ck L' n' cs' bs') ->
-exists ck t2,ck<=ck0+budget/\ (halt_view res<>None ->clock s' <=labSem.clock t2) /\ fc_post res s' t1 t2 ck L n cs bs.
+Lemma YgjF {F} p n:YbgO p=Some n -> @Ycm F YI p n.
 Proof.
-intros Hb Hstep E1 E2 E3 E4 E5 Hpre(ck&t2&bound&remain&Hp).
-destruct res as[x|]; [|discriminate Hb].
-assert(Hv:forall nn cc bb,result_view x nn cc bb=result_view x n' cs' bs')
-by(destruct x;try discriminate Hb;reflexivity).
-exists(ck0+ck),t2. split; [lia|]. split; [exact remain|]. unfold fc_post in*. destruct(halt_view(SOME x))as[res|].
-- destruct Hp as[Hev Hffi]. split; [|exact Hffi].
-replace(labSem.clock t1+ (ck0+ck))with(labSem.clock t1+ck0+ck)by lia.
-rewrite Hstep. exact Hev.
-- cbn[OPTION_MAP]in*. rewrite Hv. destruct Hp as(Hev&F1&F2&F3&F4&F5&Hpre' &Hm).
-post_split;try congruence;try exact Hm.
-+intros ck1. replace(labSem.clock t1+ (ck0+ck) +ck1)with(labSem.clock t1+ck0+ (ck+ck1))by lia.
-rewrite Hstep,N.add_assoc. apply Hev.
-+exact(isPREFIX_trans' _ _ _ Hpre Hpre').
+destruct p;try discriminate;destruct o as[[dst handler]|];try discriminate;destruct dst;try discriminate;destruct handler;try discriminate.
+destruct l as[|a[|b[|c[|d rest]]]];try discriminate.
+- destruct b;try discriminate;cbn[YbgO];destruct(bool_decide(m=strlit "memzero"))eqn:Name;try discriminate;apply bool_decide_spec in Name;subst m.
+destruct(N.ltb_spec(w2n w+32) (dimword 64));try discriminate;intros[= <-]s r t k M;apply(Ycig s a(panLang.Const w) (w2n w)M);[cbn[eval];rewrite n2w_w2n;reflexivity|assumption].
+- destruct c;try discriminate;cbn[YbgO];destruct(bool_decide(m=strlit "memcpy"))eqn:Name;try discriminate;apply bool_decide_spec in Name;subst m.
+destruct(N.ltb_spec(w2n w+32) (dimword 64));try discriminate;intros[= <-]s r t k M;apply(Yh9v s a b(panLang.Const w) (w2n w)M);[cbn[eval];rewrite n2w_w2n;reflexivity|assumption].
 Qed.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Definition YajM(handler:option(prog a*(N*N)))normal exceptional:=
-match handler with None=>normal|Some _=>N.max(normal+1)exceptional end.
-
-
-
-
-
-
-
-
-
-End FlatPricing.
-End Qa3i.
-
-Module Qa3j.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i.
-Definition YajN(f:N->N->N) (x y:option N) :=
-match x,y with Some b,Some d=>Some(f b d)|_,_=>None end.
-Fixpoint segment {a} (p:prog a) :option N:=
+Fixpoint scan_site_quote(callee:mlstring->option N) (p:prog 64) : option N:=
 match p with
-|Seq x y=>YajN N.add(segment x) (segment y)
-|If _ _ _ x y=>YajN(YajK x y) (segment x) (segment y)
-|Loop x=>segment x
-|Call None _ None|RawCall _=>Some 0
-|Call None _(Some _)=>None
-|JumpLower _ _ _=>Some 1
-|Call(Some(q,_))_ h=>YajN(fun b d=>1+YajM h b d) (segment q)
-(match h with Some(x,_)=>segment x|None=>Some 0 end)
-|_=>YW2 p end.
-End Qa3j.
-
-Module Qa3k.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-Ltac ci_norm_in H:=
-rewrite ?append_Append, ?append_List, <- ?app_assoc in H;cbn[app]in H.
-
-Ltac ci_split:=
-repeat match goal with
-|H:code_installed _(append _)_|- _=>progress ci_norm_in H
-|H:code_installed _(_++_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-apply code_installed_append_imp in H;destruct H as[H1 H2]
-|H:code_installed _(_::_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-cbn[code_installed is_Label]in H;rewrite ?not_is_Label_compile_jump in H;cbn beta iota in H;
-lazymatch type of H with _/\ _=>destruct H as[H1 H2]end
-|H:code_installed _[]_|- _=>clear H
-|H: ?A/\ ?B|- _=>
-lazymatch A with
-|context[code_installed] =>destruct H
-|context[asm_fetch_aux] =>destruct H
-|context[loc_to_pc] =>destruct H
-end
-end.
-
-Ltac lab_cbn:=
-cbn[labSem.regs labSem.fp_regs mem mem_domain shared_mem_domain pc labSem.be labSem.ffi
-io_regs cc_regs io_fp_regs cc_fp_regs labSem.code labSem.compile labSem.compile_oracle
-labSem.code_buffer labSem.clock failed ptr_reg len_reg ptr2_reg len2_reg link_reg
-labSem.set_regs labSem.set_fp_regs set_mem set_mem_domain set_shared_mem_domain set_pc
-labSem.set_be labSem.set_ffi set_io_regs set_cc_regs set_io_fp_regs set_cc_fp_regs
-labSem.set_code labSem.set_compile labSem.set_compile_oracle labSem.set_code_buffer
-labSem.set_clock set_failed set_ptr_reg set_len_reg set_ptr2_reg set_len2_reg set_link_reg
-upd_pc upd_reg upd_mem upd_fp_reg labSem.dec_clock inc_pc labSem.assert]in*.
-
-Ltac sr_destruct H:=
-let Hregs:=fresh "Hregs" in let Hfp:=fresh "Hfp" in let Hmem:=fresh "Hmem" in
-let Hmd:=fresh "Hmd" in let Hsmd:=fresh "Hsmd" in let Hbe:=fresh "Hbe" in
-let Hffi:=fresh "Hffi" in let Hclk:=fresh "Hclk" in let Hcode:=fresh "Hcode" in
-let Hdom:=fresh "Hdom" in let Hsok:=fresh "Hsok" in let Hfail:=fresh "Hfail" in
-let Hl1:=fresh "Hl1" in let Hl2:=fresh "Hl2" in let Hl3:=fresh "Hl3" in
-let Hl4:=fresh "Hl4" in let Hlsr:=fresh "Hlsr" in let Hio:=fresh "Hio" in
-let Hcc:=fresh "Hcc" in let Hal:=fresh "Hal" in let Hsal:=fresh "Hsal" in
-let Hcb:=fresh "Hcb" in let Hcomp:=fresh "Hcomp" in let Hco:=fresh "Hco" in
-let Hcos:=fresh "Hcos" in let Hus:=fresh "Hus" in let Hust:=fresh "Hust" in
-let Hua:=fresh "Hua" in let Hgd:=fresh "Hgd" in
-destruct H as(Hregs&Hfp&Hmem&Hmd&Hsmd&Hbe&Hffi&Hclk&Hcode&Hdom&Hsok&
-Hfail&Hl1&Hl2&Hl3&Hl4&Hlsr&Hio&Hcc&Hal&Hsal&Hcb&Hcomp&
-Hco&Hcos&Hus&Hust&Hua&Hgd).
-
-Ltac sr_split:=
-unfold state_rel;lab_cbn;stk_fields;
-repeat(match goal with|- _/\ _=>split end).
-
-Ltac post_split:=
-refine(conj _(conj _(conj _(conj _(conj _(conj _(conj _ _))))))).
-
-Ltac fc_intro:=
-let t:=fresh "t" in let r:=fresh "r" in let s2:=fresh "s2" in let n:=fresh "n" in
-let l:=fresh "l" in let cs:=fresh "cs" in let bs:=fresh "bs" in let t1:=fresh "t1" in
-intros t r s2 n l cs bs t1 He Hr Hs Hca Hci Hev;cbn[fst snd]in*.
-
-Ltac fl_norm H:=cbn[flatten FST SND fst snd]in H;rewrite ?append_Append, ?append_List in H.
-
-Ltac len_tac:=
-timeout 20(repeat(progress(rewrite ?LENGTH_FILTER_app;cbn[List.filter is_Label negb LENGTH app];
-rewrite ?not_is_Label_compile_jump));lia).
-
-Ltac ci_at:=
-cbn[pc upd_pc set_pc labSem.code FST fst];
-match goal with
-| |- code_installed ?P ?L ?C=>
-match goal with H:code_installed ?Q L C|- _=>replace P with Q by(cbn;lia);exact H end
-end.
-
-Definition allowance rate base p s:=base+rate*(clock s-clock(snd(evaluate(p,s)))).
-Definition priced rate base p s:=YajI(allowance rate base p s) (p,s).
-
-
-Lemma YajO(R hi mid lo:N) :lo<=mid ->mid<=hi ->R*(hi-lo)=R*(hi-mid)+R*(mid-lo).
-Proof. intros;rewrite<-N.mul_add_distr_l;f_equal;lia. Qed.
-
-
-
-
-
-
-End AmortizedFlatten.
-End Qa3k.
-
-Module Qa3l.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-Ltac ci_norm_in H:=
-rewrite ?append_Append, ?append_List, <- ?app_assoc in H;cbn[app]in H.
-
-Ltac ci_split:=
-repeat match goal with
-|H:code_installed _(append _)_|- _=>progress ci_norm_in H
-|H:code_installed _(_++_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-apply code_installed_append_imp in H;destruct H as[H1 H2]
-|H:code_installed _(_::_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-cbn[code_installed is_Label]in H;rewrite ?not_is_Label_compile_jump in H;cbn beta iota in H;
-lazymatch type of H with _/\ _=>destruct H as[H1 H2]end
-|H:code_installed _[]_|- _=>clear H
-|H: ?A/\ ?B|- _=>
-lazymatch A with
-|context[code_installed] =>destruct H
-|context[asm_fetch_aux] =>destruct H
-|context[loc_to_pc] =>destruct H
-end
-end.
-
-Ltac lab_cbn:=
-cbn[labSem.regs labSem.fp_regs mem mem_domain shared_mem_domain pc labSem.be labSem.ffi
-io_regs cc_regs io_fp_regs cc_fp_regs labSem.code labSem.compile labSem.compile_oracle
-labSem.code_buffer labSem.clock failed ptr_reg len_reg ptr2_reg len2_reg link_reg
-labSem.set_regs labSem.set_fp_regs set_mem set_mem_domain set_shared_mem_domain set_pc
-labSem.set_be labSem.set_ffi set_io_regs set_cc_regs set_io_fp_regs set_cc_fp_regs
-labSem.set_code labSem.set_compile labSem.set_compile_oracle labSem.set_code_buffer
-labSem.set_clock set_failed set_ptr_reg set_len_reg set_ptr2_reg set_len2_reg set_link_reg
-upd_pc upd_reg upd_mem upd_fp_reg labSem.dec_clock inc_pc labSem.assert]in*.
-
-Ltac sr_destruct H:=
-let Hregs:=fresh "Hregs" in let Hfp:=fresh "Hfp" in let Hmem:=fresh "Hmem" in
-let Hmd:=fresh "Hmd" in let Hsmd:=fresh "Hsmd" in let Hbe:=fresh "Hbe" in
-let Hffi:=fresh "Hffi" in let Hclk:=fresh "Hclk" in let Hcode:=fresh "Hcode" in
-let Hdom:=fresh "Hdom" in let Hsok:=fresh "Hsok" in let Hfail:=fresh "Hfail" in
-let Hl1:=fresh "Hl1" in let Hl2:=fresh "Hl2" in let Hl3:=fresh "Hl3" in
-let Hl4:=fresh "Hl4" in let Hlsr:=fresh "Hlsr" in let Hio:=fresh "Hio" in
-let Hcc:=fresh "Hcc" in let Hal:=fresh "Hal" in let Hsal:=fresh "Hsal" in
-let Hcb:=fresh "Hcb" in let Hcomp:=fresh "Hcomp" in let Hco:=fresh "Hco" in
-let Hcos:=fresh "Hcos" in let Hus:=fresh "Hus" in let Hust:=fresh "Hust" in
-let Hua:=fresh "Hua" in let Hgd:=fresh "Hgd" in
-destruct H as(Hregs&Hfp&Hmem&Hmd&Hsmd&Hbe&Hffi&Hclk&Hcode&Hdom&Hsok&
-Hfail&Hl1&Hl2&Hl3&Hl4&Hlsr&Hio&Hcc&Hal&Hsal&Hcb&Hcomp&
-Hco&Hcos&Hus&Hust&Hua&Hgd).
-
-Ltac sr_split:=
-unfold state_rel;lab_cbn;stk_fields;
-repeat(match goal with|- _/\ _=>split end).
-
-Ltac post_split:=
-refine(conj _(conj _(conj _(conj _(conj _(conj _(conj _ _))))))).
-
-Ltac fc_intro:=
-let t:=fresh "t" in let r:=fresh "r" in let s2:=fresh "s2" in let n:=fresh "n" in
-let l:=fresh "l" in let cs:=fresh "cs" in let bs:=fresh "bs" in let t1:=fresh "t1" in
-intros t r s2 n l cs bs t1 He Hr Hs Hca Hci Hev;cbn[fst snd]in*.
-
-Ltac fl_norm H:=cbn[flatten FST SND fst snd]in H;rewrite ?append_Append, ?append_List in H.
-
-Ltac len_tac:=
-timeout 20(repeat(progress(rewrite ?LENGTH_FILTER_app;cbn[List.filter is_Label negb LENGTH app];
-rewrite ?not_is_Label_compile_jump));lia).
-
-Ltac ci_at:=
-cbn[pc upd_pc set_pc labSem.code FST fst];
-match goal with
-| |- code_installed ?P ?L ?C=>
-match goal with H:code_installed ?Q L C|- _=>replace P with Q by(cbn;lia);exact H end
-end.
-
-Lemma paid_call R s(u:stackSem.state a c ffi_t) :
-clock u<=clock(dec_clock s) ->clock s<>0 ->
-R+R* (clock(dec_clock s) - clock u) =R* (clock s - clock u).
+|Seq a b=>Ylp 1(Yto(scan_site_quote callee a) (scan_site_quote callee b))
+|If g a b=>Ylp(YI p) (YCC N.max(scan_site_quote callee a) (scan_site_quote callee b))
+|Dec _ _ e q=>Ylp(1+operand_steps e) (scan_site_quote callee q)
+|DecCall _ _ f _ q=>Ylp(YI p) (Yto(callee f) (scan_site_quote callee q))
+|_=>match YbgO p with Some n=>Some n|None=>YdL callee p end end.
+Theorem Yg17 {F} callee : @Ydk F callee -> forall p n,scan_site_quote callee p=Some n ->
+@Ycm F YI p n.
 Proof.
-change(clock u<=clock s - 1 ->clock s<>0 ->R+R*(clock s-1-clock u)=R*(clock s-clock u)). intros. rewrite<- (N.mul_1_r R)at 1.
-rewrite<- N.mul_add_distr_l. f_equal. lia.
+intros Env;fix IH 1;intros p n Q;destruct p;cbn[scan_site_quote]in Q.
+all:try solve[first[eapply(Ye7 _ Env);exact Q|
+lazymatch type of Q with context[match YbgO ?p with _=>_ end] =>
+destruct(YbgO p)eqn:Lit;[injection Q as <-;apply YgjF,Lit|eapply(Ye7 _ Env);exact Q]end]].
+- destruct(scan_site_quote callee p)as[b|]eqn:B;try discriminate Q;injection Q as <-.
+intros st r t k M E Nt W;refine(Yqr _ _ _ _ _ _ _ _ _ _ E Nt W).
+intros v _ u o h;exact(IH _ _ B(set_var m v st)o u h M).
+- destruct(scan_site_quote callee p1)as[a|]eqn:A,(scan_site_quote callee p2)as[b|]eqn:B;try discriminate Q;injection Q as <-.
+intros st r t k M;apply(YGN _ _ a b st M(fun r u k=>IH _ _ A st r u k M) (IH _ _ B)).
+- destruct(scan_site_quote callee p1)as[a|]eqn:A,(scan_site_quote callee p2)as[b|]eqn:B;try discriminate Q;injection Q as <-.
+intros st r t k M E Nt W;rewrite Ybn in W;cbn[work_layer]in W.
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;destruct(eval st e)as[[[w]| | ]|];try solve[injection W as <-;lia].
+destruct(negb _);rewrite <-Ybn in W;
+lazymatch type of E with evaluate(?q,st)=_=>destruct(YaQ YI q st)as[h H];rewrite H in W end;
+first[pose proof(IH _ _ A st r t h M E Nt H)|pose proof(IH _ _ B st r t h M E Nt H)];injection W as <-;lia.
+- destruct(callee m0)as[a|]eqn:A,(scan_site_quote callee p)as[b|]eqn:B;try discriminate Q;injection Q as <-.
+intros st r t k M;apply(YaNr _ _ _ _ _ a b st(fun _=>True)M).
++ intros ps body ret ls L;split;[intros o u h;exact(Env _ _ _ _ _ L A(set_locals ls(dec_clock st))o u h M)|auto].
++ intros u ls Mu _ o z h;exact(IH _ _ B(set_locals ls u)o z h Mu).
+Qed.
+End QHs.
+
+Module QcBq.
+Import Base Classical.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QT QN QU QkY QpN QQ QG0 QD7 QaY Qa0 Qmq QoM Qex.
+Import asm.
+Import panLang.
+Open Scope N_scope.
+
+Import QJZ QmR QfX Qxv Qp0 QqF QtV QbP.
+
+Import Qut Qb3 QqD QpK Qdn Qay QaH Qb6.
+Import QaX Qat Qfb Qak QaF.
+Import QaJ Qa7.
+Import QdQ Qav.
+Local Opaque evaluate.
+Import Qag QmJ QaMD QJw Qdr QgZ.
+Import QboA Q75.
+Import QPo QAi Qrp.
+Import QqD.
+
+
+Definition YiQB := List.map strlit["generic_call";"generic_create";"op_call";"op_callcode";"op_delegatecall";"op_staticcall";"op_create";"op_create2"].
+
+
+Local Opaque YXI YaZ.
+
+
+
+
+ 
+End QcBq.
+
+Module QEW.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import extra.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
+Open Scope N_scope.
+
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Definition lookup_effects := fold_left Yp4
+(List.map strlit["memeq";"htab_find_leaf";"htab_get";"nodedb_lookup";"mpt_fail"]) (fun _=>false).
+Lemma YcrR {F} : @YMP F lookup_effects.
+Proof. apply YbeR;intros f H;discriminate H. Qed.
+Definition Y3Y {F} p n := forall s:state 64 F,mapped s -> Y7 s -> YbV s p n.
+Definition YaaY {F} name n := forall args p sh,
+FLOOKUP Yi name=Some(args,(p,sh)) -> @Y3Y F p n.
+Lemma YcJR {F} p n : @Ycm F YI p n -> @Y3Y F p n.
+Proof. intros paid s M A r t k;exact(paid s r t k M). Qed.
+Lemma Ygvi {F} p q a b : @Y3Y F p a -> @YaFp F p ->
+@Y3Y F q b -> @Y3Y F(Seq p q) (1+(a+b)).
+Proof.
+intros left keep right s M A r t k E good W.
+rewrite Ybn in W;cbn[work_layer]in W.
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E.
+destruct(evaluate(p,s))as[[z|]u]eqn:L;rewrite <-?Ybn in W;
+destruct(YaQ YI p s)as[j J];rewrite J in W.
+- injection E as <- <-;pose proof(left s M A _ _ _ L good J);injection W as <-;change(1+j<=1+(a+b));lia.
+- destruct(YaQ YI q u)as[h H];rewrite H in W.
+pose proof(left s M A _ _ _ L ltac:(discriminate)J).
+pose proof(right u(YP _ _ _ _ L M) (keep s u None M A L I)_ _ _ E good H).
+injection W as <-;change(1+(j+h)<=1+(a+b));lia.
+Qed.
+Lemma Ygu8 {F} f key sh args q a b : @YaaY F f a ->
+(forall params body ret,FLOOKUP Yi f=Some(params,(body,ret)) -> @YaFp F body) ->
+@Y3Y F q b -> @Y3Y F(DecCall key sh f args q) (YI(DecCall key sh f args q)+(a+b)).
+Proof.
+intros paid keep tail s M A;apply(YaNr _ _ _ _ _ a b s(@Y7 F));[exact M| |].
+- intros ps p ret ls L;split;[exact(paid _ _ _ L(set_locals ls(dec_clock s))M A)|].
+intros v u R;exact(keep _ _ _ L(set_locals ls(dec_clock s))u _ M A R I).
+- intros u ls Mu Au;exact(tail(set_locals ls u)Mu Au).
+Qed.
+Lemma Ygu9 {F} f key sh args q a b : @YaaY F f a ->
+@Ycm F YI q b -> @Y3Y F(DecCall key sh f args q) (YI(DecCall key sh f args q)+(a+b)).
+Proof.
+intros paid tail s M A;apply(YaNr _ _ _ _ _ a b s(fun _=>True));[exact M| |].
+- intros ps p ret ls L;split;[exact(paid _ _ _ L(set_locals ls(dec_clock s))M A)|auto].
+- intros u ls Mu _ r t k;exact(tail(set_locals ls u)r t k Mu).
 Qed.
 
-
-
-
-
-
-
-
-
-
-
-End AmortizedFlatten.
-End Qa3l.
-
-Module Qa3m.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-Ltac ci_norm_in H:=
-rewrite ?append_Append, ?append_List, <- ?app_assoc in H;cbn[app]in H.
-
-Ltac ci_split:=
-repeat match goal with
-|H:code_installed _(append _)_|- _=>progress ci_norm_in H
-|H:code_installed _(_++_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-apply code_installed_append_imp in H;destruct H as[H1 H2]
-|H:code_installed _(_::_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-cbn[code_installed is_Label]in H;rewrite ?not_is_Label_compile_jump in H;cbn beta iota in H;
-lazymatch type of H with _/\ _=>destruct H as[H1 H2]end
-|H:code_installed _[]_|- _=>clear H
-|H: ?A/\ ?B|- _=>
-lazymatch A with
-|context[code_installed] =>destruct H
-|context[asm_fetch_aux] =>destruct H
-|context[loc_to_pc] =>destruct H
-end
-end.
-
-Ltac lab_cbn:=
-cbn[labSem.regs labSem.fp_regs mem mem_domain shared_mem_domain pc labSem.be labSem.ffi
-io_regs cc_regs io_fp_regs cc_fp_regs labSem.code labSem.compile labSem.compile_oracle
-labSem.code_buffer labSem.clock failed ptr_reg len_reg ptr2_reg len2_reg link_reg
-labSem.set_regs labSem.set_fp_regs set_mem set_mem_domain set_shared_mem_domain set_pc
-labSem.set_be labSem.set_ffi set_io_regs set_cc_regs set_io_fp_regs set_cc_fp_regs
-labSem.set_code labSem.set_compile labSem.set_compile_oracle labSem.set_code_buffer
-labSem.set_clock set_failed set_ptr_reg set_len_reg set_ptr2_reg set_len2_reg set_link_reg
-upd_pc upd_reg upd_mem upd_fp_reg labSem.dec_clock inc_pc labSem.assert]in*.
-
-Ltac sr_destruct H:=
-let Hregs:=fresh "Hregs" in let Hfp:=fresh "Hfp" in let Hmem:=fresh "Hmem" in
-let Hmd:=fresh "Hmd" in let Hsmd:=fresh "Hsmd" in let Hbe:=fresh "Hbe" in
-let Hffi:=fresh "Hffi" in let Hclk:=fresh "Hclk" in let Hcode:=fresh "Hcode" in
-let Hdom:=fresh "Hdom" in let Hsok:=fresh "Hsok" in let Hfail:=fresh "Hfail" in
-let Hl1:=fresh "Hl1" in let Hl2:=fresh "Hl2" in let Hl3:=fresh "Hl3" in
-let Hl4:=fresh "Hl4" in let Hlsr:=fresh "Hlsr" in let Hio:=fresh "Hio" in
-let Hcc:=fresh "Hcc" in let Hal:=fresh "Hal" in let Hsal:=fresh "Hsal" in
-let Hcb:=fresh "Hcb" in let Hcomp:=fresh "Hcomp" in let Hco:=fresh "Hco" in
-let Hcos:=fresh "Hcos" in let Hus:=fresh "Hus" in let Hust:=fresh "Hust" in
-let Hua:=fresh "Hua" in let Hgd:=fresh "Hgd" in
-destruct H as(Hregs&Hfp&Hmem&Hmd&Hsmd&Hbe&Hffi&Hclk&Hcode&Hdom&Hsok&
-Hfail&Hl1&Hl2&Hl3&Hl4&Hlsr&Hio&Hcc&Hal&Hsal&Hcb&Hcomp&
-Hco&Hcos&Hus&Hust&Hua&Hgd).
-
-Ltac sr_split:=
-unfold state_rel;lab_cbn;stk_fields;
-repeat(match goal with|- _/\ _=>split end).
-
-Ltac post_split:=
-refine(conj _(conj _(conj _(conj _(conj _(conj _(conj _ _))))))).
-
-Ltac fc_intro:=
-let t:=fresh "t" in let r:=fresh "r" in let s2:=fresh "s2" in let n:=fresh "n" in
-let l:=fresh "l" in let cs:=fresh "cs" in let bs:=fresh "bs" in let t1:=fresh "t1" in
-intros t r s2 n l cs bs t1 He Hr Hs Hca Hci Hev;cbn[fst snd]in*.
-
-Ltac fl_norm H:=cbn[flatten FST SND fst snd]in H;rewrite ?append_Append, ?append_List in H.
-
-Ltac len_tac:=
-timeout 20(repeat(progress(rewrite ?LENGTH_FILTER_app;cbn[List.filter is_Label negb LENGTH app];
-rewrite ?not_is_Label_compile_jump));lia).
-
-Ltac ci_at:=
-cbn[pc upd_pc set_pc labSem.code FST fst];
-match goal with
-| |- code_installed ?P ?L ?C=>
-match goal with H:code_installed ?Q L C|- _=>replace P with Q by(cbn;lia);exact H end
-end.
-
-Lemma priced_loop R b c1 s:
-b<=R ->priced R b c1 s ->
-(forall res u,evaluate(c1,s)=(res,u) ->cont_loop res=true ->clock u<>0 ->
-priced R b(Loop c1) (dec_clock u)) ->priced R b(Loop c1)s.
+Lemma YjNd {F} : @YaaY F(strlit "_decode_witness_node")Yctk.
 Proof.
-intros fits body_price IH. unfold priced,allowance in*. fc_intro. rewrite He;cbn[snd].
-rewrite evaluate_eqn in He. cbn[evaluate_body]in He.
-rewrite fix_clock_evaluate in He. unfold STOP in He.
-destruct(evaluate(c1,s))as[res s1]eqn:E1.
-cbn[call_args]in Hca.
-cbn[flatten]in Hci|- *.
-destruct(flatten false c1 n(l+2) (l::cs) ((l+1) ::bs))as[xs[nr1 m1]]eqn:F1.
-cbn[FST fst]in Hci|- *. rewrite ?append_Append, ?append_List in Hci|- *.
-rewrite<- ?app_assoc in Hci|- *. cbn[app]in Hci|- *.
-assert(Hci_all:True ->code_installed(pc t1) (Label n l 0::append xs++
-[LabAsm(Jump(Lab n l)) (n2w 0) []0;Label n(l+1)0]) (labSem.code t1))by(intros _;exact Hci).
-ci_split.
-match goal with
-|H1:loc_to_pc n l _=SOME ?P1,H2:loc_to_pc n(l+1)_=SOME ?P2|- _=>
-rename H1 into Ll;rename H2 into Ll1
-end.
-assert(Hev1:EVERY(fun k=>IS_SOME(loc_to_pc n k(labSem.code t1))) ((l::cs) ++ ((l+1) ::bs) ++ [0])).
-{ unfold is_true in*. rewrite EVERY_Forall in Hev|- *. cbn[app]. constructor; [rewrite Ll;reflexivity|].
-apply Forall_app in Hev as[Hc Hbs]. apply Forall_app;split; [exact Hc|].
-constructor; [rewrite Ll1;reflexivity|exact Hbs]. }
-cbn[snd]in body_price. destruct(body_price false res s1 n(l+2) (l::cs) ((l+1) ::bs)t1 E1
-ltac:(intros ->;destruct(cont_loop(SOME Error))eqn:X; [discriminate X|];
-injection He as<- <-;exact(Hr eq_refl))
-Hs Hca ltac:(cbn[fst];rewrite F1;ci_at)Hev1)as(ck&t2&bound&remain&Hp).
-
-cbn[fst]in Hp. rewrite F1 in Hp. cbn[FST fst]in Hp.
-match goal with
-|H:asm_fetch_aux _ _=SOME(LabAsm(Jump(Lab n l))_ _ _) |- _=>rename H into Hjmp
-end.
-destruct(cont_loop res)eqn:Ecl.
--  
-assert(J: (forall ck1,labSem.evaluate(labSem.set_clock(labSem.clock t1+ck+ck1)t1) =
-labSem.evaluate(labSem.set_clock(labSem.clock t2+ck1)t2)) /\
-len_reg t2=len_reg t1/\ ptr_reg t2=ptr_reg t1/\ len2_reg t2=len2_reg t1/\
-ptr2_reg t2=ptr2_reg t1/\ link_reg t2=link_reg t1/\
-isPREFIX(labSem.code t1) (labSem.code t2) /\ state_rel s1 t2/\
-asm_fetch_aux(pc t2) (labSem.code t2) =SOME(LabAsm(Jump(Lab n l)) (n2w 0) []0)).
-{ apply cont_loop_IMP in Ecl. destruct Ecl as[->| ->].
-- cbn[fc_post halt_view OPTION_MAP]in Hp. destruct Hp as(A&B&C&D&E&F&G&Hpc&Hs1).
-repeat(split; [assumption|]).
-rewrite Hpc. exact(afa_isPREFIX _ _ _ _(conj Hjmp G)).
-- cbn[fc_post halt_view OPTION_MAP result_view]in Hp. rewrite find_lab_cons_0 in Hp.
-destruct Hp as(A&B&C&D&E&F&G&Hs1&Hj). cbn[code_installed is_Label]in Hj.
-repeat(split; [assumption|]). exact(proj1 Hj). }
-destruct J as(Hev2&R1&R2&R3&R4&R5&Hpre&Hs1&Hj).
-pose proof(sr_clock _ _ Hs1)as Hc2.
-destruct(clock s1=? 0)eqn:Ec0.
-+injection He as<- <-. apply N.eqb_eq in Ec0. exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. cbn[fc_post halt_view OPTION_MAP result_view].
-post_split;try assumption. split; [|lia]. sr_destruct Hs1. lab_cbn. stk_fields. exact Hffi.
-+apply N.eqb_neq in Ec0.
-pose proof(evaluate_clock c1 s res s1 E1)as Hc1.
-specialize(IH res s1 eq_refl Ecl Ec0). rewrite He in IH. cbn[snd]in IH.
-pose proof(evaluate_clock _ _ _ _ He)as C.
-pose proof(paid_call R s1 s2 C Ec0)as A.
-assert(C' :clock s2<=clock s1)by(change(clock s2<=clock s1-1)in C;lia).
-rewrite(YajO R(clock s) (clock s1) (clock s2))by assumption.
-set(t1' :=upd_pc(pc t1) (labSem.dec_clock t2)).
-assert(Hs1' :state_rel(dec_clock s1)t1')by(apply state_rel_with_pc,state_rel_dec_clock,Hs1).
-assert(Ll' :loc_to_pc n l(labSem.code t2) =SOME(pc t1))by exact(loc_to_pc_isPREFIX _ _ _ _ _(conj Ll Hpre)).
-destruct(IH false r s2 n l cs bs t1' He Hr Hs1'
-ltac:(cbn[fst call_args];subst t1';cbn[upd_pc set_pc labSem.dec_clock labSem.set_clock
-ptr_reg len_reg ptr2_reg len2_reg link_reg];rewrite R1,R2,R3,R4,R5;exact Hca)
-ltac:(cbn[fst flatten];rewrite F1;cbn[FST fst];rewrite ?append_Append, ?append_List;
-rewrite<- ?app_assoc;cbn[app];subst t1';cbn[pc upd_pc set_pc labSem.code labSem.dec_clock labSem.set_clock];
-exact(code_installed_isPREFIX _ _ _ _(conj(Hci_all Logic.I)Hpre)))
-ltac:(subst t1';exact(every_is_some_loc_to_pc_prefix _ _ _ _(conj Hev Hpre))))
-as(ck3&t3&bound3&remain3&Hp3).
-cbn[fst flatten]in Hp3. rewrite F1 in Hp3. cbn[FST fst]in Hp3.
-rewrite ?append_Append, ?append_List in Hp3. rewrite<- ?app_assoc in Hp3. cbn[app]in Hp3.
-exists(ck+ck3),t3. split; [nia|]. split; [exact remain3|].
-apply(post_step _ _ _ t1' _ _ _ _(Label n l 0::append xs++
-[LabAsm(Jump(Lab n l)) (n2w 0) []0;Label n(l+1)0])_ _ _); [|exact Hp3| | | | | | |].
-*intros K. rewrite Hev2. subst t1'. apply(jump_taken0 t2 n l(n2w 0) []0); [lia|exact Hj|exact Ll'].
-*exact R1.
-*exact R2.
-*exact R3.
-*exact R4.
-*exact R5.
-*exact Hpre.
-*reflexivity.
--  
-injection He as<- <-.
-destruct res as[x|]; [|discriminate Ecl].
-destruct x as[w|w|k|k|w| |f|];cbn[exit_loop cont_loop]in Ecl|- *.
-+exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|]. reflexivity.
-+exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|]. reflexivity.
-+destruct(k=? 0)eqn:Ek.
-*apply N.eqb_eq in Ek;subst k. exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|].
-cbn[fc_post halt_view OPTION_MAP result_view]in Hp|- *.
-rewrite find_lab_cons_0 in Hp. destruct Hp as(A&B&C&D&E&F&G&_&Hw).
-pose proof(loc_to_pc_isPREFIX _ _ _ _ _(conj Ll1 G))as Ll1'.
-destruct(Hw _ Ll1')as[Hw1 Hw2].
-post_split;try assumption. split; [|exact Hw2]. rewrite<- Hw1. len_tac.
-*exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|].
-cbn[OPTION_MAP result_view]. f_equal. f_equal.
-apply N.eqb_neq in Ek. replace k with((k - 1) +1)at 2 by lia. rewrite find_lab_cons_S. reflexivity.
-+apply N.eqb_neq in Ecl.
-exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|].
-cbn[OPTION_MAP result_view]. f_equal. f_equal.
-replace k with((k - 1) +1)at 2 by lia. rewrite find_lab_cons_S. reflexivity.
-+exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|]. reflexivity.
-+exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|]. reflexivity.
-+exists ck,t2. split; [exact bound|]. split; [first[exact remain|intros bad;contradiction bad;reflexivity]|]. apply(fun H1 H2 H3 H4=>post_view _ _ _ _ _ _ _ _ _ _ _ _ _ H1 H2 H3 H4 Hp); [discriminate|discriminate|reflexivity|]. reflexivity.
-+exfalso;exact(Hr eq_refl).
+intros ps p sh L.
+assert(D:FLOOKUP Yi(strlit "_decode_witness_node")=Some([(strlit "db",One);(strlit "p",One);(strlit "n",One)],(Yh guestFn__decode_witness_node,One)))by(vm_compute;reflexivity).
+rewrite D in L;injection L as _ <- _;intros s M A;exact(YjT1 s M A).
 Qed.
 
-End AmortizedFlatten.
-End Qa3m.
-
-Module Qa3n.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-Ltac ci_norm_in H:=
-rewrite ?append_Append, ?append_List, <- ?app_assoc in H;cbn[app]in H.
-
-Ltac ci_split:=
-repeat match goal with
-|H:code_installed _(append _)_|- _=>progress ci_norm_in H
-|H:code_installed _(_++_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-apply code_installed_append_imp in H;destruct H as[H1 H2]
-|H:code_installed _(_::_)_|- _=>
-let H1:=fresh "Hci" in let H2:=fresh "Hci" in
-cbn[code_installed is_Label]in H;rewrite ?not_is_Label_compile_jump in H;cbn beta iota in H;
-lazymatch type of H with _/\ _=>destruct H as[H1 H2]end
-|H:code_installed _[]_|- _=>clear H
-|H: ?A/\ ?B|- _=>
-lazymatch A with
-|context[code_installed] =>destruct H
-|context[asm_fetch_aux] =>destruct H
-|context[loc_to_pc] =>destruct H
-end
-end.
-
-Ltac lab_cbn:=
-cbn[labSem.regs labSem.fp_regs mem mem_domain shared_mem_domain pc labSem.be labSem.ffi
-io_regs cc_regs io_fp_regs cc_fp_regs labSem.code labSem.compile labSem.compile_oracle
-labSem.code_buffer labSem.clock failed ptr_reg len_reg ptr2_reg len2_reg link_reg
-labSem.set_regs labSem.set_fp_regs set_mem set_mem_domain set_shared_mem_domain set_pc
-labSem.set_be labSem.set_ffi set_io_regs set_cc_regs set_io_fp_regs set_cc_fp_regs
-labSem.set_code labSem.set_compile labSem.set_compile_oracle labSem.set_code_buffer
-labSem.set_clock set_failed set_ptr_reg set_len_reg set_ptr2_reg set_len2_reg set_link_reg
-upd_pc upd_reg upd_mem upd_fp_reg labSem.dec_clock inc_pc labSem.assert]in*.
-
-Ltac sr_destruct H:=
-let Hregs:=fresh "Hregs" in let Hfp:=fresh "Hfp" in let Hmem:=fresh "Hmem" in
-let Hmd:=fresh "Hmd" in let Hsmd:=fresh "Hsmd" in let Hbe:=fresh "Hbe" in
-let Hffi:=fresh "Hffi" in let Hclk:=fresh "Hclk" in let Hcode:=fresh "Hcode" in
-let Hdom:=fresh "Hdom" in let Hsok:=fresh "Hsok" in let Hfail:=fresh "Hfail" in
-let Hl1:=fresh "Hl1" in let Hl2:=fresh "Hl2" in let Hl3:=fresh "Hl3" in
-let Hl4:=fresh "Hl4" in let Hlsr:=fresh "Hlsr" in let Hio:=fresh "Hio" in
-let Hcc:=fresh "Hcc" in let Hal:=fresh "Hal" in let Hsal:=fresh "Hsal" in
-let Hcb:=fresh "Hcb" in let Hcomp:=fresh "Hcomp" in let Hco:=fresh "Hco" in
-let Hcos:=fresh "Hcos" in let Hus:=fresh "Hus" in let Hust:=fresh "Hust" in
-let Hua:=fresh "Hua" in let Hgd:=fresh "Hgd" in
-destruct H as(Hregs&Hfp&Hmem&Hmd&Hsmd&Hbe&Hffi&Hclk&Hcode&Hdom&Hsok&
-Hfail&Hl1&Hl2&Hl3&Hl4&Hlsr&Hio&Hcc&Hal&Hsal&Hcb&Hcomp&
-Hco&Hcos&Hus&Hust&Hua&Hgd).
-
-Ltac sr_split:=
-unfold state_rel;lab_cbn;stk_fields;
-repeat(match goal with|- _/\ _=>split end).
-
-Ltac post_split:=
-refine(conj _(conj _(conj _(conj _(conj _(conj _(conj _ _))))))).
-
-Ltac fc_intro:=
-let t:=fresh "t" in let r:=fresh "r" in let s2:=fresh "s2" in let n:=fresh "n" in
-let l:=fresh "l" in let cs:=fresh "cs" in let bs:=fresh "bs" in let t1:=fresh "t1" in
-intros t r s2 n l cs bs t1 He Hr Hs Hca Hci Hev;cbn[fst snd]in*.
-
-Ltac fl_norm H:=cbn[flatten FST SND fst snd]in H;rewrite ?append_Append, ?append_List in H.
-
-Ltac len_tac:=
-timeout 20(repeat(progress(rewrite ?LENGTH_FILTER_app;cbn[List.filter is_Label negb LENGTH app];
-rewrite ?not_is_Label_compile_jump));lia).
-
-Ltac ci_at:=
-cbn[pc upd_pc set_pc labSem.code FST fst];
-match goal with
-| |- code_installed ?P ?L ?C=>
-match goal with H:code_installed ?Q L C|- _=>replace P with Q by(cbn;lia);exact H end
-end.
-
-
-
-End AmortizedFlatten.
-End Qa3n.
-
-Module Qa3o.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-
-Variable R:N.
-
-
-
-
-
-
-
-
-
-
-
-
-End AmortizedFlatten.
-End Qa3o.
-
-Module Qa3p.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n Qa3o.
-Section AmortizedFlatten.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types(s:stackSem.state a c ffi_t) (t:labSem.state a c ffi_t).
-
-
-
-
-End AmortizedFlatten.
-End Qa3p.
-
-Module Qa3q.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n Qa3o Qa3p.
-
-
-Definition guest_labels_checked:labels_ok Sections.sections.
-Proof. split;vm_compute;reflexivity. Qed.
-Lemma guest_calling_convention:
-EVERY(fun p=>call_args p 10 11 12 13 1) (MAP SND StackNames.renamed).
+Local Opaque Yi.
+Definition YboD allow f := match FLOOKUP Yi f return bool with
+| Some(_,(p,_))=>arena_check allow p | None=>false end.
+Lemma Yfza {F} allow : @YMP F allow -> forall f,YboD allow f=true ->
+forall ps p sh,FLOOKUP Yi f=Some(ps,(p,sh)) -> @YaFp F p.
+Proof. intros env f K ps p sh L;unfold YboD in K;rewrite L in K;exact(YvL _ env p K). Qed.
+
+Inductive order_plan := Plain | Sequence(l r:order_plan) | Bind(tail:order_plan) | LastBind.
+Section Checker.
+Variable ordinary conditional : mlstring->option N.
+Variable allow : mlstring->bool.
+Fixpoint ordered_quote(plan:order_plan) (p:prog 64) : option N :=
+match plan,p with
+| Plain,_=>YdL ordinary p
+| Sequence l r,Seq x y=>if arena_check allow x then Ylp 1(Yto(ordered_quote l x) (ordered_quote r y))else None
+| Bind rest,DecCall _ _ f _ q=>if YboD allow f then Ylp(YI p) (Yto(conditional f) (ordered_quote rest q))else None
+| LastBind,DecCall _ _ f _ q=>Ylp(YI p) (Yto(conditional f) (YdL ordinary q))
+| _,_=>None end.
+Local Opaque YboD arena_check YdL.
+Lemma Yb4W {F} :
+@Ydk F ordinary -> (forall f n,conditional f=Some n -> @YaaY F f n) ->
+@YMP F allow -> forall plan p n,ordered_quote plan p=Some n -> @Y3Y F p n.
+Proof.
+intros env calls effects plan;induction plan as[|l IHl r IHr|tail IH|];intros p n Q.
+- exact(YcJR _ _(Ye7 _ env p n Q)).
+- destruct p;cbn[ordered_quote]in Q;try lazymatch type of Q with None=Some _=>discriminate Q end.
+destruct(arena_check allow p1)eqn:K;[|discriminate Q].
+destruct(ordered_quote l p1)eqn:L,(ordered_quote r p2)eqn:R;try discriminate Q.
+injection Q as <-;apply Ygvi;[apply IHl,L|exact(YvL _ effects _ K)|apply IHr,R].
+- destruct p;cbn[ordered_quote]in Q;try lazymatch type of Q with None=Some _=>discriminate Q end.
+destruct(YboD allow m0)eqn:K;[|discriminate Q].
+destruct(conditional m0)eqn:C,(ordered_quote tail p)eqn:T;try discriminate Q.
+injection Q as <-;apply Ygu8;[apply calls,C|exact(Yfza _ effects _ K)|apply IH,T].
+- destruct p;cbn[ordered_quote]in Q;try lazymatch type of Q with None=Some _=>discriminate Q end.
+destruct(conditional m0)eqn:C,(YdL ordinary p)eqn:T;try discriminate Q.
+injection Q as <-;apply Ygu9;[apply calls,C|exact(Ye7 _ env _ _ T)].
+Qed.
+End Checker.
+Local Opaque Yctk.
+Definition Yfi6 ordinary f := if decide(f=strlit "_decode_witness_node")then Some Yctk else ordinary f.
+Lemma YlM7 {F} ordinary : @Ydk F ordinary -> forall f n,Yfi6 ordinary f=Some n -> @YaaY F f n.
+Proof.
+intros env f n;unfold Yfi6;destruct(decide _)as[->|diff].
+- intros eq.
+pose proof(f_equal(fun x:option N=>match x with Some v=>v|None=>0 end)eq)as same.
+change(Yctk=n)in same.
+subst n.
+exact(@YjNd F).
+- intros cost ps p sh L;apply YcJR;exact(env _ _ _ _ _ L cost).
+Qed.
+Definition YgHJ :=
+let ordinary:=YaZ(affine_prices 2)in
+ordered_quote ordinary(Yfi6 ordinary)lookup_effects
+(Bind(Sequence Plain(Bind(Sequence Plain LastBind)))) (Yh guestFn_decode_witness_to_mpt).
+Definition YaJw := match YgHJ with Some n=>n|None=>0 end.
+Example public_decoder_priced : YgHJ=Some YaJw.
 Proof. vm_compute;reflexivity. Qed.
-Lemma guest_entry_pc:loc_to_pc 0 0 Sections.sections=Some 0.
-Proof. vm_compute;reflexivity. Qed.
-
-Lemma installed_renamed {c F} (s:labSem.state 64 c F)co save regs0:
-labSem.code s=Sections.sections ->
-ptr_reg s=10 ->len_reg s=11 ->ptr2_reg s=12 ->len2_reg s=13 ->link_reg s=1 ->
-~failed s -> (forall i,FST(SND(co i))=[]) ->
-labSem.compile_oracle s=(fun i=>let '(cfg,(ps,_)):=co i in(cfg,MAP prog_to_section ps)) ->
-~ (link_reg s IN save) ->
-(forall k i n,k IN save ->io_regs s n i k=None) ->
-(forall k n,k IN save ->cc_regs s n k=None) ->
-(forall x,x IN mem_domain s ->w2n x MOD 8=0) ->
-(forall x,x IN shared_mem_domain s ->w2n x MOD 8=0) ->
-state_rel(make_init(fromAList StackNames.renamed)co regs0 save s)s.
+Local Opaque affine_prices YaJw.
+Theorem Ygvh {F} : @Y3Y F(Yh guestFn_decode_witness_to_mpt)YaJw.
 Proof.
-intros cod ptr len ptr2 len2 link ok empty oracle saved io cc md sd. apply state_rel_make_init.
-split.
-- intros n p H;rewrite lookup_fromAList in H. split.
-+rewrite ptr,len,ptr2,len2,link. pose proof guest_calling_convention as A.
-apply EVERY_Forall in A. rewrite Forall_map,Forall_forall in A. exact(A _(ALOOKUP_In _ _ _ H)).
-+rewrite cod,<-Sections.sections_eq. apply code_installed_prog_to_section. split; [rewrite Sections.sections_eq;exact guest_labels_checked|exact H].
-- repeat match goal with|- _/\ _=>split end;try assumption;try(rewrite link,len;discriminate);try(rewrite link,ptr;discriminate);
-try(rewrite link,len2;discriminate);try(rewrite link,ptr2;discriminate).
-+intros i. destruct(co i)as[cfg[ps bs]]eqn:E. specialize(empty i);rewrite E in empty;cbn in empty;subst ps;split;reflexivity.
-+rewrite domain_fromAList,cod,<-Sections.sections_eq,MAP_prog_to_section_Section_num.
-apply set_ext;intros n;apply MEM_set.
-+rewrite cod;exact(proj1(labels_ok_imp _ guest_labels_checked)).
-+unfold good_dimindex;vm_compute;auto.
+exact(Yb4W _ _ _(Y7d 2) (YlM7 _(Y7d 2))YcrR
+(Bind(Sequence Plain(Bind(Sequence Plain LastBind))))_ _ public_decoder_priced).
 Qed.
-End Qa3q.
+End QEW.
 
-Module Qa3r.
+Module Qa3J.
 Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
+Import words.
+Import finite_map.
+Import extra.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
 Open Scope N_scope.
 
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Lemma YhI5 {F} p n :
+@Y3Y F(drop_declarations p)n -> @Y3Y F p(declaration_work p n).
+Proof.
+revert p;fix IH 1;intros p paid s M A;destruct p;try exact(paid s M A).
+cbn[declaration_work];intros r t k E ok W.
+eapply Yqr;[|exact E|exact ok|exact W].
+intros v V u o h;match goal with |- evaluate(_,?entry)=_ -> _ => exact(IH p paid entry M A o u h)end.
+Qed.
+Definition YaDd(ordinary:mlstring->option N)f n name := if decide(name=f)then Some n else ordinary name.
+Lemma Yb7p {F} ordinary f n : @Ydk F ordinary -> @YaaY F f n ->
+forall name k,YaDd ordinary f n name=Some k -> @YaaY F name k.
+Proof.
+intros env paid name k;unfold YaDd;destruct(decide _)as[->|diff].
+- intros eq;injection eq as <-;exact paid.
+- intros cost ps p sh L;apply YcJR;exact(env _ _ _ _ _ L cost).
+Qed.
 
-Definition YajP(blocked:N) (dest:N+N) :=
-match dest with inl i=>negb(N.eqb i blocked)|inr _=>false end.
-Fixpoint removable {a} blocked(p:prog a) :bool:=
+
+Definition storage_body := Yh guestFn_ws_storage_trie.
+Definition Ylna :=
+let ordinary:=YaZ(affine_prices 2)in
+ordered_quote ordinary(YaDd ordinary(strlit "decode_witness_to_mpt")YaJw)lookup_effects
+(Bind(Sequence Plain LastBind)) (drop_declarations storage_body).
+Definition YhbV := match Ylna with Some n=>n|None=>0 end.
+
+
+Definition YhcO := declaration_work storage_body YhbV.
+Local Opaque affine_prices YaJw YhbV.
+End Qa3J.
+
+Module Qdw.
+Import Base Classical.
+Import words alignment.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Parameters.
+Import Ast.
+Import QN QT QU Qaw.
+Open Scope N_scope.
+
+Definition YsP(w:word 64) :=
+sourceBase <= w2n w /\ w2n w <= scratchStart /\ aligned 3 w.
+
+Lemma YM5 : FLOOKUP Yi(strlit "heap_mark") =
+Some([],(Yh guestFn_heap_mark,One)).
+Proof. vm_compute;reflexivity. Qed.
+Lemma YbfC : FLOOKUP Yi(strlit "heap_release") =
+Some([(strlit "m",One)],(Yh guestFn_heap_release,One)).
+Proof. vm_compute;reflexivity. Qed.
+Local Opaque Yi evaluate.
+
+Lemma YjCd {F} pc ls sh(s t:state 64 F)value :
+lookup_code Yi(strlit "heap_mark") []=Some(pc,(ls,sh)) ->
+Y7 s -> evaluate(pc,set_locals ls s)=(Some(panSem.Return value),t) ->
+Y7 t /\ exists w,value=ValWord w /\ YsP w.
+Proof.
+intros L(hp & fp & sp & P & O)E;unfold lookup_code in L;rewrite YM5 in L;
+destruct(_ && _)%bool;[injection L as <- <- <-|discriminate].
+unfold Yh in E;cbn[guestFn_heap_mark body]in E;rewrite evaluate_eqn in E;
+cbn[evaluate_body eval lookup_kvar set_locals globals]in E;rewrite(proj1 P)in E;
+destruct(_<=?_);[injection E as <- <-|discriminate].
+split;[exists hp,fp,sp;auto|exists hp;split;[reflexivity|]].
+unfold YsP,YbK in *;tauto.
+Qed.
+
+Lemma YgRR {F} pc ls sh(s t:state 64 F)w value :
+lookup_code Yi(strlit "heap_release") [ValWord w]=Some(pc,(ls,sh)) ->
+YsP w -> Y7 s ->
+evaluate(pc,set_locals ls s)=(Some(panSem.Return value),t) -> Y7 t.
+Proof.
+intros L W(hp & fp & sp & P & O)E;unfold lookup_code in L;rewrite YbfC in L;
+destruct(_ && _)%bool;[injection L as <- <- <-|discriminate].
+unfold Yh in E;cbn[guestFn_heap_release body]in E;rewrite evaluate_eqn in E;
+cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E;
+rewrite(evaluate_eqn(Assign _ _ _))in E;cbn[evaluate_body eval lookup_kvar]in E.
+match type of E with context[match ?x with None=>_ | Some _=>_ end] =>
+assert(Arg:x=Some(ValWord w))by
+(change(FLOOKUP(FEMPTY |+ (strlit "m",ValWord w)) (strlit "m")=Some(ValWord w));
+rewrite FLOOKUP_UPDATE;reflexivity);rewrite Arg in E end.
+destruct(is_valid_value _ _ _ _);[|discriminate].
+rewrite evaluate_eqn in E;cbn[evaluate_body eval]in E;destruct(_<=?_);[injection E as _ <-|discriminate].
+exists w,fp,sp;split.
+- unfold YaL;cbn[empty_locals set_locals set_kvar set_global set_globals globals];
+rewrite !FLOOKUP_UPDATE;repeat split;apply P || reflexivity.
+- unfold YsP,YbK in *;tauto.
+Qed.
+End Qdw.
+
+Module QdhR.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Qdw QN QQ Qaw QU QbP QaP QiZ.
+Local Opaque Yi evaluate.
+Open Scope N_scope.
+
+Definition saved_marks {F} (keys:list mlstring) (s:state 64 F) :=
+forall key,In key keys -> exists w,Ya s key w /\ YsP w.
+Definition YcXC {F} keys p := forall(s t:state 64 F)r,
+mapped s -> Y7 s -> saved_marks keys s ->
+evaluate(p,s)=(r,t) -> successful r -> Y7 t.
+
+Lemma YkFW {F} keys key : In key keys ->
+@YcXC F keys(panLang.Call(Some(None,None)) (strlit "heap_release") [Var Local key]).
+Proof.
+intros member s t r M A Saved E Ok;destruct(Saved key member)as(w & W & Valid).
+rewrite evaluate_eqn in E;cbn[evaluate_body extra.OPT_MMAP eval]in E;rewrite W in E;cbn[option.OPTION_BIND]in E.
+rewrite(proj1 M)in E;destruct(lookup_code _ _ _)as[[pc[ls sh]]|]eqn:L;[|injection E as <- <-;exact A].
+destruct(clock s=?0);[injection E as <- <-;exact A|];rewrite fix_clock_evaluate in E.
+destruct(evaluate(pc,_))as[[exit|]u]eqn:B;[destruct exit|];try solve[injection E as <- <-;contradiction].
+pose proof(YgRR _ _ _(dec_clock s)_ _ _ L Valid A B)as Post.
+destruct(negb _);injection E as <- <-;exact Post.
+Qed.
+
+Lemma Yhxq {F} keys key w(s u:state 64 F) : saved_marks keys s -> YsP w ->
+saved_marks(key::keys) (set_var key(ValWord w) (set_locals(locals s)u)).
+Proof.
+intros Saved V name Member;unfold Ya;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE.
+destruct(decide _)as[Eq|Neq];[exists w;auto|];destruct Member as[Eq|I];[congruence|exact(Saved name I)].
+Qed.
+
+Lemma YhJO {F} keys key shape tail :
+@YcXC F(key::keys)tail ->
+@YcXC F keys(DecCall key shape(strlit "heap_mark") []tail).
+Proof.
+intros P s t r M A Saved E Ok;rewrite evaluate_eqn in E;cbn[evaluate_body extra.OPT_MMAP]in E.
+rewrite(proj1 M)in E;destruct(lookup_code _ _ _)as[[pc[ls sh]]|]eqn:L;[|injection E as <- <-;exact A].
+destruct(clock s=?0);[injection E as <- <-;exact A|];rewrite fix_clock_evaluate in E.
+destruct(evaluate(pc,_))as[[exit|]u]eqn:B;[destruct exit|];try solve[injection E as <- <-;contradiction].
+destruct(_ && _)%bool;[|injection E as <- <-;contradiction].
+destruct(evaluate(tail,_))as[ret z]eqn:T;injection E as <- <-.
+destruct(YjCd _ _ _(dec_clock s)_ _ L A B)as(Au & w & -> & V).
+match type of T with evaluate(_,?start)=_ => exact(P start _ _(YP _ _ _ _ B M)Au(Yhxq _ _ _ s u Saved V)T Ok)end.
+Qed.
+End QdhR.
+
+Module QLM.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QdhR Qdw QN QQ Qaw QU QbP QaP QiZ.
+Local Opaque Yi evaluate.
+Open Scope N_scope.
+
+Definition unshadowed key keys := filter(fun k:mlstring=>bool_decide(k<>key))keys.
+Lemma Yg0z {F} keys key value(s u:state 64 F) :
+saved_marks keys s -> saved_marks(unshadowed key keys) (set_var key value(set_locals(locals s)u)).
+Proof.
+intros S k H;apply filter_In in H as[I D];apply bool_decide_spec in D;destruct(S k I)as(w & At & V);
+exists w;split;[|exact V];unfold Ya;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;
+destruct(decide _);congruence.
+Qed.
+
+Fixpoint checkpoint_slot key(p:prog 64) :=
 match p with
-|Alloc _|StoreConsts _ _ _|Install _ _ _ _ _=>false
-|Seq p q|If _ _ _ p q=>removable blocked p&&removable blocked q
-|Loop p=>removable blocked p
-|Call r dest h=>YajP blocked dest&&
-(match r with Some(q,_)=>removable blocked q|None=>true end) &&
-(match h with Some(q,_)=>removable blocked q|None=>true end)
-|JumpLower _ _ n|RawCall n=>negb(N.eqb n blocked)
-|_=>true end.
-Definition YajQ {a} blocked(ds:list(N*prog a)) :=
-List.forallb(fun f=>N.eqb(fst f)blocked||removable blocked(snd f))ds.
-Definition YajR {a} blocked(code0:spt(prog a)) :=
-forall n p,lookup n code0=Some p ->n<>blocked ->removable blocked p=true.
-Lemma YajS {a} blocked(ds:list(N*prog a)) :
-YajQ blocked ds=true ->YajR blocked(fromAList ds).
-Proof.
-intros H n p L outside. unfold YajQ in H. rewrite sptree.lookup_fromAList in L;apply ALOOKUP_In in L.
-apply List.forallb_forall with(x:=(n,p))in H; [|exact L].
-cbn[fst snd]in H. rewrite(proj2(N.eqb_neq _ _)outside)in H;exact H.
-Qed.
-Lemma YajT {a} (s:spt(prog a)) (regs:fmap N(word_loc a))blocked dest p:
-YajR blocked s ->YajP blocked dest=true ->find_code dest regs s=Some p ->removable blocked p=true.
-Proof.
-destruct dest as[i|j]; [|discriminate 2]. intros T ok L.
-apply negb_true_iff,N.eqb_neq in ok. exact(T i p L ok).
-Qed.
-End Qa3r.
+| StoreByte _ _|Store32 _ _=>true
+| Seq a b=>checkpoint_slot key a && checkpoint_slot key b
+| Dec _ _ _ b | While _ b=>checkpoint_slot key b
+| _=>QaP.framed key p end.
 
-Module Qa3s.
+Lemma YfCO {F} key p : checkpoint_slot key p=true -> @Ya5E F key p.
+Proof.
+induction p;cbn[checkpoint_slot];try apply Ybl;try(intro C;apply YbA9,IHp,C).
+all: intros C st t r E R;rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
+- destruct(eval st e)as[val|];[|injection E as <- <-;contradiction];destruct(bool_decide _);[|injection E as <- <-;contradiction].
+destruct(evaluate(p,_))as[res u]eqn:B;injection E as <- <-.
+eapply(Ya8x key m st u);[exact(IHp C _ _ _ B R)|].
+intros D;cbn[set_locals locals];rewrite FLOOKUP_UPDATE;destruct(decide _);congruence.
+- repeat first[solve[injection E as <- <-;reflexivity]|match type of E with context[match ?v with _=>_ end]=>destruct v end].
+- repeat first[solve[injection E as <- <-;reflexivity]|match type of E with context[match ?v with _=>_ end]=>destruct v end].
+- rewrite fix_clock_evaluate in E;apply Bool.andb_true_iff in C as[Ca Cb];destruct(evaluate(p1,st))as[[res|]u]eqn:B.
++ injection E as <- <-;exact(IHp1 Ca st _ _ B R).
++ rewrite(IHp2 Cb u _ _ E R);exact(IHp1 Ca st _ _ B I).
+Qed.
+
+Definition surviving_marks keys p := filter(fun k=>checkpoint_slot k p)keys.
+Lemma YkYe {F} keys p(s u:state 64 F) :
+saved_marks keys s -> evaluate(p,s)=(None,u) -> saved_marks(surviving_marks keys p)u.
+Proof.
+intros S E k H;apply filter_In in H as[I K];destruct(S k I)as(w & At & V);
+exists w;split;[unfold Ya;rewrite(YfCO k p K s u None E Logic.I);exact At|exact V].
+Qed.
+
+Definition YeZs keys(p:prog 64) :=
+match p with panLang.Call(Some(None,None))f[Var Local key] =>
+bool_decide(f=strlit "heap_release") && existsb(fun k=>bool_decide(k=key))keys
+| _=>false end.
+Lemma YkFM {F} keys p : YeZs keys p=true -> @YcXC F keys p.
+Proof.
+destruct p;try discriminate;destruct o as[[[[kind slot]|][handler|]]|];try discriminate;
+destruct l as[|e[|e2 rest]];try discriminate;destruct e;try discriminate;destruct v;try discriminate;
+cbn[YeZs];intros C;apply Bool.andb_true_iff in C as[Name Member];
+apply bool_decide_spec in Name;subst;apply YkFW;apply existsb_exists in Member as[k[I Eq]];
+apply bool_decide_spec in Eq;subst;exact I.
+Qed.
+
+Definition YdFG(f:mlstring) (args:list(exp 64)) :=
+match args with[]=>bool_decide(f=strlit "heap_mark") | _=>false end.
+Lemma YjCv f args : YdFG f args=true -> f=strlit "heap_mark" /\ args=[].
+Proof. destruct args;[cbn[YdFG];intros C;apply bool_decide_spec in C;auto|discriminate]. Qed.
+
+Fixpoint marked_check allow keys(p:prog 64) :=
+match p with
+| Seq a b=>marked_check allow keys a && marked_check allow(surviving_marks keys a)b
+| If _ a b=>marked_check allow keys a && marked_check allow keys b
+| Dec key _ _ tail=>marked_check allow(unshadowed key keys)tail
+| DecCall key _ f args tail=>
+if YdFG f args then marked_check allow(key::keys)tail
+else allow f && marked_check allow(unshadowed key keys)tail
+| _=>arena_check allow p || YeZs keys p end.
+
+Lemma YdFL {F} allow : @YMP F allow -> forall p keys,
+marked_check allow keys p=true -> @YcXC F keys p.
+Proof.
+intros Env p;induction p;intros keys;cbn[marked_check];
+try solve[intros C;apply Bool.orb_true_iff in C as[C|C];
+[intros st0 t r M A _;apply(YvL allow Env _ C st0 t r M A)|apply YkFM,C]].
+- intros C st0 t r M A S E Ok;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite ?fix_clock_evaluate in E.
+destruct(eval st0 e);[|injection E as <- <-;exact A];destruct(bool_decide _);[|injection E as <- <-;exact A].
+destruct(evaluate(p,_))as[o u]eqn:B;injection E as <- <-.
+match type of B with evaluate(_,?st)=_=>exact(IHp _ C st _ _ M A(Yg0z _ _ _ st0 st0 S)B Ok)end.
+- intros C st0 t r M A S E Ok;apply Bool.andb_true_iff in C as[Ca Cb];
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E;
+destruct(evaluate(p1,st0))as[[res|]u]eqn:B;[injection E as <- <-;exact(IHp1 _ Ca _ _ _ M A S B Ok)|].
+exact(IHp2 _ Cb _ _ _(YP _ _ _ _ B M) (IHp1 _ Ca _ _ _ M A S B I) (YkYe _ _ _ _ S B)E Ok).
+- intros C st0 t r M A S E Ok;apply Bool.andb_true_iff in C as[Ca Cb];rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
+destruct(eval st0 e)as[[[w]| | ]|];try solve[injection E as <- <-;exact A].
+destruct(negb _);[exact(IHp1 _ Ca _ _ _ M A S E Ok)|exact(IHp2 _ Cb _ _ _ M A S E Ok)].
+- destruct(YdFG _ _)eqn:IsMark;[apply YjCv in IsMark as[-> ->];intros C;apply YhJO,IHp,C|].
+intros C st0 t r M A S E Ok;apply Bool.andb_true_iff in C as[Call Tail];rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
+destruct(extra.OPT_MMAP _ _);[|injection E as <- <-;exact A];rewrite(proj1 M)in E.
+destruct(lookup_code _ _ _)as[[pc[ls sh]]|]eqn:L;[|injection E as <- <-;exact A].
+destruct(clock st0=?0);[injection E as <- <-;exact A|];rewrite fix_clock_evaluate in E.
+destruct(evaluate(pc,_))as[[exit|]u]eqn:B;[destruct exit|];try solve[injection E as <- <-;contradiction].
+destruct(_ && _)%bool;[|injection E as <- <-;contradiction];destruct(evaluate(p,_))as[o z]eqn:T;injection E as <- <-.
+match type of T with evaluate(_,?st)=_=>exact(IHp _ Tail st _ _(YP _ _ _ _ B M)
+(Env _ Call _ _ _ _ L(dec_clock st0)_ _ M A B) (Yg0z _ _ _ st0 u S)T Ok)end.
+Qed.
+
+Definition YbBU(allow:mlstring->bool)f :=
+match FLOOKUP Yi f with
+| Some(_,(p,_))=>if marked_check allow[]p then fun name=>if decide(name=f)then true else allow name else allow
+| None=>allow end.
+Lemma YfWu {F} allow f : @YMP F allow -> @YMP F(YbBU allow f).
+Proof.
+intros Env;unfold YbBU;destruct(FLOOKUP Yi f)as[[args[body sh]]|]eqn:D;[|exact Env].
+destruct(marked_check allow[]body)eqn:Check;[|exact Env].
+intros name;destruct(decide(name=f))as[->|];[|apply Env].
+intros _ vs p ls rt L s t v M A E;unfold lookup_code in L;rewrite D in L;destruct(_ && _)%bool;[injection L as <- <- <-|discriminate].
+match type of E with evaluate(_,?st)=_=>exact(YdFL allow Env body[]Check st t _ M A(fun k I=>False_rect _ I)E I)end.
+Qed.
+Definition YdvW {F} := YoB YbBU(@YMP F) (@YfWu F).
+End QLM.
+
+Module Q9K.
+Import Base Classical.
+Import words.
+Import string.
+Import finite_map.
+Import mlstring.
+Import panLang.
+Import panSem.
+Import Qkp QT QbP Qae QhD Qaw Qat QN QQ QsL.
+Open Scope N_scope.
+
+Lemma YbTH {F} : @Ybbp F(strlit "alloc").
+Proof.
+intros vs p ls sh L s t v M(hp & fp & sp & Ptr & Ord)E.
+pose proof L as K;unfold lookup_code in K;rewrite Yet in K.
+destruct(_ && _)%bool eqn:B;[|discriminate K].
+apply Bool.andb_true_iff in B as[_ R];apply bool_decide_spec in R.
+inversion R as[|? a ? rest A R1];subst;clear R;inversion R1;subst;clear R1.
+destruct a as[[size]| | ];try discriminate A.
+destruct(YAB size _ _ _ s t hp fp sp v(proj1 M)Ptr Ord L E)as(_ & _ & P & O & _);exists(Yaa hp size),fp,sp;split;assumption.
+Qed.
+Lemma YfqV {F} f : @frame_call F f -> @Ybbp F f.
+Proof.
+intros Fr vs p ls sh L s t v M(hp & fp & sp & P & O)E.
+assert(Start:framed s(set_locals ls s)hp fp sp)by
+(split;[exact M|split;[exact O|split;[exact P|split;repeat split;intros;reflexivity]]]).
+destruct(Fr _ _ _ _ L s _ _ _ _ _ _ Start E)as(_ & Ot & Pt & _);exists hp,fp,sp;auto.
+Qed.
+Definition Ydh7(f:mlstring) :=
+bool_decide(f=strlit "alloc" \/ f=strlit "rlp_item" \/ f=strlit "rlp_validate_items" \/ f=strlit "trap_with").
+Lemma YeTd {F} : @YMP F Ydh7.
+Proof.
+intros f H;apply bool_decide_spec in H;destruct H as[->|[->|[->| ->]]].
+- apply YbTH.
+- apply YfqV,YXO.
+- apply YfqV,Yhmw.
+- intros args pc ls rt L s t v M A E;unfold lookup_code in L;rewrite YLJ in L;destruct(_ && _)%bool;[injection L as <- <- <-|discriminate L].
+exfalso;exact(YNE _ _ _ E).
+Qed.
+Definition YdWR := fold_left Yp4
+(map strlit["hdr_bytes_field";"hdr_raw_field";"hdr_uint_field";"bswap64";"u256_from_be";"hdr_u256_field";"hdr_word_field";"rlp_fail";"rlp_decode_fully";"rlp_read_length";"rlp_item_total_unchecked";"rlp_item_header";"rlp_item_total";"rlp_list_count";"rlp_list_to_slices";"decode_header";"keccak_f1600";"keccak_absorb_block";"memcpy";"memzero";"keccak256";"memeq";"validate_headers";"htab_new";"htab_find_leaf";"htab_first_diff";"htab_grow";"htab_new_node";"htab_new_internal";"htab_new_leaf";"htab_set";"nodedb_build";"trap_with";"udivmod";"udiv";"check_gas_limit"])Ydh7.
+Lemma YcaL {F} : @YMP F YdWR.
+Proof. exact(@YbeR F _ _(@YeTd F)). Qed.
+Lemma Yi20 {F} : @Ybbp F(strlit "validate_headers").
+Proof. apply YcaL;vm_compute;reflexivity. Qed.
+Lemma YfL6 {F} : @Ybbp F(strlit "nodedb_build").
+Proof. apply YcaL;vm_compute;reflexivity. Qed.
+Lemma YiVc {F} : @Ybbp F(strlit "check_gas_limit").
+Proof. apply YcaL;vm_compute;reflexivity. Qed.
+End Q9K.
+
+Module QDr.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import QN QT QQ Qaw Qc7 QSS QiZ QJW QaX Qat QU.
+Open Scope N_scope.
+Import Qav Qag Qcv Q51.
+Local Opaque Yi evaluate.
+
+Import QsL Qauh Q75 Q1f QauV Q8D Qfx QZ QawX QaC QaaY.
+
+Import QalL QaD0 Qae Q48.
+Import QpH QbP QLM Q9K QaX QEW Qaix.
+Definition YflF := fold_left YbBU
+(List.map strlit["mpt_fail";"key_to_nibbles";"trie_walk";"trie_lookup";"ws_account_leaf"])YdWR.
+Lemma Yd7d {F} : @YMP F YflF.
+Proof. exact(@YdvW F _ _(@YcaL F)). Qed.
+
+
+Definition account_tail := match drop_declarations(Yh guestFn_decode_account_from_leaf)with
+| Seq _ tail=>tail|_=>panLang.Skip end.
+Lemma YhvA {F} : @YaFp F account_tail.
+Proof. apply(YvL _ Yd7d);vm_compute;reflexivity. Qed.
+Definition YbVE cost dst f args := Call(Some(Some(Local,dst),Some(strlit "RlpErr",(strlit "e",
+Call(Some(None,None)) (strlit "mpt_fail") [panLang.Const(n2w cost)]))))f args : prog 64.
+Lemma Yd9m {F} cost dst f args tail(s t:state 64 F)out :
+code s=Yi ->
+evaluate(Seq(YbVE cost dst f args)tail,s)=(Some(panSem.Return out),t) ->
+exists vs pc ls rt v z,extra.OPT_MMAP(eval s)args=Some vs /\
+lookup_code Yi f vs=Some(pc,(ls,rt)) /\
+evaluate(pc,set_locals ls(dec_clock s))=(Some(panSem.Return v),z) /\
+evaluate(tail,set_var dst v(set_locals(locals s)z))=(Some(panSem.Return out),t).
+Proof.
+intros C E;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;rewrite fix_clock_evaluate in E.
+unfold YbVE in E;rewrite(evaluate_eqn(Call _ _ _))in E;cbn[evaluate_body]in E.
+destruct(extra.OPT_MMAP _ _)as[vs|]eqn:A;[|discriminate E].
+rewrite C in E;destruct(lookup_code _ _ _)as[[pc[ls rt]]|]eqn:L;[|discriminate E].
+destruct(clock s=?0);[discriminate E|];rewrite fix_clock_evaluate in E.
+destruct(evaluate(pc,_))as[[res|]z]eqn:R;[destruct res|];try discriminate E.
+- destruct(negb _);[discriminate E|];destruct(is_valid_value _ _ _ _);[|discriminate E].
+exists vs,pc,ls,rt,v,z;auto.
+- destruct(bool_decide _);[destruct(FLOOKUP _ _)|];try discriminate E.
+destruct(_ && _)%bool;[|discriminate E].
+match type of E with context[evaluate(Call _ _ _,?entry)]=>set(handler:=entry)in * end.
+destruct(evaluate(Call _ _ _,handler))as[[r|]u]eqn:H;[injection E as -> ->|].
+all:exfalso;exact(Y8e handler _ _ _(eq_trans(evaluate_code_invariant _ _ _ _ R)C)H I).
+Qed.
+
+
+Lemma Yhuh {F} : @Ybbp F(strlit "decode_account_from_leaf").
+Proof.
+intros vs p ls sh L s t v M A E.
+assert(D:FLOOKUP Yi(strlit "decode_account_from_leaf")=Some([(strlit "p",One);(strlit "n",One);(strlit "acct_out",One)],(Yh guestFn_decode_account_from_leaf,One)))by(vm_compute;reflexivity).
+unfold lookup_code in L;rewrite D in L;destruct(_ && _)%bool;[injection L as <- <- <-|discriminate L].
+destruct(returned_decl _ _ _ _ _ _ _ E)as(it & u & _ & R & ->).
+destruct(returned_decl _ _ _ _ _ _ _ R)as(err & z & _ & T & ->).
+match type of T with evaluate(_,?entry)=_ =>
+destruct(Yd9m 20(strlit "it") (strlit "rlp_decode_fully")_ account_tail entry z v(proj1 M)T)
+as(args & pc & locals & rt & item & out & _ & found & call & tail);
+assert(kept:Y7 out)by
+(exact(Yd7d(strlit "rlp_decode_fully")ltac:(vm_compute;reflexivity)args pc locals rt found(dec_clock entry)out item M A call))end.
+match type of tail with evaluate(_,?entry)=_=>exact(YhvA entry z _(YP _ _ _ _ call M)kept tail I)end.
+Qed.
+
+Definition Yfi4 name :=
+if decide(name=strlit "decode_account_from_leaf")then true else YflF name.
+Lemma YlM2 {F} : @YMP F Yfi4.
+Proof.
+intros f;unfold Yfi4;destruct(decide _)as[->|diff];[intros _;exact Yhuh|apply Yd7d].
+Qed.
+Definition YdZP := Yp4 Yfi4(strlit "ws_get_account_optional").
+Lemma Yhcr {F} : @YMP F YdZP.
+Proof. apply YbYL,YlM2. Qed.
+End QDr.
+
+Module Qa2G.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import extra.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
+Open Scope N_scope.
+
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Import Qa3J QDr.
+
+
+Definition Ylne :=
+let ordinary:=YaZ(affine_prices 2)in
+ordered_quote ordinary(YaDd ordinary(strlit "ws_storage_trie")YhcO)
+YdZP(Bind(Bind(Sequence Plain LastBind))) (Yh guestFn_ws_get_storage).
+Definition Ydbi := match Ylne with Some n=>n|None=>0 end.
+
+
+Local Opaque affine_prices Ydbi YhcO.
+End Qa2G.
+
+Module QG1.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import extra.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
+Open Scope N_scope.
+
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Import Qa3J QDr.
+Import Qa2G.
+Section PathPrice.
+Variable ordinary prefixes : mlstring->option N.
+Variable allow : mlstring->bool.
+Variable target : mlstring.
+Variable target_price : N.
+Fixpoint priced_path(p:prog 64) : option N :=
+match p with
+| Dec _ _ _ q=>Ylp(YI p) (priced_path q)
+| Seq x y=>if arena_check allow x then Ylp 1(Yto(YdL ordinary x) (priced_path y))else None
+| DecCall _ _ f _ q=>if decide(f=target)then Ylp(YI p) (Yto(Some target_price) (YdL ordinary q))
+else if YboD allow f then Ylp(YI p) (Yto(prefixes f) (priced_path q))else None
+| _=>None end.
+Local Opaque YdL YboD arena_check.
+Lemma Ykgz {F} : @Ydk F ordinary -> (forall f n,prefixes f=Some n -> @YaaY F f n) -> @YMP F allow -> @YaaY F target target_price ->
+forall p n,priced_path p=Some n -> @Y3Y F p n.
+Proof.
+intros env Yc2e effects call;fix IH 1;intros p n;destruct p;cbn[priced_path];intros Q;try lazymatch type of Q with None=Some _=>discriminate Q end.
+- destruct(priced_path p)as[b|]eqn:B;[|discriminate Q];injection Q as <-.
+intros st M A r t k E ok W;eapply Yqr;[|exact E|exact ok|exact W].
+intros v V u o h;match goal with |- evaluate(_,?entry)=_ -> _ => exact(IH p b B entry M A o u h)end.
+- destruct(arena_check allow p1)eqn:K;[|discriminate Q].
+destruct(YdL ordinary p1)eqn:L,(priced_path p2)eqn:R;try discriminate Q.
+injection Q as <-;apply Ygvi;[apply YcJR;exact(Ye7 _ env _ _ L)|exact(YvL _ effects _ K)|exact(IH _ _ R)].
+- destruct(decide _)as[->|diff].
++ destruct(YdL ordinary p)eqn:T;[|discriminate Q];injection Q as <-;apply Ygu9;[exact call|exact(Ye7 _ env _ _ T)].
++ destruct(YboD allow m0)eqn:K;[|discriminate Q].
+destruct(prefixes m0)eqn:C,(priced_path p)eqn:T;try discriminate Q.
+injection Q as <-;apply Ygu8;[|exact(Yfza _ effects _ K)|exact(IH _ _ T)].
+exact(Yc2e _ _ C).
+Qed.
+End PathPrice.
+Definition YaXU ordinary := priced_path ordinary ordinary.
+Lemma YgBV {F} ordinary allow target price : @Ydk F ordinary -> @YMP F allow ->
+@YaaY F target price -> forall p n,YaXU ordinary allow target price p=Some n -> @Y3Y F p n.
+Proof.
+intros env;apply Ykgz;[exact env|].
+intros f n C ps body ret L;apply YcJR;exact(env _ _ _ _ _ L C).
+Qed.
+
+Definition Yc7A := fold_left Yp4
+(List.map strlit["htab_get";"htab_has";"sk_make";"stor_lookup";"record_pre_state_read";"stack_pop";"st_be32";"st_be64";"u256_to_be32";"is_warm_storage_key";"charge_gas";"warm_storage_key"])
+YdZP.
+Lemma YdT8 {F} : @YMP F Yc7A.
+Proof. exact(@YbeR F _ _(@Yhcr F)). Qed.
+Definition Ye3T target price body := YaXU(YaZ(affine_prices 2))Yc7A(strlit target)price(Yh body).
+Lemma YkXB {F} target price decl n : @YaaY F(strlit target)price ->
+Ye3T target price decl=Some n -> @Y3Y F(Yh decl)n.
+Proof. exact(fun call=>YgBV _ _ _ _(Y7d 2)YdT8 call _ _). Qed.
+
+
+
+Lemma YgBU ordinary allow target : forall p n,YaXU ordinary allow target 0 p=Some n ->
+forall base,YaXU ordinary allow target base p=Some(n+base).
+Proof.
+fix IH 1;intros p n;destruct p;cbn[YaXU priced_path];fold(YaXU ordinary allow target 0)in *;intros Q;try lazymatch type of Q with None=Some _=>discriminate Q end.
+- destruct(YaXU ordinary allow target 0 p)as[b|]eqn:B;[|discriminate Q];injection Q as <-.
+intros base;rewrite(IH _ _ B base);unfold Ylp;cbn[option_map];f_equal;lia.
+- destruct(arena_check allow p1);[|discriminate Q].
+destruct(YdL ordinary p1)as[x|]eqn:L,(YaXU ordinary allow target 0 p2)as[y|]eqn:R;try discriminate Q.
+injection Q as <-;intros base;rewrite(IH _ _ R base);change(Some(1+(x+(y+base)))=Some((1+(x+y))+base));f_equal;lia.
+- destruct(decide _).
++ destruct(YdL ordinary p);[|discriminate Q];injection Q as <-;intros base;unfold Ylp,Yto,YCC;cbn[option_map];f_equal;lia.
++ destruct(YboD allow m0);[|discriminate Q].
+destruct(ordinary m0)eqn:L,(YaXU ordinary allow target 0 p)eqn:R;try discriminate Q.
+injection Q as <-;intros base;rewrite(IH _ _ R base);unfold Ylp,Yto,YCC;cbn[option_map];f_equal;lia.
+Qed.
+
+
+
+Definition YikG := 39813036929749800237961529346879295332800.
+Definition YjWs := 19906518464874900119773974669884461661472.
+Definition Yled := 19906518464874900118187554688472563149195.
+
+
+Local Opaque YaXU affine_prices Ydbi.
+
+
+
+
+
+
+Lemma YkXx {F} target price decl n : @YaaY F(strlit target)price ->
+Ye3T target 0 decl=Some n -> @Y3Y F(Yh decl) (n+price).
+Proof.
+intros call P;apply(YkXB _ _ _ _ call);exact(YgBU _ _ _ _ _ P price).
+Qed.
+Definition Yeme := YikG+Ydbi.
+Definition Yler := Yled+Yeme.
+End QG1.
+
+Module Qb7V.
+Import Base Classical.
+Import words.
+Import finite_map.
+Import extra.
+Import string.
+Import mlstring.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
+Open Scope N_scope.
+
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Import Qa3J.
+Import QG1 Qi3 QDr QLM.
+Definition YeLt name :=
+if decide(name=strlit "_decode_witness_node")then true else Yc7A name.
+Lemma YjNi {F} : @YMP F YeLt.
+Proof.
+intros f;unfold YeLt;destruct(decide _)as[->|diff];[intros _|apply YdT8].
+intros vs p ls sh L s t v M(hp & fp & sp & P & O)Run.
+assert(D:FLOOKUP Yi(strlit "_decode_witness_node")=Some([(strlit "db",One);(strlit "p",One);(strlit "n",One)],(Yh guestFn__decode_witness_node,One)))by(vm_compute;reflexivity).
+unfold lookup_code in L;rewrite D in L;destruct(_ && _)%bool;[injection L as <- <- <-|discriminate L].
+match type of Run with evaluate(_,?entry)=_=>destruct(Ydfd entry t hp fp sp v M P O Run)as(next & Pt & Ot);exists next,fp,sp;auto end.
+Qed.
+Definition YdYA := fold_left YbBU
+(List.map strlit["max";"check_gas";"require_not_static";"nodedb_lookup";"decode_witness_to_mpt";
+"ws_storage_root_of";"ws_storage_trie";"ws_get_storage";"get_storage_original"])YeLt.
+Lemma Yg9s {F} : @YMP F YdYA.
+Proof. exact(@YdvW F _ _(@YjNi F)). Qed.
+End Qb7V.
+
+Module QcSI.
 Import Base.
-Import Qa3r.
-
-Open Scope N_scope.
-Example reachable_removal_fragment:YajQ 6 StackAllocation.allocated=true.
-Proof. vm_compute. reflexivity. Qed.
-End Qa3s.
-
-Module Qa3t.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-
-
-Import stack_removeProof.
-Fixpoint neutral {a} (p:prog a) :bool:=
-match p with
-|Seq p q|If _ _ _ p q=>neutral p&&neutral q
-|Skip|Inst _|Return _|Raise _|stackLang.Break _|stackLang.Continue _|stackLang.Halt _
-|LocValue _ _ _|CodeBufferWrite _ _|FFI _ _ _ _ _ _=>true
-|_=>false end.
-Lemma YajU {a c F} (p:prog a) :neutral p=true ->forall(t:state a c F)r u,
-evaluate(p,t)=(r,u) ->clock u=clock t/\ r<>Some TimeOut.
-Proof.
-induction p;intros ok t res u E;cbn[neutral]in ok;try discriminate ok.
-all:rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-all:try solve[stk_split E;injection E as<- <-;try match goal with H:inst _ _=Some _|- _=>pose proof(proj1(proj2(inst_const _ _ _ H)))end;stk_fields;split;first[assumption|reflexivity|discriminate]].
-- destruct(inst i t)as[x|]eqn:I;injection E as<- <-;split;first[exact(proj1(proj2(stackProps.inst_const _ _ _ I)))|reflexivity|discriminate].
-- apply andb_prop in ok as[A B]. rewrite fix_clock_evaluate in E.
-destruct(evaluate(p1,t))as[r v]eqn:V. destruct(IHp1 A _ _ _ V)as[C T].
-destruct r; [injection E as<- <-;auto|]. rewrite<- C. exact(IHp2 B _ _ _ E).
-- apply andb_prop in ok as[A B]. destruct(get_var n t)as[x|],(get_var_imm r t)as[y|];try(injection E as<- <-;split; [reflexivity|discriminate]).
-destruct(wordSem.word_cmp _ x y)as[[|]|]; [eapply IHp1|eapply IHp2|injection E as<- <-;split];first[eassumption|reflexivity|discriminate].
-Qed.
-Lemma YajV {a c F} jump off k(p:prog a) (s t:state a c F)r u:
-neutral(stack_remove.comp jump off k p)=true ->evaluate(p,s)=(r,u) ->r<>Some Error ->
-state_rel jump off k s t ->reg_bound p k=true ->
-exists v,evaluate(stack_remove.comp jump off k p,t)=(r,v) /\ cc_post jump off k r u v.
-Proof.
-intros fixed src good rel regs.
-destruct(comp_correct_gen jump off k(p,s)r u t src good rel regs)as(ck&w&sim&post).
-destruct(evaluate(stack_remove.comp jump off k p,t))as[z v]eqn:E.
-destruct(YajU _ fixed _ _ _ E)as[same nt].
-pose proof(evaluate_add_clock ck _ _ _ _(conj E nt))as lifted.
-cbn[fst]in sim;rewrite N.add_comm in sim. rewrite lifted in sim;injection sim as<- <-.
-exists v;split; [reflexivity|].
-pose proof(sr_clock _ _ _ _ _ rel)as initial. pose proof(evaluate_clock _ _ _ _ src)as spent.
-destruct z as[[| | | | | | |]|];cbn[cc_post]in post|- *;try exact post.
-all:pose proof(sr_clock _ _ _ _ _ post)as endclk;change(clock v+ck=clock u)in endclk;
-assert(ck=0)by lia;subst ck;rewrite N.add_0_r,set_clock_same in post;exact post.
-Qed.
-Lemma YajW {a} fuel k:forall n,neutral(@stack_remove.stack_alloc_f a fuel false k n)=true.
-Proof. induction fuel;intros n; [reflexivity|]. cbn[stack_remove.stack_alloc_f].
-destruct(n=?0), (n<=?stack_remove.max_stack_alloc);try reflexivity.
-change(@neutral a(stack_remove.stack_alloc_f fuel false k(n-stack_remove.max_stack_alloc))=true);apply IHfuel.
-Qed.
-Lemma YajX {a} fuel k:forall n,neutral(@stack_remove.stack_free_f a fuel k n)=true.
-Proof. induction fuel;intros n; [reflexivity|]. cbn[stack_remove.stack_free_f].
-destruct(n=?0), (n<=?stack_remove.max_stack_alloc);try reflexivity. apply IHfuel.
-Qed.
-Lemma YajY {a} fuel k:forall n,
-neutral(@stack_remove.upshift_f a fuel k n)=true/\ neutral(@stack_remove.downshift_f a fuel k n)=true.
-Proof. induction fuel;intro n; [split;reflexivity|]. cbn[stack_remove.upshift_f stack_remove.downshift_f].
-destruct(n<=?stack_remove.max_stack_alloc); [split;reflexivity|apply IHfuel].
-Qed.
-Definition YajZ {a} (p:prog a) :=
-match p with Call _ _ _|Seq _ _|If _ _ _ _ _|Loop _|JumpLower _ _ _|RawCall _
-|Alloc _|Install _ _ _ _ _|StoreConsts _ _ _|Tick|ShMemOp _ _ _=>false|_=>true end.
-Lemma Yaja {a} off k(p:prog a) :YajZ p=true ->neutral(stack_remove.comp false off k p)=true.
-Proof.
-destruct p;cbn[YajZ];intro P;try discriminate P;cbn[stack_remove.comp];try reflexivity.
-all:repeat match goal with|- context[if ?b then _ else _]=>destruct b end;try reflexivity.
-all:try apply YajW;try apply YajX.
-all:unfold stack_remove.stack_store,stack_remove.stack_load,stack_remove.upshift,stack_remove.downshift;
-cbn[neutral];rewrite ?(proj1(YajY _ _ _)),?(proj2(YajY _ _ _));reflexivity.
-Qed.
-End Qa3t.
-
-Module Qa3u.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-
-
-Import stack_removeProof.
-Import Qa3t Qa3r.
-Section Leaves.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types s t:state a c ffi_t.
-Variables(jump:bool) (off:word a*word a) (k:N).
-Definition Yajb(p:prog a)r s t:=exists v,
-evaluate(stack_remove.comp jump off k p,t)=(r,v) /\ cc_post jump off k r s v.
-Lemma Yajc s1 r s2 t1:
-evaluate(Tick,s1) = (r,s2) ->state_rel jump off k s1 t1 ->Yajb Tick r s2 t1.
-Proof.
-intros He H. rewrite ev_tick_eq in He. pose proof(sr_clock _ _ _ _ _ H)as Hc.
-destruct(clock s1=? 0)eqn:Ec;injection He as<- <-.
-- exists(empty_env t1);split; [cbn[stack_remove.comp];rewrite ev_tick_eq,Hc,Ec;reflexivity|].
-exact(sr_ffi _ _ _ _ _ H).
-- exists(dec_clock t1);split; [cbn[stack_remove.comp];rewrite ev_tick_eq,Hc,Ec;reflexivity|].
-apply state_rel_dec_clock,H.
-Qed.
-Lemma Yajd op rg ad w s1 r s2 t1:
-evaluate(ShMemOp op rg(Addr ad w),s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(ShMemOp op rg(Addr ad w) :prog a)k=true ->Yajb(ShMemOp op rg(Addr ad w))r s2 t1.
-Proof.
-intros He Hr H Hb. cbn[reg_bound]in Hb. apply andb_true_iff in Hb as[Hb1 Hb2]. apply N.ltb_lt in Hb1,Hb2.
-rewrite ev_shmemop_eq in He. rewrite<- (sr_exp_addr _ _ _ _ _ _ _ H Hb2)in He.
-destruct(word_exp t1(wordLang.Op asm.Add[wordLang.Var ad;wordLang.Const w]))as[ad'|]eqn:Ea;
-[|injection He as<- <-;congruence].
-rewrite<- (sr_clock _ _ _ _ _ H)in He.
-destruct(clock t1=? 0)eqn:Ec.
-- injection He as<- <-. exists(empty_env t1);split.
-+cbn[stack_remove.comp]. rewrite ev_shmemop_eq,Ea,Ec. reflexivity.
-+exact(sr_ffi _ _ _ _ _ H).
-- destruct(sh_mem_op_rel jump off k op rg ad' _ _ r s2(state_rel_dec_clock _ _ _ _ _ H)Hb1 He Hr)as(t' &Et&Hf&Hs).
-exists t';split.
-+cbn[stack_remove.comp]. rewrite ev_shmemop_eq,Ea,Ec. exact Et.
-+destruct r as[[]|];cbn[cc_post];try exact Hf;try(exfalso;apply Hr;reflexivity);try(apply Hs;reflexivity).
-all:exfalso;revert He;unfold sh_mem_op,sh_mem_load,sh_mem_store,sh_mem_load_byte,sh_mem_store_byte,
-sh_mem_load16,sh_mem_store16,sh_mem_load32,sh_mem_store32;destruct op;
-repeat match goal with|- context[match ?x with _=>_ end] =>destruct x end;cbv beta iota;
-intros E;injection E;intros;discriminate.
-Qed.
-
-End Leaves.
-End Qa3u.
-
-Module Qa3v.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-Import Qa3t Qa3u Qa3r.
-
-Open Scope fmap_scope.
-
-Import stack_removeProof.
-Section Reach.
-Context {a:N} {c ffi_t:Type}.
-Implicit Types s t:state a c ffi_t.
-Variable blocked:N.
-Definition Yaje s:=YajR blocked(code s) /\ (forall n,FST(SND(compile_oracle s n))=[]).
-Lemma Yajf p s r u:evaluate(p,s)=(r,u) ->Yaje s ->Yaje u.
-Proof.
-intros E[C O]. destruct(evaluate_code_bitmaps p s r u E)as(k&Eo&Ec&_).
-split.
-- intros n q L outside;rewrite Ec in L;apply stack_allocProof.lookup_FOLDL_union_IMP in L as[L|(tab&M&L)]; [exact(C n q L outside)|].
-apply in_map_iff in M as(x& <- &M);apply In_GENLIST_iff in M as(i&bound& ->).
-cbn in L;rewrite O in L;discriminate.
-- intro i;rewrite Eo;unfold shift_seq;apply O.
-Qed.
-
-Local Theorem find_code_lemma:forall jump off k(s t1:state a c ffi_t)dest x,
-state_rel jump off k s t1/\
-match dest with inl _=>True|inr i=>i<k end/\
-find_code dest(regs s) (code s) =SOME x ->
-find_code dest(regs t1) (code t1) =SOME(stack_remove.comp jump off k x) /\ reg_bound x k.
-Proof.
-intros jump off k s t1 dest x(H&Hd&Hf). unfold state_rel in H;destruct_ands.
-match goal with H0:code_rel _ _ _ _ _|- _=>destruct H0 as[Hcr _]end.
-destruct dest as[l|r];cbn[find_code]in Hf|- *.
-- destruct(Hcr _ _ Hf)as[Hb Hl];split;assumption.
-- match goal with Hr:forall n,n<k ->_|- _=>rewrite(Hr r Hd)end.
-destruct(FLOOKUP(regs s)r)as[[w|l n0]|];try discriminate Hf.
-destruct(n0=? 0); [|discriminate Hf].
-destruct(Hcr _ _ Hf)as[Hb Hl];split;assumption.
-Qed.
-
-
-Local Theorem find_code_lemma2:forall jump off k(s t1:state a c ffi_t)dest x x1,
-state_rel jump off k s t1/\
-match dest with inl _=>True|inr i=>i<k end/\
-find_code dest(regs s \\ x1) (code s) =SOME x ->
-find_code dest(regs t1 \\ x1) (code t1) =SOME(stack_remove.comp jump off k x) /\ reg_bound x k.
-Proof.
-intros jump off k s t1 dest x x1(H&Hd&Hf). unfold state_rel in H;destruct_ands.
-match goal with H0:code_rel _ _ _ _ _|- _=>destruct H0 as[Hcr _]end.
-destruct dest as[l|r];cbn[find_code]in Hf|- *.
-- destruct(Hcr _ _ Hf)as[Hb Hl];split;assumption.
-- rewrite DOMSUB_FLOOKUP_THM in Hf|- *.
-match goal with Hr:forall n,n<k ->_|- _=>rewrite(Hr r Hd)end.
-destruct(decide(x1=r)); [discriminate Hf|].
-destruct(FLOOKUP(regs s)r)as[[w|l n0]|];try discriminate Hf.
-destruct(n0=? 0); [|discriminate Hf].
-destruct(Hcr _ _ Hf)as[Hb Hl];split;assumption.
-Qed.
-Variables(jump:bool) (off:word a*word a) (k:N).
-Definition Yajg(p:prog a)r s t:=exists ck v,ck=0/\
-evaluate(stack_remove.comp jump off k p,set_clock(ck+clock t)t)=(r,v) /\ cc_post jump off k r s v.
-Lemma Yajh p r s t v:evaluate(stack_remove.comp jump off k p,t)=(r,v) ->cc_post jump off k r s v ->Yajg p r s t.
-Proof. intros E P;exists 0,v;split; [reflexivity|]. rewrite N.add_0_l,set_clock_same;auto. Qed.
-Definition Yaji(x:prog a*state a c ffi_t) :=
-forall y,eval_lt y x ->forall r u t,evaluate y=(r,u) ->r<>Some Error ->
-state_rel jump off k(snd y)t ->reg_bound(fst y)k=true -> @removable a blocked(fst y)=true ->Yaje(snd y) ->Yajg(fst y)r u t.
-Ltac reached_table:=cbn[snd];repeat match goal with|- Yaje(dec_clock ?s)=>change(Yaje s) | |- Yaje(set_var _ _ ?s)=>change(Yaje s)end;
-first[assumption|eapply Yajf;eassumption].
-Ltac Yajj:=cbn[fst];first[assumption|
-match goal with T:Yaje ?s,E:find_code ?dest _(code ?s)=Some ?p|- removable _ ?p=true=>
-eapply YajT; [exact(proj1 T)|assumption|exact E]end].
-Lemma Yajk p1 p2 s1 r s2 t1(IH:Yaji(Seq p1 p2,s1)) :
-evaluate(Seq p1 p2,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(Seq p1 p2)k=true -> @removable a blocked(Seq p1 p2)=true ->Yaje s1 ->Yajg(Seq p1 p2)r s2 t1.
-Proof.
-intros He Hr H Hb valid T;cbn[removable]in valid;repeat match goal with P:is_true(_&&_) |- _=>apply andb_prop in P as[? ?] |P:(_&&_)=true|- _=>apply andb_prop in P as[? ?]end. cbn[reg_bound]in Hb. apply andb_true_iff in Hb as[Hb1 Hb2].
-rewrite ev_seq in He. destruct(evaluate(p1,s1))as[res s']eqn:E1.
-assert(Hres:res<>SOME Error)by(destruct res; [injection He as ->_;exact Hr|discriminate]).
-assert(Hlt1:eval_lt(p1,s1) (Seq p1 p2,s1))by(right;cbn[fst snd psize];split; [reflexivity|lia]).
-destruct(IH(p1,s1)Hlt1 res s' t1 E1 Hres H Hb1 ltac:(Yajj)ltac:(reached_table))as(ck&t2&Zt2&E2&P2). cbn[fst]in E2.
-destruct res as[x|].
-- injection He as<- <-. exists ck,t2. split; [lia|]. split; [cbn[stack_remove.comp];apply ev_seq_some;exact E2|exact P2].
-- cbn[cc_post]in P2. pose proof(evaluate_clock _ _ _ _ E1)as Hc.
-assert(Hlt2:eval_lt(p2,s') (Seq p1 p2,s1)).
-{ destruct(N.eq_dec(clock s') (clock s1))as[Ec|Ec]; [right;cbn[fst snd psize];split; [exact Ec|lia]|left;cbn[snd];lia]. }
-destruct(IH(p2,s')Hlt2 r s2 t2 He Hr P2 Hb2 ltac:(Yajj)ltac:(reached_table))as(ck' &t3&Zt3&E3&P3).
-exists(ck+ck'),t3. split; [lia|]. split; [|exact P3]. cbn[stack_remove.comp].
-rewrite(ev_seq_none _ _ _ _(add_clock_none _ _ _ ck ck' E2)). rewrite N.add_comm. exact E3.
-Qed.
-
-Lemma Yajl cmp0 rg ri p1 p2 s1 r s2 t1(IH:Yaji(If cmp0 rg ri p1 p2,s1)) :
-evaluate(If cmp0 rg ri p1 p2,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(If cmp0 rg ri p1 p2)k=true -> @removable a blocked(If cmp0 rg ri p1 p2)=true ->Yaje s1 ->Yajg(If cmp0 rg ri p1 p2)r s2 t1.
-Proof.
-intros He Hr H Hb valid T;cbn[removable]in valid;repeat match goal with P:is_true(_&&_) |- _=>apply andb_prop in P as[? ?] |P:(_&&_)=true|- _=>apply andb_prop in P as[? ?]end. cbn[reg_bound]in Hb.
-apply andb_true_iff in Hb as[Hb Hb2]. apply andb_true_iff in Hb as[Hb Hb1].
-apply andb_true_iff in Hb as[Hrg Hri]. apply N.ltb_lt in Hrg.
-assert(Gi:forall C,get_var_imm ri(set_clock C t1) =get_var_imm ri s1).
-{ intros C. destruct ri as[n|w];cbn[get_var_imm]; [|reflexivity].
-rewrite get_var_set_clock. apply N.ltb_lt in Hri. exact(sr_get_var _ _ _ _ _ _ H Hri). }
-assert(Gr:forall C,get_var rg(set_clock C t1) =get_var rg s1)
-by(intros C;rewrite get_var_set_clock;exact(sr_get_var _ _ _ _ _ _ H Hrg)).
-rewrite ev_if in He.
-destruct(get_var rg s1)as[x|]eqn:Ex; [|injection He as<- <-;congruence].
-destruct(get_var_imm ri s1)as[y|]eqn:Ey; [|injection He as<- <-;congruence].
-destruct(wordSem.word_cmp cmp0 x y)as[[|]|]eqn:Ec; [| |injection He as<- <-;congruence].
-- assert(Hlt:eval_lt(p1,s1) (If cmp0 rg ri p1 p2,s1))by(right;cbn[fst snd psize];split; [reflexivity|lia]).
-destruct(IH(p1,s1)Hlt r s2 t1 He Hr H Hb1 ltac:(Yajj)ltac:(reached_table))as(ck&t2&Zt2&E2&P2). exists ck,t2. split; [lia|]. split; [|exact P2].
-cbn[stack_remove.comp]. rewrite ev_if,Gr,Gi,Ec. exact E2.
-- assert(Hlt:eval_lt(p2,s1) (If cmp0 rg ri p1 p2,s1))by(right;cbn[fst snd psize];split; [reflexivity|lia]).
-destruct(IH(p2,s1)Hlt r s2 t1 He Hr H Hb2 ltac:(Yajj)ltac:(reached_table))as(ck&t2&Zt2&E2&P2). exists ck,t2. split; [lia|]. split; [|exact P2].
-cbn[stack_remove.comp]. rewrite ev_if,Gr,Gi,Ec. exact E2.
-Qed.
-
-Lemma Yajm p1 s1 r s2 t1(IH:Yaji(Loop p1,s1)) :
-evaluate(Loop p1,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(Loop p1)k=true -> @removable a blocked(Loop p1)=true ->Yaje s1 ->Yajg(Loop p1)r s2 t1.
-Proof.
-intros He Hr H Hb valid T;cbn[removable]in valid;repeat match goal with P:is_true(_&&_) |- _=>apply andb_prop in P as[? ?] |P:(_&&_)=true|- _=>apply andb_prop in P as[? ?]end. cbn[reg_bound]in Hb.
-rewrite ev_loop in He. destruct(evaluate(p1,s1))as[res s']eqn:E1.
-assert(Hres:res<>SOME Error)
-by(intros ->;cbn[cont_loop exit_loop]in He;injection He as<- _;congruence).
-assert(Hlt1:eval_lt(p1,s1) (Loop p1,s1))by(right;cbn[fst snd psize];split; [reflexivity|lia]).
-destruct(IH(p1,s1)Hlt1 res s' t1 E1 Hres H Hb ltac:(Yajj)ltac:(reached_table))as(ck&t2&Zt2&E2&P2). cbn[fst]in E2.
-destruct(cont_loop res)eqn:Ecl.
-- assert(Rel:state_rel jump off k s' t2)
-by(destruct res as[[]|];cbn[cont_loop]in Ecl;try discriminate Ecl;exact P2).
-pose proof(sr_clock _ _ _ _ _ Rel)as Hct.
-assert(Hnt:res<>SOME TimeOut)by(intros ->;discriminate Ecl).
-destruct(clock s' =? 0)eqn:Ez.
-+injection He as<- <-. exists ck, (empty_env t2). split; [lia|]. split.
-*cbn[stack_remove.comp]. rewrite ev_loop,E2,Ecl,Hct,Ez. reflexivity.
-*exact(sr_ffi _ _ _ _ _ Rel).
-+apply N.eqb_neq in Ez. unfold STOP in He. pose proof(evaluate_clock _ _ _ _ E1)as Hc.
-assert(Hlt2:eval_lt(Loop p1,dec_clock s') (Loop p1,s1))
-by(left;cbn[snd];unfold dec_clock;rewrite clock_set_clock;lia).
-destruct(IH(Loop p1,dec_clock s')Hlt2 r s2(dec_clock t2)He Hr(state_rel_dec_clock _ _ _ _ _ Rel)Hb ltac:(Yajj)ltac:(reached_table))
-as(ck' &t3&Zt3&E3&P3).
-exists(ck+ck'),t3. split; [lia|]. split; [|exact P3]. cbn[stack_remove.comp]in E3|- *.
-rewrite ev_loop, (add_clock_some _ _ _ ck ck' _ E2 Hnt),Ecl,clock_set_clock.
-replace(clock t2+ck' =? 0)with false by(symmetry;apply N.eqb_neq;lia).
-unfold STOP. rewrite dec_clock_add2 by lia. exact E3.
-- injection He as<- <-. exists ck,t2. split; [lia|]. split.
-+cbn[stack_remove.comp]. rewrite ev_loop,E2,Ecl. reflexivity.
-+apply cc_post_exit_loop;assumption.
-Qed.
-
-Lemma Yajn r1 r2 dest s1 r s2 t1(IH:Yaji(JumpLower r1 r2 dest,s1)) :
-evaluate(JumpLower r1 r2 dest,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(JumpLower r1 r2 dest:prog a)k=true -> @removable a blocked(JumpLower r1 r2 dest)=true ->Yaje s1 ->Yajg(JumpLower r1 r2 dest)r s2 t1.
-Proof.
-intros He Hr H Hb valid T;cbn[removable]in valid;repeat match goal with P:is_true(_&&_) |- _=>apply andb_prop in P as[? ?] |P:(_&&_)=true|- _=>apply andb_prop in P as[? ?]end. cbn[reg_bound]in Hb. apply andb_true_iff in Hb as[Hb1 Hb2]. apply N.ltb_lt in Hb1,Hb2.
-rewrite ev_jumplower in He.
-rewrite<- (sr_get_var _ _ _ _ _ _ H Hb1), <- (sr_get_var _ _ _ _ _ _ H Hb2)in He.
-destruct(get_var r1 t1)as[[x|]|]eqn:E1;cbv beta iota in He;try(injection He as<- <-;congruence).
-destruct(get_var r2 t1)as[[y|]|]eqn:E2;cbv beta iota in He;try(injection He as<- <-;congruence).
-destruct(word_cmp Lower x y)eqn:Ecmp.
-- destruct(find_code(inl dest) (regs s1) (code s1))as[prog0|]eqn:Ef; [|injection He as<- <-;congruence].
-pose proof(proj1 T dest prog0 Ef(proj1(N.eqb_neq _ _) (proj1(negb_true_iff _)valid)))as prog_ok.
-destruct(find_code_lemma jump off k s1 t1(inl dest)prog0(conj H(conj Logic.I Ef)))
-as[Ef' Hbp].
-pose proof(sr_clock _ _ _ _ _ H)as Hct.
-destruct(clock s1=? 0)eqn:Ez.
-+injection He as<- <-. apply(Yajh _ _ _ _(empty_env t1)).
-*cbn[stack_remove.comp]. rewrite ev_jumplower,E1,E2. cbv beta iota. rewrite Ecmp,Ef',Hct,Ez. reflexivity.
-*exact(sr_ffi _ _ _ _ _ H).
-+apply N.eqb_neq in Ez.
-destruct(evaluate(prog0,dec_clock s1))as[res s']eqn:Ev.
-destruct(bad_fun_return res)eqn:Ebad;injection He as<- <-; [congruence|].
-assert(Hlt:eval_lt(prog0,dec_clock s1) (JumpLower r1 r2 dest,s1))
-by(left;cbn[snd];unfold dec_clock;rewrite clock_set_clock;lia).
-destruct(IH(prog0,dec_clock s1)Hlt res s' (dec_clock t1)Ev Hr(state_rel_dec_clock _ _ _ _ _ H)Hbp ltac:(Yajj)ltac:(reached_table))
-as(ck&t2&Zt2&E3&P3). cbn[fst]in E3.
-exists ck,t2. split; [lia|]. split; [|exact P3]. cbn[stack_remove.comp].
-rewrite ev_jumplower. rewrite !get_var_set_clock,E1,E2. cbv beta iota. rewrite Ecmp.
-rewrite regs_set_clock,code_set_clock,Ef',clock_set_clock.
-replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite dec_clock_add by lia. rewrite E3,Ebad. reflexivity.
-- injection He as<- <-. apply(Yajh _ _ _ _ t1); [|exact H].
-cbn[stack_remove.comp]. rewrite ev_jumplower,E1,E2. cbv beta iota. rewrite Ecmp. reflexivity.
-Qed.
-
-Lemma Yajo dest s1 r s2 t1(IH:Yaji(RawCall dest,s1)) :
-evaluate(RawCall dest,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-@removable a blocked(RawCall dest)=true ->Yaje s1 ->Yajg(RawCall dest)r s2 t1.
-Proof.
-intros He Hr H valid T. cbn[removable]in valid;apply negb_true_iff,N.eqb_neq in valid. rewrite ev_rawcall_eq in He.
-destruct(lookup dest(code s1))as[prog0|]eqn:El; [|injection He as<- <-;congruence].
-destruct(proj1(sr_code_rel _ _ _ _ _ H)_ _ El)as[Hbp El'].
-destruct(dest_Seq prog0)as[[x body]|]eqn:Eds; [|injection He as<- <-;congruence].
-assert(Ep:prog0=Seq x body)by(destruct prog0;try discriminate Eds;injection Eds as -> ->;reflexivity).
-subst prog0. pose proof(proj1 T _ _ El valid)as price;cbn[removable]in price;apply andb_prop in price as[_ price].
-cbn[reg_bound]in Hbp. apply andb_true_iff in Hbp as[_ Hbb].
-pose proof(sr_clock _ _ _ _ _ H)as Hct.
-destruct(clock s1=? 0)eqn:Ez.
-- injection He as<- <-. apply(Yajh _ _ _ _(empty_env t1)).
-+cbn[stack_remove.comp]. rewrite ev_rawcall_eq,El'. cbn[stack_remove.comp dest_Seq]. rewrite Hct,Ez. reflexivity.
-+exact(sr_ffi _ _ _ _ _ H).
-- apply N.eqb_neq in Ez.
-destruct(evaluate(body,dec_clock s1))as[res s']eqn:Ev.
-destruct(bad_fun_return res)eqn:Ebad;injection He as<- <-; [congruence|].
-assert(Hlt:eval_lt(body,dec_clock s1) (RawCall dest,s1))
-by(left;cbn[snd];unfold dec_clock;rewrite clock_set_clock;lia).
-destruct(IH(body,dec_clock s1)Hlt res s' (dec_clock t1)Ev Hr(state_rel_dec_clock _ _ _ _ _ H)Hbb ltac:(Yajj)ltac:(reached_table))
-as(ck&t2&Zt2&E3&P3). cbn[fst]in E3.
-exists ck,t2. split; [lia|]. split; [|exact P3]. cbn[stack_remove.comp].
-rewrite ev_rawcall_eq,code_set_clock,El'. cbn[stack_remove.comp dest_Seq]. rewrite clock_set_clock.
-replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite dec_clock_add by lia. rewrite E3,Ebad. reflexivity.
-Qed.
-
-Definition ev_call_eq:=proj1(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(proj2(@evaluate_def a c ffi_t))))))))))))))))))).
-Ltac call_prefix Ef' :=
-cbn[stack_remove.comp];rewrite ev_call_eq;cbv beta iota;
-rewrite regs_set_clock,code_set_clock,Ef';cbv beta iota;
-rewrite clock_set_clock.
-
-Lemma Yajp ret dest h s1 r s2 t1(IH:Yaji(Call ret dest h,s1)) :
-evaluate(Call ret dest h,s1) = (r,s2) ->r<>SOME Error ->state_rel jump off k s1 t1 ->
-reg_bound(Call ret dest h)k=true -> @removable a blocked(Call ret dest h)=true ->Yaje s1 ->Yajg(Call ret dest h)r s2 t1.
-Proof.
-intros He Hr H Hb valid T;cbn[removable]in valid;repeat match goal with P:is_true(_&&_) |- _=>apply andb_prop in P as[? ?] |P:(_&&_)=true|- _=>apply andb_prop in P as[? ?]end. cbn[reg_bound]in Hb. apply andb_true_iff in Hb as[Hd Hrb].
-assert(Hdest:match dest with inl _=>True|inr i=>i<k end)
-by(destruct dest; [exact Logic.I|apply N.ltb_lt;exact Hd]).
-rewrite ev_call_eq in He. pose proof(sr_clock _ _ _ _ _ H)as Hct.
-destruct ret as[[rh[lr[l1 l2]]]|].
-2: {
-destruct(find_code dest(regs s1) (code s1))as[prog0|]eqn:Ef; [|injection He as<- <-;congruence].
-assert(prog_ok:removable blocked prog0=true)by(apply(YajT _(regs s1)blocked dest prog0(proj1 T));assumption).
-destruct(find_code_lemma jump off k s1 t1 dest prog0(conj H(conj Hdest Ef)))
-as[Ef' Hbp].
-destruct(negb(bool_decide(h=NONE)))eqn:Eh; [injection He as<- <-;congruence|].
-destruct(clock s1=? 0)eqn:Ez.
-- injection He as<- <-. apply(Yajh _ _ _ _(empty_env t1)).
-+cbn[stack_remove.comp]. rewrite ev_call_eq. cbv beta iota. rewrite Ef'.
-destruct h as[[hh[k1 k2]]|]; [|];cbn[stack_remove.comp]in*.
-all:rewrite ?Eh;cbv beta iota;rewrite ?Hct, ?Ez;try reflexivity.
-all:exfalso;apply negb_false_iff,bool_decide_spec in Eh;discriminate Eh.
-+exact(sr_ffi _ _ _ _ _ H).
-- apply N.eqb_neq in Ez.
-destruct(evaluate(prog0,dec_clock s1))as[res s']eqn:Ev.
-destruct(bad_fun_return res)eqn:Ebad;injection He as<- <-; [congruence|].
-assert(Hlt:eval_lt(prog0,dec_clock s1) (Call NONE dest h,s1))
-by(left;cbn[snd];unfold dec_clock;rewrite clock_set_clock;lia).
-destruct(IH(prog0,dec_clock s1)Hlt res s' (dec_clock t1)Ev Hr(state_rel_dec_clock _ _ _ _ _ H)Hbp ltac:(Yajj)ltac:(reached_table))
-as(ck&t2&Zt2&E3&P3). cbn[fst]in E3.
-exists ck,t2. split; [lia|]. split; [|exact P3].
-apply negb_false_iff,bool_decide_spec in Eh. subst h.
-cbn[stack_remove.comp]. rewrite ev_call_eq. cbv beta iota.
-rewrite regs_set_clock,code_set_clock,Ef'. cbv beta iota.
-rewrite(proj2(negb_false_iff _) (proj2(bool_decide_spec _)eq_refl)).
-rewrite clock_set_clock.
-replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite dec_clock_add by lia. rewrite E3,Ebad. reflexivity. }
-apply andb_true_iff in Hrb as[Hrb Hhb]. apply andb_true_iff in Hrb as[Hrh Hlr]. apply N.ltb_lt in Hlr.
-destruct(find_code dest(regs s1 \\ lr) (code s1))as[prog0|]eqn:Ef; [|injection He as<- <-;congruence].
-assert(prog_ok:removable blocked prog0=true)by(apply(YajT _(regs s1 \\ lr)blocked dest prog0(proj1 T));assumption).
-destruct(find_code_lemma2 jump off k s1 t1 dest prog0 lr(conj H(conj Hdest Ef)))
-as[Ef' Hbp].
-destruct(clock s1=? 0)eqn:Ez.
-{ injection He as<- <-. apply(Yajh _ _ _ _(empty_env t1)).
-- cbn[stack_remove.comp]. rewrite ev_call_eq. cbv beta iota. rewrite Ef'. cbv beta iota. rewrite Hct,Ez. reflexivity.
-- exact(sr_ffi _ _ _ _ _ H). }
-apply N.eqb_neq in Ez.
-set(Ys:=dec_clock(set_var lr(Loc l1 l2)s1))in He|- *.
-set(Yt:=dec_clock(set_var lr(Loc l1 l2)t1)).
-assert(HY:state_rel jump off k Ys Yt)
-by(apply state_rel_dec_clock,state_rel_set_var;split; [exact H|exact Hlr]).
-destruct(evaluate(prog0,Ys))as[res s']eqn:Ev.
-assert(Hres:res<>SOME Error)by(intros ->;cbv beta iota in He;injection He as<- _;congruence).
-assert(HcY:clock Ys<clock s1)by(subst Ys;unfold dec_clock;rewrite clock_set_clock;cbn[clock set_var set_regs];lia).
-assert(Hlt:eval_lt(prog0,Ys) (Call(SOME(rh, (lr, (l1,l2))))dest h,s1))by(left;exact HcY).
-destruct(IH(prog0,Ys)Hlt res s' Yt Ev Hres HY Hbp ltac:(Yajj)ltac:(reached_table))as(ck&t2&Zt2&E2&P2). cbn[fst]in E2.
-pose proof(evaluate_clock _ _ _ _ Ev)as Hcs'.
-assert(Pre:forall ck0,dec_clock(set_var lr(Loc l1 l2) (set_clock(ck0+clock t1)t1)) =
-set_clock(ck0+clock Yt)Yt)by(intros ck0;subst Yt;apply call_state;lia).
-destruct res as[[x|x|n|n|w| |f|]|];cbv beta iota in He.
--  
-destruct(bool_decide(x=Loc l1 l2))eqn:Ex;cbn[negb]in He; [|injection He as<- <-;congruence].
-cbn[cc_post]in P2.
-assert(Hlt2:eval_lt(rh,s') (Call(SOME(rh, (lr, (l1,l2))))dest h,s1))by(left;cbn[snd];lia).
-destruct(IH(rh,s')Hlt2 r s2 t2 He Hr P2 Hrh ltac:(Yajj)ltac:(reached_table))as(ck' &t3&Zt3&E3&P3).
-exists(ck+ck'),t3. split; [lia|]. split; [|exact P3].
-call_prefix Ef'. replace(ck+ck' +clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre, (add_clock_some _ _ _ ck ck' _ E2 ltac:(discriminate)). cbv beta iota.
-rewrite Ex. cbn[negb]. rewrite N.add_comm. exact E3.
--  
-destruct h as[[hh[k1 k2]]|].
-+destruct(bool_decide(x=Loc k1 k2))eqn:Ex;cbn[negb]in He; [|injection He as<- <-;congruence].
-cbn[cc_post]in P2. cbn[reg_bound]in Hhb.
-assert(Hlt2:eval_lt(hh,s') (Call(SOME(rh, (lr, (l1,l2))))dest(SOME(hh, (k1,k2))),s1))
-by(left;cbn[snd];lia).
-destruct(IH(hh,s')Hlt2 r s2 t2 He Hr P2 Hhb ltac:(Yajj)ltac:(reached_table))as(ck' &t3&Zt3&E3&P3).
-exists(ck+ck'),t3. split; [lia|]. split; [|exact P3].
-call_prefix Ef'. replace(ck+ck' +clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre, (add_clock_some _ _ _ ck ck' _ E2 ltac:(discriminate)). cbv beta iota.
-rewrite Ex. cbn[negb]. rewrite N.add_comm. exact E3.
-+injection He as<- <-. exists ck,t2. split; [lia|]. split; [|exact P2].
-call_prefix Ef'. replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre,E2. reflexivity.
-- injection He as<- <-;congruence.
-- injection He as<- <-;congruence.
-- injection He as<- <-. exists ck,t2. split; [lia|]. split; [|exact P2].
-call_prefix Ef'. replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre,E2. reflexivity.
-- injection He as<- <-. exists ck,t2. split; [lia|]. split; [|exact P2].
-call_prefix Ef'. replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre,E2. reflexivity.
-- injection He as<- <-. exists ck,t2. split; [lia|]. split; [|exact P2].
-call_prefix Ef'. replace(ck+clock t1=? 0)with false by(symmetry;apply N.eqb_neq;lia).
-rewrite Pre,E2. reflexivity.
-- congruence.
-- injection He as<- <-;congruence.
-Qed.
-
-
-End Reach.
-Theorem Yajq {a c F} blocked off k:
-forall(x:prog a*state a c F)r u t,evaluate x=(r,u) ->r<>Some Error ->
-state_rel false off k(snd x)t ->reg_bound(fst x)k=true ->
-removable blocked(fst x)=true ->Yaje blocked(snd x) ->Yajg false off k(fst x)r u t.
-Proof.
-intros x;induction x as[[p s]IH]using(well_founded_induction eval_lt_wf).
-change(Yaji blocked false off k(p,s))in IH.
-intros r u t E ok related regs eligible table;cbn[fst snd]in*.
-destruct p;try discriminate eligible.
-all:try solve[match goal with|- Yajg _ _ _ ?p _ _ _=>destruct(YajV false off k p s t r u(Yaja off k p eq_refl)E ok related regs)as(v&run&post);eapply Yajh;eassumption end].
-all:try solve[first[eapply Yajk|eapply Yajl|eapply Yajm|eapply Yajp|eapply Yajo|eapply Yajn];eassumption].
-all:try solve[destruct(Yajc _ _ _ _ _ _ _ E related)as(v&run&post);eapply Yajh;eassumption].
-all:try solve[destruct a0;destruct(Yajd _ _ _ _ _ _ _ _ _ _ _ E ok related regs)as(v&run&post);eapply Yajh;eassumption].
-Qed.
-Theorem Yajr {a c F} blocked off k start(s t:state a c F)fuel r u:
-Yaje blocked s ->start<>blocked ->state_rel false off k s t ->
-evaluate(Call None(inl start)None,set_clock fuel s)=(r,u) ->r<>Some Error ->
-exists v,evaluate(Call None(inl start)None,set_clock fuel t)=(r,v) /\ ffi v=ffi u.
-Proof.
-intros table start_ok rel run ok.
-assert(R:state_rel false off k(set_clock fuel s) (set_clock fuel t)).
-{ unfold state_rel in*;cbn[set_clock]in*;stk_fields;tauto. }
-assert(P:removable blocked(@Call a None(inl start)None)=true).
-{ cbn[removable YajP];rewrite(proj2(N.eqb_neq _ _)start_ok);reflexivity. }
-destruct(Yajq blocked off k(_,_)_ _ _ run ok R eq_refl P table)as(ck&v& -> &exec&post).
-exists v;split; [exact exec|]. destruct r as[[]|];try exact post;exact(sr_ffi _ _ _ _ _ post).
-Qed.
-End Qa3v.
-
-Module Qa3w.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-
-
-Import stack_removeProof.
-Import Qa3r Qa3v.
-Import lemmas fcp_defs.
-Section Init.
-Context {a:N} {c F:Type}.
-Local Theorem IMP_code_rel:forall jump off k gen_gc max_heap start(code1:list(N*prog a))code2,
-EVERY(fun '(n,p) =>andb(reg_bound p k) (stack_num_stubs<=? n+1))code1/\
-code2=fromAList(stack_remove.compile jump off gen_gc max_heap k start code1) ->
-code_rel jump off k(fromAList code1)code2.
-Proof.
-intros jump off k gen_gc max_heap start code1 code2[Hev ->]. split.
-- intros n p Hl. rewrite sptree.lookup_fromAList in Hl|- *.
-pose proof(ALOOKUP_In _ _ _ Hl)as Hin.
-unfold is_true in Hev. rewrite EVERY_Forall,Forall_forall in Hev.
-specialize(Hev _ Hin). cbv beta iota in Hev. apply andb_true_iff in Hev as[Hb Hs].
-apply N.leb_le in Hs. unfold stack_num_stubs in Hs.
-split; [exact Hb|]. unfold stack_remove.compile. rewrite ALOOKUP_APPEND,ALOOKUP_init_stubs by lia.
-rewrite ALOOKUP_prog_comp,Hl. reflexivity.
-- rewrite !sptree.domain_fromAList. unfold stack_remove.compile.
-rewrite map_app,MAP_FST_prog_comp. apply set_ext;intros x.
-unfold pred_set.UNION,pred_set.INSERT,pred_set.IN,pred_set.EMPTY.
-unfold stack_remove.init_stubs. cbn[map fst app MEM].
-unfold is_true. rewrite !orb_true_iff, !bool_decide_spec. tauto.
-Qed.
-
-Theorem Yajs blocked gen maxheap bitmaps data_sp k start(s:state a c F)off ds oracle fuel r u:
-discharge_these false off gen maxheap k start oracle ds s ->propagate_these s bitmaps data_sp ->
-YajQ blocked ds=true ->start<>blocked -> (forall i,FST(SND(oracle i))=[]) ->
-evaluate(Call None(inl start)None,set_clock fuel(make_init_any gen maxheap bitmaps data_sp oracle false off k(fromAList ds)s))=(r,u) ->
-r<>Some Error ->exists v,evaluate(Call None(inl 0)None,set_clock(fuel+1)s)=(r,v) /\ ffi v=ffi u.
-Proof.
-intros(Hev&Horc&Hco&Hcode&Hk8&H1&Hfsr&Hus&Hust&Hua&Hmh)
-(Hg&ptr2&ptr3&ptr4&bmp&R2&R3&R4&M0&M1&M2&M3&M4&Hcbb&Hle&Ha2&Ha4&Hab&HL&Hmem)
-priced allowed empty run ok.
-assert(pre:init_pre gen maxheap bitmaps data_sp k start s).
-{ split; [rewrite Hcode,sptree.lookup_fromAList;reflexivity|]. split; [|exact Hmh].
-exists ptr2,ptr3,ptr4,bmp. do 21(split; [assumption|]).
-replace(ptr4-ptr2)%w with(-n2w 1*ptr2+ptr4)%w by stack_removeProof.wring;exact Hmem. }
-assert(rel:code_rel false off k(fromAList ds) (code s))by(apply(IMP_code_rel false off k gen maxheap start ds(code s));auto).
-assert(err:lookup stack_remove.stack_err_lab(code s)=Some(stack_remove.halt_inst(n2w 2)))by(rewrite Hcode,sptree.lookup_fromAList;reflexivity).
-pose proof(evaluate_init_code gen maxheap bitmaps data_sp k start s false off oracle(fromAList ds)
-(conj pre(conj Hco(conj Horc(conj err rel)))))as sim.
-destruct(evaluate(stack_remove.init_code gen maxheap k,s))as[[z|]t]eqn:Ei; [contradiction|].
-destruct sim as(x&X&initial&obs). unfold make_init_any in run;rewrite X in run.
-assert(table:Yaje blocked x).
-{ unfold make_init_opt in X;rewrite Ei in X;destruct(classical_dec _); [|discriminate].
-injection X as<-. split; [apply YajS,priced|exact empty]. }
-destruct(Yajr blocked off k start x t fuel r u table allowed initial run ok)as(v&E&trace).
-exists v;split; [|exact trace].
-destruct pre as[label _]. rewrite stack_removeProof.ev_call_eq. cbn[find_code].
-change(code(set_clock(fuel+1)s))with(code s);rewrite label.
-cbn[negb];rewrite(proj2(bool_decide_spec(@None(prog a*(N*N))=None))eq_refl);cbn[negb].
-change(clock(set_clock(fuel+1)s))with(fuel+1).
-replace(fuel+1=?0)with false by(symmetry;apply N.eqb_neq;lia).
-replace(dec_clock(set_clock(fuel+1)s))with(set_clock fuel s)by(unfold dec_clock;rewrite clock_set_clock,set_clock_set_clock,N.add_sub;reflexivity).
-assert(init:evaluate(stack_remove.init_code gen maxheap k,set_clock fuel s)=(None,set_clock fuel t)).
-{ eapply evaluate_clock_neutral;split; [exact Ei|apply clock_neutral_init_code]. }
-rewrite(ev_seq_none _ _ _ _ init),E.
-pose proof(bad_fun_return_call(set_clock fuel t) (inl start))as B;rewrite E in B;cbn[fst]in B;rewrite B;reflexivity.
-Qed.
-End Init.
-End Qa3w.
-
-Module Qa3x.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-
-Import stack_names.
-Import stack_namesProof.
-Lemma Yajt {a} f: @stack_names.prog_comp a N f=fun '(x,y)=>(x,stack_names.comp f y).
-Proof. reflexivity. Qed.
-Lemma Yaju {a c F} f ds oracle(s:state a c F) :
-BIJ(find_name f)UNIV UNIV ->code s=fromAList(stack_names.compile f ds) ->
-compile_oracle s=(I ## (stack_names.compile f ## I)) ∘ oracle ->
-rename_state(stackSem.compile s)f(make_init f(fromAList ds)oracle s)=s.
-Proof.
-intros HB Hc Ho.
-unfold make_init,rename_state.
-apply state_ext;cbn[regs fp_regs store stack stack_space memory mdomain sh_mdomain bitmaps compile
-compile_oracle code_buffer data_buffer gc_fun use_stack use_store use_alloc clock code
-ffi ffi_save_regs be set_ffi_save_regs set_compile_oracle set_compile set_regs set_code];
-try reflexivity.
-- apply MAP_KEYS_BIJ_LINV,HB.
-- symmetry;exact Ho.
-- rewrite Hc. apply sptree.spt_eq_thm; [split;apply sptree.wf_fromAList|]. intros n.
-rewrite lookup_rename_code, !sptree.lookup_fromAList.
-unfold stack_names.compile;rewrite Yajt,ALOOKUP_MAP_2. reflexivity.
-- rewrite<- IMAGE_COMPOSE.
-replace(find_name f ∘ LINV(find_name f)UNIV)with(fun x:N=>x); [apply IMAGE_ID|].
-apply functional_extensionality;intro x;symmetry;apply(BIJ_LINV_INV _ _ _ HB);exact Logic.I.
-Qed.
-Theorem Yajv {a c F} f ds oracle(s:state a c F)start fuel r u:
-BIJ(find_name f)UNIV UNIV ->code s=fromAList(stack_names.compile f ds) ->
-compile_oracle s=(I ## (stack_names.compile f ## I)) ∘ oracle ->
-~use_alloc s -> ~use_store s -> ~use_stack s ->
-evaluate(Call None(inl start)None,set_clock fuel(make_init f(fromAList ds)oracle s))=(r,u) ->
-exists v,evaluate(Call None(inl start)None,set_clock fuel s)=(r,v) /\ ffi v=ffi u.
-Proof.
-intros HB Hc Ho alloc store stack run. set(m:=make_init f(fromAList ds)oracle s)in*.
-pose proof(stack_namesProof.comp_correct f(stackSem.compile s)_ _ _ _(conj run(conj HB(conj alloc(conj store(conj stack eq_refl))))))as exec.
-exists(rename_state(stackSem.compile s)f u);split; [|reflexivity].
-rewrite rename_state_with_clock in exec. unfold m in exec;rewrite(Yaju _ _ _ _ HB Hc Ho)in exec;exact exec.
-Qed.
-End Qa3x.
-
-Module Qa3y.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import pred_set.
-Import finite_map alist.
-
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import asm.
-Import backend_common stackLang.
-
-
-Import stackSem stackProps.
-Import stack_rawcall.
-Import wordLang(word_loc,Word,Loc).
-Import sptree(spt,LN,lookup,domain,fromAList,toAList,insert,union,subspt).
-Open Scope N_scope.
-
-
-
-Import stack_removeProof.
-Import BaselineCompiler.
-Import CompilerConfig.
-
-Import RegisterNameFacts.
-Import Qa3s Qa3w Qa3x.
-
-
-Definition YOm:=stack_to_lab.reg_names(backend.stack_conf baselineBackendConfig).
-Definition YHc:=stack_to_lab.is_gen_gc(data_to_word.gc_kind(backend.data_conf baselineBackendConfig)).
-Definition YCy:=2*data_to_word.max_heap_limit 64(backend.data_conf baselineBackendConfig)-1.
-Definition YyH:=asm.reg_count ac-(LENGTH(asm.avoid_regs ac)+3).
-Theorem renamed_guest_run {c F} (s:state 64 c F)oracle rename_oracle bm space fuel r u:
-let removed:=stack_namesProof.make_init YOm(fromAList StackRemoval.removed)rename_oracle s in
-let before:=make_init_any YHc YCy bm space oracle false(asm.addr_offset ac)YyH(fromAList StackAllocation.allocated)removed in
-discharge_these false(asm.addr_offset ac)YHc YCy YyH bvl_to_bvi.InitGlobals_location oracle StackAllocation.allocated removed ->
-propagate_these removed bm space -> (forall i,FST(SND(oracle i))=[]) ->
-code s=fromAList StackNames.renamed ->
-compile_oracle s=(I ## (stack_names.compile YOm ## I)) ∘ rename_oracle ->
-~use_alloc s -> ~use_store s -> ~use_stack s ->
-evaluate(Call None(inl bvl_to_bvi.InitGlobals_location)None,set_clock fuel before)=(r,u) ->r<>Some Error ->
-exists v,evaluate(Call None(inl 0)None,set_clock(fuel+1)s)=(r,v) /\ ffi v=ffi u.
-Proof.
-intros removed before discharge propagate empty code_ok oracle_ok alloc store stack run ok.
-destruct(Yajs 6 YHc YCy bm space YyH bvl_to_bvi.InitGlobals_location removed
-(asm.addr_offset ac)StackAllocation.allocated oracle fuel r u discharge propagate reachable_removal_fragment ltac:(discriminate)empty run ok)
-as(v&exec&trace).
-rewrite<-StackNames.renamed_eq in code_ok.
-destruct(Yajv YOm StackRemoval.removed rename_oracle s 0(fuel+1)r v riscv_names_bijective code_ok oracle_ok
-alloc store stack exec)as(w&named&events).
-exists w;split; [exact named|now rewrite events].
-Qed.
-End Qa3y.
-
-Module Qa3z.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import bit.
-Import list rich_list.
-Import list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import relation.
-Import alist sptree.
+Import words.
+Import finite_map.
 Import string.
 Import mlstring.
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import evaluateProps.
-Import asm asmSem asmProps.
-Import labLang lab_filter lab_to_target.
-
-
-Import targetSem targetProps.
-Import labSem labProps.
-Import semanticsProps.
-
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.bytes Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.inst Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_lemmas Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_syntax Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_invariants Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_nop Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_labels Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_compute Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_remove Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.code_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.pos_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.shmem Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_setup Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_jump Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_ffi Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_install Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_share Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_correct Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.sem_machine Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_defs Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_state_rel Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.filter_skip.
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(mem_load_byte_aux,mem_store_byte_aux,write_bytearray,mem_load_32,
-mem_store_32,buffer,position,buffer_buffer,space_left).
-Import ByteBits.
+Import panLang.
+Import panSem.
+Import Ast.
+Import SourceSemantics.
+Import Qbp QxH QG9 Qay QaH Qdt QN QQ QU.
 Open Scope N_scope.
+Import QXz QT Qb6 Qoy Q2H QZn QfX Qb3 Qb1l.
 
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
+Import QpK Qdn.
 
- 
-Section Entry.
-Context {a:N} {B C Ffi:Type}.
-Theorem Yajw:forall(mc_conf:machine_config a B C) (code:list(sec a))
-(coracle:N ->config*list(sec a)) (c c' :config) (asm_conf:asm_config a)bytes(ms:B)
-cbspace(t:asm_state a)m dm sdm i(ffi:ffi_state Ffi),
-mc_conf_ok mc_conf/\
-(no_share_mem_inst code ->
-compiler_oracle_ok coracle c'.(labels) (LENGTH bytes)asm_conf mc_conf.(ffi_names)) /\
-good_code(asmProps.config mc_conf.(target)) (@LN(spt N))code/\
-asm_conf=asmProps.config mc_conf.(target) /\
-c.(labels) =LN/\ c.(pos) =0/\
-lab_to_target.compile asm_conf c code=SOME(bytes,c') /\
-c'.(lab_to_target.ffi_names) =SOME mc_conf.(ffi_names) /\
-good_init_state mc_conf ms bytes cbspace t m dm sdm/\
-MAP(fun rec=>w2n(get_pc mc_conf.(target)ms) +entry_pc rec)c'.(shmem_extra) =
-DROP i(MAP w2n mc_conf.(ffi_entry_pcs)) /\
-mc_conf.(mmio_info) =
-ZIP(GENLIST(fun index=>index+i) (LENGTH c'.(shmem_extra)),
-MAP(fun rec=> (nbytes rec, (Addr(addr_reg rec) (n2w(addr_off rec)),
-(reg rec, (n2w(exit_pc rec) +get_pc mc_conf.(target)ms)%w))))c'.(shmem_extra)) /\
-no_install_or_no_share_mem code mc_conf.(ffi_names) /\
-mmio_pcs_min_index mc_conf.(ffi_names) =SOME i/\
-cbspace+LENGTH bytes+ffi_offset* (i+3) <dimword a/\
-(forall ffis,c.(lab_to_target.ffi_names) =SOME ffis ->
-EVERY(fun x=> ⌜exists s,x=ExtCall s⌝)ffis) ->
-exists layout labs,
-remove_labels(init_clock c)asm_conf 0 LN(TAKE i mc_conf.(ffi_names)) (filter_skip code)
-=Some(layout,labs) /\
-let s:=make_init mc_conf ffi t m dm sdm ms(filter_skip code) (compile_lab asm_conf)
-(get_pc mc_conf.(target)ms+n2w(LENGTH bytes))%w cbspace
-((fun '(c0,cs) => (c0,filter_skip cs)) ∘ coracle)in
-state_rel(mc_conf,(layout,(labs,get_pc mc_conf.(target)ms)))s t ms/\
-oracle_tie mc_conf ms s.
-Proof.
-intros mc_conf code coracle c c' asm_conf bytes ms cbspace t m dm sdm i ffi
-(Hmc&Horc&Hgood& -> &Hlab&Hpos&Hcomp&Hffi&Hgis&Hmap&Hmmio_info&Hnios
-&Hmmio&Hbound&Hffis).
-set(cfg:=asmProps.config mc_conf.(target))in*.
-set(pc0:=get_pc mc_conf.(target)ms)in*.
-unfold lab_to_target.compile in Hcomp.
-destruct(sc_compile_lab_inv _ _ _ _ _ Hcomp)
-as(ffis&code2&labs&nf&sh&Hsub&Hsome&Hnone&Hrl&Hg& -> &Elabs&Effi&Esh).
-rewrite Hlab,Hpos in Hrl. rewrite Hpos in Hg.
-rewrite Elabs in Horc. rewrite Esh in Hmap,Hmmio_info.
-rewrite Effi in Hffi. injection Hffi as Efn.
- 
-assert(Hext:EVERY(fun x=> ⌜exists s,x=ExtCall s⌝)ffis).
-{ destruct(lab_to_target.ffi_names c)as[f|]eqn:Ecf.
-- rewrite<- (Hsome f eq_refl). exact(Hffis f eq_refl).
-- rewrite(Hnone eq_refl). exact(find_ffi_names_EVERY _ _ eq_refl). }
-destruct(get_shmem_info_MappedRead_or_MappedWrite _ _ _ _ _ _ Hg)as(l&El&Hl).
-cbn[app]in El. subst l.
-assert(Hi:mmio_pcs_min_index mc_conf.(ffi_names) =SOME(LENGTH ffis)).
-{ rewrite<- Efn. apply mmio_pcs_min_index_APPEND_thm. split; [|exact Hext].
-unfold is_true in*. rewrite EVERY_Forall,List.Forall_forall in*. intros x Hx.
-apply bool_decide_spec. apply Sh_not_Ext. exact(proj1(bool_decide_spec _) (Hl x Hx)). }
-rewrite Hmmio in Hi. injection Hi as ->.
-pose proof Hmc as(Mg&Menc&_).
-pose proof Hgis as(_&_&I3&I4&_). rewrite I3 in I4.
-pose proof I4 as(_&_&_&_&_&_&_&i' &Si&S8&_&_).
-rewrite Hmmio in Si. injection Si as<-.
-exists code2,labs. split.
-- rewrite<- Efn,sc_TAKE_LENGTH_APPEND. exact Hrl.
-- cbv zeta. split; [|apply oracle_tie_make_init].
-apply(IMP_state_rel_make_init mc_conf(filter_skip code)code2 _ labs(LENGTH ffis) (init_clock c)ms
-cbspace t m dm sdm nf sh
-(MAP(fun rec=> {|entry_pc:=w2n pc0+entry_pc rec;nbytes:=nbytes rec;
-addr_reg:=addr_reg rec;addr_off:=addr_off rec;reg:=reg rec;
-exit_pc:=w2n pc0+exit_pc rec|})sh)ffi).
-split; [exact(sc_good_code_filter_skip _ _ _ Hgood)|].
-split; [exact Hmc|].
-split.
-{ intros Hns. apply(proj1(no_share_mem_filter_skip code))in Hns. destruct(Horc Hns)as[O1 O2]. split.
-- intros k. specialize(O1 k). cbv beta. destruct(coracle k)as[cf cd].
-destruct O1 as[Og On]. split; [exact(sc_good_code_filter_skip _ _ _ Og)|].
-apply(proj2(no_share_mem_filter_skip cd)),On.
-- cbv beta. destruct(coracle 0)as[cf cd]. exact O2. }
-split.
-{ rewrite<- Efn,sc_TAKE_LENGTH_APPEND,find_ffi_names_filter_skip.
-rewrite(FILTER_EVERY_id _ _(find_ffi_names_EVERY code _ eq_refl)).
-rewrite<- find_ffi_names_filter_skip. exact Hsub. }
-split; [rewrite<- Efn,sc_TAKE_LENGTH_APPEND;exact Hrl|].
-split; [exact Hgis|].
-split; [exact Hg|].
-split; [reflexivity|].
-split; [rewrite<- Efn;apply sc_DROP_LENGTH_APPEND|].
-split; [exact Hmmio|].
-split; [rewrite map_map;exact Hmap|].
-split.
-{ rewrite Hmmio_info,LENGTH_MAP',map_map. f_equal. f_equal. apply map_ext. intros rec.
-cbn[nbytes addr_reg addr_off reg exit_pc]. f_equal. f_equal. f_equal.
-unfold pc0. rewrite<- word_add_n2w,n2w_w2n. apply WORD_ADD_COMM. }
-split; [apply no_install_or_no_share_mem_filter_skip,Hnios|].
- 
-intros bn Hbn Hm. apply MEM_TAKE_EL in Hm as(k&Hk&_&Hel).
-destruct(S8 k Hk)as(_&_&_&_&Hf).
-pose proof(find_index_EL _ _ _ _ Hf)as Hel'.
-rewrite N.sub_0_r,Hel in Hel'.
-set(X:= (3+k) *ffi_offset)in*.
-set(L:=LENGTH(prog_to_bytes code2))in*.
-assert(Hz: (n2w(bn+L+X) :word a) =n2w 0).
-{ rewrite<- !word_add_n2w. unfold pc0 in*.
-transitivity((n2w bn+n2w L+get_pc mc_conf.(target)ms) - get_pc mc_conf.(target)ms+n2w X)%w;
-[word_ring|]. rewrite Hel'. word_ring. }
-apply(f_equal w2n)in Hz. rewrite !w2n_n2w in Hz.
-assert(Hlt:bn+L+X<dimword a)by(unfold X,ffi_offset in*;lia).
-rewrite N.mod_small in Hz by exact Hlt. rewrite N.mod_small in Hz by lia.
-unfold X,ffi_offset in Hz. lia.
-Qed.
-End Entry.
-End Qa3z.
 
-Module Qa40.
+
+Definition YlGc : list nat := [84;85;240;241;242;244;245;250]%nat.
+Definition Yfln(op:N) :=
+if List.existsb(Nat.eqb(N.to_nat op))Yj88 then 25591743792530026171549954532815583050611813178151722666355822
+else YjOz op.
+Definition access_check m b :=
+match YgsG m(N.of_nat b)with
+|Some n=>n<=?Yfln(N.of_nat b)|None=>List.existsb(Nat.eqb b)YlGc end.
+End QcSI.
+
+Module QdhS.
 Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-
-Section Filtering.
-Context {a:N} {c F:Type}.
-Lemma Yajx(filtered original:labSem.state a c F)fuel:
-lab_filterProof.state_rel filtered original ->
-lab_filterProof.state_rel(labSem.set_clock fuel filtered) (labSem.set_clock fuel original).
-Proof.
-intros[(cc& -> &comp)ok]. split;[exists cc;split;[reflexivity|exact comp]|exact ok].
-Qed.
-Theorem Yajy(filtered original:labSem.state a c F)fuel out u:
-lab_filterProof.state_rel filtered original ->
-labSem.evaluate(labSem.set_clock fuel original)=(targetSem.Halt out,u) ->
-exists v,labSem.evaluate(labSem.set_clock fuel filtered)=(targetSem.Halt out,v) /\ labSem.ffi v=labSem.ffi u.
-Proof.
-intros R run. destruct(labSem.evaluate(labSem.set_clock fuel filtered))as[answer v]eqn:E.
-pose proof(Yajx _ _ fuel R)as positioned.
-destruct(lab_filterProof.filter_correct _ _ _ _(conj E(conj positioned(proj2 positioned))))
-as(extra&w&replay&trace).
-assert(nt:targetSem.Halt out<>targetSem.TimeOut)by discriminate.
-pose proof(labProps.evaluate_ADD_clock(labSem.set_clock fuel original) (targetSem.Halt out)u extra(conj run nt))as grown.
-change(labSem.evaluate(labSem.set_clock(fuel+extra)original)=(answer,w))in replay.
-change(labSem.evaluate(labSem.set_clock(fuel+extra)original)=(targetSem.Halt out,labSem.set_clock(labSem.clock u+extra)u))in grown.
-rewrite grown in replay. injection replay as<- <-. exists v;split;[reflexivity|exact trace].
-Qed.
-End Filtering.
-End Qa40.
-
-Module Qa41.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
-Import mlstring.
-Import misc.
-Import ffi.
-
-Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
-Open Scope N_scope.
-
-
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n Qa3o Qa3p.
-
-
-Import Qa3q Qa3y.
-Import CompilerConfig.
-Import BaselineCompiler SourceDeclarations.
-
-Import pan_to_targetProof.
-
-
-
-Local Opaque Stack.stackResult RawCalls.rawCalls StackAllocation.allocated StackRemoval.removed StackNames.renamed Sections.sections.
-Import SourceFacts BackendConfigFacts MachineConfigCorrect SubmissionModel.
-Import Submission SubmissionFacts.
-Definition Yajz:=snd(snd(snd Stack.stackResult)).
-Lemma Yak0:
-stack_to_lab.compile(backend.stack_conf baselineBackendConfig) (backend.data_conf baselineBackendConfig)
-YCy YyH(asm.addr_offset ac)Yajz=Sections.sections.
-Proof.
-unfold stack_to_lab.compile,Yajz,YCy,YyH.
-rewrite RawCalls.rawCalls_eq,StackAllocation.allocated_eq,StackRemoval.removed_eq,StackNames.renamed_eq. apply Sections.sections_eq.
-Qed.
-Lemma Yak1:labProps.all_enc_ok_pre ac Sections.sections.
-Proof.
-rewrite<-Yak0.
-apply(pan_to_targetProof.pan_to_lab_all_enc_ok_pre(machineConfig baselineSubmission)baselineBackendConfig
-sourceDeclarations WordPipeline.optimized[] (fst Stack.stackResult) (fst(snd Stack.stackResult)) (fst(snd(snd Stack.stackResult)))Yajz).
-split;[change(word_to_word.compile(backend.word_to_word_conf baselineBackendConfig)ac(pan_to_word.compile_prog(asm.ISA ac)sourceDeclarations)=([],WordPipeline.optimized));unfold ac;rewrite Frontend.frontend_eq;exact WordPipeline.word_pipeline_eq|].
-split;[exact Stack.stackResult_eq|]. split;[exact source_good_panops|]. split;[exact baseline_backend_configuration|].
-split;[rewrite baselineSubmission_machine_config;apply challenge_machine_configuration|discriminate].
-Qed.
-Lemma Yak2:basic.good_code ac(LN:spt(spt N))Sections.sections.
-Proof.
-eapply(pan_to_lab_good_code_lemma baselineBackendConfig _ _ _ Yajz Sections.sections ac ac
-(fst Stack.stackResult) (fst(snd Stack.stackResult)) (fst(snd(snd Stack.stackResult)))WordPipeline.optimized
-(backend.word_to_word_conf baselineBackendConfig)Frontend.words[]sourceDeclarations).
-split;[exact Yak0|]. split;[exact Stack.stackResult_eq|]. split;[exact WordPipeline.word_pipeline_eq|].
-split;[exact Frontend.frontend_eq|]. exact(conj guest_labels_checked Yak1).
-Qed.
-Lemma Yak3:labProps.no_install Sections.sections.
-Proof.
-rewrite<-Yak0. eapply(from_pan_to_lab_no_install ac(backend.word_to_word_conf baselineBackendConfig)
-sourceDeclarations(asm.ISA ac)Frontend.words[]WordPipeline.optimized(fst Stack.stackResult)
-(fst(snd Stack.stackResult)) (fst(snd(snd Stack.stackResult)))Yajz).
-split; [exact source_distinct_names|]. split; [discriminate|]. split;[exact Frontend.frontend_eq|].
-split;[exact WordPipeline.word_pipeline_eq|exact Stack.stackResult_eq].
-Qed.
-End Qa41.
-
-Module Qa42.
-Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import bit.
-Import list rich_list.
-Import list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import relation.
-Import alist sptree.
+Import words.
+Import finite_map.
+Import extra.
 Import string.
 Import mlstring.
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import evaluateProps.
-Import asm asmSem asmProps.
-Import labLang lab_filter lab_to_target.
-
-
-Import targetSem targetProps.
-Import labSem labProps.
-Import semanticsProps.
-
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.bytes Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.inst Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_lemmas Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_syntax Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_invariants Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_nop Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_labels Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_compute Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_remove Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.code_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.pos_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.shmem Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_setup Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_jump Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_ffi Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_install Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_share Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_correct Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.sem_machine Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_defs Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_state_rel Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.filter_skip.
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(mem_load_byte_aux,mem_store_byte_aux,write_bytearray,mem_load_32,
-mem_store_32,buffer,position,buffer_buffer,space_left).
-Import ByteBits.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
 Open Scope N_scope.
 
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Import Qa3J QDr.
+Import QG1 QU QgZ Qbp QOO.
 
- 
-Import Qa3z Qa40.
 
-Import CompilerConfig.
-Import BaselineCompiler.
-Import Artifacts Metadata.
-Import Qa1t.
-Local Opaque Target.targetResult nativeCode bitmaps baselineBackendConfig.
-Definition YQp:=match Target.targetResult with Some(_,cfg)=>cfg|None=>YaNs end.
-Lemma Yak4:Target.targetResult=Some(nativeCode,YQp) /\
-lab_to_target.ffi_names YQp=Some baselineNames/\ lab_to_target.shmem_extra YQp=baselineMmio.
-Proof.
-destruct ConcreteCertificate.concrete_compilation as(cfg&compiled&names&shared).
-rewrite Complete.staged_compilation_eq in compiled. unfold Complete.result in compiled. unfold YQp.
-destruct Target.targetResult as[[bytes target]|]; [|discriminate compiled].
-pose proof(f_equal(fun z=>match fst z with Some(b,_)=>b|None=>[]end)compiled)as B.
-change(bytes=nativeCode)in B. subst bytes.
-pose proof(f_equal(fun z=>match fst z with Some(_,(_,k))=>backend.lab_conf k|None=>YaNs end)compiled)as C.
-change(target=backend.lab_conf cfg)in C. split;[reflexivity|]. rewrite C;exact(conj names shared).
-Qed.
-Lemma Yak5:lab_to_target.compile ac YaNs Sections.sections=Some(nativeCode,YQp).
-Proof. unfold YaNs;rewrite Target.targetResult_eq;exact(proj1 Yak4). Qed.
-End Qa42.
+Definition Yld2 := 117+(1+(1+Yler)+2).
 
-Module Qa43.
+
+
+
+
+Import QcSI.
+Definition storage_pending := [85;240;241;242;244;245;250]%nat.
+Definition Yllu op := if N.eqb op 84 then Yld2 else Yfln op.
+End QdhS.
+
+Module QcBr.
 Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import bit.
-Import list rich_list.
-Import list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
-Import lemmas.
-Import pred_set.
-Import relation.
-Import alist sptree.
+Import words.
+Import finite_map.
+Import extra.
 Import string.
 Import mlstring.
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import evaluateProps.
-Import asm asmSem asmProps.
-Import labLang lab_filter lab_to_target.
-
-
-Import targetSem targetProps.
-Import labSem labProps.
-Import semanticsProps.
-
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.bytes Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.inst Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_lemmas Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_syntax Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_invariants Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_nop Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_labels Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_compute Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_remove Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.code_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.pos_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.shmem Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_setup Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_jump Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_ffi Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_install Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_share Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_correct Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.sem_machine Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_defs Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_state_rel Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.filter_skip.
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(mem_load_byte_aux,mem_store_byte_aux,write_bytearray,mem_load_32,
-mem_store_32,buffer,position,buffer_buffer,space_left).
-Import ByteBits.
+Import panLang.
+Import panSem panProps.
+Import QaH QdG Qay Qdt QT QN QQ Qb3 Qoy.
 Open Scope N_scope.
 
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
+Import Qaw Qdx Qb6.
+Import QGy.
+Import Ast.
+Import QAi QbP QpK Qdn.
+Import QEW Qaix Qrp.
+Local Opaque Yi.
+Import Qa3J QDr.
+Import Qa2G QG1 Qb7V QdhS QgZ Qbp QcSI QU.
+Definition Ygwd := YjWs+Ydbi.
 
- 
-Import Qa3z Qa40.
-Section Entry.
-Context {a:N} {B C Ffi:Type}.
+
+Definition write_path orig current :=
+let ord:=YaZ(affine_prices 2)in
+priced_path ord(YaDd ord(strlit "get_storage_original")orig)YdYA
+(strlit "get_storage")current(Yh guestFn_op_sstore).
+Definition Yg9G := 4971464577897956904444706464591755261814671496012380777873193+Ygwd+Yeme.
+
+
+Local Opaque affine_prices Ygwd Yeme Yg9G.
+
+
+Definition YlhQ := 123+(1+(1+Yg9G)+2).
 
 
 
-End Entry.
-End Qa43.
 
-Module Qa44.
+Definition YiPD := [240;241;242;244;245;250]%nat.
+Definition YljT op := if N.eqb op 85 then YlhQ else Yllu op.
+End QcBr.
+
+Module QcSJ.
 Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import bit.
-Import list rich_list.
-Import list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
+Import words.
 Import lemmas.
-Import pred_set.
-Import relation.
-Import alist sptree.
+Import finite_map.
 Import string.
 Import mlstring.
-Import llist.
-Import lprefix_lub.
-Import misc.
-Import ffi.
-Import evaluateProps.
-Import asm asmSem asmProps.
-Import labLang lab_filter lab_to_target.
-
-
-Import targetSem targetProps.
-Import labSem labProps.
-Import semanticsProps.
-
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.bytes Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.inst Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_lemmas Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_syntax Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_invariants Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_nop Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_labels Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_compute Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.rl_remove Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.code_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.pos_props Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.shmem Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_setup Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_asm Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_jump Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_ffi Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_install Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.cc_share Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.compile_correct Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.sem_machine Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_defs Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.init_state_rel Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.filter_skip.
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(mem_load_byte_aux,mem_store_byte_aux,write_bytearray,mem_load_32,
-mem_store_32,buffer,position,buffer_buffer,space_left).
-Import ByteBits.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QT QN QU QkY QpN QQ QG0 QD7 QaY Qa0 Qmq QoM Qex.
+Import asm.
+Import panLang.
 Open Scope N_scope.
 
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.semantics_compile.
+Import QJZ QmR QfX Qxv Qp0 QqF QtV QbP.
 
- 
-Import Qa3z Qa40.
+Import Qut Qb3 QqD QpK Qdn Qay QaH Qb6.
+Import QaX Qat Qfb Qak QaF.
+Import QaJ Qa7.
+Import QdQ Qav.
+Local Opaque evaluate.
+Import Qag QmJ QaMD QJw Qdr QgZ.
+Import QboA Q75.
+Import QPo QAi Qrp.
+Import QqD.
+Import Qaw QcBq Qbp QcBr Qdx QbP.
+Definition YjeI := List.map strlit["frame_new";"frame_open";"frame_exception";"frame_prologue";"frame_start";"start_child"].
+Definition YjeU j p:=YXI |+ (strlit "compute_jumpdests",j) |+ (strlit "run_precompile",p).
+Definition YhAn j p:=List.fold_left YtH(YjeI++YiQB) (YjeU j p).
+Local Opaque YXI YaZ.
 
-Import CompilerConfig.
-Import BaselineCompiler.
-Import Artifacts Metadata.
-Import Qa1t.
-Import Configuration ReducedTypes.
-Import Challenge NatE Parameters SubmissionModel SourceSemantics Observations MachineConfigCorrect MachineInterference.
-Import GasLimit.
-Import Submission SubmissionFacts NativeCompilerCorrectness BootstrapMemory BootstrapCopyChecked BootstrapInstalledMemory PackedWordMemory InstallationDomains GoodInitState PanInstallation.
+
+Definition YiDP table op := if List.existsb(Nat.eqb(N.to_nat op))YiPD then YgsG table op else Some(YljT op).
 
 
-Import Qa41 Qa42 Qa1v Qa43 Qnh.
-Local Opaque YQp Sections.sections baselineSubmission nativeCode bitmaps bootstrapEndpoint installedMemory.
-Definition guest_lab_start input ms:=
-align_dm(align_sdm(make_init(machineConfig baselineSubmission) (sourceFfi input)bootstrapEndpoint
-(packedWordMemory installedMemory)baselineDataDomain submissionSharedDomain ms Sections.sections(lab_to_target.compile ac)
-(get_pc riscvTarget ms+n2w(LENGTH nativeCode))%w 3788(fun _=>(YQp,[])))).
-End Qa44.
+Definition Yh7t j p:=let table:=YhAn j p in List.map(fun op=>YiDP table(N.of_nat op))YyO.
+Fixpoint maximum_price(qs:list(option N)) : option N:=match qs with
+| []=>Some 0 | Some q::tail=>option_map(N.max q) (maximum_price tail) | None::_=>None end.
+Definition Yh7u j p:= maximum_price(Yh7t j p).
+End QcSJ.
 
-Module Qa45.
+Module Qb7W.
 Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
+Import words.
 Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
+Import finite_map.
+Import string.
 Import mlstring.
-Import misc.
-Import ffi.
-
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QT QN QU QkY QpN QQ QG0 QD7 QaY Qa0 Qmq QoM Qex.
 Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
+Import panLang.
 Open Scope N_scope.
 
+Import QJZ QmR QfX Qxv Qp0 QqF QtV QbP.
 
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n Qa3o Qa3p.
-
-
-Import Qa3q Qa3y.
-Import CompilerConfig.
-Import BaselineCompiler SourceDeclarations.
-
-Import pan_to_targetProof.
-
-
-
-Local Opaque Stack.stackResult RawCalls.rawCalls StackAllocation.allocated StackRemoval.removed StackNames.renamed Sections.sections.
-Import SourceFacts BackendConfigFacts MachineConfigCorrect SubmissionModel.
-Import Submission SubmissionFacts.
-Import Qa44 Qa42 Qa41.
-Import HostMemory.
-Import Artifacts.
-Import lab_to_target.
-
-
-Import RegisterNameFacts.
-Definition stack_oracle(_:N) :lab_to_target.config* (list(N*prog 64)*list(word 64)) := (YQp,([],[])).
-Definition Yak6:=set(targetSem.callee_saved_regs(machineConfig baselineSubmission)).
-Definition named_start input ms:=
-stack_to_labProof.make_init(fromAList StackNames.renamed)stack_oracle(MAP(stack_names.find_name YOm) [2;3;4])Yak6(guest_lab_start input ms).
-Lemma named_start_related input ms:stack_to_labProof.state_rel(named_start input ms) (guest_lab_start input ms).
+Import Qut Qb3 QqD QpK Qdn Qay QaH Qb6.
+Import QaX Qat Qfb Qak QaF.
+Import QaJ Qa7.
+Import QdQ Qav.
+Local Opaque evaluate.
+Import QbN QaC Qg1 Qa7 QaMD.
+Definition Yaaz := match Yh guestFn_compute_jumpdests with
+| DecCall _ _ _ _(Seq _(Dec _ _ _(Seq p _)))=>p|_=>panLang.Skip end.
+Definition YPl := match Yaaz with While _ p=>p | _=>panLang.Skip end.
+Definition Yaj0 := match YPl with Dec _ _ _(Dec _ _ _(Seq p _))=>p|_=>panLang.Skip end.
+Definition YdBI := match Yaj0 with If _ _(If g _ _)=>g | _=>panLang.Const(n2w 0)end.
+Definition YeCt := match Yaj0 with If _ _(If _(Assign _ _ e)_)=>e | _=>panLang.Const(n2w 0)end.
+Definition YaL9:=strlit "adv".
+Definition adv_ok {F} (s:state 64 F) := exists w,Ya s YaL9 w /\ 1<=w2n w<=33.
+Definition Ya7q {F} p := forall(s t:state 64 F),adv_ok s -> evaluate(p,s)=(None,t) -> adv_ok t.
+Lemma Yfn8 {F} p : counter_effect YaL9 p=Some 0 -> @Ya7q F p.
 Proof.
-apply installed_renamed;try reflexivity;try discriminate.
-- change(~(1 IN Yak6)). unfold Yak6;rewrite<-MEM_set;discriminate.
-- intros k i n H. apply targetProps.target_io_regs_callee_saved,MEM_set,H.
-- intros k n H. apply targetProps.target_cc_regs_callee_saved,MEM_set,H.
-- intros x H. exact(@backendProof.byte_aligned_MOD 64(or_intror eq_refl)x(proj2 H)).
-- intros x H. exact(@backendProof.byte_aligned_MOD 64(or_intror eq_refl)x(proj2 H)).
+intros delta s t(w & V & B)E;pose proof(Yor _ _ _ delta s w V)as Stay;rewrite E,(proj1 WORD_ADD_0)in Stay;exists w;auto.
 Qed.
-Lemma named_entry_location input ms:loc_to_pc 0 0(labSem.code(guest_lab_start input ms))=Some(pc(guest_lab_start input ms)).
-Proof. exact guest_entry_pc. Qed.
-Lemma checked_guest_stack:stack_to_labProof.good_code YyH Qa41.Yajz.
-Proof. unfold stack_to_labProof.good_code;repeat split;vm_compute;reflexivity. Qed.
-Definition removed_start input ms:=
-stack_namesProof.make_init YOm(fromAList StackRemoval.removed)stack_oracle(named_start input ms).
-Lemma named_discharge input ms:
-stack_removeProof.discharge_these false(asm.addr_offset ac)YHc YCy YyH bvl_to_bvi.InitGlobals_location stack_oracle StackAllocation.allocated(removed_start input ms).
+Lemma YhyB {F} (w:word 64) : 1<=w2n w<=33 -> @Ya7q F(Assign Local YaL9(panLang.Const w)).
 Proof.
-pose proof(stack_to_labProof.initialization_discharge YOm(backend.data_conf baselineBackendConfig)false(asm.addr_offset ac)
-YHc YCy YyH bvl_to_bvi.InitGlobals_location Qa41.Yajz stack_oracle
-(fromAList StackNames.renamed)stack_oracle Yak6(guest_lab_start input ms)checked_guest_stack)as D.
-assert(saved:EVERY(fun r=>@bool_decide(stack_names.find_name YOm(r+YyH-2)IN Yak6) (classical_decision _)) [2;3;4]).
-{ apply EVERY_Forall;rewrite Forall_forall;intros r H;apply bool_decide_spec;apply MEM_set.
-cbn in H;destruct H as[<-|[<-|[<-|H]]];try contradiction;vm_compute;reflexivity. }
-specialize(D ltac:(intros;repeat split;reflexivity)ltac:(vm_compute;discriminate)ltac:(vm_compute;discriminate)riscv_names_bijective saved).
-unfold Qa41.Yajz in D. rewrite RawCalls.rawCalls_eq,StackAllocation.allocated_eq in D.
-unfold removed_start,named_start. rewrite<-StackRemoval.removed_eq. exact D.
+intros bound s t _ E;destruct(YcU _ _ _ _ E)as(v & [= <-] & ->).
+exists w;split;[unfold YaL9;msg_locals|exact bound].
 Qed.
-End Qa45.
+Lemma YhyC {F} p q : @Ya7q F p -> @Ya7q F q -> @Ya7q F(Seq p q).
+Proof. intros P Q s t A E;destruct(Ya3 _ _ _ _ E)as(u & L & R);exact(Q u t(P s u A L)R). Qed.
+Lemma Yhyz {F} g p q : @Ya7q F p -> @Ya7q F q -> @Ya7q F(If g p q).
+Proof.
+intros P Q s t A E;rewrite evaluate_eqn in E;cbn[evaluate_body]in E;destruct(eval s g)as[[[w]| | ]|];try discriminate E;destruct(negb _);[exact(P s t A E)|exact(Q s t A E)].
+Qed.
+Lemma YhyA {F} key sh e p : key<>YaL9 -> @Ya7q F p -> @Ya7q F(Dec key sh e p).
+Proof.
+intros diff P s t(w & V & B)E;destruct(YdH _ _ _ _ _ _ E)as(v & u & _ & Body & ->).
+assert(A:adv_ok(set_var key v s))by(exists w;split;[unfold Ya;cbn[set_var set_locals locals];rewrite FLOOKUP_UPDATE;destruct(decide _);congruence|exact B]).
+destruct(P _ _ A Body)as(w' & W & Bound);exists w';split;[eapply YcI;eassumption|exact Bound].
+Qed.
+Ltac jd_constants :=
+first[apply Yfn8;reflexivity|apply YhyB;vm_compute;split;discriminate|
+apply Yhyz;jd_constants|apply YhyC;jd_constants|apply YhyA;[discriminate|jd_constants]].
+Definition YeCs:=match Yaj0 with If _ _(If _ _ p)=>p|_=>panLang.Skip end.
+Lemma Yjyt {F} : @Ya7q F YeCs.
+Proof. unfold YeCs,Yaj0,YPl,Yaaz;cbn[Yh guestFn_compute_jumpdests body];jd_constants. Qed.
 
-Module Qa46.
+Lemma Yklw {F} (s:state 64 F)op flag :
+Ya s(strlit "op")op -> eval s YdBI=Some(ValWord flag) -> flag<>n2w 0 ->
+exists w,eval s YeCt=Some(ValWord w) /\ 1<=w2n w<=33.
+Proof.
+intros Op G NZ;cbn[YdBI Yaj0 YPl Yaaz Yh guestFn_compute_jumpdests body eval extra.OPT_MMAP]in G;rewrite !Op in G;cbn[ValWord]in G.
+destruct(word_cmp NotLower op(n2w 96))eqn:L,(word_cmp NotLower(n2w 127)op)eqn:H;
+change(Some(ValWord(n2w 0))=Some(ValWord flag))in G || change(Some(ValWord(n2w 1))=Some(ValWord flag))in G;
+injection G as <-;try solve[exfalso;apply NZ;reflexivity].
+change(negb(word_lo op(n2w 96))=true)in L;change(negb(word_lo(n2w 127)op)=true)in H.
+rewrite word_lo_w2n in L,H;change(w2n(n2w 96:word 64))with 96 in L;change(w2n(n2w 127:word 64))with 127 in H.
+apply Bool.negb_true_iff,N.ltb_ge in L;apply Bool.negb_true_iff,N.ltb_ge in H.
+exists((op-n2w 96)+n2w 2)%w;split.
+- cbn[YeCt Yaj0 YPl Yaaz Yh guestFn_compute_jumpdests body eval extra.OPT_MMAP];rewrite Op.
+change(Some(ValWord((op-n2w 96)+(n2w 2+n2w 0))%w)=Some(ValWord((op-n2w 96)+n2w 2)%w));rewrite(proj1 WORD_ADD_0);reflexivity.
+- unfold word_add;rewrite w2n_n2w,word_sub_w2n by(apply WORD_LS;exact L).
+change(1<=(w2n op-96+2)mod 18446744073709551616<=33);rewrite N.mod_small by lia;lia.
+Qed.
+Lemma YgdB {F} (s t:state 64 F)op : Ya s(strlit "op")op -> adv_ok s ->
+evaluate(Yaj0,s)=(None,t) -> adv_ok t.
+Proof.
+intros O A E;set(first:=match Yaj0 with If g _ _=>g|_=>panLang.Const(n2w 0)end).
+set(mark:=match Yaj0 with If _ p _=>p|_=>panLang.Skip end).
+change(evaluate(If first mark(If YdBI(Assign Local YaL9 YeCt)YeCs),s)=(None,t))in E.
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;destruct(eval s first)as[[[v]| | ]|];try discriminate E.
+destruct(negb _);[exact(Yfn8 mark eq_refl s t A E)|].
+rewrite evaluate_eqn in E;cbn[evaluate_body]in E;destruct(eval s YdBI)as[[[flag]| | ]|]eqn:G;try discriminate E.
+destruct(bool_decide(flag=n2w 0))eqn:Z;[exact(Yjyt s t A E)|].
+assert(NZ:flag<>n2w 0)by(intro eq;apply(proj2(bool_decide_spec _))in eq;congruence).
+destruct(Yklw s op flag O G NZ)as(w & W & Bound).
+destruct(YcU _ _ _ _ E)as(val & V & ->);rewrite W in V;injection V as <-.
+exists w;split;[unfold YaL9;msg_locals|exact Bound].
+Qed.
+End Qb7W.
+
+Module QbRn.
 Import Base Classical.
-Import Setoid.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte.
+Import words.
 Import lemmas.
-Import pred_set.
-Import set_sep.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import binary_ieee machine_ieee.
+Import finite_map.
+Import string.
 Import mlstring.
-Import misc.
-Import ffi.
-
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QT QN QU QkY QpN QQ QG0 QD7 QaY Qa0 Qmq QoM Qex.
 Import asm.
-
-Import backend_common labLang.
-Import labSem labProps.
-Import stack_to_lab.
-Import stackLang.
-
-
-Import stackSem stackProps.
-
-
-Import wordLang(word_loc,Word,Loc).
-Import wordSem(buffer,buffer_flush,buffer_write,mem_load_byte_aux,
-mem_store_byte_aux,mem_load_32,mem_store_32,write_bytearray).
+Import panLang.
 Open Scope N_scope.
 
+Import QJZ QmR QfX Qxv Qp0 QqF QtV QbP.
 
-Import stack_to_labProof.
-Open Scope N_scope.
-Import Qa3i Qa3j Qa3k Qa3l Qa3m Qa3n Qa3o Qa3p.
-
-
-Import Qa3q Qa3y.
-Import CompilerConfig.
-Import BaselineCompiler SourceDeclarations.
-
-Import pan_to_targetProof.
-
-
-
-Local Opaque Stack.stackResult RawCalls.rawCalls StackAllocation.allocated StackRemoval.removed StackNames.renamed Sections.sections.
-Import SourceFacts BackendConfigFacts MachineConfigCorrect SubmissionModel.
-Import Submission SubmissionFacts.
-Import Qa44 Qa42 Qa41.
-Import HostMemory.
-Import Artifacts.
-Import lab_to_target.
-
-
-Import RegisterNameFacts.
-Import BootstrapMemory BootstrapCopyChecked BootstrapInstalledMemory PackedWordMemory HeaderInstallation BitmapSeparation InstallationDomains PanInstallation ArtifactFacts.
-Import Parameters BaselineArtifactLayout.
-Import Configuration.
-Import asmProps.
-Import targetSem.
-Import stack_removeProof.
-Import Galette.cakeml.compiler.backend.proofs.lab_to_targetProof.basic.
-
-Local Opaque nativeCode bitmaps installedMemory packedWordMemory bootstrapEndpoint.
-Lemma rearrange {A} (h b p:A->Prop) :
-((p INTER b)UNION(h INTER p)) = ((h UNION b)INTER p).
-Proof. apply set_ext;intros x;unfold pred_set.INTER,pred_set.UNION,pred_set.IN;tauto. Qed.
-Lemma Yak7 {A} (h b p:A->Prop) :DISJOINT h b ->DISJOINT(p INTER b) (h INTER p).
-Proof. rewrite !DISJOINT_iff;intros D x;specialize(D x);unfold pred_set.INTER,pred_set.IN;tauto. Qed.
-Lemma Yak8:
-word_list_exists(n2w sourceBase) (w2n(n2w ramEnd-n2w sourceBase:word 64)%w DIV 8)
-(fun2set(packedWordMemory installedMemory,baselineHeapStackDomain INTER(fun w=>byte_aligned w))).
+Import Qut Qb3 QqD QpK Qdn Qay QaH Qb6.
+Import QaX Qat Qfb Qak QaF.
+Import QaJ Qa7.
+Import QdQ Qav.
+Local Opaque evaluate.
+Import QbN QaC Qg1 Qa7 QaMD.
+Import Qb7W QiG Qib.
+Definition Ybtl : exp 64:=Op Add[Var Local(strlit "code");Var Local(strlit "pc")].
+Definition Yadi {F} (s:state 64 F) := match eval s Ybtl with
+| Some(Val(Word w))=>heapEnd-N.max sourceBase(w2n w)|_=>0 end.
+Lemma YeCr {F} (s t:state 64 F) : mapped s -> evaluate(YPl,s)=(None,t) -> Yadi t<Yadi s.
 Proof.
-replace(baselineHeapStackDomain INTER(fun w=>byte_aligned w))with(fun x:word 64=>word_ls(n2w sourceBase)x/\ word_lo x(n2w ramEnd) /\ byte_aligned x).
-2:{ rewrite<-numeric_heap_stack_domain;apply set_ext;intros x;unfold pred_set.INTER,pred_set.IN;tauto. }
-rewrite(pan_to_targetProof.aligned_interval_addresses(n2w sourceBase:word 64) (n2w ramEnd) (or_intror eq_refl))
-by(vm_compute;reflexivity||discriminate).
-apply backendProof.word_list_exists_imp;split;[reflexivity|]. split;[vm_compute;reflexivity||discriminate|right;reflexivity].
+intros M E;destruct(YdH _ _ _ _ _ _ E)as(byte & u & Read & Inner & ->).
+change(eval s(LoadByte Ybtl)=Some byte)in Read.
+destruct(Y5V true Ybtl s byte(proj2 M)Read)as(addr & Addr & [Low High]).
+destruct(YDM _ _ _ _ Addr)as(base & idx & Base & Idx & Eq);injection Eq as ->.
+cbn[eval]in Read;rewrite Addr in Read;cbn[ValWord]in Read;destruct(mem_load_byte _ _ _ _);try discriminate Read;injection Read as <-.
+match type of Inner with evaluate(_,?u0)=_=>set(opst:=u0)in * end.
+destruct(YdH _ _ _ _ _ _ Inner)as(init & final & [= <-] & Run & ->).
+match type of Run with evaluate(_,?u0)=_=>set(entry:=u0)in * end.
+destruct(Ya3 _ _ _ _ Run)as(mid & Choice & Inc).
+change(evaluate(Yaj0,entry)=(None,mid))in Choice.
+assert(O:exists op,Ya entry(strlit "op")op)by(unfold entry,opst,Ya;cbn[set_var set_locals locals];rewrite !FLOOKUP_UPDATE;eexists;reflexivity).
+destruct O as[op O].
+assert(A:adv_ok entry)by(exists(n2w 1);split;[unfold entry,opst,YaL9;msg_locals|change(1<=1<=33);lia]).
+destruct(YgdB entry mid op O A Choice)as(d & D & Small).
+change(Ya s(strlit "pc")idx)in Idx;change(Ya s(strlit "code")base)in Base.
+assert(I:Ya entry(strlit "pc")idx)by(unfold entry,opst;msg_locals).
+pose proof(Yor(strlit "pc")Yaj0 0 eq_refl entry idx I)as Same;rewrite Choice,(proj1 WORD_ADD_0)in Same.
+destruct(YcU _ _ _ _ Inc)as(next & Val & ->).
+pose proof(Yapq mid(Var Local(strlit "pc")) (Var Local YaL9)idx d Same D)as Sum.
+unfold YaL9 in Sum;rewrite Sum in Val;injection Val as <-.
+set(endst:=set_var(strlit "pc") (ValWord(idx+d)%w)mid).
+assert(Pc:Ya(YcP s(YcP opst endst(strlit "adv")) (strlit "op")) (strlit "pc") (idx+d)%w).
+{ apply YcI;[discriminate|apply YcI;[discriminate|unfold endst;msg_locals]]. }
+pose proof(Yor(strlit "code")YPl 0 eq_refl s base Base)as Stay.
+rewrite E,(proj1 WORD_ADD_0)in Stay;fold endst in Stay.
+unfold Yadi;rewrite Addr;unfold Ybtl;rewrite(Yapq _(Var Local(strlit "code")) (Var Local(strlit "pc"))base(idx+d)%w Stay Pc).
+cbn[ValWord];rewrite WORD_ADD_ASSOC;unfold word_add at 1;rewrite w2n_n2w.
+rewrite N.mod_small by(change(dimword 64)with 18446744073709551616;change heapEnd with 33806089704 in High;lia).
+rewrite !N.max_r by lia;lia.
 Qed.
-Theorem guest_memory_setup input ms:target_state_rel riscvTarget bootstrapEndpoint ms ->
-stack_to_labProof.memory_assumption YOm bitmaps 0(guest_lab_start input ms).
-Proof.
-intros R. destruct bootstrap_endpoint_heap_registers as(_&H11&H12&H13).
-destruct R as(_&Hpc&_). rewrite bootstrap_endpoint_pc in Hpc.
-exists(n2w sourceBase),(n2w stackStart),(n2w ramEnd),(n2w(initDataRam+24)).
-split;[change(Word(asmSem.regs bootstrapEndpoint 11)=Word(n2w sourceBase));rewrite H11;reflexivity|].
-split;[change(Word(asmSem.regs bootstrapEndpoint 12)=Word(n2w stackStart));rewrite H12;reflexivity|].
-split;[change(Word(asmSem.regs bootstrapEndpoint 13)=Word(n2w ramEnd));rewrite H13;reflexivity|].
-change(labSem.mem(guest_lab_start input ms))with(packedWordMemory installedMemory).
-split;[exact(installed_source_header_word 0 ltac:(lia))|].
-split;[rewrite baseline_bitmap_end_address;exact(installed_source_header_word 1 ltac:(lia))|].
-split;[rewrite(proj1(proj2 original_literal_sizes));exact(installed_source_header_word 2 ltac:(lia))|].
-change(wordSem.position(labSem.code_buffer(guest_lab_start input ms)))with(get_pc riscvTarget ms+n2w(LENGTH nativeCode))%w.
-change(wordSem.space_left(labSem.code_buffer(guest_lab_start input ms)))with 3788.
-rewrite Hpc,(proj1 original_literal_sizes).
-split;[exact(installed_source_header_word 3 ltac:(lia))|].
-split;[exact(installed_source_header_word 4 ltac:(lia))|].
-split;[reflexivity|]. do 5(split;[vm_compute;reflexivity|]).
-change(labSem.mem_domain(guest_lab_start input ms))with(baselineDataDomain INTER(fun w=>byte_aligned w)).
-replace(baselineDataDomain INTER(fun w=>byte_aligned w))with
-(((fun w:word 64=>byte_aligned w)INTER baselineBitmapByteDomain)UNION(baselineHeapStackDomain INTER(fun w=>byte_aligned w))).
-2: { exact(rearrange baselineHeapStackDomain baselineBitmapByteDomain byte_aligned). }
-apply pan_to_targetProof.STAR_same_memory;[apply baseline_bitmap_installed_separation|exact Yak8|].
-apply Yak7,baseline_bitmap_heap_stack_disjoint.
-Qed.
-Import Qa45.
-Lemma removed_memory_setup input ms:target_state_rel riscvTarget bootstrapEndpoint ms ->
-stack_removeProof.propagate_these(removed_start input ms)bitmaps 0.
-Proof.
-intro R. apply stack_to_labProof.memory_assumption_propagates;
-[exact riscv_names_bijective|right;reflexivity|exact(guest_memory_setup input ms R)].
-Qed.
-End Qa46.
 
-Module Qa47.
+Definition YgdC := 1+(heapEnd-sourceBase).
+Definition YcU1 callee(g:exp 64) (p:prog 64) :=option_map
+(fun cost=>(YI(While g p)+cost)*YgdC) (YdL callee p).
+Definition YaOV := Cmp Lower(Var Local(strlit "pc")) (Var Local(strlit "n")) : exp 64.
+Lemma YjjY {F} price : @Ycm F YI YPl price ->
+let d:=YI Yaaz in @Ycm F YI Yaaz(d+(d+price)*YgdC).
+Proof.
+intros paid d s r t k M E ok W.
+eapply N.le_trans with(m:=d+(d+price)*(1+Yadi s)).
+- eapply(YnI YI YaOV YPl(fun st n=>mapped st /\ n=1+Yadi st)price);
+[|exact(conj M eq_refl)|exact E|exact ok|exact W].
+intros st j v res u[Map ->]_ _ _ Run Good;split;[intros h;exact(paid(dec_clock st)res u h Map Run Good)|].
+destruct res as[exit|];[destruct exit|];try lia.
++ exfalso;exact(YFQ YPl eq_refl _ _ Run).
++ exists(1+Yadi u);split;[|split;[exact(YP _ _ _ _ Run Map)|reflexivity]].
+pose proof(YeCr(dec_clock st)u Map Run)as Lt;change(Yadi(dec_clock st))with(Yadi st)in Lt;lia.
+- apply N.add_le_mono_l,N.mul_le_mono_l,N.add_le_mono_l;unfold Yadi.
+destruct(eval s Ybtl)as[[[w]| | ]|];try apply N.le_0_l;apply N.sub_le_mono_l,N.le_max_l.
+Qed.
+Lemma Yjj0 {F} c : @Ydk F c -> @loop_obligations(YcU1 c)F(Yh guestFn_compute_jumpdests).
+Proof.
+intros env;cbn[Yh guestFn_compute_jumpdests body loop_obligations];repeat split.
+intros n Q;change(YcU1 c YaOV YPl=Some n)in Q;unfold YcU1 in Q.
+destruct(YdL c YPl)as[price|]eqn:P;[|discriminate Q];injection Q as <-.
+exact(YjjY price(@Ye7 F c env YPl price P)).
+Qed.
+Import QPo.
+Definition YdCc := normal_quote_using(YcU1(YaZ YXI)) (YaZ YXI) (Yh guestFn_compute_jumpdests).
+Lemma Yjl2 {F} n : YdCc=Some n -> @Ycm F YI(Yh guestFn_compute_jumpdests)n.
+Proof. exact(@YAk F(YcU1(YaZ YXI)) (YaZ YXI)YaVR _ n(Yjj0 _ YaVR)). Qed.
+Definition Yb12:=5856480360445.
+Example checked_jumpdest_quote : YdCc=Some Yb12.
+Proof. vm_compute;reflexivity. Qed.
+Theorem YeC8 {F} : @Ycm F YI(Yh guestFn_compute_jumpdests)Yb12.
+Proof. exact(@Yjl2 F Yb12 checked_jumpdest_quote). Qed.
+End QbRn.
+
+Module QdhT.
 Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte bitstring.
-Import pred_set.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
+Import words.
+Import lemmas.
+Import finite_map.
+Import string.
 Import mlstring.
-Import misc.
-Import ffi.
+Import panLang.
+Import panSem panProps.
+Import Ast.
+Import SourceSemantics Parameters.
+Import QT QN QU QkY QpN QQ QG0 QD7 QaY Qa0 Qmq QoM Qex.
 Import asm.
-
-Import wordLang(word_loc(..)).
-Import pan_common crepLang loopLang crep_to_loop.
-
-Import pan_commonProps loopSem loopProps.
-
+Import panLang.
 Open Scope N_scope.
 
-Import crep_to_loopProof.
+Import QJZ QmR QfX Qxv Qp0 QqF QtV QbP.
 
- 
-Fixpoint normal_delta {a} (p:loopLang.prog a) :option N:=
-match p with
-|Skip|Assign _ _|Load32 _ _|LoadByte _ _|Arith _|Primitive _ _ _|SetGlobal _ _=>Some 0
-|Tick=>Some 1
-|Seq x y=>match normal_delta x,normal_delta y with Some m,Some n=>Some(m+n) |_,_=>None end
-|If _ _ _ x y _=>match normal_delta x,normal_delta y with Some m,Some n=>
-if m=?n then Some(1+m)else None|_,_=>None end
-|Mark q=>normal_delta q
-|_=>None end.
-Lemma Yak9 {a F} live r(s t:state a F) :cut_res live(r,s)=(None,t) ->
-r=None/\ clock s=1+clock t.
-Proof.
-destruct r; [discriminate|]. cbn[cut_res IS_SOME]. destruct(cut_state live s)as[u|]eqn:C; [|discriminate].
-destruct(clock u=?0)eqn:Z; [discriminate|]. apply N.eqb_neq in Z;intros[= <-];split; [reflexivity|].
-apply cut_state_clock in C;cbn[dec_clock set_clock clock];lia.
-Qed.
-Theorem YakA {a F} (p:loopLang.prog a)n:normal_delta p=Some n ->
-forall s t:state a F,evaluate(p,s)=(None,t) ->clock s=n+clock t.
-Proof.
-revert n;induction p;try rename n into name;intros n H st t E;cbn[normal_delta]in H;try discriminate H.
-all:try match type of H with Some _=Some _=>injection H as<- end.
-all:rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-all:try solve[repeat match type of E with context[match ?x with _=>_ end] =>destruct x eqn:? end;
-try discriminate E;injection E as<-;reflexivity].
-- destruct(loop_arith _ _)as[u|]eqn:A; [|discriminate E]. injection E as<-;symmetry;exact(loop_arith_clock _ _ _ A).
-- destruct(normal_delta p1)as[x|]eqn:X, (normal_delta p2)as[y|]eqn:Y;try discriminate H.
-injection H as<-. rewrite fcl_evaluate in E. destruct(evaluate(p1,st))as[[o|]u]eqn:A; [discriminate E|].
-specialize(IHp1 _ eq_refl _ _ A). specialize(IHp2 _ eq_refl _ _ E);lia.
-- destruct(normal_delta p1)as[x|]eqn:X, (normal_delta p2)as[y|]eqn:Y;try discriminate H.
-destruct(N.eqb_spec x y); [subst y|discriminate H]. injection H as<-.
-destruct(lookup name(locals st))as[[w|n m]|], (get_var_imm r st)as[[w'|n' m']|];try discriminate E.
-destruct(word_cmp _ w w'); [destruct(evaluate(p1,st))as[o u]eqn:R|destruct(evaluate(p2,st))as[o u]eqn:R];
-apply Yak9 in E as[Z C];subst o; [specialize(IHp1 _ eq_refl _ _ R)|specialize(IHp2 _ eq_refl _ _ R)];change(clock st=1+x+clock t);lia.
-- destruct(clock st=?0)eqn:C; [discriminate E|]. apply N.eqb_neq in C;injection E as<-.
-cbn[clock dec_clock set_clock];lia.
-- eapply IHp;eassumption.
-Qed.
-
-
-Fixpoint comparison_cost {a} (e:crepLang.exp a) :N:=
-let total:=fold_right(fun x n=>comparison_cost x+n)0 in
-match e with
-|crepLang.Load x|crepLang.Load32 x|crepLang.LoadByte x=>comparison_cost x
-|crepLang.Op _ xs|crepLang.Crepop _ xs=>total xs
-|crepLang.Cmp _ l r=>comparison_cost l+(comparison_cost r+1)
-|crepLang.Shift _ l r=>comparison_cost l+comparison_cost r
-|_=>0 end.
-Definition comparisons {a} :=fold_right(fun x n=> @comparison_cost a x+n)0.
-Definition YakB {a} (ps:list(prog a)) :=normal_delta(nested_seq ps).
-Lemma YakC {a} (ps qs:list(prog a))x y:YakB ps=Some x ->YakB qs=Some y ->
-YakB(ps++qs)=Some(x+y).
-Proof.
-revert x;induction ps as[|p ps IH];intros x A B.
-- injection A as<-;exact B.
-- cbn[app];change(YakB(p::ps))with(match normal_delta p,YakB ps with Some u,Some v=>Some(u+v)|_,_=>None end)in A.
-change(YakB(p::(ps++qs)))with(match normal_delta p,YakB(ps++qs)with Some u,Some v=>Some(u+v)|_,_=>None end).
-destruct(normal_delta p)as[k|], (YakB ps)as[m|];try discriminate A.
-injection A as<-;rewrite(IH _ eq_refl B),N.add_assoc;reflexivity.
-Qed.
-Lemma YakD {a} k tmp(es:list(loopLang.exp a)) :
-YakB(crep_to_loop.MAPi_from k(fun n=>Assign(tmp+n))es)=Some 0.
-Proof. revert k;induction es as[|e es IH];intro k; [reflexivity|].
-change(match YakB(crep_to_loop.MAPi_from(k+1) (fun n=>Assign(tmp+n))es)
-with Some x=>Some(0+x) |None=>None end=Some 0).
-now rewrite IH.
-Qed.
-Definition YakE {a} (e:crepLang.exp a) :=forall ct tmp l ps le next live,
-compile_exp ct tmp l e=(ps,(le,(next,live))) ->YakB ps=Some(comparison_cost e).
-Lemma YakF {a} es:Forall(@YakE a)es ->forall ct tmp l ps les next live,
-compile_exps ct tmp l es=(ps,(les,(next,live))) ->YakB ps=Some(comparisons es).
-Proof.
-intro all;induction all as[|e es H IH T];intros ct tmp l ps les next live run.
-- injection run as<- <- <- <-;reflexivity.
-- cbn[compile_exps]in run. destruct(compile_exp ct tmp l e)as[p[v[tmp1 l1]]]eqn:X.
-destruct(compile_exps ct tmp1 l1 es)as[q[vs[tmp2 l2]]]eqn:Y.
-injection run as<- <- <- <-;apply YakC; [exact(H _ _ _ _ _ _ _ X)|exact(T _ _ _ _ _ _ _ Y)].
-Qed.
-Theorem YakG {a} (e:crepLang.exp a) :YakE e.
-Proof.
-induction e as[w|v|e IH|e IH|e IH|g|op es IH|op es IH|c e1 e2 IH1 IH2|sh e1 e2 IH1 IH2| |]
-using crepProps.cexp_nested_ind;intros ct tmp l ps le next live run;cbn[compile_exp]in run;
-try rewrite compile_exps_nested in run;try solve[injection run as<- <- <- <-;reflexivity].
-all:repeat match type of run with
-|context[compile_exp ?ct ?tmp ?l ?e] =>destruct(compile_exp ct tmp l e)as[?p[?v[?n ?live]]]eqn:?
-|context[compile_exps ?ct ?tmp ?l ?es] =>destruct(compile_exps ct tmp l es)as[?p[?vs[?n ?live]]]eqn:?
-end.
-- injection run as<- <- <- <-;eapply IH;eassumption.
-- injection run as<- <- <- <-. cbn[comparison_cost]. rewrite<- (N.add_0_r(comparison_cost e)). eapply YakC; [eapply IH;eassumption|reflexivity].
-- injection run as<- <- <- <-. cbn[comparison_cost]. rewrite<- (N.add_0_r(comparison_cost e)). eapply YakC; [eapply IH;eassumption|reflexivity].
-- injection run as<- <- <- <-. eapply YakF;eassumption.
-- destruct op;cbn[compile_crepop]in run. destruct(decide(target ct=ARMv7));injection run as<- <- <- <-.
-all:change(comparison_cost(crepLang.Crepop crepLang.Mul es))with(comparisons es);
-rewrite<- (N.add_0_r(comparisons es));eapply YakC; [eapply YakF;eassumption|].
-all:change 0 with(0+0);eapply YakC; [apply YakD|reflexivity].
-- injection run as<- <- <- <-. unfold prog_if. cbn[comparison_cost]. apply YakC; [eapply IH1;eassumption|].
-apply YakC; [eapply IH2;eassumption|reflexivity].
-- injection run as<- <- <- <-. apply YakC; [eapply IH1|eapply IH2];eassumption.
-Qed.
-
-Lemma expression_clock_witness {a F} ps price(s:crepSem.state a F)t ctxt l ck st:
-YakB ps=Some price ->rels s t ctxt l ->
-evaluate(nested_seq ps,set_clock(clock t+ck)t)=(None,st) ->
-crepSem.clock s=clock st ->ck=price.
-Proof.
-intros P[[_[_[same _]]]_]E final.
-pose proof(YakA _ _ P _ _ E)as exact_price.
-cbn[set_clock clock]in exact_price;lia.
-Qed.
-End Qa47.
-
-Module Qa48.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte bitstring.
-Import pred_set.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import mlstring.
-Import misc.
-Import ffi.
-Import asm.
-
-Import wordLang(word_loc(..)).
-Import pan_common crepLang loopLang crep_to_loop.
-
-Import pan_commonProps loopSem loopProps.
-
-Open Scope N_scope.
-
-Import crep_to_loopProof.
-
-Import Qa47.
-
-Fixpoint loop_block_ticks {a} (p:loopLang.prog a) :option N:=
-match p with
-|Seq l r=>match loop_block_ticks l,loop_block_ticks r with
-|Some x,Some y=>Some(x+y) |_,_=>None end
-|If _ _ _ l r _=>match loop_block_ticks l,loop_block_ticks r with
-|Some x,Some y=>Some(1+N.max x y) |_,_=>None end
-|Mark q=>loop_block_ticks q
-|Loop _ _ _|Call _ _ _ _=>None
-|Tick=>Some 1
-|_=>Some 0 end.
-Lemma YakH {a F} live r(s t:state a F)o:
-cut_res live(r,s)=(o,t) ->clock s<=1+clock t.
-Proof.
-destruct r; [intros[= <- <-];lia|]. cbn[cut_res IS_SOME]. destruct(cut_state live s)as[u|]eqn:C.
-- apply cut_state_clock in C;destruct(clock u=? 0);intros[= <- <-];cbn[clock set_locals dec_clock set_clock];lia.
-- intros[= <- <-];lia.
-Qed.
-Theorem YakI {a F} (p:prog a)b:loop_block_ticks p=Some b ->
-forall(s:state a F)r t,evaluate(p,s)=(r,t) ->clock s<=b+clock t.
-Proof.
-revert b;induction p;intros b P st obs final E;cbn[loop_block_ticks]in P;try discriminate P.
-all:try match type of P with Some _=Some _=>injection P as<- end.
-all:rewrite evaluate_eqn in E;cbn[evaluate_body]in E.
-all:try solve[
-repeat match type of E with context[match ?x with _=>_ end] =>destruct x eqn:? end;
-first[pose proof(sh_mem_op_clock _ _ _ _ _ _ E);lia|idtac];
-try(injection E as<- <-);
-repeat match goal with
-|H:mem_store _ _ _=Some _|- _=>apply mem_store_clock in H
-|H:cut_state _ _=Some _|- _=>apply cut_state_clock in H
-|H:loop_arith _ _=Some _|- _=>apply loop_arith_clock in H
-end;
-cbn[clock dec_clock set_clock set_locals set_memory set_ffi set_var set_vars set_globals call_env];lia].
-- destruct(loop_block_ticks p1)as[x|]eqn:X,(loop_block_ticks p2)as[y|]eqn:Y;try discriminate P.
-injection P as<-;rewrite fcl_evaluate in E;destruct(evaluate(p1,st))as[r u]eqn:L.
-specialize(IHp1 _ eq_refl _ _ _ L). destruct r; [injection E as<- <-;lia|].
-specialize(IHp2 _ eq_refl _ _ _ E);lia.
-- destruct(loop_block_ticks p1)as[x|]eqn:X,(loop_block_ticks p2)as[y|]eqn:Y;try discriminate P.
-injection P as<-;change(clock st<=1+N.max x y+clock final).
-destruct(lookup _ _)as[[w|addr off]|], (get_var_imm r st)as[[w'|addr' off']|];try(injection E as<- <-;lia).
-destruct(word_cmp _ w w'); [destruct(evaluate(p1,st))as[res u]eqn:R|destruct(evaluate(p2,st))as[res u]eqn:R];
-apply YakH in E; [specialize(IHp1 _ eq_refl _ _ _ R)|specialize(IHp2 _ eq_refl _ _ _ R)];lia.
-- eapply IHp;eassumption.
-Qed.
-
-Definition simulation_within {a F} (p:crepLang.prog a) (s:crepSem.state a F)budget:=
-forall res s1 t ctxt l,crepSem.evaluate(p,s)=(res,s1) ->res<>Some crepSem.Error ->rels s t ctxt l ->
-exists ck u,ck<=budget/\
-evaluate(compile ctxt l p,set_clock(clock t+ck)t)=(nc_res res,u) /\
-state_rel s1 u/\ mem_rel(crepSem.memory s1) (memory u) (crepSem.memaddrs s1) /\
-globals_rel(crepSem.globals s1) (globals u) /\ code_rel ctxt(crepSem.code s1) (code u) /\
-nc_post ctxt l res s1 u.
-
-Theorem YakJ {a F} (p:crepLang.prog a) (s:crepSem.state a F)res s1 t ctxt l b:
-crepSem.evaluate(p,s)=(res,s1) ->res<>Some crepSem.Error ->rels s t ctxt l ->
-loop_block_ticks(compile ctxt l p)=Some b ->
-exists ck u,crepSem.clock s+ck<=b+crepSem.clock s1/\ ck<=b/\
-evaluate(compile ctxt l p,set_clock(clock t+ck)t)=(nc_res res,u) /\
-state_rel s1 u/\ mem_rel(crepSem.memory s1) (memory u) (crepSem.memaddrs s1) /\
-globals_rel(crepSem.globals s1) (globals u) /\ code_rel ctxt(crepSem.code s1) (code u) /\
-nc_post ctxt l res s1 u.
-Proof.
-intros run ok R price. pose proof(rels_clock _ _ _ _ R)as enter.
-destruct R as(S&M&G&C&L).
-destruct(ncompile_correct p s res s1 t ctxt l(conj run(conj ok(conj S(conj M(conj G(conj C L)))))))
-as(ck&r&u&exec&S1&M1&G1&C1& -> &post).
-pose proof(YakI _ _ price _ _ _ exec)as bound. cbn[clock set_clock]in bound.
-assert(leave:crepSem.clock s1=clock u)by apply S1.
-pose proof(crepSem.evaluate_clock _ _ _ _ run)as spent. exists ck,u. split; [lia|]. split; [lia|].
-repeat(split; [assumption|]);exact post.
-Qed.
-
-Lemma YakK {a F} (p:crepLang.prog a) (s:crepSem.state a F)budget:
-(forall ctxt l,exists b,loop_block_ticks(compile ctxt l p)=Some b/\ b<=budget) ->
-simulation_within p s budget.
-Proof.
-intros calc res s1 t ctxt l run ok R. destruct(calc ctxt l)as[b[P B]].
-destruct(YakJ _ _ _ _ _ _ _ _ run ok R P)as(ck&u&spent&enough&rest).
-exists ck,u;split; [lia|exact rest].
-Qed.
-End Qa48.
-
-Module Qa49.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte bitstring.
-Import pred_set.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import mlstring.
-Import misc.
-Import ffi.
-Import asm.
-
-Import wordLang(word_loc(..)).
-Import pan_common crepLang loopLang crep_to_loop.
-
-Import pan_commonProps loopSem loopProps.
-
-Open Scope N_scope.
-
-Import crep_to_loopProof.
-
-Import Qa47.
-
-Import Qa48.
-Lemma YakL {a} (p:prog a)b:normal_delta p=Some b ->loop_block_ticks p=Some b.
-Proof.
-revert b. induction p;intros b H;cbn[normal_delta]in H;cbn[loop_block_ticks];try discriminate;try exact H.
-- destruct(normal_delta p1)as[m|], (normal_delta p2)as[y|];try discriminate H.
-rewrite(IHp1 _ eq_refl),(IHp2 _ eq_refl);exact H.
-- destruct(normal_delta p1)as[m|], (normal_delta p2)as[y|];try discriminate H.
-destruct(N.eqb_spec m y); [subst|discriminate H].
-rewrite(IHp1 _ eq_refl),(IHp2 _ eq_refl),N.max_id;exact H.
-- now apply IHp.
-Qed.
-Definition YakM {a} (ps:list(prog a)) :=loop_block_ticks(nested_seq ps).
-Lemma YakN {a} (ps qs:list(prog a))x y:YakM ps=Some x ->YakM qs=Some y ->
-YakM(ps++qs)=Some(x+y).
-Proof.
-revert x;induction ps as[|p ps IH];intros x A B; [injection A as<-;exact B|].
-cbn[app]. change(match loop_block_ticks p,YakM ps with Some u,Some v=>Some(u+v)|_,_=>None end=Some x)in A.
-change(match loop_block_ticks p,YakM(ps++qs)with Some u,Some v=>Some(u+v)|_,_=>None end=Some(x+y)).
-destruct(loop_block_ticks p)as[k|],(YakM ps)as[m|];try discriminate A.
-injection A as<-;rewrite(IH _ eq_refl B),N.add_assoc;reflexivity.
-Qed.
-Lemma YakO {a} ctxt tmp l(e:crepLang.exp a)ps le ntmp nl tail n:
-compile_exp ctxt tmp l e=(ps,(le,(ntmp,nl))) ->YakM tail=Some n ->
-YakM(ps++tail)=Some(comparison_cost e+n).
-Proof. intros E T;apply YakN; [apply YakL;exact(YakG e _ _ _ _ _ _ _ E)|exact T]. Qed.
-Lemma YakP {a} ns(es:list(loopLang.exp a)) :YakM(MAP2 Assign ns es)=Some 0.
-Proof. revert es;induction ns as[|n ns IH];intros[|e es];try reflexivity.
-change(match YakM(MAP2 Assign ns es)with Some k=>Some(0+k)|None=>None end=Some 0).
-now rewrite IH.
-Qed.
-
-Fixpoint crep_block_ticks {a} (p:crepLang.prog a) :option N:=
-match p with
-|crepLang.Dec _ e q=>option_map(N.add(comparison_cost e)) (crep_block_ticks q)
-|crepLang.Assign _ e|crepLang.StoreGlob _ e|crepLang.ShMem _ _ e=>Some(comparison_cost e)
-|crepLang.Store x y|crepLang.Store32 x y|crepLang.StoreByte x y=>Some(comparison_cost x+comparison_cost y)
-|crepLang.Seq l r=>match crep_block_ticks l,crep_block_ticks r with Some x,Some y=>Some(x+y)|_,_=>None end
-|crepLang.If e l r=>match crep_block_ticks l,crep_block_ticks r with
-Some x,Some y=>Some(comparison_cost e+(1+N.max x y)) |_,_=>None end
-|crepLang.While _ _|crepLang.Call _ _ _=>None
-|crepLang.Return es=>Some(comparisons es)
-|crepLang.Tick=>Some 1
-|_=>Some 0 end.
-
-Lemma YakQ {a} (p:crepLang.prog a)b:crep_block_ticks p=Some b ->
-forall ctxt l,exists k,loop_block_ticks(compile ctxt l p)=Some k/\ k<=b.
-Proof.
-revert b;induction p;intros b H ct live;cbn[crep_block_ticks]in H;try discriminate.
-all:cbn[compile];try solve[injection H as<-;eexists;split; [reflexivity|lia]].
-all:repeat match goal with
-| |- context[match compile_exp ?ct ?n ?l ?e with _=>_ end] =>destruct(compile_exp ct n l e)as[?ps[?le[?nt ?nl]]]eqn:?
-| |- context[match compile_exps ?ct ?n ?l ?es with _=>_ end] =>destruct(compile_exps ct n l es)as[?ps[?le[?nt ?nl]]]eqn:?
-| |- context[match FLOOKUP ?m ?v with _=>_ end] =>destruct(FLOOKUP m v)eqn:?
-| |- context[match OPT_MMAP ?f ?es with _=>_ end] =>destruct(OPT_MMAP f es)eqn:?
-end.
-all:try solve[eexists;split; [reflexivity|lia]].
-- destruct(crep_block_ticks p)as[price|]eqn:Q; [|discriminate H]. injection H as<-.
-match goal with|- context[compile ?ctx ?live p] =>destruct(IHp price eq_refl ctx live)as[k[K B]]end.
-cbn[loop_block_ticks];rewrite K.
-match goal with E:compile_exp _ _ _ _=_|- _=>rewrite(YakL _ _(YakG _ _ _ _ _ _ _ _ E))end.
-eexists;split; [reflexivity|lia].
-- injection H as<-. exists(comparison_cost e);split; [|lia].
-rewrite<- (N.add_0_r(comparison_cost e));eapply YakO; [eassumption|reflexivity].
-- injection H as<-. exists(comparison_cost e+comparison_cost e0);split; [|lia].
-eapply YakO; [eassumption|rewrite<- (N.add_0_r(comparison_cost e0));eapply YakO; [eassumption|reflexivity]].
-- injection H as<-. exists(comparison_cost e+comparison_cost e0);split; [|lia].
-eapply YakO; [eassumption|rewrite<- (N.add_0_r(comparison_cost e0));eapply YakO; [eassumption|reflexivity]].
-- injection H as<-. exists(comparison_cost e+comparison_cost e0);split; [|lia].
-eapply YakO; [eassumption|rewrite<- (N.add_0_r(comparison_cost e0));eapply YakO; [eassumption|reflexivity]].
-- injection H as<-. exists(comparison_cost e);split; [|lia].
-rewrite<- (N.add_0_r(comparison_cost e));eapply YakO; [eassumption|reflexivity].
-- destruct(crep_block_ticks p1)as[x|],(crep_block_ticks p2)as[y|];try discriminate H.
-injection H as<-. destruct(IHp1 _ eq_refl ct live)as[m[M A]],(IHp2 _ eq_refl ct live)as[n[N B]].
-cbn[loop_block_ticks];rewrite M,N;eexists;split; [reflexivity|lia].
-- destruct(crep_block_ticks p1)as[x|],(crep_block_ticks p2)as[y|];try discriminate H.
-injection H as<-. destruct(IHp1 _ eq_refl ct live)as[m[M A]],(IHp2 _ eq_refl ct live)as[n[N B]].
-exists(comparison_cost e+(1+N.max m n));split; [|change(comparison_cost e+(1+N.max m n)<=comparison_cost e+(1+N.max x y));pose proof(N.max_le_compat _ _ _ _ A B);lia]. eapply YakO; [eassumption|].
-unfold YakM;cbn[nested_seq loop_block_ticks];rewrite M,N. rewrite N.add_0_r;reflexivity.
-- injection H as<-. exists(comparisons l);split; [|lia]. rewrite<- (N.add_0_r(comparisons l)).
-apply YakN; [apply YakL;eapply YakF; [apply Forall_forall;intros;apply YakG|eassumption]|].
-change 0 with(0+0);apply YakN; [apply YakP|reflexivity].
-- injection H as<-. exists(comparison_cost e);split; [|lia].
-rewrite<- (N.add_0_r(comparison_cost e));eapply YakO; [eassumption|reflexivity].
-Qed.
-Theorem source_block_simulation {a F} (p:crepLang.prog a)b:crep_block_ticks p=Some b ->
-forall s:crepSem.state a F,simulation_within p s b.
-Proof. intros checked s;apply YakK;exact(YakQ p b checked). Qed.
-End Qa49.
-
-Module Qa4A.
-Import Base Classical.
-Import arithmetic.
-Import list rich_list.
-Import extra list_to_set.
-Import option pair.
-Import combin.
-Import words alignment byte bitstring.
-Import pred_set.
-Import finite_map alist sptree.
-Import llist.
-Import lprefix_lub.
-Import mlstring.
-Import misc.
-Import ffi.
-Import asm.
-
-Import wordLang(word_loc(..)).
-Import pan_common crepLang loopLang crep_to_loop.
-
-Import pan_commonProps loopSem loopProps.
-
-Open Scope N_scope.
-
-Import crep_to_loopProof.
-
-Import Qa47.
-
-Import Qa48.
-Section Grades.
-Context {a:N} {F:Type}.
-Definition sequence_price(c:crepLang.prog a) (s:crepSem.state a F) (first:N)
-(next:crepSem.state a F ->N) :=
-match crepSem.evaluate(c,s)with(None,u)=>first+next u|_=>first end.
-
-Theorem sequence_simulation c1 c2 s m n:
-simulation_within c1 s m ->
-(forall u,crepSem.evaluate(c1,s)=(None,u) ->simulation_within c2 u(n u)) ->
-simulation_within(crepLang.Seq c1 c2)s(sequence_price c1 s m n).
-Proof.
-intros first next res s1 t ctxt l H Hne Hr. unfold sequence_price.
-rewrite crepSem.evaluate_eqn in H;cbn[crepSem.evaluate_body]in H.
-rewrite crepSem.fcl_evaluate in H.
-destruct(crepSem.evaluate(c1,s))as[r1 st]eqn:E1.
-assert(ok:r1<>Some crepSem.Error)by(intros ->;injection H as<- _;exact(Hne eq_refl)).
-destruct(first r1 st t ctxt l E1 ok Hr)as(ck1&t1&B1&T1&R1&R2&R3&R4&P1).
-destruct r1 as[r|].
-- injection H as<- <-. exists ck1,t1;split; [exact B1|]. split.
-+cbn[compile];rewrite ev_Seq,T1. destruct r;reflexivity.
-+repeat(split; [assumption|]);exact P1.
-- cbn[nc_res nc_post]in T1,P1.
-destruct(next st eq_refl res s1 t1 ctxt l H Hne(conj R1(conj R2(conj R3(conj R4 P1)))))
-as(ck2&t2&B2&T2&S1&S2&S3&S4&P2).
-exists(ck1+ck2),t2;split; [lia|]. split.
-+assert(ok1: (None:option(result a))<>Some TimeOut)by discriminate.
-pose proof(evaluate_add_clock_eq _ _ _ _ ck2(conj T1 ok1))as T.
-rewrite set_clock_set_clock in T;cbn[clock set_clock]in T;rewrite<-N.add_assoc in T.
-cbn[compile];rewrite ev_Seq,T;exact T2.
-+repeat(split; [assumption|]);exact P2.
-Qed.
-End Grades.
-End Qa4A.
+Import Qut Qb3 QqD QpK Qdn Qay QaH Qb6.
+Import QaX Qat Qfb Qak QaF.
+Import QaJ Qa7.
+Import QdQ Qav.
+Local Opaque evaluate.
+Import Qag QmJ QaMD QJw Qdr QgZ.
+Import QboA Q75.
+Import QPo QAi Qrp.
+Import QqD.
+Import Qaw QcBq Qbp QcBr Qdx QbP.
+Import QcSJ QbRn.
+Definition dispatch_quote p := Yh7u Yb12 p.
+End QdhT.
